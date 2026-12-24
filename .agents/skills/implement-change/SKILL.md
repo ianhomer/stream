@@ -5,10 +5,13 @@ description: Make a change to this repository on a new branch and open a pull re
 
 # Implement Change
 
-Every change goes through its own branch, worktree and pull request. Follow
-[AGENTS.md](../../../AGENTS.md) and [REVIEW.md](../../../REVIEW.md), and read
-[TESTING.md](../../../TESTING.md) before verifying. Asking for a change is
-permission to commit, push and open the PR without asking again.
+Every change goes through its own branch, worktree and pull request. Follow the
+repository's `AGENTS.md` and `REVIEW.md`, and read its `TESTING.md` before
+verifying, where it has them. Asking for a change is permission to commit, push
+and open the PR without asking again.
+
+In this skill, `<main-checkout>` is the first path that `git worktree list`
+prints, and `<repo>` is its directory name.
 
 ## One change, one PR
 
@@ -28,11 +31,11 @@ on its own.
 ## Worktrees
 
 Each change is made in its own worktree, so that several can be worked on at
-once. The main checkout (`~/dotfiles`) is the live config and is shared with
-other sessions. Never switch its branch, edit files in it or commit there. The
+once. The main checkout may be in use, by the user, other sessions or as live
+configuration. Never switch its branch, edit files in it or commit there. The
 only change to make there is bringing `main` up to date (step 2).
 
-- Worktrees live in `~/.worktrees/dotfiles/<type>-<short-name>`.
+- Worktrees live in `~/.worktrees/<repo>/<type>-<short-name>`.
 - Read, edit, verify and commit with paths inside the worktree. Use
   `git -C <dir>` or `cd <dir> && ...` in each command, as the shell may not stay
   there.
@@ -54,11 +57,11 @@ only change to make there is bringing `main` up to date (step 2).
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `main`** in the main checkout, for a new change or a follow-up, so
-   that the live config has what has been merged:
-   - If `git -C ~/dotfiles branch --show-current` prints `main`, run
-     `git -C ~/dotfiles pull --ff-only origin main`.
-   - If not, run `git -C ~/dotfiles fetch origin main:main`, which updates
-     `main` without switching to it. Then tell the user that the live config
+   that the main checkout has what has been merged:
+   - If `git -C <main-checkout> branch --show-current` prints `main`, run
+     `git -C <main-checkout> pull --ff-only origin main`.
+   - If not, run `git -C <main-checkout> fetch origin main:main`, which updates
+     `main` without switching to it. Then tell the user that the main checkout
      doesn't have the latest `main`, and what is checked out there.
    - If either fails, don't force, stash or merge. Carry on, and tell the user.
 3. **Create a branch and worktree** for an independent change from the latest
@@ -67,7 +70,7 @@ only change to make there is bringing `main` up to date (step 2).
    ```bash
    git fetch origin
    git worktree add -b <type>/<short-name> --no-track \
-     ~/.worktrees/dotfiles/<type>-<short-name> origin/main
+     ~/.worktrees/<repo>/<type>-<short-name> origin/main
    ```
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
@@ -75,9 +78,8 @@ only change to make there is bringing `main` up to date (step 2).
 
 4. **Make the change.** Keep it to what was asked. Mention other problems you
    notice rather than fixing them.
-5. **Verify** as [TESTING.md](../../../TESTING.md) describes for the files
-   changed, including what it says about worktrees. Note anything you couldn't
-   run.
+5. **Verify** as `TESTING.md` or `AGENTS.md` describes for the files changed,
+   including what it says about worktrees. Note anything you couldn't run.
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
    agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and

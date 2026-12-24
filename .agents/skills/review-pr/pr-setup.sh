@@ -61,18 +61,20 @@ else
   echo "Too big to print ($(wc -l <"$dir/pr.diff") lines). Read the file."
 fi
 
-# The script from the main checkout, not the PR's, as this one runs outside
-# review.
-# Only the shell check, as ESLint would run the PR's own config
-root=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+# The lint script as on main, never the PR's, as this one runs outside review.
+# Only the shell check, as other tools would run the PR's own config
 echo
 echo "== Script checks"
-(cd "$dir/wt" && bash "$root/test/scripts/lint.sh" shell 2>&1) |
-  awk 'NR <= 40 { print } { last = $0 }
-    END {
-      if (NR > 41) print "... " NR - 41 " more lines cut"
-      if (NR > 40) print last
-    }' || true
+if git show origin/main:test/scripts/lint.sh >"$dir/lint.sh" 2>/dev/null; then
+  (cd "$dir/wt" && bash "$dir/lint.sh" shell 2>&1) |
+    awk 'NR <= 40 { print } { last = $0 }
+      END {
+        if (NR > 41) print "... " NR - 41 " more lines cut"
+        if (NR > 40) print last
+      }' || true
+else
+  echo "Not run: origin/main has no test/scripts/lint.sh"
+fi
 
 echo
 echo "== Lines naming a file the PR removes or renames"
@@ -80,11 +82,8 @@ git diff --name-status --diff-filter=DR "origin/$base...$head" |
   cut -f 2 |
   while IFS= read -r old; do
     name=${old##*/}
-    terms=(-e "$name")
-    # A dotme-<name> script is also run as "dotme <name>"
-    case "$name" in dotme-*) terms+=(-e "dotme ${name#dotme-}") ;; esac
-    git -C "$dir/wt" grep -nIF "${terms[@]}" -- . \
-      ':!test/pnpm-lock.yaml' ':!dotfiles/dictionaries' |
+    git -C "$dir/wt" grep -nIF -e "$name" -- . \
+      ':!*pnpm-lock.yaml' ':!*package-lock.json' |
       awk -v name="$name" 'NR <= 5 { print }
         END { if (NR > 5) print "... " NR - 5 " more lines name " name }' ||
       true
@@ -97,4 +96,4 @@ git diff --name-status --diff-filter=DR "origin/$base...$head" |
 
 echo
 echo "== REVIEW.md on origin/main"
-git show origin/main:REVIEW.md
+git show origin/main:REVIEW.md 2>/dev/null || echo "none"

@@ -6,9 +6,8 @@ description: Address review findings on a pull request. Makes clear and obvious 
 # Address Findings
 
 Work through the open review comments on a PR (for example those posted by the
-`review-pr` skill). Follow [AGENTS.md](../../../AGENTS.md) and
-[REVIEW.md](../../../REVIEW.md), and read [TESTING.md](../../../TESTING.md)
-before verifying a change.
+`review-pr` skill). Follow the repository's `AGENTS.md` and `REVIEW.md`, and
+read its `TESTING.md` before verifying a change, where it has them.
 
 ## Steps
 
@@ -20,7 +19,7 @@ before verifying a change.
    [Worktrees](../implement-change/SKILL.md#worktrees).
    - Find the branch in `git worktree list`. If it has no worktree, add one:
      `git fetch origin`, then
-     `git worktree add ~/.worktrees/dotfiles/<type>-<short-name> <branch>`.
+     `git worktree add ~/.worktrees/<repo>/<type>-<short-name> <branch>`.
    - Run `git pull --no-rebase` there, then make, verify and commit all changes
      there.
    - Never commit to or push `main`.
@@ -68,10 +67,9 @@ before verifying a change.
      awareness"), or it is already fixed. Reply and, if nothing is left to do,
      resolve.
 6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
-   findings don't cover. Run the safe checks that apply
-   (`bash test/scripts/lint.sh --changed`, `git grep` for leftovers, script
-   tests per TESTING.md). Don't run `dotme` components or anything that changes
-   the machine unless the user asks.
+   findings don't cover. Run the safe checks that apply (the repository's lint
+   and tests as `TESTING.md` or `AGENTS.md` describes, and `git grep` for
+   leftovers). Don't run anything that changes the machine unless the user asks.
 7. **Commit and push** if anything changed: one commit (or one per finding if
    they are unrelated) with a conventional message that names the findings
    addressed, then `git push`. If the push is rejected, merge the remote branch

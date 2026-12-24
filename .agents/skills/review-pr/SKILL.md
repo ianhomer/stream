@@ -7,15 +7,15 @@ agent: pr-reviewer
 
 # Review PR
 
-Review a pull request using the checklist in [REVIEW.md](../../../REVIEW.md).
+Review a pull request using the checklist in the repository's `REVIEW.md`.
 
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments.
 
 It runs in the background while other sessions use the main checkout, which is
-also the live config, and other worktrees. Never check out or switch branches in
-any of them. Their files can change during the review, so read and check the
-PR's files in your own worktree (step 1), even if the branch already has one.
+may be in use, and other worktrees. Never check out or switch branches in any of
+them. Their files can change during the review, so read and check the PR's files
+in your own worktree (step 1), even if the branch already has one.
 
 Only an open PR is reviewed, first time or again. If `pr-setup.sh` (step 1) says
 the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
@@ -53,30 +53,29 @@ Report that the PR is merged or closed.
    - Run `git fetch origin <base> main pull/<pr>/head`, then add a worktree of
      the head outside the repo with `git worktree add --detach`.
    - Read `REVIEW.md` with `git show origin/main:REVIEW.md`.
-   - In the worktree, run `test/scripts/lint.sh shell` from this checkout, not
-     the PR's copy.
+   - If `origin/main` has `test/scripts/lint.sh`, save that copy to a temporary
+     file and run it in the worktree with `shell`. Never run the PR's copy.
    - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
      `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
      or the branch was rebased.
    - For each file the PR removes or renames, run `git grep` in the worktree for
-     its name, and for `dotme <name>` if it is a `dotme-<name>` script.
+     its name.
 
 2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
    already in your context, so don't read it again.
 3. **Read the change.** The diff is in the output, or in the file it names if it
    is too big to print.
-4. **Review against all three sections** of `REVIEW.md`: Aligned with Intent,
-   Safe, High Quality. For renames and moves, check the lines the setup output
-   lists for leftovers. Also `git grep` in the worktree for what that list
-   doesn't cover: names it says it cut, and removed directories, tools or
-   options.
+4. **Review against every section** of `REVIEW.md`. If the repository has none,
+   check that the change is aligned with its intent, safe and of high quality.
+   For renames and moves, check the lines the setup output lists for leftovers.
+   Also `git grep` in the worktree for what that list doesn't cover: names it
+   says it cut, and removed directories, tools or options.
 5. **Don't repeat mechanical checks.** Syntax, `shellcheck` and lines naming
    removed files are in the setup output, and CI runs all linting, the script
    tests and the install test before a merge. Raise a failure in the output if
    the PR causes it. Run something yourself only to confirm a fault you suspect,
-   in the worktree, with `HOME=$(mktemp -d)`. Never run `dotme` components or
-   anything that changes the machine, even when asked. Report them as still to
-   do, as [TESTING.md](../../../TESTING.md#testing-in-a-worktree) describes.
+   in the worktree, with `HOME=$(mktemp -d)`. Never run anything that changes
+   the machine, even when asked. Report it as still to do.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `MUST`, `SHOULD` or `COULD`, and Verification.
 7. **Post the findings to the PR.** Every finding gets its own comment. Never
@@ -144,13 +143,13 @@ the last review, not the whole PR again.
    it.
 
 2. **Check those findings and the new commits.** Steps 4, 5 and 6 still apply to
-   the new commits, including never running `dotme` components. Check each
-   finding against the code in the worktree, not just the reply or the resolved
-   state of its thread. Then review the diff for new issues, including anything
-   it breaks that was fixed earlier. Read other files only as far as the
-   findings and the diff need. If the output says the diff is of the whole PR,
-   the last reviewed commit is unavailable or the branch was rebased, so review
-   all of it.
+   the new commits, including never running anything that changes the machine.
+   Check each finding against the code in the worktree, not just the reply or
+   the resolved state of its thread. Then review the diff for new issues,
+   including anything it breaks that was fixed earlier. Read other files only as
+   far as the findings and the diff need. If the output says the diff is of the
+   whole PR, the last reviewed commit is unavailable or the branch was rebased,
+   so review all of it.
 3. **Always post a new review** on the current head, as in step 7 above (`event`
    `COMMENT`), even when nothing is left. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.

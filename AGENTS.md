@@ -47,5 +47,5 @@ skill.
 - Shell scripts use `#!/usr/bin/env bash` and `set -e`, and work on macOS and
   Linux.
 - Pin dependencies to an exact version or a full commit SHA.
-- Don't hardcode the paths of one repository or machine in a skill. Some skills
-  moved from [dotfiles](https://github.com/ianhomer/dotfiles) still do.
+- Don't hardcode the paths, commands or names of one repository or machine in a
+  skill.
