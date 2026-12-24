@@ -88,7 +88,8 @@ def token(directory):
     """An installation token, cached until it is close to expiring."""
     cache = directory / "cache" / "token"
     try:
-        if time.time() - cache.stat().st_mtime < TOKEN_REUSE_SECONDS:
+        # A sandbox can set the time too, and one ahead of now is never old
+        if 0 <= time.time() - cache.stat().st_mtime < TOKEN_REUSE_SECONDS:
             cached = cache.read_text().strip()
             # A sandbox may write this file, so only one word is passed on, and
             # not extra lines for git to read
@@ -149,11 +150,17 @@ def write_shim(directory, script):
         return shim
     # Replaced whole, as a gh running meanwhile would find a part written file
     # and could succeed having done nothing
-    handle, temporary = tempfile.mkstemp(dir=shim)
-    with os.fdopen(handle, "w") as file:
-        file.write(content)
-    os.chmod(temporary, 0o700)
-    os.replace(temporary, gh)
+    try:
+        handle, temporary = tempfile.mkstemp(dir=shim)
+        with os.fdopen(handle, "w") as file:
+            file.write(content)
+        os.chmod(temporary, 0o700)
+        os.replace(temporary, gh)
+    except OSError as error:
+        if not gh.is_file():
+            raise
+        # The old shim still comes before any other gh, so keep using it
+        print(f"agent.py: kept the old {gh}: {error}", file=sys.stderr)
     return shim
 
 
@@ -171,10 +178,10 @@ def main(argv, script):
             # No token is needed here. If the app is not set up, the shim
             # still comes first, so gh fails and doesn't use another login
             shim = write_shim(directory, script)
-            # Made now, as a sandbox can't grant a directory that isn't there
-            if directory.is_dir():
-                cache_dir(directory)
             print(f'export PATH={shlex.quote(str(shim))}:"$PATH"')
+            # Made now, as a sandbox can't grant a directory that isn't there.
+            # After the PATH line, which is needed even if this fails
+            cache_dir(directory)
         elif argv == ["token"]:
             print(token(directory))
         else:

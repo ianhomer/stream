@@ -76,6 +76,25 @@ class AgentTest(unittest.TestCase):
         agent.token(self.directory)
         self.assertEqual(self.post.call_count, 2)
 
+    def test_ignores_a_cache_dated_ahead(self):
+        agent.cache_dir(self.directory)
+        cache = self.directory / "cache/token"
+        cache.write_text("ghs_b")
+        later = cache.stat().st_mtime + 3600
+        os.utime(cache, (later, later))
+        self.assertEqual(agent.token(self.directory), "ghs_a")
+
+    def test_env_keeps_an_old_shim_it_cannot_replace(self):
+        self.main("env")
+        gh = self.directory / "bin/gh"
+        gh.write_text("#!/bin/sh\n# from an older clone\n")
+        gh.parent.chmod(0o500)
+        self.addCleanup(gh.parent.chmod, 0o700)
+        code, out = self.main("env")
+        self.assertEqual(code, 0)
+        self.assertIn(str(gh.parent), out)
+        self.assertIn("older clone", gh.read_text())
+
     def test_ignores_a_cache_that_is_not_one_word(self):
         agent.cache_dir(self.directory)
         (self.directory / "cache/token").write_text("ghs_b\nhost=example.com\n")
