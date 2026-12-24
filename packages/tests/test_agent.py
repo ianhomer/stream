@@ -69,11 +69,44 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(agent.token(self.directory), "ghs_a")
         self.assertEqual(self.post.call_count, 1)
         self.assertIn("/installations/7/", self.post.call_args.args[0])
-        cache = self.directory / "token"
+        cache = self.directory / "cache/token"
         self.assertEqual(cache.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(cache.parent.stat().st_mode & 0o777, 0o700)
         os.utime(cache, (0, 0))
         agent.token(self.directory)
         self.assertEqual(self.post.call_count, 2)
+
+    def test_ignores_a_cache_dated_ahead(self):
+        agent.cache_dir(self.directory)
+        cache = self.directory / "cache/token"
+        cache.write_text("ghs_b")
+        later = cache.stat().st_mtime + 3600
+        os.utime(cache, (later, later))
+        self.assertEqual(agent.token(self.directory), "ghs_a")
+
+    def test_env_keeps_an_old_shim_it_cannot_replace(self):
+        self.main("env")
+        gh = self.directory / "bin/gh"
+        gh.write_text("#!/bin/sh\n# from an older clone\n")
+        gh.parent.chmod(0o500)
+        self.addCleanup(gh.parent.chmod, 0o700)
+        code, out = self.main("env")
+        self.assertEqual(code, 0)
+        self.assertIn(str(gh.parent), out)
+        self.assertIn("older clone", gh.read_text())
+
+    def test_ignores_a_cache_that_is_not_one_word(self):
+        agent.cache_dir(self.directory)
+        (self.directory / "cache/token").write_text("ghs_b\nhost=example.com\n")
+        self.assertEqual(agent.token(self.directory), "ghs_a")
+
+    def test_works_with_only_the_cache_writable(self):
+        self.main("env")
+        for path in (self.directory / "bin", self.directory):
+            path.chmod(0o500)
+            self.addCleanup(path.chmod, 0o700)
+        self.assertEqual(self.main("env")[0], 0)
+        self.assertEqual(self.main("token"), (0, "ghs_a\n"))
 
     def test_gives_git_the_token(self):
         self.assertEqual(
@@ -113,6 +146,7 @@ class AgentTest(unittest.TestCase):
     def test_env_replaces_the_shim_whole(self):
         self.main("env")
         gh = self.directory / "bin/gh"
+        gh.write_text("#!/bin/sh\n# from an older clone\n")
         with gh.open() as running:
             before = gh.read_text()
             self.main("env")

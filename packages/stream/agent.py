@@ -73,13 +73,27 @@ def post(url, headers):
         return json.load(response)
 
 
+def cache_dir(directory):
+    """Where the token is kept, made if need be.
+
+    It is the only part of the directory that is written to for a token, so a
+    sandbox can keep the rest read-only.
+    """
+    cache = directory / "cache"
+    cache.mkdir(mode=0o700, exist_ok=True)
+    return cache
+
+
 def token(directory):
     """An installation token, cached until it is close to expiring."""
-    cache = directory / "token"
+    cache = directory / "cache" / "token"
     try:
-        if time.time() - cache.stat().st_mtime < TOKEN_REUSE_SECONDS:
+        # A sandbox can set the time too, and one ahead of now is never old
+        if 0 <= time.time() - cache.stat().st_mtime < TOKEN_REUSE_SECONDS:
             cached = cache.read_text().strip()
-            if cached:
+            # A sandbox may write this file, so only one word is passed on, and
+            # not extra lines for git to read
+            if cached.split() == [cached]:
                 return cached
     except FileNotFoundError:
         pass
@@ -96,7 +110,7 @@ def token(directory):
         },
     )["token"]
     # mkstemp's file is readable by this user only
-    handle, temporary = tempfile.mkstemp(dir=directory)
+    handle, temporary = tempfile.mkstemp(dir=cache_dir(directory))
     with os.fdopen(handle, "w") as file:
         file.write(made)
     os.replace(temporary, cache)
@@ -130,13 +144,23 @@ def write_shim(directory, script):
     shim.mkdir(parents=True, exist_ok=True)
     gh = shim / "gh"
     command = shlex.join([sys.executable, str(script), "gh"])
+    content = f'#!/bin/sh\nexec {command} "$@"\n'
+    # A sandbox may keep the shim read-only, so only write it if it has changed
+    if gh.is_file() and os.access(gh, os.X_OK) and gh.read_text() == content:
+        return shim
     # Replaced whole, as a gh running meanwhile would find a part written file
     # and could succeed having done nothing
-    handle, temporary = tempfile.mkstemp(dir=shim)
-    with os.fdopen(handle, "w") as file:
-        file.write(f'#!/bin/sh\nexec {command} "$@"\n')
-    os.chmod(temporary, 0o700)
-    os.replace(temporary, gh)
+    try:
+        handle, temporary = tempfile.mkstemp(dir=shim)
+        with os.fdopen(handle, "w") as file:
+            file.write(content)
+        os.chmod(temporary, 0o700)
+        os.replace(temporary, gh)
+    except OSError as error:
+        if not gh.is_file():
+            raise
+        # The old shim still comes before any other gh, so keep using it
+        print(f"agent.py: kept the old {gh}: {error}", file=sys.stderr)
     return shim
 
 
@@ -155,6 +179,9 @@ def main(argv, script):
             # still comes first, so gh fails and doesn't use another login
             shim = write_shim(directory, script)
             print(f'export PATH={shlex.quote(str(shim))}:"$PATH"')
+            # Made now, as a sandbox can't grant a directory that isn't there.
+            # After the PATH line, which is needed even if this fails
+            cache_dir(directory)
         elif argv == ["token"]:
             print(token(directory))
         else:
