@@ -57,3 +57,18 @@ These repository settings are also recommended:
 - Disable merge commits, so that each PR lands without one.
 - Default the squash commit message to the pull request title, so that history
   reads as the PRs do.
+
+## Recommended: the agent acts as a GitHub App
+
+We recommend the setup in the [GitHub App guide](../../../docs/github-app.md),
+so that only your approval lets an agent's change merge. The script checks it,
+and reports what is missing as a `TIP`:
+
+- `gh` acts as the app, and keeps no login of yours.
+- `git` pushes over HTTPS and signs in as the app.
+- The default branch requires a code owner's approval.
+
+The sign-in checks are of the checkout you run in, so run the check from the
+agent's session. They are left out for a repository named as `owner/repo`. The
+script can't see the app's permissions, the bypass list or whether Actions can
+approve PRs, so report those as not checked.
