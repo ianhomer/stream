@@ -9,7 +9,7 @@ app, and you approve in your browser.
 
 | What the agent does             | Done as                               |
 | ------------------------------- | ------------------------------------- |
-| Commit                          | You, signed with the agent's own key  |
+| Commit                          | You, signed as your commits are       |
 | Push, open PRs, comment, review | `<app-name>[bot]`                     |
 | Set the `review` status         | `<app-name>[bot]`. It is no approval. |
 | Approve                         | Nobody but you                        |
@@ -119,24 +119,7 @@ tokens last one hour, and the script makes new ones as they are needed.
 
 Remember to clone repositories with their `https://github.com/` URLs.
 
-## 4. Sign the agent's commits
-
-You'll need this if your ruleset has "Require signed commits". Make a signing
-key that needs no passphrase:
-
-```bash
-ssh-keygen -t ed25519 -N '' -f ~/.ssh/signing
-git config --global gpg.format ssh
-git config --global user.signingkey ~/.ssh/signing.pub
-git config --global commit.gpgsign true
-cat ~/.ssh/signing.pub
-```
-
-Add the printed key under
-[SSH and GPG keys](https://github.com/settings/ssh/new), with **Key type** set
-to **Signing Key**.
-
-## 5. Check it works
+## 4. Check it works
 
 `gh auth status` should say that you are not logged in to any host. Then run
 `agent-claude` in a clone, with `~/.local/bin` on your `PATH`, and type each of
@@ -157,8 +140,7 @@ it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
   out to act as you. It can reach your SSH keys, your browser's GitHub session
   and anything else you can.
 - **Your own `git`.** The settings above are global, so your pushes to
-  `https://github.com/` URLs are made as the app too, and your commits are
-  signed with the new key.
+  `https://github.com/` URLs are made as the app too,
 - **Your Claude account.** If the agent signs in to Claude as you, and that
   account is connected to GitHub, connectors or cloud sessions can act there as
   you. Disconnect GitHub from it, or sign the agent in with another account.
@@ -173,6 +155,6 @@ it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
 ## Undo
 
 To back this out, delete the app under
-[Developer settings](https://github.com/settings/apps), delete the signing key
-from your account, and remove the `git config` settings above. Then revert the
-ruleset changes if you no longer want them.
+[Developer settings](https://github.com/settings/apps) and remove the
+`git config` settings above. Then revert the ruleset changes if you no longer
+want them.
