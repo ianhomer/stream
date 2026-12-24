@@ -65,7 +65,9 @@ Do this in each repository that the agent works in.
 3. In the ruleset's bypass list, add only **Repository admin**, as **For pull
    requests only**. You need it for PRs you open yourself, which you can't
    approve. Never add the app.
-4. Under **Settings > Actions > General**, leave **Allow GitHub Actions to
+4. To have an approved PR merge by itself, tick **Allow auto-merge** under
+   **Settings > General**.
+5. Under **Settings > Actions > General**, leave **Allow GitHub Actions to
    create and approve pull requests** unticked.
 
 Don't keep a personal access token of yours in the repository's Actions secrets,

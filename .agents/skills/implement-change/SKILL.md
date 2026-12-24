@@ -54,16 +54,25 @@ and its required checks pass. Do it when the change is done, as step 9
 describes.
 
 Skip it if the user asked you not to, or the PR's base is not the default
-branch. Also skip it unless the base requires an approval, as GitHub may
-otherwise merge the PR at once. This must print 1 or more:
+branch. Also skip it unless the base requires an approval, dismisses it on new
+commits and requires the `review` check. Without these, GitHub may merge commits
+or findings that nobody accepted. This must print `true`:
 
 ```bash
-gh api 'repos/{owner}/{repo}/rules/branches/<base>' \
-  --jq '.[] | select(.type == "pull_request") | .parameters.required_approving_review_count'
+gh api 'repos/{owner}/{repo}/rules/branches/<base>' --jq '
+  any(.[]; .type == "pull_request"
+    and .parameters.required_approving_review_count > 0
+    and .parameters.dismiss_stale_reviews_on_push)
+  and any(.[]; .type == "required_status_checks"
+    and any(.parameters.required_status_checks[]; .context == "review"))'
 ```
 
 Then run `gh pr merge <pr> --auto --squash`. If it fails, leave the PR for the
 user to merge and tell them why. Never merge it another way.
+
+Before a follow-up to a PR that has auto-merge on, run
+`gh pr merge <pr> --disable-auto`, so that it can't merge without the follow-up.
+Turn it on again when the change is done.
 
 ## Steps
 
