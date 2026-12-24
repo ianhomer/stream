@@ -54,6 +54,8 @@ check required_signatures "Requires signed commits" \
   "Tick 'Require signed commits'."
 
 if [ "$failed" -ne 0 ]; then
-  echo "Fix in the ruleset for $branch: $url/settings/rules"
+  echo "Fix these in an Active ruleset that targets $branch. Create one if there"
+  echo "is none, or set it to Active if it is Disabled or Evaluate."
+  echo "$url/settings/rules"
 fi
 exit "$failed"

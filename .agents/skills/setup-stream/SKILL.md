@@ -23,6 +23,9 @@ send anything but `GET` requests to the API. The user makes the fixes.
    bash <skill-dir>/check.sh
    ```
 
+   If the user names another repository, pass it as `owner/repo`:
+   `bash <skill-dir>/check.sh owner/repo`.
+
    It exits 0 if everything passes, 1 if something needs fixing and 2 if it
    could not check.
 
