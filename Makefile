@@ -1,7 +1,7 @@
-.PHONY: setup test lint lint-fix changed
+.PHONY: setup test lint changed fix
 
 # `make lint changed` or `make test changed` covers only what the branch changes,
-# compared with origin/main, or with BASE=<ref>
+# compared with origin/main, or with BASE=<ref>. `make lint fix` fixes formatting
 OPTIONS = $(if $(filter changed,$(MAKECMDGOALS)),--changed) \
 	$(if $(BASE),--base $(BASE))
 
@@ -12,11 +12,8 @@ test:
 	python3 test/scripts/unit-tests.py $(OPTIONS)
 
 lint:
-	python3 test/scripts/lint.py $(OPTIONS)
+	python3 test/scripts/lint.py $(if $(filter fix,$(MAKECMDGOALS)),--fix) $(OPTIONS)
 
-lint-fix:
-	python3 test/scripts/lint.py --fix $(OPTIONS)
-
-# Only a word for the targets above to see
-changed:
+# Only words for the targets above to see
+changed fix:
 	@:
