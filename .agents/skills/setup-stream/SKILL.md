@@ -55,6 +55,8 @@ Classic branch protection doesn't count, as the standard is a ruleset.
 These repository settings are also recommended:
 
 - Allow auto-merge, so that a PR merges as soon as its required checks pass.
+- Allow squash merging, as GitHub can't rebase onto a branch that requires
+  signed commits.
 - Disable merge commits, so that each PR lands without one.
 - Default the squash commit message to the pull request title, so that history
   reads as the PRs do.

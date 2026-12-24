@@ -71,24 +71,35 @@ def recommend(settings, url):
     wanted = [
         ("allow_auto_merge", True, "Allows auto-merge", "tick 'Allow auto-merge'"),
         (
+            "allow_squash_merge",
+            True,
+            "Allows squash merging",
+            "tick 'Allow squash merging'",
+        ),
+        (
             "allow_merge_commit",
             False,
             "Has merge commits disabled",
             "untick 'Allow merge commits'",
         ),
         (
-            "squash_merge_commit_title",
-            "PR_TITLE",
+            ("squash_merge_commit_title", "squash_merge_commit_message"),
+            ("PR_TITLE", "BLANK"),
             "Uses the PR title for squashed commits",
             "set the default commit message for squash merging to 'Pull "
             "request title'",
         ),
     ]
     lines = []
-    for key, value, title, how in wanted:
-        found = settings.get(key)
+    for keys, value, title, how in wanted:
+        if isinstance(keys, tuple):
+            found = tuple(settings.get(key) for key in keys)
+            hidden = None in found
+        else:
+            found = settings.get(keys)
+            hidden = found is None
         # GitHub leaves a setting out for those who may not see it
-        if found is None:
+        if hidden:
             lines.append(f"SKIP {title}: not visible with your access")
         elif found == value:
             lines.append(f"OK   {title}")
