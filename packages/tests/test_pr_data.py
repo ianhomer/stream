@@ -68,6 +68,11 @@ class SummariseTest(unittest.TestCase):
         self.assertEqual(found["lastReview"]["commit"], "commit1")
         self.assertEqual(found["reviews"], [])
 
+    def test_new_leaves_out_a_draft_review(self):
+        draft = {**review(2, "a draft"), "submittedAt": None}
+        pr = pull_request([review(1, "**Verdict:** Approve"), draft])
+        self.assertEqual(pr_data.summarise(pr, only_new=True)["reviews"], [])
+
     def test_ignores_a_review_from_an_outsider(self):
         pr = pull_request([review(1, "**Verdict:** Approve", "NONE")])
         self.assertIsNone(pr_data.summarise(pr, only_new=True)["lastReview"])

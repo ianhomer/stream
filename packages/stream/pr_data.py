@@ -94,7 +94,8 @@ def summarise(pr, only_new=False):
         if not review["body"]:
             return False
         return not new or (
-            review["submittedAt"] > since
+            # A draft review has not been submitted, so has no time
+            (review["submittedAt"] or "") > since
             and review["databaseId"] != last["databaseId"]
         )
 

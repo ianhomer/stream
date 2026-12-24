@@ -1,1 +1,1 @@
-"""The code behind the scripts. Standard library only, Python 3.9 or later."""
+"""The code behind the scripts. Standard library only, Python 3.15."""
