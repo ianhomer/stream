@@ -156,8 +156,8 @@ commits, they should show as **Verified**. Ask it to run
 ## Limits
 
 - **One user.** The agent runs as you, so this doesn't stop an agent that sets
-  out to act as you. It can reach your SSH keys, your browser's GitHub session
-  and anything else you can.
+  out to act as you. Unless you've sandboxed it appropriately, it can reach your
+  SSH keys, your browser's GitHub session and anything else you can.
 - **Your own `git`.** The settings above are global, so your pushes to
   `https://github.com/` URLs are made as the app too. Your pushes and private
   fetches fail for repositories without the app, and your pushes that change
