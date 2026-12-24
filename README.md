@@ -9,21 +9,24 @@ Links the skills and the `pr-reviewer` agent into `~/.claude` (or
 clone of this repository on `main`, not from a worktree:
 
 ```bash
-./install.sh
+./install.py
 ```
 
 It is safe to run again, such as after a skill is added. It never replaces
 anything already there, and says what it skipped.
 
+The scripts need Python 3.15, `git` and `gh`.
+
 Start a new Claude Code session to pick them up. A `git pull` in the clone
 updates them.
 
-## Lint
+## Test and lint
 
-Checks shell scripts and formatting. Needs `shellcheck`, Node.js and `pnpm`.
+Lint checks Python syntax and formatting. It needs Node.js and `pnpm`.
 
 ```bash
 make setup     # once, to install Prettier
+make test      # unit tests
 make lint      # check everything
 make lint-fix  # fix formatting
 ```

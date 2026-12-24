@@ -35,14 +35,14 @@ read its `TESTING.md` before verifying a change, where it has them.
    - Commit the merge and `git push`. If the remote branch has moved, merge it
      and push again. If a hook rejects the push, don't skip the hook. Stop and
      tell the user.
-4. **Collect the open findings** with [pr-data.sh](../review-pr/pr-data.sh),
+4. **Collect the open findings** with [pr-data.py](../review-pr/pr-data.py),
    which gives each thread's id, resolved state and comment ids, plus review
    bodies and PR comments. Run it from this skill's base directory
    (`<skill-dir>`), staying in the repo, as the PR's branch may not have the
    script:
 
    ```bash
-   bash <skill-dir>/../review-pr/pr-data.sh <pr>
+   python3 <skill-dir>/../review-pr/pr-data.py <pr>
    ```
 
    Skip threads already resolved. Also check `reviews` and `comments` for
