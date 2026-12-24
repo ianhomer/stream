@@ -35,7 +35,7 @@ To check everything, run each step in turn.
 For quicker feedback, run the ones that match your change.
 
 1. Fix formatting\
-   `make lint fix`\
+   `make lint-fix`\
    runs in: 1s
 2. One check only\
    `python3 test/scripts/lint.py syntax` or
@@ -50,7 +50,7 @@ For quicker feedback, run the ones that match your change.
    runs in: 1s
 5. Only what your branch changes, compared with `origin/main`. If your base is
    another branch, add `BASE=origin/<branch>`.\
-   `make lint changed` or `make test changed`\
+   `make lint-changed` or `make test-changed`\
    runs in: 1s
 
 ## Troubleshooting

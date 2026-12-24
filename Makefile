@@ -1,19 +1,23 @@
-.PHONY: setup test lint changed fix
+.PHONY: setup test test-changed lint lint-changed lint-fix
 
-# `make lint changed` or `make test changed` covers only what the branch changes,
-# compared with origin/main, or with BASE=<ref>. `make lint fix` fixes formatting
-OPTIONS = $(if $(filter changed,$(MAKECMDGOALS)),--changed) \
-	$(if $(BASE),--base $(BASE))
+# The -changed targets cover only what the branch changes, compared with
+# origin/main, or with BASE=<ref>
+CHANGED = --changed $(if $(BASE),--base $(BASE))
 
 setup:
 	cd test && pnpm install --frozen-lockfile
 
 test:
-	python3 test/scripts/unit-tests.py $(OPTIONS)
+	python3 test/scripts/unit-tests.py
+
+test-changed:
+	python3 test/scripts/unit-tests.py $(CHANGED)
 
 lint:
-	python3 test/scripts/lint.py $(if $(filter fix,$(MAKECMDGOALS)),--fix) $(OPTIONS)
+	python3 test/scripts/lint.py
 
-# Only words for the targets above to see
-changed fix:
-	@:
+lint-changed:
+	python3 test/scripts/lint.py $(CHANGED)
+
+lint-fix:
+	python3 test/scripts/lint.py --fix
