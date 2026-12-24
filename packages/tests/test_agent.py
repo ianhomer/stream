@@ -34,7 +34,6 @@ class AgentTest(unittest.TestCase):
             agent.run, "output_bytes", return_value=b"signature"
         )
         self.execve = self.patch(agent.os, "execve")
-        self.execvpe = self.patch(agent.os, "execvpe")
         self.patch(agent.Path, "home", return_value=self.root)
         environment = mock.patch.dict(os.environ, {"PATH": str(self.root)})
         environment.start()
@@ -98,27 +97,47 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(self.main("gh", "pr", "list")[0], 1)
         self.execve.assert_not_called()
 
-    def test_starts_claude_with_the_apps_gh_first(self):
-        self.main("--model", "opus")
-        _, args, environment = self.execvpe.call_args.args
-        self.assertEqual(args, ["claude", "--model", "opus"])
+    def test_env_puts_the_apps_gh_first(self):
+        code, out = self.main("env")
+        self.assertEqual(code, 0)
         shim = self.directory / "bin"
-        self.assertTrue(environment["PATH"].startswith(f"{shim}{os.pathsep}"))
         self.assertIn("/clone/agent.py gh", (shim / "gh").read_text())
-        # A profile that reorders PATH is put right by the env file
         found = subprocess.run(
-            ["/bin/sh", "-c", '. "$1"; echo "$PATH"', "sh"]
-            + [environment["CLAUDE_ENV_FILE"]],
+            ["/bin/sh", "-c", 'eval "$1"; echo "$PATH"', "sh", out],
             env={"PATH": "/usr/bin"},
             capture_output=True,
             text=True,
         )
         self.assertEqual(found.stdout, f"{shim}:/usr/bin\n")
 
-    def test_does_not_start_claude_if_the_app_is_not_set_up(self):
+    def test_env_replaces_the_shim_whole(self):
+        self.main("env")
+        gh = self.directory / "bin/gh"
+        with gh.open() as running:
+            before = gh.read_text()
+            self.main("env")
+            self.assertNotEqual(os.fstat(running.fileno()).st_ino, gh.stat().st_ino)
+            self.assertEqual(running.read(), before)
+        self.assertEqual(gh.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(list(gh.parent.iterdir()), [gh])
+
+    def test_env_shims_gh_even_if_the_app_is_not_set_up(self):
+        (self.directory / "app.env").unlink()
+        self.assertEqual(self.main("env")[0], 0)
+        self.assertTrue((self.directory / "bin/gh").exists())
+        self.post.assert_not_called()
+
+    def test_prints_a_token(self):
+        self.assertEqual(self.main("token"), (0, "ghs_a\n"))
+
+    def test_fails_if_the_app_is_not_set_up(self):
         (self.directory / "app.env").write_text("CLIENT_ID=abc\n")
-        self.assertEqual(self.main()[0], 1)
-        self.execvpe.assert_not_called()
+        self.assertEqual(self.main("token"), (1, ""))
+
+    def test_rejects_anything_else(self):
+        for argv in ([], ["claude"], ["--model", "x"]):
+            with self.subTest(argv):
+                self.assertEqual(self.main(*argv), (2, ""))
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ def acts_as_app():
         if "not accessible by integration" in str(error):
             return OK, title, None
         return SKIP, title, str(error)
-    return TIP, title, f"gh is signed in as {login}. Start with agent-claude."
+    return TIP, title, f"gh is signed in as {login}. See step 4 of the guide."
 
 
 def no_login_kept():
@@ -83,7 +83,7 @@ def git_signs_in_as_app():
     if "" in helpers:
         last = len(helpers) - 1 - helpers[::-1].index("")
         first = helpers[last + 1 : last + 2]
-        if first and first[0].endswith("agent-claude credential"):
+        if first and first[0].endswith("stream-agent credential"):
             return OK, title, None
     return TIP, title, "Set the credential helper, as step 3 of the guide."
 

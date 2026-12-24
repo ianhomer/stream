@@ -1,12 +1,13 @@
 # Agent and user permission separation
 
 A local agent MUST NOT merge a change without your approval. Here's how to set
-that up on GitHub, for Claude Code on macOS or Linux. See [Limits](#limits) for
-what it doesn't stop.
+that up on GitHub, for any agent that runs on macOS or Linux. See
+[Limits](#limits) for what it doesn't stop.
 
 The agent signs in to GitHub as a GitHub App, and the repository only counts
-your approval. `agent-claude` gives the agent a `gh` and `git` that act as the
-app, and you approve in your browser.
+your approval. `stream-agent` gives the agent a `gh` and `git` that act as the
+app, and you approve in your browser. It doesn't start the agent, so you can use
+it with whichever one you like.
 
 | What the agent does       | Done as                               |
 | ------------------------- | ------------------------------------- |
@@ -82,8 +83,7 @@ as a workflow could use it to approve.
 
 ## 3. Set up the app's sign-in
 
-You need `git`, `gh`, `openssl`, Claude Code and
-[what this repository needs](../README.md#install) installed.
+You need `git`, `gh`, `openssl` and Python 3.15 installed.
 
 1. Log `gh` out, so that the agent can't use your login to approve:
 
@@ -107,12 +107,11 @@ You need `git`, `gh`, `openssl`, Claude Code and
      > ~/.config/stream-agent/app.env
    ```
 
-3. From the root of your clone of this repository, wherever it is, install its
-   skills and link [`agent.py`](../agent.py):
+3. From the root of your clone of this repository, wherever it is, link
+   [`agent.py`](../agent.py):
 
    ```bash
-   ./install.py
-   ln -s "$PWD/agent.py" ~/.local/bin/agent-claude
+   ln -s "$PWD/agent.py" ~/.local/bin/stream-agent
    ```
 
 4. Have `git` sign in as the app. The empty value stops a system helper, such as
@@ -121,11 +120,11 @@ You need `git`, `gh`, `openssl`, Claude Code and
    ```bash
    git config --global --replace-all credential.https://github.com.helper ''
    git config --global --add credential.https://github.com.helper \
-     "!$HOME/.local/bin/agent-claude credential"
+     "!$HOME/.local/bin/stream-agent credential"
    ```
 
-`agent-claude` starts Claude Code with a `gh` that acts as the app. The app's
-tokens last one hour, and the script makes new ones as they are needed.
+The app's tokens last one hour, and the script makes new ones as they are
+needed.
 
 A clone with an `https://github.com/` URL pushes as the app. A clone that uses
 SSH pushes as you, which is fine: the app still opens the PR, so your approval
@@ -141,16 +140,40 @@ If your ruleset has "Require signed commits", you need
 [commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
 set up.
 
-## 4. Check it works
+## 4. Connect your agent
 
-`gh auth status` should say that you are not logged in to any host. Then run
-`agent-claude` in a clone, with `~/.local/bin` on your `PATH`, and type each of
-these at its prompt:
+`stream-agent` has these commands. Use the ones that suit your agent:
 
-| Command                                                             | Expect                            |
-| ------------------------------------------------------------------- | --------------------------------- |
-| `! command -v gh`                                                   | `.../.config/stream-agent/bin/gh` |
-| `! gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose        |
+| Command                       | Does                                                   |
+| ----------------------------- | ------------------------------------------------------ |
+| `stream-agent env`            | Prints shell code that puts the app's `gh` first       |
+| `stream-agent gh <arguments>` | Runs `gh` as the app                                   |
+| `stream-agent credential get` | Gives `git` the app's login, as set up in step 3       |
+| `stream-agent token`          | Prints a token, for other tools that call GitHub's API |
+
+For an agent that runs shell commands, start it from a shell that has the app's
+`gh`. In `bash` or `zsh`:
+
+```bash
+(stream-agent token >/dev/null && code=$(stream-agent env) &&
+  eval "$code" && <your-agent>)
+```
+
+It stops before your agent if the app is not set up. The brackets leave your own
+shell's `gh` as it was. A shell profile can reorder `PATH` again. If your agent
+can run shell code before each command, have it run the output of
+`stream-agent env` there too.
+
+## 5. Check it works
+
+`gh auth status` should say that you are not logged in to any host. Then start
+your agent as in step 4, in a clone, with `~/.local/bin` on your `PATH`, and
+have it run each of these:
+
+| Command                                                           | Expect                            |
+| ----------------------------------------------------------------- | --------------------------------- |
+| `command -v gh`                                                   | `.../.config/stream-agent/bin/gh` |
+| `gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose        |
 
 If all's good, ask the agent for a small change. Its PR should be opened by
 `<app-name>[bot]`, and be blocked until you approve it. If you sign your
@@ -166,9 +189,10 @@ commits, they should show as **Verified**. Ask it to run
   `https://github.com/` URLs are made as the app too. Your pushes and private
   fetches fail for repositories without the app, and your pushes that change
   workflow files are refused.
-- **Your Claude account.** If the agent signs in to Claude as you, and that
-  account is connected to GitHub, connectors or cloud sessions can act there as
-  you. Disconnect GitHub from it, or sign the agent in with another account.
+- **Your agent's account.** If the agent signs in to its provider as you, and
+  that account is connected to GitHub, the provider's connectors or cloud
+  sessions can act there as you. Disconnect GitHub from it, or sign the agent in
+  with another account.
 - **Signed commits.** They show as yours. Approval, not the signature, says you
   have seen a change.
 - **The review skills** only trust comments from an owner, member or
