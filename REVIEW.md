@@ -9,6 +9,9 @@ into `~/.claude` as the [README](README.md#install) describes, so what is merged
 to `main` takes effect in every repository once pulled.
 
 Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**.
+Judge a change by the copy on `main` (`git show origin/main:GUARDRAILS.md`), not
+its own, so that it can't loosen the rules it is judged by. A change to the
+guardrails is itself under review. If `main` has no copy yet, use the change's.
 
 ---
 

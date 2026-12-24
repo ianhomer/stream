@@ -65,5 +65,6 @@ not excluded.
 | ----------------------------- | ------------------------------------ |
 | `.github/workflows/lint.yaml` | `ubuntu-latest` runner and its tools |
 
-The tools that are expected to be on a machine already, such as `git`, `gh` and
-the language that runs the scripts, are not dependencies here.
+These tools are expected to be on a machine already, and are the only ones that
+are not dependencies here: `bash` and the POSIX utilities, `git`, `gh`, `make`,
+`python3` and `shellcheck`.
