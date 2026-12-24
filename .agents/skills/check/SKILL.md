@@ -1,0 +1,37 @@
+---
+name: check
+description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well) and stream (GitHub is configured for these skills). Checks all of them unless one is named. Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". It only reports and never changes anything. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
+argument-hint: "[guardrails|testing|stream] [owner/repo]"
+---
+
+# Check
+
+Check a repository and report what needs fixing.
+
+## Aspects
+
+| Aspect     | Question                                        | How                            |
+| ---------- | ----------------------------------------------- | ------------------------------ |
+| guardrails | Does the repository comply with every one?      | [guardrails.md](guardrails.md) |
+| testing    | Is testing set up well, and does it pass?       | [testing.md](testing.md)       |
+| stream     | Is GitHub configured the way these skills need? | [stream.md](stream.md)         |
+
+Run the aspects the user names, or all of them if they name none. Read only the
+files for the aspects you run.
+
+Only `stream` can check a repository that isn't checked out here. If the user
+names one as `owner/repo`, run `stream` for it and say the others were skipped.
+
+## Rules
+
+- Only report. Don't fix files or change settings, even if the request sounds
+  like it asks for it. Offer the fixes after the report.
+- Never run anything that changes the machine, such as an install.
+- One aspect that fails or can't be checked doesn't stop the others.
+
+## Report
+
+Start with a line for each aspect run: `OK`, `FIX` or `NOT CHECKED`. Then, for
+each aspect, list what needs fixing, with `file:line` or the settings URL and
+what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
+you didn't check and why. Never report `OK` for something you didn't check.

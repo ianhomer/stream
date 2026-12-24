@@ -1,9 +1,4 @@
----
-name: setup-stream
-description: Check that a repository is configured in the standard way for these skills, and report what needs fixing. Use when the user says "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". It only reports and never changes settings. Not for installing the skills.
----
-
-# Setup Stream
+# Stream
 
 Check the repository's configuration against the standard one and report what
 needs to be fixed.
@@ -17,14 +12,15 @@ send anything but `GET` requests to the API. The user makes the fixes.
 ## Steps
 
 1. **Run the checks** from the repository being set up, with
-   [check.py](check.py) in this skill's base directory (`<skill-dir>`):
+   [branch-rules.py](branch-rules.py) in this skill's base directory
+   (`<skill-dir>`):
 
    ```bash
-   python3 <skill-dir>/check.py
+   python3 <skill-dir>/branch-rules.py
    ```
 
    If the user names another repository, pass it as `owner/repo`:
-   `python3 <skill-dir>/check.py owner/repo`.
+   `python3 <skill-dir>/branch-rules.py owner/repo`.
 
    It exits 0 if everything passes, 1 if something needs fixing and 2 if it
    could not check.

@@ -47,7 +47,7 @@ Run any that match your change.
    runs in: 1s
 4. `packages/stream/branch_rules.py` changed: check this repository's rules,
    which only reads\
-   `python3 .agents/skills/setup-stream/check.py`\
+   `python3 .agents/skills/check/branch-rules.py`\
    runs in: 1s
 
 ## Troubleshooting
