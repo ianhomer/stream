@@ -140,7 +140,7 @@ it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
   out to act as you. It can reach your SSH keys, your browser's GitHub session
   and anything else you can.
 - **Your own `git`.** The settings above are global, so your pushes to
-  `https://github.com/` URLs are made as the app too,
+  `https://github.com/` URLs are made as the app too.
 - **Your Claude account.** If the agent signs in to Claude as you, and that
   account is connected to GitHub, connectors or cloud sessions can act there as
   you. Disconnect GitHub from it, or sign the agent in with another account.
