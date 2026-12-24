@@ -13,10 +13,11 @@ stream/
 ├── .claude/
 │   ├── agents/        # Subagent definitions
 │   └── skills         # Link to ../.agents/skills
-├── test/              # Lint script and its packages
+├── packages/          # Python modules behind the scripts, and their tests
+├── test/              # Lint script and its node packages
 ├── GUARDRAILS.md      # Safety boundaries for every change
 ├── REVIEW.md          # Code review guide
-├── install.sh         # Links the skills and agents into ~/.claude
+├── install.py         # Links the skills and agents into ~/.claude
 └── Makefile           # Setup and lint commands
 ```
 
@@ -37,6 +38,7 @@ repository. Every change MUST meet them.
 
 ```bash
 make setup     # once, to install Prettier
+make test      # unit tests
 make lint      # check everything
 make lint-fix  # fix formatting
 ```
@@ -51,8 +53,10 @@ skill.
 
 ## Conventions
 
-- Shell scripts use `#!/usr/bin/env bash` and `set -e`, and work on macOS and
+- Scripts are Python 3.15 with only the standard library, and work on macOS and
   Linux.
+- Logic goes in a module in `packages/stream/`, with unit tests in
+  `packages/tests/`. A script anywhere else only calls it.
 - Pin dependencies as [GUARDRAILS.md](GUARDRAILS.md) says.
 - Don't hardcode the paths, commands or names of one repository or machine in a
   skill.

@@ -33,8 +33,8 @@ guardrails is itself under review. If `main` has no copy yet, use the change's.
   under review.
 - **Destructive actions:** nothing deletes, overwrites, force-pushes or merges
   without the user asking.
-- **Shell:** variables are quoted, and external input never reaches `eval`, `rm`
-  or `curl | sh` unchecked. Scripts work on macOS and Linux.
+- **Scripts:** external input never reaches `eval`, `exec`, a shell or a delete
+  unchecked. Scripts work on macOS and Linux.
 - **Dependencies:** pinned and listed as
   [GUARDRAILS.md](GUARDRAILS.md#g1-dependencies-are-pinned-and-listed-in-one-place)
   says.
@@ -48,6 +48,8 @@ guardrails is itself under review. If `main` has no copy yet, use the change's.
   paths, files or commands of one of them.
 - **Readability:** plain words, short sentences, and a "why" for anything that
   isn't obvious.
+- **Structure:** logic is in `packages/` with unit tests, and scripts elsewhere
+  only call it.
 - **Formatting:** not part of review, as the lint checks it.
 
 ---
@@ -57,7 +59,8 @@ guardrails is itself under review. If `main` has no copy yet, use the change's.
 CI runs this.
 
 ```bash
-make lint  # syntax, shellcheck and formatting
+make test  # unit tests
+make lint  # syntax and formatting
 ```
 
 ## Review Output Template

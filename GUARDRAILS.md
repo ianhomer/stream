@@ -47,6 +47,7 @@ binaries, git clones, container images and CI actions.
 | Manifest                                     | Lists                 |
 | -------------------------------------------- | --------------------- |
 | [`.node-version`](.node-version)             | Node.js version       |
+| [`.python-version`](.python-version)         | Python version        |
 | [`test/package.json`](test/package.json)     | Node packages, `pnpm` |
 | [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml) | Node lockfile         |
 
@@ -61,10 +62,10 @@ not excluded.
 - A change that touches an excluded dependency SHOULD fix it.
 - A change that fixes an exclusion MUST remove it from this list.
 
-| Where                         | Loads                                |
-| ----------------------------- | ------------------------------------ |
-| `.github/workflows/lint.yaml` | `ubuntu-latest` runner and its tools |
+| Where                          | Loads                                |
+| ------------------------------ | ------------------------------------ |
+| `.github/workflows/build.yaml` | `ubuntu-latest` runner and its tools |
 
 These tools are expected to be on a machine already, and are the only ones that
-are not dependencies here: `bash` and the POSIX utilities, `git`, `gh`, `make`,
-`python3` and `shellcheck`.
+are not dependencies here: `bash` and the POSIX utilities, `git`, `gh` and
+`make`.

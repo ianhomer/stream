@@ -1,0 +1,190 @@
+"""Everything review-pr needs to start a review, in one step."""
+
+import argparse
+import io
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+from stream import pr_data, run
+
+DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
+the diff, mechanical checks and REVIEW.md. The diff is what changed since the
+last review-pr review, or the whole PR if there is none. Does nothing more if
+the PR isn't open."""
+
+# Larger diffs are only written to a file, so the output isn't cut off
+MAX_DIFF_BYTES = 15000
+
+
+def cut(lines, limit):
+    """At most limit lines, keeping the last, which holds the result."""
+    if len(lines) <= limit:
+        return lines
+    more = len(lines) - limit - 1
+    note = [f"... {more} more lines cut"] if more else []
+    return lines[:limit] + note + lines[-1:]
+
+
+def on_main(path):
+    try:
+        run.output(["git", "cat-file", "-e", f"origin/main:{path}"])
+    except run.CommandError:
+        return False
+    return True
+
+
+def lint_command(into):
+    """The command for the lint script as on main, or None.
+
+    Never the PR's copy, as this runs outside review. Only the checks that run
+    none of the PR's code or config.
+    """
+    if on_main("test/scripts/lint.py"):
+        paths = ["test/scripts/lint.py"]
+        if on_main("packages"):
+            paths.append("packages")
+        archive = run.output_bytes(["git", "archive", "origin/main", *paths])
+        with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+            tar.extractall(into)
+        script = into / "test" / "scripts" / "lint.py"
+        return [sys.executable, "-I", str(script), "syntax"]
+    if on_main("test/scripts/lint.sh"):
+        script = into / "lint.sh"
+        script.write_bytes(
+            run.output_bytes(["git", "show", "origin/main:test/scripts/lint.sh"])
+        )
+        return ["bash", str(script), "shell"]
+    return None
+
+
+def script_checks(worktree, into):
+    """The output of the lint script on the worktree."""
+    command = lint_command(into)
+    if command is None:
+        return ["Not run: origin/main has no lint script in test/scripts"]
+    done = subprocess.run(
+        command,
+        cwd=worktree,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+    )
+    return cut(done.stdout.decode("utf-8", "replace").splitlines(), 40)
+
+
+def removed_name_lines(worktree, base, head):
+    """Lines naming a file that the PR removes or renames."""
+    changes = run.output(
+        ["git", "diff", "--name-status", "--diff-filter=DR"]
+        + [f"origin/{base}...{head}"]
+    )
+    lines = []
+    for change in changes.splitlines():
+        name = change.split("\t")[1].rsplit("/", 1)[-1]
+        try:
+            found = run.output(
+                ["git", "-C", str(worktree), "grep", "-nIF", "-e", name]
+                + ["--", ".", ":!*pnpm-lock.yaml", ":!*package-lock.json"]
+            ).splitlines()
+        except run.CommandError as error:
+            # git grep exits with 1 when nothing matches
+            if error.code != 1:
+                raise
+            found = []
+        lines += found[:5]
+        if len(found) > 5:
+            lines.append(f"... {len(found) - 5} more lines name {name}")
+    lines = [line[:200] for line in lines]
+    if not lines:
+        return ["none"]
+    if len(lines) > 60:
+        note = "... list cut: search for the other names with git grep"
+        return lines[:60] + [note]
+    return lines
+
+
+def is_ancestor(commit, head):
+    try:
+        run.output(["git", "merge-base", "--is-ancestor", commit, head])
+    except run.CommandError:
+        return False
+    return True
+
+
+def setup(number):
+    data = pr_data.fetch(number, only_new=True)
+    if data["state"] != "OPEN":
+        state = data["state"]
+        print(f"PR {number} is {state}, not OPEN. Nothing to review.")
+        return
+
+    print("== PR data")
+    print(pr_data.dumps(data))
+
+    head, base = data["head"], data["base"]
+    last = (data["lastReview"] or {}).get("commit")
+    run.output(
+        ["git", "fetch", "-q", "origin", base, "main", f"pull/{number}/head"]
+    )
+    directory = Path(tempfile.mkdtemp())
+    worktree = directory / "wt"
+    run.output(
+        ["git", "worktree", "add", "-q", "--detach", str(worktree), head]
+    )
+
+    # Only what is new since the last review, unless that commit is gone or the
+    # branch was rebased
+    if last and is_ancestor(last, head):
+        since = f"since the last review ({last})"
+        commits = [last, head]
+    else:
+        since = "of the whole PR"
+        commits = [f"origin/{base}...{head}"]
+    diff = run.output_bytes(["git", "diff", *commits])
+    diff_file = directory / "pr.diff"
+    diff_file.write_bytes(diff)
+
+    print()
+    print(f"== Reviewed commit: {head}")
+    print(f"== Worktree: {worktree}")
+    print(f"Remove it with: git worktree remove --force {worktree}")
+    print()
+    print(f"== Diff {since}: {diff_file}")
+    if len(diff) <= MAX_DIFF_BYTES:
+        print(diff.decode("utf-8", "replace"), end="")
+    else:
+        count = diff.count(b"\n")
+        print(f"Too big to print ({count} lines). Read the file.")
+
+    print()
+    print("== Script checks")
+    lint_dir = directory / "lint"
+    lint_dir.mkdir()
+    print("\n".join(script_checks(worktree, lint_dir)))
+
+    print()
+    print("== Lines naming a file the PR removes or renames")
+    print("\n".join(removed_name_lines(worktree, base, head)))
+
+    print()
+    print("== REVIEW.md on origin/main")
+    if on_main("REVIEW.md"):
+        print(run.output(["git", "show", "origin/main:REVIEW.md"]))
+    else:
+        print("none")
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(
+        prog="pr-setup.py", description=DESCRIPTION
+    )
+    parser.add_argument("pr", type=pr_data.pr_number)
+    args = parser.parse_args(argv)
+    try:
+        setup(args.pr)
+    except (run.CommandError, pr_data.TooMuch) as error:
+        print(error, file=sys.stderr)
+        return 1
+    return 0
