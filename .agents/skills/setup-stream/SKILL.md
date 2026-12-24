@@ -42,6 +42,7 @@ The default branch needs active rulesets that, together:
 | Require a pull request before merging  | Nothing reaches the branch unreviewed         |
 | Dismiss stale approvals on new commits | An approval covers only what was seen         |
 | Require the `review` status check      | `review-pr` sets it when no findings are open |
+| Require the `lint` status check        | Lint has run and passed                       |
 | Require signed commits                 | Shows who made each commit                    |
 
 Classic branch protection doesn't count, as the standard is a ruleset.
