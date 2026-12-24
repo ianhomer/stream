@@ -61,9 +61,10 @@ else
   echo "Too big to print ($(wc -l <"$dir/pr.diff") lines). Read the file."
 fi
 
-# The script from this checkout, not the PR's, as this one runs outside review.
+# The script from the main checkout, not the PR's, as this one runs outside
+# review.
 # Only the shell check, as ESLint would run the PR's own config
-root=$(cd "$(dirname "$0")" && pwd -P)/../../..
+root=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
 echo
 echo "== Script checks"
 (cd "$dir/wt" && bash "$root/test/scripts/lint.sh" shell 2>&1) |
