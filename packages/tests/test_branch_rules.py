@@ -1,4 +1,6 @@
+import json
 import unittest
+from unittest import mock
 
 from stream import branch_rules
 
@@ -45,6 +47,27 @@ class ReportTest(unittest.TestCase):
     def test_auto_merge_not_visible(self):
         lines, _ = branch_rules.report("o/r", "main", "url", ALL, None)
         self.assertTrue(lines[-1].startswith("SKIP"))
+
+
+class FetchTest(unittest.TestCase):
+    def auto_merge(self, printed):
+        info = {
+            "nameWithOwner": "o/r",
+            "defaultBranchRef": {"name": "main"},
+            "url": "url",
+        }
+        # What gh prints for the repository, its rules and the setting
+        outputs = [json.dumps(info), "", printed]
+        with mock.patch.object(
+            branch_rules.run, "output", side_effect=outputs
+        ):
+            return branch_rules.fetch()[-1]
+
+    def test_reads_auto_merge(self):
+        self.assertIs(self.auto_merge("true"), True)
+        self.assertIs(self.auto_merge("false"), False)
+        # A setting that is left out prints as an empty line
+        self.assertIsNone(self.auto_merge(""))
 
 
 if __name__ == "__main__":
