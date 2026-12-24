@@ -69,3 +69,33 @@ not excluded.
 We expect these tools to be on a machine already, and they are the only ones
 that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
 `gh`, `make` and `openssl`.
+
+## G2. A person or the owner's safeguards decide what merges
+
+The skills, agents and scripts here run in other people's repositories. The
+owner of each repository is responsible for its checks: manual approval, or
+their own safeguards around autonomy.
+
+- They MUST NOT approve a PR.
+- They MUST NOT attempt to run fully autonomously.
+- They MUST NOT bypass the owner's checks, or weaken or change them unless the
+  user asks, and then only in a pull request.
+
+They MAY set the `review` status, which is not an approval.
+
+A skill here MAY turn on auto-merge for a PR. That is within scope and safe, as
+the repository's owner is required to put appropriate checks in place. Where the
+owner requires none, the PR may merge at once. This repository gives
+[guidance](docs/github-app.md) on how to set up approval, but it is not its
+responsibility to enforce it.
+
+## G3. Stay within the intent
+
+This repository gives you skills, agents and scripts for agentic development, to
+use in your own repositories. They help make a change on its own branch and pull
+request, review it, address the findings, check how a repository is set up, and
+let an agent act on GitHub as an app. They are parts to use or cherry-pick, and
+aim not to tie you to one agent harness. What may merge, and how much autonomy
+an agent has, is for each repository's owner to decide.
+
+A change MUST NOT take this repository beyond that intent.
