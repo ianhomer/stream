@@ -124,102 +124,39 @@ SSH key that can sign in to GitHub and no GitHub session in its browser.
 
 ## 4. Set up the app's sign-in
 
-Run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and the
-[skills' requirements](../README.md#install) installed for it.
+Run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and
+[what this repository needs](../README.md#install) installed for it.
 
-```bash
-mkdir -p ~/.config/stream-agent/bin ~/.local/bin
-chmod 700 ~ ~/.config/stream-agent
-mv ~/app.pem ~/.config/stream-agent/private-key.pem
-chmod 600 ~/.config/stream-agent/private-key.pem
-printf 'CLIENT_ID=%s\nINSTALLATION_ID=%s\n' '<client-id>' '<installation-id>' \
-  > ~/.config/stream-agent/app.env
-```
+1. Store the key and the two ids:
 
-The app signs in with a token that lasts one hour, so these scripts make a new
-one when needed.
+   ```bash
+   mkdir -p ~/.config/stream-agent ~/.local/bin
+   chmod 700 ~ ~/.config/stream-agent
+   mv ~/app.pem ~/.config/stream-agent/private-key.pem
+   chmod 600 ~/.config/stream-agent/private-key.pem
+   printf 'CLIENT_ID=%s\nINSTALLATION_ID=%s\n' '<client-id>' '<installation-id>' \
+     > ~/.config/stream-agent/app.env
+   ```
 
-`~/.config/stream-agent/bin/token` prints a token:
+2. Clone this repository, install its skills and link [`agent.py`](../agent.py):
 
-```sh
-#!/bin/sh
-set -eu
-umask 077
-dir="$HOME/.config/stream-agent"
-. "$dir/app.env"
-cache="$dir/token"
+   ```bash
+   git clone https://github.com/ianhomer/stream.git ~/stream
+   ~/stream/install.py
+   ln -s ~/stream/agent.py ~/.local/bin/agent-claude
+   ```
 
-# Reuse a token for 50 of its 60 minutes
-if [ -s "$cache" ] && [ -n "$(find "$cache" -mmin -50)" ]; then
-  cat "$cache"
-  exit
-fi
+3. Have `git` sign in as the app. The empty value stops a system helper, such as
+   the macOS keychain, from keeping a token after it expires:
 
-b64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }
-now=$(date +%s)
-header=$(printf '{"alg":"RS256","typ":"JWT"}' | b64)
-claims=$(printf '{"iat":%s,"exp":%s,"iss":"%s"}' \
-  $((now - 60)) $((now + 540)) "$CLIENT_ID" | b64)
-signature=$(printf '%s.%s' "$header" "$claims" |
-  openssl dgst -sha256 -sign "$dir/private-key.pem" | b64)
-jwt="$header.$claims.$signature"
+   ```bash
+   git config --global credential.https://github.com.helper ''
+   git config --global --add credential.https://github.com.helper \
+     "!$HOME/stream/agent.py credential"
+   ```
 
-# gh can only take a Bearer header as an argument, so other users of this
-# machine can see the JWT in ps while this runs. It expires within 10 minutes.
-token=$(GH_TOKEN="$jwt" "${GH_REAL:-gh}" api \
-  --method POST -H "Authorization: Bearer $jwt" \
-  "app/installations/$INSTALLATION_ID/access_tokens" --jq .token)
-[ -n "$token" ]
-printf '%s\n' "$token" >"$cache.$$"
-mv "$cache.$$" "$cache"
-printf '%s\n' "$token"
-```
-
-`~/.config/stream-agent/bin/gh` runs the real `gh` with a token:
-
-```sh
-#!/bin/sh
-set -eu
-token=$("$HOME/.config/stream-agent/bin/token")
-GH_TOKEN="$token" exec "${GH_REAL:?start with agent-claude}" "$@"
-```
-
-`~/.config/stream-agent/bin/git-credential-app` gives `git` the same token:
-
-```sh
-#!/bin/sh
-[ "$1" = get ] || exit 0
-token=$("$HOME/.config/stream-agent/bin/token") || exit 1
-printf 'username=x-access-token\npassword=%s\n' "$token"
-```
-
-`~/.config/stream-agent/env.sh` keeps the `gh` above first on the `PATH`. Claude
-Code runs this before each command:
-
-```sh
-export PATH="$HOME/.config/stream-agent/bin:$PATH"
-```
-
-`~/.local/bin/agent-claude` starts Claude Code with them:
-
-```sh
-#!/bin/sh
-set -eu
-dir="$HOME/.config/stream-agent"
-GH_REAL=${GH_REAL:-$(command -v gh)}
-export GH_REAL
-export PATH="$dir/bin:$PATH"
-export CLAUDE_ENV_FILE="$dir/env.sh"
-exec claude "$@"
-```
-
-Make them runnable, and have `git` use the token:
-
-```bash
-chmod +x ~/.config/stream-agent/bin/* ~/.local/bin/agent-claude
-git config --global credential.https://github.com.helper \
-  "!$HOME/.config/stream-agent/bin/git-credential-app"
-```
+`agent-claude` starts Claude Code with a `gh` that acts as the app. The app's
+tokens last one hour, and the script makes new ones as they are needed.
 
 Clone repositories with their `https://github.com/` URLs.
 
@@ -245,14 +182,14 @@ the agent act as you.
 
 ## 6. Check the agent can't act as you
 
-Run `agent-claude` in a clone, with `~/.local/bin` on your `PATH`, and type each
-of these at its prompt:
+As `agent`, `gh auth status` should say that you are not logged in to any host.
+Then run `agent-claude` in a clone, with `~/.local/bin` on your `PATH`, and type
+each of these at its prompt:
 
 | Command                                                             | Expect                             |
 | ------------------------------------------------------------------- | ---------------------------------- |
 | `! ls <your-home-directory>`                                        | Permission denied                  |
 | `! sudo -n true`                                                    | Fails                              |
-| `! "$GH_REAL" auth status`                                          | Not logged in to any host          |
 | `! ssh -T git@github.com`                                           | Permission denied, or unknown host |
 | `! command -v gh`                                                   | `.../.config/stream-agent/bin/gh`  |
 | `! gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose         |

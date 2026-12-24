@@ -11,10 +11,12 @@ class CommandError(Exception):
         self.code = code
 
 
-def output_bytes(args, cwd=None):
+def output_bytes(args, cwd=None, data=None):
     """The standard output of a command, which must succeed."""
     try:
-        done = subprocess.run(args, cwd=cwd, capture_output=True)
+        done = subprocess.run(
+            args, cwd=cwd, input=data, capture_output=True
+        )
     except OSError as error:
         raise CommandError(args, 127, f"{args[0]}: {error.strerror}") from error
     if done.returncode:
