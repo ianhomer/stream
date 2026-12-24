@@ -12,9 +12,8 @@ if you've not tried a change to one, say so.
 
 You only need to do this once. Run commands from the root of the checkout.
 
-1. Install Python 3.15, the Node.js in [`.node-version`](.node-version) and
-   `pnpm`. **Changes your machine**\
-   With Homebrew, `brew install python@3.15` installs Python.
+1. Install the Python in [`.python-version`](.python-version), the Node.js in
+   [`.node-version`](.node-version) and `pnpm`. **Changes your machine**
 2. Install Prettier, in the main checkout. A worktree uses the main checkout's
    copy.\
    `make setup`\
