@@ -1,4 +1,4 @@
-# Keep approval of changes to yourself
+# Agent and user permission separation
 
 A local agent MUST NOT be able to approve a change. Here's how to set that up on
 GitHub, for Claude Code on macOS or Linux.
