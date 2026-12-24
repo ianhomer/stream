@@ -42,7 +42,9 @@ though their commits are yours.
    **Workflows** the agent can't push changes to CI, which runs with the
    repository's secrets.
 
-4. Select **Create GitHub App**, then note the **Client ID**.
+4. Select **Create GitHub App**, then note the **Client ID**. To give the app a
+   logo, upload [`logo.png`](logo.png) under **Display information** on the same
+   page.
 5. Create a private key on the same page. A `.pem` file downloads.
 6. Select **Install App**, install it on your account and choose the
    repositories.
