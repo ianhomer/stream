@@ -11,7 +11,11 @@ ALL = [
     },
     {
         "type": "required_status_checks",
-        "parameters": {"required_status_checks": [{"context": "review"}, {"context": "lint"}]},
+        "parameters": {"required_status_checks": [
+            {"context": "review"},
+            {"context": "lint"},
+            {"context": "test"},
+        ]},
     },
     {"type": "required_signatures"},
 ]
@@ -30,10 +34,11 @@ class ReportTest(unittest.TestCase):
     def test_all_pass(self):
         lines, code = branch_rules.report("o/r", "main", "url", ALL, RECOMMENDED)
         self.assertEqual(code, 0)
-        self.assertEqual(sum(line.startswith("OK") for line in lines), 9)
+        self.assertEqual(sum(line.startswith("OK") for line in lines), 10)
 
     def test_reports_a_missing_lint_check_on_its_own(self):
-        checks = {"required_status_checks": [{"context": "review"}]}
+        contexts = [{"context": "review"}, {"context": "test"}]
+        checks = {"required_status_checks": contexts}
         rules = [ALL[0], {**ALL[1], "parameters": checks}, ALL[2]]
         lines, code = branch_rules.report("o/r", "main", "url", rules, RECOMMENDED)
         self.assertEqual(code, 1)
@@ -42,10 +47,23 @@ class ReportTest(unittest.TestCase):
             ["FIX  Requires the lint check to pass"],
         )
 
+    def test_reports_a_missing_test_check_on_its_own(self):
+        contexts = [{"context": "review"}, {"context": "lint"}]
+        checks = {"required_status_checks": contexts}
+        rules = [ALL[0], {**ALL[1], "parameters": checks}, ALL[2]]
+        lines, code = branch_rules.report(
+            "o/r", "main", "url", rules, RECOMMENDED
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            [line for line in lines if line.startswith("FIX")],
+            ["FIX  Requires the test check to pass"],
+        )
+
     def test_nothing_set_up(self):
         lines, code = branch_rules.report("o/r", "main", "url", [], RECOMMENDED)
         self.assertEqual(code, 1)
-        self.assertEqual(sum(line.startswith("FIX") for line in lines), 5)
+        self.assertEqual(sum(line.startswith("FIX") for line in lines), 6)
         self.assertIn("url/settings/rules", lines)
 
     def test_settings_are_only_recommended(self):
