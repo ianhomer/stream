@@ -17,9 +17,7 @@ app, and you approve in your browser.
 
 GitHub's self-approval rule goes by who opened the PR, not who the commits are
 attributed to. The app opens the agent's PRs, so you can approve them, even
-though their commits are yours. That holds as long as you didn't make the last
-push, which the rule for the most recent push in
-[step 2](#2-require-your-approval) goes by.
+though their commits are yours.
 
 ## 1. Register the app
 
