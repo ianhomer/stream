@@ -46,8 +46,8 @@ Do this in each repository that the agent works in.
 4. Under **Settings > Actions > General**, leave **Allow GitHub Actions to
    create and approve pull requests** unticked.
 
-It's also worth checking that there's no personal access token of yours in the
-repository's Actions secrets, as a workflow could use it to approve.
+Don't keep a personal access token of yours in the repository's Actions secrets,
+as a workflow could use it to approve.
 
 ## 2. Register the app
 
@@ -124,7 +124,7 @@ SSH key that can sign in to GitHub and no GitHub session in its browser.
 
 ## 4. Set up the app's sign-in
 
-We run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and
+Run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and
 [what this repository needs](../README.md#install) installed for it.
 
 1. Store the key and the two ids:

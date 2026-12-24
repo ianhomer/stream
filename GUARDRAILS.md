@@ -12,10 +12,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 
 ## G1. Dependencies are pinned and listed in one place
 
-A **dependency** is anything we fetch from outside this repository to install or
-run: packages, plugins, toolchains, installer scripts, downloaded binaries, git
-clones, container images and CI actions. Dependencies have a cost, so we keep
-them pinned and in one place, where we can see them.
+A **dependency** is anything fetched from outside this repository to be
+installed or run: packages, plugins, toolchains, installer scripts, downloaded
+binaries, git clones, container images and CI actions. Dependencies have a cost,
+so we keep them pinned and in one place, where we can see them.
 
 ### Pinning
 
