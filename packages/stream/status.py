@@ -21,7 +21,7 @@ query($owner:String!,$repo:String!){
         reviewThreads(first:100){ pageInfo{hasNextPage} nodes{
           isResolved comments{totalCount} } }
         commits(last:1){ nodes{ commit{ statusCheckRollup{
-          contexts(first:100){ nodes{
+          contexts(first:100){ pageInfo{hasNextPage} nodes{
             ... on StatusContext{context state description createdAt}
             ... on CheckRun{name conclusion} } } } } } }
       }
@@ -37,11 +37,25 @@ FAILED = ("FAILURE", "ERROR", "TIMED_OUT", "CANCELLED", "STARTUP_FAILURE",
 PASSED = ("SUCCESS", "NEUTRAL", "SKIPPED")
 
 
-def contexts(pr):
-    """The statuses and check runs of the head commit."""
+def printable(text):
+    """Text written by others, kept to its own line."""
+    return "".join(c for c in text if c.isprintable())
+
+
+def rollup(pr):
+    """The statuses and check runs of the head commit, as a connection."""
     commits = pr["commits"]["nodes"]
-    rollup = commits and commits[-1]["commit"]["statusCheckRollup"]
-    return rollup["contexts"]["nodes"] if rollup else []
+    found = commits and commits[-1]["commit"]["statusCheckRollup"]
+    return found["contexts"] if found else None
+
+
+def contexts(pr):
+    found = rollup(pr)
+    return found["nodes"] if found else []
+
+
+def truncated(connection):
+    return bool(connection) and connection["pageInfo"]["hasNextPage"]
 
 
 def review_state(pr, now):
@@ -59,7 +73,7 @@ def review_state(pr, now):
             if now - started > STALE:
                 return "due", "started over an hour ago and not finished"
             return "underway", ""
-        return "findings", context.get("description") or ""
+        return "findings", printable(context.get("description") or "")
     return "due", ""
 
 
@@ -67,7 +81,7 @@ def checks(pr):
     """The names of the failed checks, and of those still running."""
     failed, running = [], []
     for context in contexts(pr):
-        name = context.get("context") or context.get("name")
+        name = printable(context.get("context") or context.get("name"))
         if name == "review":
             continue
         # A check run has no conclusion until it completes
@@ -89,6 +103,8 @@ def assess(pr, now):
     decision = pr["reviewDecision"]
     conflicting = pr["mergeable"] == "CONFLICTING"
     findings = bool(unresolved) or review == "findings"
+    more_threads = truncated(pr["reviewThreads"])
+    more_checks = truncated(rollup(pr))
 
     user, agent = [], []
     if not pr["isDraft"]:
@@ -107,7 +123,12 @@ def assess(pr, now):
                 f"check {len(replied)} unresolved thread(s) with replies, "
                 "which may be waiting on you"
             )
-        ready = review == "passed" and not (conflicting or failed or unresolved)
+        # What was not fetched may block it, so don't call it ready
+        partial = more_threads or more_checks
+        blocked = conflicting or failed or unresolved or partial
+        ready = review == "passed" and not blocked
+        if partial:
+            user.append("look at it, as it has too much to fetch in full")
         if ready and decision == "REVIEW_REQUIRED":
             user.append("approve it")
         elif ready and decision != "CHANGES_REQUESTED":
@@ -118,7 +139,7 @@ def assess(pr, now):
         "review": review,
         "detail": detail,
         "unresolved": len(unresolved),
-        "more_threads": pr["reviewThreads"]["pageInfo"]["hasNextPage"],
+        "more_threads": more_threads,
         "failed": failed,
         "running": running,
         "conflicting": conflicting,
@@ -130,8 +151,7 @@ def assess(pr, now):
 def describe(pr, found):
     """The lines about one PR."""
     author = (pr["author"] or {}).get("login") or "unknown"
-    # A title is written by whoever opened the PR, so keep it to its line
-    title = "".join(c for c in pr["title"] if c.isprintable())
+    title = printable(pr["title"])
     draft = " (draft)" if pr["isDraft"] else ""
     review = found["review"]
     if found["detail"]:

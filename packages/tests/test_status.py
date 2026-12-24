@@ -15,12 +15,17 @@ def review(state, created="2026-01-01T11:50:00Z", description=""):
     }
 
 
-def pull_request(*contexts, threads=(), **fields):
+def pull_request(*contexts, threads=(), more=False, **fields):
     nodes = [
         {"isResolved": resolved, "comments": {"totalCount": count}}
         for resolved, count in threads
     ]
-    rollup = {"contexts": {"nodes": list(contexts)}}
+    rollup = {
+        "contexts": {
+            "pageInfo": {"hasNextPage": more},
+            "nodes": list(contexts),
+        }
+    }
     return {
         "number": 1,
         "title": "title",
@@ -91,6 +96,22 @@ class AssessTest(unittest.TestCase):
         self.assertEqual(found["agent"], ["fix the failed checks: lint"])
         self.assertEqual(found["running"], ["test"])
         self.assertEqual(found["user"], [])
+
+    def test_a_pr_with_more_checks_than_fetched_is_not_ready(self):
+        found = self.assess(pull_request(review("SUCCESS"), more=True))
+        self.assertEqual(
+            found["user"],
+            ["look at it, as it has too much to fetch in full"],
+        )
+
+    def test_check_names_and_descriptions_keep_to_their_line(self):
+        pr = pull_request(
+            review("FAILURE", description="one\ntwo"),
+            {"name": "li\nnt", "conclusion": "FAILURE"},
+        )
+        found = self.assess(pr)
+        self.assertEqual(found["detail"], "onetwo")
+        self.assertEqual(found["failed"], ["lint"])
 
     def test_nothing_is_needed_for_a_draft(self):
         found = self.assess(pull_request(isDraft=True))

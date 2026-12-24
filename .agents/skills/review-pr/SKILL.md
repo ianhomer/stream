@@ -37,6 +37,15 @@ Report that the PR is merged or closed.
    mechanical checks and `REVIEW.md`, so don't fetch or set up any of them
    again. Remove the worktree once the checks are done.
 
+   For a first review or a re-review, then mark the reviewed commit as under
+   review, so that `/check status` can tell. Do this too if you set up by hand,
+   as below:
+
+   ```bash
+   gh api repos/{owner}/{repo}/statuses/<reviewed-sha> \
+     -f context=review -f state=pending -f description='Review underway'
+   ```
+
    If `lastReview` in the PR data isn't `null`, the PR already has a review from
    this skill: follow [Re-review](#re-review) instead of the steps below. It
    says which of them still apply.
@@ -63,14 +72,6 @@ Report that the PR is merged or closed.
      or the branch was rebased.
    - For each file the PR removes or renames, run `git grep` in the worktree for
      its name.
-
-   Then, for a first review or a re-review, mark the reviewed commit as under
-   review, so that `/check status` can tell:
-
-   ```bash
-   gh api repos/{owner}/{repo}/statuses/<reviewed-sha> \
-     -f context=review -f state=pending -f description='Review underway'
-   ```
 
 2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
    already in your context, so don't read it again.
