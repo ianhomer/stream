@@ -79,7 +79,19 @@ their own safeguards around autonomy.
 - They MUST NOT approve a PR.
 - They MUST NOT attempt to run fully autonomously, so that a change merges with
   neither a person's approval nor a safeguard the owner chose.
-- They MUST NOT bypass, weaken or change the owner's checks.
+- They MUST NOT bypass the owner's checks, or weaken or change them unless the
+  user asks, and then only in a pull request.
 
 They MAY set the `review` status, which is not an approval, and turn on
 auto-merge, which leaves the owner's rules to decide when a PR merges.
+
+## G3. Stay within the intent
+
+This repository gives you skills, agents and scripts for agentic development, to
+use in your own repositories. They help make a change on its own branch and pull
+request, review it, address the findings, check how a repository is set up, and
+let an agent act on GitHub as an app. They are parts to use or cherry-pick, and
+aim not to tie you to one agent harness. What may merge, and how much autonomy
+an agent has, is for each repository's owner to decide.
+
+A change MUST NOT take this repository beyond that intent.
