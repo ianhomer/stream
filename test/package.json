@@ -1,0 +1,8 @@
+{
+  "name": "test",
+  "private": true,
+  "devDependencies": {
+    "prettier": "3.10.3"
+  },
+  "packageManager": "pnpm@10.15.1"
+}
