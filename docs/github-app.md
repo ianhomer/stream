@@ -1,7 +1,7 @@
 # Agent and user permission separation
 
-A local agent MUST NOT approve a change. Here's how to set that up on GitHub,
-for Claude Code on macOS or Linux.
+A local agent MUST NOT merge a change without your approval. Here's how to set
+that up on GitHub, for Claude Code on macOS or Linux.
 
 The agent signs in to GitHub as a GitHub App, and the repository only counts
 your approval. `agent-claude` gives the agent a `gh` and `git` that act as the
