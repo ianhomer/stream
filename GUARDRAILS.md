@@ -66,6 +66,7 @@ not excluded.
 | Where                          | Loads                                |
 | ------------------------------ | ------------------------------------ |
 | `.github/workflows/build.yaml` | `ubuntu-latest` runner and its tools |
+| `agent.py`, its guide          | Claude Code, at any version          |
 
 We expect these tools to be on a machine already, and they are the only ones
 that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
