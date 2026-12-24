@@ -6,7 +6,7 @@ agentic development
 
 Links the skills and the `pr-reviewer` agent into `~/.claude` (or
 `$CLAUDE_CONFIG_DIR`), so they are available in every repository. Run from a
-clone of this repository on `main`:
+clone of this repository on `main`, not from a worktree:
 
 ```bash
 ./install.sh
