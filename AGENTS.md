@@ -13,6 +13,7 @@ stream/
 ├── .claude/
 │   ├── agents/        # Subagent definitions
 │   └── skills         # Link to ../.agents/skills
+├── docs/              # Guides for people
 ├── packages/          # Python modules behind the scripts, and their tests
 ├── test/              # Lint script and its node packages
 ├── GUARDRAILS.md      # Safety boundaries for every change

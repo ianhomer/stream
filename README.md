@@ -20,6 +20,11 @@ The scripts need Python 3.15, `git` and `gh`.
 Start a new Claude Code session to pick them up. A `git pull` in the clone
 updates them.
 
+## Agent identity
+
+To approve an agent's PRs as yourself,
+[run the agent as a GitHub App](docs/github-app.md).
+
 ## Test and lint
 
 Lint checks Python syntax and formatting. It needs Node.js and `pnpm`.
