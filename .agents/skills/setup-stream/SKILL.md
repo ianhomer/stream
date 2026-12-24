@@ -1,0 +1,44 @@
+---
+name: setup-stream
+description: Check that a repository is configured in the standard way for these skills, and report what needs fixing. Use when the user says "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". It only reports and never changes settings. Not for installing the skills.
+---
+
+# Setup Stream
+
+Check the repository's configuration against the standard one and report what
+needs to be fixed.
+
+## Never change the configuration
+
+You MUST NOT change any GitHub setting, ruleset or branch protection, even if
+you have permission, or the user's request sounds like it asks for it. Don't
+send anything but `GET` requests to the API. The user makes the fixes.
+
+## Steps
+
+1. **Run the checks** from the repository being set up, with
+   [check.sh](check.sh) in this skill's base directory (`<skill-dir>`):
+
+   ```bash
+   bash <skill-dir>/check.sh
+   ```
+
+   It exits 0 if everything passes, 1 if something needs fixing and 2 if it
+   could not check.
+
+2. **Report** every check with its result. For each `FIX`, say what to change,
+   using the line the script prints under it, and give the settings URL it
+   prints. If it could not check, give the error and don't guess the result.
+
+## What is checked
+
+The default branch needs active rulesets that, together:
+
+| Rule                                   | Why                                           |
+| -------------------------------------- | --------------------------------------------- |
+| Require a pull request before merging  | Nothing reaches the branch unreviewed         |
+| Dismiss stale approvals on new commits | An approval covers only what was seen         |
+| Require the `review` status check      | `review-pr` sets it when no findings are open |
+| Require signed commits                 | Shows who made each commit                    |
+
+Classic branch protection doesn't count, as the standard is a ruleset.
