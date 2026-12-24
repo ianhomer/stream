@@ -64,6 +64,14 @@ Report that the PR is merged or closed.
    - For each file the PR removes or renames, run `git grep` in the worktree for
      its name.
 
+   Then, for a first review or a re-review, mark the reviewed commit as under
+   review, so that `/check status` can tell:
+
+   ```bash
+   gh api repos/{owner}/{repo}/statuses/<reviewed-sha> \
+     -f context=review -f state=pending -f description='Review underway'
+   ```
+
 2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
    already in your context, so don't read it again.
 3. **Read the change.** The diff is in the output, or in the file it names if it
