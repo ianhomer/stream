@@ -164,7 +164,9 @@ commits, they should show as **Verified**. Ask it to run
   collaborator, and GitHub doesn't label an app as one. A re-review reviews the
   whole PR again, and you can't decline a finding. To merge past one, use your
   bypass.
-- **Merging.** Once you have approved a PR, the agent can merge it.
+- **Merging.** Once you have approved a PR, the agent can merge it. The
+  `implement-change` skill turns on auto-merge, so your approval merges the PR
+  once its required checks pass.
 
 ## Undo
 

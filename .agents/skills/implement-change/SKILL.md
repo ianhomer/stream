@@ -8,8 +8,8 @@ description: Make a change to this repository on a new branch and open a pull re
 Every change goes through its own branch, worktree and pull request. This helps
 us ship small changes often, and get feedback on each one quickly. Follow the
 repository's `AGENTS.md` and `REVIEW.md`, and read its `TESTING.md` before
-verifying, where it has them. Asking for a change is permission to commit, push
-and open the PR without asking again.
+verifying, where it has them. Asking for a change is permission to commit, push,
+open the PR and turn on [auto-merge](#auto-merge) without asking again.
 
 In this skill, `<main-checkout>` is the first path that `git worktree list`
 prints, and `<repo>` is its directory name.
@@ -46,6 +46,24 @@ only change to make there is bringing `main` up to date (step 2).
 - Once a PR is merged or closed, remove its worktree with
   `git worktree remove <dir>`. Don't add `--force`: if it refuses, there is
   uncommitted work, so leave it and tell the user.
+
+## Auto-merge
+
+Turn on auto-merge for each PR you open, so that it merges once it is approved
+and its required checks pass. Do it when the change is done, as step 9
+describes.
+
+Skip it if the user asked you not to, or the PR's base is not the default
+branch. Also skip it unless the base requires an approval, as GitHub may
+otherwise merge the PR at once. This must print 1 or more:
+
+```bash
+gh api 'repos/{owner}/{repo}/rules/branches/<base>' \
+  --jq '.[] | select(.type == "pull_request") | .parameters.required_approving_review_count'
+```
+
+Then run `gh pr merge <pr> --auto --squash`. If it fails, leave the PR for the
+user to merge and tell them why. Never merge it another way.
 
 ## Steps
 
@@ -94,9 +112,10 @@ only change to make there is bringing `main` up to date (step 2).
    the title and the description below. If the change needs an unmerged PR, use
    its branch as the `--base` instead of `main`. If the branch already has a PR,
    update its description with `gh pr edit` when it no longer matches.
-9. **Start a review** of a new PR, with the `review-pr` skill, passing only the
-   PR number, only once you think the change is done. Each review costs tokens,
-   so don't start one on work you expect to change. It is done when:
+9. **Turn on [auto-merge](#auto-merge)** and **start a review** of a new PR,
+   with the `review-pr` skill, passing only the PR number, only once you think
+   the change is done. Each review costs tokens, so don't start one on work you
+   expect to change. It is done when:
    - everything asked for on this PR is in it, with no further commits planned,
      including for requests that arrived while you were working
    - verification has run and nothing it found is left to fix
@@ -108,9 +127,9 @@ only change to make there is bringing `main` up to date (step 2).
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
     review has started, or that the PR still needs one (`review-pr`) before it
-    can be merged. Don't merge, and never set the `review` commit status
-    yourself. Don't wait for, watch or poll CI checks, as they are enforced at
-    merge time.
+    can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
+    and never set the `review` commit status yourself. Don't wait for, watch or
+    poll CI checks, as they are enforced at merge time.
 11. **Address the first review.** When the result of the review you started in
     step 9, on a PR you opened in step 8, arrives, pass it on. If it has
     findings, run the `address-findings` skill with the PR number and the
