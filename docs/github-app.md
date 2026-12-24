@@ -23,7 +23,37 @@ or browser, and approve as you. So don't run a local agent in your own account.
 | Set the `review` status         | `<app-name>[bot]`. It is no approval. |
 | Approve                         | Nobody but you                        |
 
-## 1. Require your approval
+## 1. Register the app
+
+1. Open <https://github.com/settings/apps/new>.
+2. Fill in:
+   - **GitHub App name:** `stream`. Names are unique across GitHub, so if it is
+     taken, use `<your-login>-stream`.
+   - **Homepage URL:** any URL, such as your profile.
+   - **Webhook:** untick **Active**.
+   - **Where can this GitHub App be installed?** Only on this account.
+3. Set these **Repository permissions**, and leave the rest as they are:
+
+   | Permission      | Access         | Used to                         |
+   | --------------- | -------------- | ------------------------------- |
+   | Contents        | Read and write | Push branches, resolve threads  |
+   | Pull requests   | Read and write | Open, review and comment on PRs |
+   | Commit statuses | Read and write | Set the `review` status         |
+   | Checks          | Read-only      | See CI results                  |
+   | Actions         | Read-only      | Read the logs of failed CI runs |
+
+   Never grant **Administration**, which can change the rules in step 2. Without
+   **Workflows** the agent can't push changes to CI, which runs with the
+   repository's secrets.
+
+4. Select **Create GitHub App**, then note the **Client ID**.
+5. Create a private key on the same page. A `.pem` file downloads.
+6. Select **Install App**, install it on your account and choose the
+   repositories.
+7. Note the number at the end of the page's URL,
+   `https://github.com/settings/installations/<installation-id>`.
+
+## 2. Require your approval
 
 Do this in each repository that the agent works in.
 
@@ -48,36 +78,6 @@ Do this in each repository that the agent works in.
 
 Don't keep a personal access token of yours in the repository's Actions secrets,
 as a workflow could use it to approve.
-
-## 2. Register the app
-
-1. Open <https://github.com/settings/apps/new>.
-2. Fill in:
-   - **GitHub App name:** `stream`. Names are unique across GitHub, so if it is
-     taken, use `<your-login>-stream`.
-   - **Homepage URL:** any URL, such as your profile.
-   - **Webhook:** untick **Active**.
-   - **Where can this GitHub App be installed?** Only on this account.
-3. Set these **Repository permissions**, and leave the rest as they are:
-
-   | Permission      | Access         | Used to                         |
-   | --------------- | -------------- | ------------------------------- |
-   | Contents        | Read and write | Push branches, resolve threads  |
-   | Pull requests   | Read and write | Open, review and comment on PRs |
-   | Commit statuses | Read and write | Set the `review` status         |
-   | Checks          | Read-only      | See CI results                  |
-   | Actions         | Read-only      | Read the logs of failed CI runs |
-
-   Never grant **Administration**, which can change the rules in step 1. Without
-   **Workflows** the agent can't push changes to CI, which runs with the
-   repository's secrets.
-
-4. Select **Create GitHub App**, then note the **Client ID**.
-5. Create a private key on the same page. A `.pem` file downloads.
-6. Select **Install App**, install it on your account and choose the
-   repositories.
-7. Note the number at the end of the page's URL,
-   `https://github.com/settings/installations/<installation-id>`.
 
 ## 3. Create a user for the agent
 
