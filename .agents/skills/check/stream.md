@@ -48,6 +48,11 @@ reporting it.
 
 Classic branch protection doesn't count, as the standard is a ruleset.
 
+Requiring approval of the most recent reviewable push is also recommended, so
+that whoever pushed last can't be the approver. It goes by who pushed, not who
+wrote the commits. If you push to a PR yourself, someone else has to approve it,
+or you use a ruleset bypass.
+
 These repository settings are also recommended:
 
 - Allow auto-merge, so that a PR merges as soon as its required checks pass.
