@@ -12,10 +12,10 @@ Review a pull request using the checklist in the repository's `REVIEW.md`.
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments.
 
-It runs in the background while other sessions use the main checkout, which is
-may be in use, and other worktrees. Never check out or switch branches in any of
-them. Their files can change during the review, so read and check the PR's files
-in your own worktree (step 1), even if the branch already has one.
+It runs in the background, while other sessions may be using the main checkout
+and other worktrees. Never check out or switch branches in any of them. Their
+files can change during the review, so read and check the PR's files in your own
+worktree (step 1), even if the branch already has one.
 
 Only an open PR is reviewed, first time or again. If `pr-setup.py` (step 1) says
 the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
@@ -132,8 +132,8 @@ Report that the PR is merged or closed.
 
 When the PR already has a review from this skill:
 
-A re-review is narrow. It covers the findings still open and the commits since
-the last review, not the whole PR again.
+A re-review is narrow, which keeps feedback quick. It covers the findings still
+open and the commits since the last review, not the whole PR again.
 
 1. **Gather only what's new.** The output of `pr-setup.py` from step 1 has all
    you need: don't fetch reviews, comments or the diff again. Its diff is what

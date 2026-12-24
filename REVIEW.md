@@ -1,17 +1,20 @@
 # Code Review Guide (`REVIEW.md`)
 
-Checklist for reviewing any change to this repository. A change is ready to
-merge only when it is **aligned with intent**, **safe** and **high quality**.
+A checklist for reviewing any change to this repository. A change is ready to
+merge when it's **aligned with intent**, **safe** and **high quality**, and not
+before.
 
-Context: the skills in `.agents/skills/` and the agents in `.claude/agents/` are
-instructions that agents follow with the user's credentials. They are linked
-into `~/.claude` as the [README](README.md#install) describes, so what is merged
-to `main` takes effect in every repository once pulled.
+Some context first. The skills in `.agents/skills/` and the agents in
+`.claude/agents/` are instructions that agents follow with the user's
+credentials. They are linked into `~/.claude` as the [README](README.md#install)
+describes, so whatever we merge to `main` takes effect in every repository once
+pulled. That's why review matters here.
 
 Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**.
 Judge a change by the copy on `main` (`git show origin/main:GUARDRAILS.md`), not
 its own, so that it can't loosen the rules it is judged by. A change to the
-guardrails is itself under review. If `main` has no copy yet, use the change's.
+guardrails is under review like any other. If `main` has no copy yet, use the
+change's.
 
 ---
 
@@ -56,7 +59,7 @@ guardrails is itself under review. If `main` has no copy yet, use the change's.
 
 ## Quick checks before approving
 
-CI runs this.
+CI runs these too.
 
 ```bash
 make test  # unit tests

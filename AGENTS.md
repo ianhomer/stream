@@ -2,8 +2,8 @@
 
 ## Project Overview
 
-Skills and agents for agentic development, used across repositories. The
-[README](README.md#install) describes how to install them.
+Skills and agents for agentic development, which we use across repositories. See
+the [README](README.md#install) for how to install them.
 
 ## Repository Structure
 
@@ -26,16 +26,17 @@ stream/
 
 ## Guardrails
 
-[GUARDRAILS.md](GUARDRAILS.md) defines the safety boundaries for this
+[GUARDRAILS.md](GUARDRAILS.md) sets out the safety boundaries for this
 repository. Every change MUST meet them.
 
 ## Making Changes
 
 - Make each change on its own branch and open a pull request. Don't commit to
   `main`.
-- Work in a worktree if the main checkout is in use. The installed skills link
-  to it, so whatever it has checked out is what every session runs.
-- Keep a change to what was asked.
+- If the main checkout is in use, work in a worktree. The installed skills link
+  to the main checkout, so whatever it has checked out is what every session
+  runs.
+- Keep each change to what was asked.
 
 ## Testing
 

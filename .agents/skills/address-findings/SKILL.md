@@ -5,9 +5,9 @@ description: Address review findings on a pull request. Makes clear and obvious 
 
 # Address Findings
 
-Work through the open review comments on a PR (for example those posted by the
-`review-pr` skill). Follow the repository's `AGENTS.md` and `REVIEW.md`, and
-read its `TESTING.md` before verifying a change, where it has them.
+Work through the open review comments on a PR, for example those posted by the
+`review-pr` skill. Follow the repository's `AGENTS.md` and `REVIEW.md`, and read
+its `TESTING.md` before verifying a change, where it has them.
 
 ## Steps
 
@@ -131,6 +131,6 @@ read its `TESTING.md` before verifying a change, where it has them.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.
-- If a fix changes behavior beyond what the comment asked for, treat the finding
-  as unclear.
+- If a fix changes behaviour beyond what the comment asked for, treat the
+  finding as unclear.
 - Report anything not verified as still to do.

@@ -1,7 +1,7 @@
 # Testing
 
 Check that a person or an agent can tell how to test a change, and that the
-tests work.
+tests work. Both matter for fast feedback.
 
 1. **Guide.** `TESTING.md`, or a testing section in `AGENTS.md` or the README,
    says how to set up, run everything and run part of it. It marks the steps
