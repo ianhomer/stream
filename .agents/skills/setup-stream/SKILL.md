@@ -31,7 +31,8 @@ send anything but `GET` requests to the API. The user makes the fixes.
 
 2. **Report** every check with its result. For each `FIX`, say what to change,
    using the line the script prints under it, and give the settings URL it
-   prints. If it could not check, give the error and don't guess the result.
+   prints. A `TIP` is a recommendation, not a failure: pass it on as one. If it
+   could not check, give the error and don't guess the result.
 
 ## What is checked
 
@@ -42,6 +43,20 @@ The default branch needs active rulesets that, together:
 | Require a pull request before merging  | Nothing reaches the branch unreviewed         |
 | Dismiss stale approvals on new commits | An approval covers only what was seen         |
 | Require the `review` status check      | `review-pr` sets it when no findings are open |
+| Require the `lint` status check        | `lint` has run and passed                     |
 | Require signed commits                 | Shows who made each commit                    |
 
+The repository needs a CI job named `lint` before that check is required.
+Without one the check never reports, and every merge is blocked. Say so when
+reporting it.
+
 Classic branch protection doesn't count, as the standard is a ruleset.
+
+These repository settings are also recommended:
+
+- Allow auto-merge, so that a PR merges as soon as its required checks pass.
+- Allow squash merging, as GitHub can't rebase onto a branch that requires
+  signed commits.
+- Disable merge commits, so that each PR lands without one.
+- Default the squash commit message to the pull request title, so that history
+  reads as the PRs do.

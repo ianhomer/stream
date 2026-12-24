@@ -52,6 +52,13 @@ def check(rules):
             "Tick 'Require status checks to pass' and add the check 'review'.",
         ),
         (
+            requires_status(rules, "lint"),
+            "Requires the lint check to pass",
+            "Tick 'Require status checks to pass' and add the check 'lint'. "
+            "Add a CI job named 'lint' first if there is none, or every merge "
+            "is blocked.",
+        ),
+        (
             has_type(rules, "required_signatures"),
             "Requires signed commits",
             "Tick 'Require signed commits'.",
@@ -59,7 +66,52 @@ def check(rules):
     ]
 
 
-def report(name, branch, url, rules):
+def recommend(settings, url):
+    """Lines on settings that are recommended, but don't fail the check."""
+    wanted = [
+        ("allow_auto_merge", True, "Allows auto-merge", "tick 'Allow auto-merge'"),
+        (
+            "allow_squash_merge",
+            True,
+            "Allows squash merging",
+            "tick 'Allow squash merging'",
+        ),
+        (
+            "allow_merge_commit",
+            False,
+            "Has merge commits disabled",
+            "untick 'Allow merge commits'",
+        ),
+        (
+            ("squash_merge_commit_title", "squash_merge_commit_message"),
+            ("PR_TITLE", "BLANK"),
+            "Uses the PR title for squashed commits",
+            "set the default commit message for squash merging to 'Pull "
+            "request title'",
+        ),
+    ]
+    lines = []
+    for keys, value, title, how in wanted:
+        if isinstance(keys, tuple):
+            found = tuple(settings.get(key) for key in keys)
+            hidden = None in found
+        else:
+            found = settings.get(keys)
+            hidden = found is None
+        # GitHub leaves a setting out for those who may not see it
+        if hidden:
+            lines.append(f"SKIP {title}: not visible with your access")
+        elif found == value:
+            lines.append(f"OK   {title}")
+        else:
+            lines += [
+                f"TIP  {title}",
+                f"     Recommended: {how} in {url}/settings",
+            ]
+    return lines
+
+
+def report(name, branch, url, rules, settings):
     """The lines to print and the exit code."""
     lines = [f"Rulesets on {branch} of {name}"]
     failed = 0
@@ -76,11 +128,11 @@ def report(name, branch, url, rules):
             "is none, or set it to Active if it is Disabled or Evaluate.",
             f"{url}/settings/rules",
         ]
-    return lines, failed
+    return lines + recommend(settings, url), failed
 
 
 def fetch(repo=None):
-    """The repository's name, default branch, URL and the branch's rules."""
+    """The repository's name, default branch, URL, rules and settings."""
     view = ["gh", "repo", "view"] + ([repo] if repo else [])
     info = json.loads(
         run.output(view + ["--json", "nameWithOwner,defaultBranchRef,url"])
@@ -93,7 +145,8 @@ def fetch(repo=None):
         + ["--jq", ".[]"]
     )
     rules = [json.loads(line) for line in found.splitlines()]
-    return name, branch, info["url"], rules
+    settings = json.loads(run.output(["gh", "api", f"repos/{name}"]))
+    return name, branch, info["url"], rules, settings
 
 
 def main(argv):
