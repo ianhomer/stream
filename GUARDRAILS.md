@@ -36,7 +36,6 @@ so we keep them pinned and in one place, where we can see them.
   installs SHOULD refuse to change it (for example `--frozen-lockfile`).
 - Upgrades MUST be a deliberate change to the pin in a commit. Scripts MUST NOT
   move a pin on their own.
-- The upstream diff or release notes SHOULD be reviewed before a pin is changed.
 
 ### Where dependencies are listed
 
