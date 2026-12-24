@@ -59,16 +59,23 @@ skills don't: they link to the main checkout.
 
 ### Trying a skill
 
-Switch the main checkout to the branch, start a new session, use the skill, then
-switch back. **Changes your machine**, as every session runs what is checked
-out.
+This switches the main checkout, so every session runs the branch, with your
+credentials. **Changes your machine**\
+Only do it when the user asks, for a branch you trust, with no other session
+using the checkout.
 
-```bash
-git -C <main-checkout> switch --detach <branch>
-git -C <main-checkout> switch main
-```
-
-A new skill or agent also needs `./install.py`, run from the main checkout.
+1. Note the branch the main checkout is on\
+   `git -C <main-checkout> branch --show-current`
+2. Switch to the branch to try\
+   `git -C <main-checkout> switch --detach <branch>`
+3. For a new skill or agent, link it\
+   `<main-checkout>/install.py`
+4. Start a new session and use the skill.
+5. Switch back to the branch from step 1\
+   `git -C <main-checkout> switch <noted-branch>`
+6. Delete any link that step 3 added for a skill or agent that branch doesn't
+   have, as `install.py` never removes links. Look in `~/.claude/skills/` and
+   `~/.claude/agents/`, or under `$CLAUDE_CONFIG_DIR`.
 
 ### Lint problems
 
