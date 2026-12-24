@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well), voice (the writing follows VOICE.md) and stream (GitHub is configured for these skills). Checks all of them unless one is named. Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|stream] [owner/repo]"
+description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well), voice (the writing follows VOICE.md) and stream (GitHub is configured for these skills). Checks all of them unless one is named. Also reports the status of work in flight, when asked for it (open PRs, reviews underway and due, open findings and actions needed from the user). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules", "check status", "what's in flight" or "what needs my attention". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|stream|status] [owner/repo]"
 ---
 
 # Check
@@ -24,8 +24,13 @@ files for the aspects you run.
 "setup stream", "set up this repository", "check the repo setup" and "check the
 branch rules" name the `stream` aspect: run only that one.
 
-Only `stream` can check a repository that isn't checked out here. If the user
-names one as `owner/repo`, run `stream` for it and say the others were skipped.
+`status` isn't an aspect: it reports on the work, not the repository. Run it
+only when asked for, by following [status.md](status.md), and report as it says
+instead of as [Report](#report) does.
+
+Only `stream` and `status` can check a repository that isn't checked out here.
+If the user names one as `owner/repo`, run `status` for it if they asked for
+that, and otherwise `stream`, saying the other aspects were skipped.
 
 ## Rules
 

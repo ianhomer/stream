@@ -37,6 +37,15 @@ Report that the PR is merged or closed.
    mechanical checks and `REVIEW.md`, so don't fetch or set up any of them
    again. Remove the worktree once the checks are done.
 
+   For a first review or a re-review, then mark the reviewed commit as under
+   review, so that `/check status` can tell. Do this too if you set up by hand,
+   as below:
+
+   ```bash
+   gh api repos/{owner}/{repo}/statuses/<reviewed-sha> \
+     -f context=review -f state=pending -f description='Review underway'
+   ```
+
    If `lastReview` in the PR data isn't `null`, the PR already has a review from
    this skill: follow [Re-review](#re-review) instead of the steps below. It
    says which of them still apply.

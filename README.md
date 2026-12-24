@@ -5,7 +5,8 @@ repositories. Each change is made on its own branch and pull request, then
 reviewed against the repository's own review guide, and the findings are
 addressed before it merges. The `/check` skill reports whether a repository
 meets its guardrails, has testing set up well and has the GitHub settings these
-skills need.
+skills need. `/check status` shows the open PRs, their reviews and findings, and
+what is needed from you.
 
 ## Install
 
