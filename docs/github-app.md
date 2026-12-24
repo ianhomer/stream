@@ -97,12 +97,12 @@ You need `git`, `gh`, `openssl`, Claude Code and
      > ~/.config/stream-agent/app.env
    ```
 
-3. Clone this repository, install its skills and link [`agent.py`](../agent.py):
+3. From the root of your clone of this repository, wherever it is, install its
+   skills and link [`agent.py`](../agent.py):
 
    ```bash
-   git clone https://github.com/ianhomer/stream.git ~/stream
-   ~/stream/install.py
-   ln -s ~/stream/agent.py ~/.local/bin/agent-claude
+   ./install.py
+   ln -s "$PWD/agent.py" ~/.local/bin/agent-claude
    ```
 
 4. Have `git` sign in as the app. The empty value stops a system helper, such as
@@ -111,7 +111,7 @@ You need `git`, `gh`, `openssl`, Claude Code and
    ```bash
    git config --global credential.https://github.com.helper ''
    git config --global --add credential.https://github.com.helper \
-     "!$HOME/stream/agent.py credential"
+     "!$HOME/.local/bin/agent-claude credential"
    ```
 
 `agent-claude` starts Claude Code with a `gh` that acts as the app. The app's
