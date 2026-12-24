@@ -126,7 +126,9 @@ def assess(pr, now):
         # What was not fetched may block it, so don't call it ready
         partial = more_threads or more_checks
         blocked = conflicting or failed or unresolved or partial
-        ready = review == "passed" and not blocked
+        # GitHub says UNKNOWN while it is still working out mergeability
+        mergeable = pr["mergeable"] == "MERGEABLE"
+        ready = review == "passed" and mergeable and not blocked
         if partial:
             user.append("look at it, as it has too much to fetch in full")
         if ready and decision == "REVIEW_REQUIRED":
@@ -143,6 +145,7 @@ def assess(pr, now):
         "failed": failed,
         "running": running,
         "conflicting": conflicting,
+        "unknown": pr["mergeable"] == "UNKNOWN",
         "user": user,
         "agent": agent,
     }
@@ -167,6 +170,8 @@ def describe(pr, found):
         state.append(f"running: {', '.join(found['running'])}")
     if found["conflicting"]:
         state.append("merge conflict")
+    if found["unknown"]:
+        state.append("mergeability not known yet, check again")
     state.append(f"auto-merge: {'on' if pr['autoMergeRequest'] else 'off'}")
     return [
         f"#{pr['number']} {title}{draft} by {author}",

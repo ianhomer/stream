@@ -86,6 +86,12 @@ class AssessTest(unittest.TestCase):
         pr = pull_request(review("SUCCESS"))
         self.assertEqual(self.assess(pr)["user"], ["merge it"])
 
+    def test_a_pr_of_unknown_mergeability_is_not_ready(self):
+        pr = pull_request(review("SUCCESS"), mergeable="UNKNOWN")
+        found = self.assess(pr)
+        self.assertEqual(found["user"], [])
+        self.assertIn("not known yet", status.describe(pr, found)[-1])
+
     def test_a_failed_check_is_for_the_agent(self):
         pr = pull_request(
             review("SUCCESS"),

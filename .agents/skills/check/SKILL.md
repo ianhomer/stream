@@ -29,8 +29,8 @@ only when asked for, by following [status.md](status.md), and report as it says
 instead of as [Report](#report) does.
 
 Only `stream` and `status` can check a repository that isn't checked out here.
-If the user names one as `owner/repo`, run `stream` for it and say the other
-aspects were skipped.
+If the user names one as `owner/repo`, run `status` for it if they asked for
+that, and otherwise `stream`, saying the other aspects were skipped.
 
 ## Rules
 
