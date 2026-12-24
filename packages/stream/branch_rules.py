@@ -66,7 +66,21 @@ def check(rules):
     ]
 
 
-def report(name, branch, url, rules):
+def recommend(auto_merge, url):
+    """Lines on settings that are recommended, but don't fail the check."""
+    title = "Allows auto-merge"
+    if auto_merge:
+        return [f"OK   {title}"]
+    # GitHub leaves the setting out for those who may not see it
+    if auto_merge is None:
+        return [f"SKIP {title}: not visible with your access"]
+    return [
+        f"TIP  {title}",
+        f"     Recommended: tick 'Allow auto-merge' in {url}/settings",
+    ]
+
+
+def report(name, branch, url, rules, auto_merge):
     """The lines to print and the exit code."""
     lines = [f"Rulesets on {branch} of {name}"]
     failed = 0
@@ -83,11 +97,11 @@ def report(name, branch, url, rules):
             "is none, or set it to Active if it is Disabled or Evaluate.",
             f"{url}/settings/rules",
         ]
-    return lines, failed
+    return lines + recommend(auto_merge, url), failed
 
 
 def fetch(repo=None):
-    """The repository's name, default branch, URL and the branch's rules."""
+    """The repository's name, default branch, URL, rules and auto-merge."""
     view = ["gh", "repo", "view"] + ([repo] if repo else [])
     info = json.loads(
         run.output(view + ["--json", "nameWithOwner,defaultBranchRef,url"])
@@ -100,7 +114,11 @@ def fetch(repo=None):
         + ["--jq", ".[]"]
     )
     rules = [json.loads(line) for line in found.splitlines()]
-    return name, branch, info["url"], rules
+    auto_merge = json.loads(
+        run.output(["gh", "api", f"repos/{name}", "--jq", ".allow_auto_merge"])
+        or "null"
+    )
+    return name, branch, info["url"], rules, auto_merge
 
 
 def main(argv):
