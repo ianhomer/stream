@@ -1,0 +1,92 @@
+# Testing
+
+This repository holds skills, agents and the Python behind their scripts, and is
+tested in two ways: [`lint.py`](test/scripts/lint.py) checks Python syntax and
+formatting, and `unittest` tests in `packages/tests/` cover the modules in
+`packages/stream/`. [CI](.github/workflows/build.yaml) runs both on every push.
+
+Nothing tests what the skills do. [Try them](#trying-a-skill) by hand, and say
+so when a change to one has not been tried.
+
+## Setup
+
+Needed once. Commands run from the root of the checkout.
+
+1. Install Python 3.15, the Node.js in [`.node-version`](.node-version) and
+   `pnpm`. **Changes your machine**\
+   With Homebrew, `brew install python@3.15` installs Python.
+2. Install Prettier, in the main checkout. A worktree uses the main checkout's
+   copy.\
+   `make setup`\
+   runs in: 1s once downloaded
+
+## Full
+
+Run each step in turn.
+
+1. Test the modules\
+   `make test`\
+   runs in: 1s
+2. Lint every file\
+   `make lint`\
+   runs in: 1s
+
+## Selective
+
+Run any that match your change.
+
+1. Fix formatting\
+   `make lint-fix`\
+   runs in: 1s
+2. One check only\
+   `python3 test/scripts/lint.py syntax` or
+   `python3 test/scripts/lint.py format`\
+   runs in: 1s
+3. One test file only\
+   `PYTHONPATH=packages python3 -m unittest tests.test_lint`\
+   runs in: 1s
+4. `packages/stream/branch_rules.py` changed: check this repository's rules,
+   which only reads\
+   `python3 .agents/skills/setup-stream/check.py`\
+   runs in: 1s
+
+## Troubleshooting
+
+### Testing in a worktree
+
+Tests, lint and the scripts in a worktree use the worktree's files. Installed
+skills don't: they link to the main checkout.
+
+### Trying a skill
+
+This switches the main checkout, so every session runs the branch, with your
+credentials. **Changes your machine**\
+Only do it when the user asks, for a branch you trust, with no other session
+using the checkout.
+
+1. Note the branch the main checkout is on\
+   `git -C <main-checkout> branch --show-current`\
+   If it prints nothing, the checkout is not on a branch. Stop and ask the user.
+2. Switch to the branch to try\
+   `git -C <main-checkout> switch --detach <branch>`
+3. For a new skill or agent, link it\
+   `<main-checkout>/install.py`
+4. Start a new session and use the skill.
+5. Switch back to the branch from step 1\
+   `git -C <main-checkout> switch <noted-branch>`
+6. Delete any link that step 3 added for a skill or agent that branch doesn't
+   have, as `install.py` never removes links. Look in `~/.claude/skills/` and
+   `~/.claude/agents/`, or under `$CLAUDE_CONFIG_DIR`.
+
+### Lint problems
+
+- **`prettier not found`:** run `make setup` in the main checkout.
+- **`node: not found`:** lint falls back to the newest Node.js that `nvm` has.
+  If there is none, install the version in `.node-version`.
+- **Markdown formatting fails:** Prettier wraps Markdown, so don't wrap by hand.
+
+### Tests
+
+- Tests must not reach GitHub or change the machine. Replace `run.output`, and
+  use a temporary directory for files.
+- A new test file goes in `packages/tests/` and is named `test_*.py`.

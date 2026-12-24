@@ -18,7 +18,8 @@ stream/
 ├── GUARDRAILS.md      # Safety boundaries for every change
 ├── REVIEW.md          # Code review guide
 ├── install.py         # Links the skills and agents into ~/.claude
-└── Makefile           # Setup and lint commands
+├── TESTING.md         # How to test a change
+└── Makefile           # Setup, test and lint commands
 ```
 
 ## Guardrails
@@ -36,15 +37,12 @@ repository. Every change MUST meet them.
 
 ## Testing
 
-```bash
-make setup     # once, to install Prettier
-make test      # unit tests
-make lint      # check everything
-make lint-fix  # fix formatting
-```
+Read [TESTING.md](TESTING.md) before testing a change.
 
-Nothing tests what the skills do, so say so when a change to one has not been
-tried.
+```bash
+make test  # unit tests
+make lint  # syntax and formatting
+```
 
 ## Review
 
