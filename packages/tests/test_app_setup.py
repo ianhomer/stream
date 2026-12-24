@@ -84,6 +84,15 @@ class ReportTest(unittest.TestCase):
         lines = report(remote="git@github.com:o/r.git", config=failure(""))
         self.assertEqual(titles(lines, "TIP"), [])
 
+    def test_other_push_urls_are_not_ssh(self):
+        for url in (
+            "http://github.com/o/r.git",
+            "/tmp/r.git",
+            "https://token@github.com/o/r.git",
+        ):
+            with self.subTest(url):
+                self.assertEqual(len(titles(report(remote=url), "TIP")), 1)
+
     def test_https_without_the_app_sign_in(self):
         lines = report(config=failure(""))
         self.assertEqual(

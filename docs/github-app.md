@@ -41,7 +41,7 @@ though their commits are yours.
    | Actions         | Read-only      | Read the logs of failed CI runs |
 
    Never grant **Administration**, which can change the rules in step 2. Without
-   **Workflows** the agent can't push changes to CI, which runs with the
+   **Workflows** the app can't push changes to CI, which runs with the
    repository's secrets.
 
 4. Select **Create GitHub App**, then note the **Client ID**. To give the app a
@@ -129,7 +129,9 @@ tokens last one hour, and the script makes new ones as they are needed.
 
 A clone with an `https://github.com/` URL pushes as the app. A clone that uses
 SSH pushes as you, which is fine: the app still opens the PR, so your approval
-still guards the merge. To have the app push too, change the URL:
+still guards the merge. A push as you can do what you can, though, including
+change workflows, which run on a pushed branch before anyone approves it. To
+have the app push too, change the URL:
 
 ```bash
 git remote set-url origin https://github.com/<owner>/<repo>.git

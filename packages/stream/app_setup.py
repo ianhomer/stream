@@ -58,8 +58,10 @@ def git_signs_in_as_app():
     except run.CommandError as error:
         return SKIP, title, str(error)
     # Pushing as yourself is fine, as the app still opens the PR
-    if not url.startswith("https://"):
+    if url.startswith(("git@", "ssh://")):
         return OK, title, None
+    if not url.startswith("https://github.com/"):
+        return TIP, title, "Set origin to an SSH or https://github.com/ URL."
     try:
         # Each as key, newline, value and a null, in the order git reads them
         found = run.output(
