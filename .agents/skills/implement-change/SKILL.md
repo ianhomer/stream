@@ -5,7 +5,8 @@ description: Make a change to this repository on a new branch and open a pull re
 
 # Implement Change
 
-Every change goes through its own branch, worktree and pull request. Follow the
+Every change goes through its own branch, worktree and pull request. This helps
+us ship small changes often, and get feedback on each one quickly. Follow the
 repository's `AGENTS.md` and `REVIEW.md`, and read its `TESTING.md` before
 verifying, where it has them. Asking for a change is permission to commit, push
 and open the PR without asking again.
@@ -15,8 +16,8 @@ prints, and `<repo>` is its directory name.
 
 ## One change, one PR
 
-Each PR does one well bounded thing, so it can be reviewed, merged and reverted
-on its own.
+Each PR does one well bounded thing, so we can review, merge and revert it on
+its own.
 
 - Give every independent change its own branch and PR, even when it arrives in
   the same conversation or message as another, or while another PR is open.
@@ -30,8 +31,8 @@ on its own.
 
 ## Worktrees
 
-Each change is made in its own worktree, so that several can be worked on at
-once. The main checkout may be in use, by the user, other sessions or as live
+Make each change in its own worktree, so that we can work on several at once.
+The main checkout may be in use, by the user, by other sessions or as live
 configuration. Never switch its branch, edit files in it or commit there. The
 only change to make there is bringing `main` up to date (step 2).
 
@@ -120,8 +121,8 @@ only change to make there is bringing `main` up to date (step 2).
 
 ## PR description
 
-Write for someone who hasn't seen the conversation. Use plain words and short
-sentences, and leave out sections with nothing to say.
+Write for someone who hasn't seen the conversation. Start with the point, use
+plain words and short sentences, and leave out sections with nothing to say.
 
 ```markdown
 ## Why

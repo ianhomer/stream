@@ -1,7 +1,7 @@
 # Stream
 
-Check the repository's configuration against the standard one and report what
-needs to be fixed.
+Check the repository's configuration against our standard one, and report what
+needs fixing.
 
 ## Never change the configuration
 

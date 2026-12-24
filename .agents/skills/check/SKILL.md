@@ -6,7 +6,8 @@ argument-hint: "[guardrails|testing|stream] [owner/repo]"
 
 # Check
 
-Check a repository and report what needs fixing.
+Check a repository and report what needs fixing. We report, and the user decides
+what to change.
 
 ## Aspects
 

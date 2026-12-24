@@ -1,8 +1,8 @@
 # Guardrails (`GUARDRAILS.md`)
 
-Safety boundaries for this repository. They apply to every change, whether a
-person or an agent makes it. [AGENTS.md](AGENTS.md) applies them when writing a
-change and [REVIEW.md](REVIEW.md) when reviewing one.
+These are the safety boundaries for this repository. They apply to every change,
+whether a person or an agent makes it. We apply them when writing a change
+([AGENTS.md](AGENTS.md)) and again when reviewing one ([REVIEW.md](REVIEW.md)).
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
@@ -12,9 +12,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 
 ## G1. Dependencies are pinned and listed in one place
 
-A **dependency** is anything fetched from outside this repository to be
-installed or run: packages, plugins, toolchains, installer scripts, downloaded
-binaries, git clones, container images and CI actions.
+A **dependency** is anything we fetch from outside this repository to install or
+run: packages, plugins, toolchains, installer scripts, downloaded binaries, git
+clones, container images and CI actions. Dependencies have a cost, so we keep
+them pinned and in one place, where we can see them.
 
 ### Pinning
 
@@ -55,7 +56,7 @@ CI actions are listed in the workflows that use them, in `.github/workflows/`.
 
 ### Exclusions
 
-The cases listed here are excluded from this guardrail. Anything not listed is
+This guardrail doesn't apply to the cases listed here. If it's not listed, it's
 not excluded.
 
 - A change MUST NOT add an exclusion or widen one.
@@ -66,6 +67,6 @@ not excluded.
 | ------------------------------ | ------------------------------------ |
 | `.github/workflows/build.yaml` | `ubuntu-latest` runner and its tools |
 
-These tools are expected to be on a machine already, and are the only ones that
-are not dependencies here: `bash` and the POSIX utilities, `git`, `gh`, `make`
-and `openssl`.
+We expect these tools to be on a machine already, and they are the only ones
+that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
+`gh`, `make` and `openssl`.

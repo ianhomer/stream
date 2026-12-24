@@ -1,16 +1,16 @@
 # Testing
 
-This repository holds skills, agents and the Python behind their scripts, and is
-tested in two ways: [`lint.py`](test/scripts/lint.py) checks Python syntax and
+This repository holds skills, agents and the Python behind their scripts. We
+test it in two ways: [`lint.py`](test/scripts/lint.py) checks Python syntax and
 formatting, and `unittest` tests in `packages/tests/` cover the modules in
 `packages/stream/`. [CI](.github/workflows/build.yaml) runs both on every push.
 
-Nothing tests what the skills do. [Try them](#trying-a-skill) by hand, and say
-so when a change to one has not been tried.
+Nothing tests what the skills do yet. [Try them](#trying-a-skill) by hand, and
+if you've not tried a change to one, say so.
 
 ## Setup
 
-Needed once. Commands run from the root of the checkout.
+You only need to do this once. Run commands from the root of the checkout.
 
 1. Install Python 3.15, the Node.js in [`.node-version`](.node-version) and
    `pnpm`. **Changes your machine**\
@@ -22,7 +22,7 @@ Needed once. Commands run from the root of the checkout.
 
 ## Full
 
-Run each step in turn.
+To check everything, run each step in turn.
 
 1. Test the modules\
    `make test`\
@@ -33,7 +33,7 @@ Run each step in turn.
 
 ## Selective
 
-Run any that match your change.
+For quicker feedback, run the ones that match your change.
 
 1. Fix formatting\
    `make lint-fix`\
@@ -54,15 +54,15 @@ Run any that match your change.
 
 ### Testing in a worktree
 
-Tests, lint and the scripts in a worktree use the worktree's files. Installed
-skills don't: they link to the main checkout.
+Tests, lint and the scripts in a worktree use the worktree's files. That said,
+installed skills don't, as they link to the main checkout.
 
 ### Trying a skill
 
 This switches the main checkout, so every session runs the branch, with your
 credentials. **Changes your machine**\
-Only do it when the user asks, for a branch you trust, with no other session
-using the checkout.
+Only do this when the user asks, for a branch you trust, and with no other
+session using the checkout.
 
 1. Note the branch the main checkout is on\
    `git -C <main-checkout> branch --show-current`\

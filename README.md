@@ -1,33 +1,34 @@
 # stream
 
-agentic development
+Skills and agents for agentic development, which you can use in any of your
+repositories. You are free to use them as they are, or cherry-pick any ideas.
 
 ## Install
 
-Links the skills and the `pr-reviewer` agent into `~/.claude` (or
-`$CLAUDE_CONFIG_DIR`), so they are available in every repository. Run from a
-clone of this repository on `main`, not from a worktree:
+Installing links the skills and the `pr-reviewer` agent into `~/.claude` (or
+`$CLAUDE_CONFIG_DIR`), so you have them in every repository. From a clone of
+this repository on `main`, not from a worktree, run:
 
 ```bash
 ./install.py
 ```
 
-It is safe to run again, such as after a skill is added. It never replaces
-anything already there, and says what it skipped.
+It's safe to run again, for example after a skill is added. It never replaces
+anything that's already there, and tells you what it skipped.
 
-The scripts need Python 3.15, `git` and `gh`.
+You'll need Python 3.15, `git` and `gh` for the scripts.
 
-Start a new Claude Code session to pick them up. A `git pull` in the clone
-updates them.
+Start a new Claude Code session to pick them up. From then on, a `git pull` in
+the clone keeps them up to date.
 
 ## Approval
 
-So that only you can approve changes, and no local agent can,
+If you want to be the only one who can approve changes, and no local agent can,
 [run the agent as a GitHub App](docs/github-app.md).
 
 ## Test and lint
 
-Lint checks Python syntax and formatting. It needs Node.js and `pnpm`.
+Lint checks Python syntax and formatting, and needs Node.js and `pnpm`.
 
 ```bash
 make setup     # once, to install Prettier
@@ -36,6 +37,6 @@ make lint      # check everything
 make lint-fix  # fix formatting
 ```
 
-Add `changed` to cover only what your branch changes, compared with
-`origin/main`, as in `make lint changed` or `make test changed`. For another
-base branch, add `BASE=origin/<branch>`.
+For faster feedback, add `changed` to cover only what your branch changes,
+compared with `origin/main`: `make lint changed` or `make test changed`. If your
+base is another branch, add `BASE=origin/<branch>`.

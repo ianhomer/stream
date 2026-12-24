@@ -1,6 +1,6 @@
 # Keep approval of changes to yourself
 
-A local agent MUST NOT be able to approve a change. This guide gets you there on
+A local agent MUST NOT be able to approve a change. Here's how to set that up on
 GitHub, for Claude Code on macOS or Linux.
 
 Two things enforce it:
@@ -13,8 +13,8 @@ Two things enforce it:
 `gh` on your machine only ever acts as the app. You don't log in with it, and
 you approve in your browser.
 
-Both are needed. An agent running as your user can reach your `gh` login, SSH
-key or browser, and approve as you. Don't run a local agent in your own account.
+You need both. An agent running as your user can reach your `gh` login, SSH key
+or browser, and approve as you. So don't run a local agent in your own account.
 
 | What the agent does             | Done as                               |
 | ------------------------------- | ------------------------------------- |
@@ -25,7 +25,7 @@ key or browser, and approve as you. Don't run a local agent in your own account.
 
 ## 1. Require your approval
 
-Do this in each repository the agent works in.
+Do this in each repository that the agent works in.
 
 1. Add `.github/CODEOWNERS` to the default branch, so that only your approval
    counts. An app may be able to approve another author's PR, but it is not you:
@@ -46,8 +46,8 @@ Do this in each repository the agent works in.
 4. Under **Settings > Actions > General**, leave **Allow GitHub Actions to
    create and approve pull requests** unticked.
 
-Don't keep a personal access token of yours in the repository's Actions secrets,
-as a workflow could use it to approve.
+It's also worth checking that there's no personal access token of yours in the
+repository's Actions secrets, as a workflow could use it to approve.
 
 ## 2. Register the app
 
@@ -124,7 +124,7 @@ SSH key that can sign in to GitHub and no GitHub session in its browser.
 
 ## 4. Set up the app's sign-in
 
-Run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and
+We run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and
 [what this repository needs](../README.md#install) installed for it.
 
 1. Store the key and the two ids:
@@ -158,12 +158,12 @@ Run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and
 `agent-claude` starts Claude Code with a `gh` that acts as the app. The app's
 tokens last one hour, and the script makes new ones as they are needed.
 
-Clone repositories with their `https://github.com/` URLs.
+Remember to clone repositories with their `https://github.com/` URLs.
 
 ## 5. Sign the agent's commits
 
-A ruleset with "Require signed commits" needs this. Give the agent a key of its
-own, not a copy of yours:
+You'll need this if your ruleset has "Require signed commits". Give the agent a
+key of its own, not a copy of yours:
 
 ```bash
 ssh-keygen -t ed25519 -N '' -f ~/.ssh/signing
@@ -197,7 +197,7 @@ each of these at its prompt:
 If `ssh` greets you by name, stop: the agent holds a key that is you. Any other
 error means no key was tried, so fix it and run the check again.
 
-Then ask the agent for a small change. Its PR should be opened by
+If all's good, ask the agent for a small change. Its PR should be opened by
 `<app-name>[bot]` with **Verified** commits, and be blocked until you approve
 it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
 
@@ -218,6 +218,7 @@ it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
 
 ## Undo
 
-Delete the app under [Developer settings](https://github.com/settings/apps),
-delete the signing key from your account, and remove the `agent` user. Then
-revert the ruleset changes if you no longer want them.
+To back this out, delete the app under
+[Developer settings](https://github.com/settings/apps), delete the signing key
+from your account, and remove the `agent` user. Then revert the ruleset changes
+if you no longer want them.
