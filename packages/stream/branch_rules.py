@@ -59,6 +59,13 @@ def check(rules):
             "is blocked.",
         ),
         (
+            requires_status(rules, "test"),
+            "Requires the test check to pass",
+            "Tick 'Require status checks to pass' and add the check 'test'. "
+            "Add a CI job named 'test' first if there is none, or every merge "
+            "is blocked.",
+        ),
+        (
             has_type(rules, "required_signatures"),
             "Requires signed commits",
             "Tick 'Require signed commits'.",
