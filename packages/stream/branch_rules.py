@@ -4,7 +4,7 @@ import argparse
 import json
 import sys
 
-from stream import run
+from stream import app_setup, run
 
 DESCRIPTION = """Check the active rulesets on the default branch of the
 repository, by default that of the current directory. Changes nothing. Exits 0
@@ -168,5 +168,8 @@ def main(argv):
         print(error, file=sys.stderr)
         return 2
     lines, code = report(*found)
+    name, rules = found[0], found[3]
+    # The sign-ins are of this checkout, so skip them for a named repository
+    lines += app_setup.report(name, rules, local=args.repo is None)
     print("\n".join(lines))
     return code

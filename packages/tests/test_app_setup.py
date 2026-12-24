@@ -1,0 +1,90 @@
+import unittest
+from unittest import mock
+
+from stream import app_setup, run
+
+APP = "gh: Resource not accessible by integration (HTTP 403)"
+HELPERS = "\n!/home/you/.local/bin/agent-claude credential"
+RULES = [
+    {
+        "type": "pull_request",
+        "parameters": {
+            "require_code_owner_review": True,
+            "required_approving_review_count": 1,
+        },
+    }
+]
+
+
+def failure(message):
+    return run.CommandError(["command"], 1, message)
+
+
+def commands(**changed):
+    """What each command gives when everything is set up."""
+    results = {
+        "user": failure(APP),
+        "status": failure("You are not logged into any GitHub hosts."),
+        "remote": "https://github.com/o/r.git",
+        "config": HELPERS,
+        "contents": "{}",
+        **changed,
+    }
+
+    def output(args):
+        for key, result in results.items():
+            if any(key in arg.split("/") or key == arg for arg in args):
+                if isinstance(result, Exception):
+                    raise result
+                return result
+        raise AssertionError(args)
+
+    return output
+
+
+def report(rules=RULES, local=True, **changed):
+    with (
+        mock.patch.object(app_setup.run, "output", commands(**changed)),
+        mock.patch.object(app_setup.agent, "real_gh", return_value="/gh"),
+    ):
+        return app_setup.report("o/r", rules, local)
+
+
+def titles(lines, status):
+    return [line[5:] for line in lines if line.startswith(status)]
+
+
+class ReportTest(unittest.TestCase):
+    def test_all_set_up(self):
+        lines = report()
+        self.assertEqual(len(titles(lines, "OK")), 5)
+        self.assertEqual(titles(lines, "TIP"), [])
+
+    def test_signed_in_as_a_user(self):
+        lines = report(user="someone", status="Logged in")
+        self.assertEqual(
+            titles(lines, "TIP"),
+            [
+                "gh acts as a GitHub App, not as you",
+                "gh keeps no login of yours",
+            ],
+        )
+
+    def test_git_would_push_as_the_user(self):
+        lines = report(remote="git@github.com:o/r.git", config=failure(""))
+        self.assertEqual(len(titles(lines, "TIP")), 2)
+
+    def test_needs_codeowners(self):
+        lines = report(contents=failure("gh: Not Found (HTTP 404)"))
+        self.assertEqual(
+            titles(lines, "TIP"), ["Requires a code owner's approval"]
+        )
+
+    def test_another_repository_skips_the_sign_ins(self):
+        lines = report(rules=[], local=False)
+        self.assertEqual(titles(lines, "OK"), [])
+        self.assertEqual(len(titles(lines, "TIP")), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

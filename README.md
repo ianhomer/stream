@@ -23,8 +23,9 @@ the clone keeps them up to date.
 
 ## Approval
 
-To have a local agent act as a GitHub App, so that merging needs your approval,
-[follow the GitHub App guide](docs/github-app.md).
+We recommend that a local agent acts as a GitHub App, so that merging needs your
+approval. [Follow the GitHub App guide](docs/github-app.md), then run
+`/check stream` from the agent's session to check the setup.
 
 ## Test and lint
 
