@@ -69,3 +69,17 @@ not excluded.
 We expect these tools to be on a machine already, and they are the only ones
 that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
 `gh`, `make` and `openssl`.
+
+## G2. A person or the owner's safeguards decide what merges
+
+The skills, agents and scripts here run in other people's repositories. The
+owner of each repository is responsible for its checks: manual approval, or
+their own safeguards around autonomy.
+
+- They MUST NOT approve a PR.
+- They MUST NOT attempt to run fully autonomously, so that a change merges with
+  neither a person's approval nor a safeguard the owner chose.
+- They MUST NOT bypass, weaken or change the owner's checks.
+
+They MAY set the `review` status, which is not an approval, and turn on
+auto-merge, which leaves the owner's rules to decide when a PR merges.
