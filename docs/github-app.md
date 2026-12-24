@@ -65,7 +65,6 @@ Do this in each repository that the agent works in.
    - **Required approvals:** 1
    - **Require review from Code Owners**
    - **Dismiss stale pull request approvals when new commits are pushed**
-   - **Require approval of the most recent reviewable push**
 3. In the ruleset's bypass list, add only **Repository admin**, as **For pull
    requests only**. You need it for PRs you open yourself, which you can't
    approve. Never add the app.
