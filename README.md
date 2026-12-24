@@ -20,9 +20,9 @@ The scripts need Python 3.15, `git` and `gh`.
 Start a new Claude Code session to pick them up. A `git pull` in the clone
 updates them.
 
-## Agent identity
+## Approval
 
-To approve an agent's PRs as yourself,
+So that only you can approve changes, and no local agent can,
 [run the agent as a GitHub App](docs/github-app.md).
 
 ## Test and lint
