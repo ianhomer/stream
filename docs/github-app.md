@@ -1,7 +1,8 @@
 # Agent and user permission separation
 
 A local agent MUST NOT merge a change without your approval. Here's how to set
-that up on GitHub, for Claude Code on macOS or Linux.
+that up on GitHub, for Claude Code on macOS or Linux. See [Limits](#limits) for
+what it doesn't stop.
 
 The agent signs in to GitHub as a GitHub App, and the repository only counts
 your approval. `agent-claude` gives the agent a `gh` and `git` that act as the
@@ -109,7 +110,7 @@ You need `git`, `gh`, `openssl`, Claude Code and
    the macOS keychain, from keeping a token after it expires:
 
    ```bash
-   git config --global credential.https://github.com.helper ''
+   git config --global --replace-all credential.https://github.com.helper ''
    git config --global --add credential.https://github.com.helper \
      "!$HOME/.local/bin/agent-claude credential"
    ```
@@ -117,7 +118,16 @@ You need `git`, `gh`, `openssl`, Claude Code and
 `agent-claude` starts Claude Code with a `gh` that acts as the app. The app's
 tokens last one hour, and the script makes new ones as they are needed.
 
-Remember to clone repositories with their `https://github.com/` URLs.
+Clone repositories with their `https://github.com/` URLs. In each clone that
+uses SSH, change the URL, or a push is made as you:
+
+```bash
+git remote set-url origin https://github.com/<owner>/<repo>.git
+```
+
+If your ruleset has "Require signed commits", you need
+[commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
+set up.
 
 ## 4. Check it works
 
@@ -127,12 +137,14 @@ these at its prompt:
 
 | Command                                                             | Expect                            |
 | ------------------------------------------------------------------- | --------------------------------- |
+| `! git remote get-url --push origin`                                | An `https://` URL                 |
 | `! command -v gh`                                                   | `.../.config/stream-agent/bin/gh` |
 | `! gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose        |
 
 If all's good, ask the agent for a small change. Its PR should be opened by
-`<app-name>[bot]` with **Verified** commits, and be blocked until you approve
-it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
+`<app-name>[bot]`, and be blocked until you approve it. If you sign your
+commits, they should show as **Verified**. Ask it to run
+`gh pr review <number> --approve`, which GitHub should refuse.
 
 ## Limits
 
@@ -140,7 +152,9 @@ it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
   out to act as you. It can reach your SSH keys, your browser's GitHub session
   and anything else you can.
 - **Your own `git`.** The settings above are global, so your pushes to
-  `https://github.com/` URLs are made as the app too.
+  `https://github.com/` URLs are made as the app too. Your pushes and private
+  fetches fail for repositories without the app, and your pushes that change
+  workflow files are refused.
 - **Your Claude account.** If the agent signs in to Claude as you, and that
   account is connected to GitHub, connectors or cloud sessions can act there as
   you. Disconnect GitHub from it, or sign the agent in with another account.
