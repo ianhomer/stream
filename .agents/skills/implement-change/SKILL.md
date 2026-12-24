@@ -107,10 +107,16 @@ only change to make there is bringing `main` up to date (step 2).
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
     review has started, or that the PR still needs one (`review-pr`) before it
-    can be merged. Pass on the result when it arrives, and don't address its
-    findings unless the user asks. Don't merge, and never set the `review`
-    commit status yourself. Don't wait for, watch or poll CI checks, as they are
-    enforced at merge time.
+    can be merged. Don't merge, and never set the `review` commit status
+    yourself. Don't wait for, watch or poll CI checks, as they are enforced at
+    merge time.
+11. **Address the first review.** When the result of the review you started in
+    step 9, on a PR you opened in step 8, arrives, pass it on. If it has
+    findings, run the `address-findings` skill with the PR number and the
+    review's URL, without being asked, and say that it is unattended. It fixes
+    the clear ones among that review's own findings, and asks the user about any
+    that need a decision. Don't address what a later review raises unless the
+    user asks. Skip this if the user asked you not to.
 
 ## PR description
 
