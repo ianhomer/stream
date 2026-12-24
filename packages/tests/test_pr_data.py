@@ -7,10 +7,11 @@ REVIEWED = "2026-01-02T00:00:00Z"
 NEW = "2026-01-03T00:00:00Z"
 
 
-def review(number, body, association="OWNER"):
+def review(number, body, association="OWNER", ours=False):
     return {
         "databaseId": number,
         "submittedAt": REVIEWED,
+        "viewerDidAuthor": ours,
         "authorAssociation": association,
         "author": {"login": "someone"},
         "commit": {"oid": f"commit{number}", "committedDate": REVIEWED},
@@ -76,6 +77,12 @@ class SummariseTest(unittest.TestCase):
     def test_ignores_a_review_from_an_outsider(self):
         pr = pull_request([review(1, "**Verdict:** Approve", "NONE")])
         self.assertIsNone(pr_data.summarise(pr, only_new=True)["lastReview"])
+
+    def test_counts_a_review_by_the_signed_in_app(self):
+        body = "**Verdict:** Approve"
+        pr = pull_request([review(1, body, "CONTRIBUTOR", ours=True)])
+        found = pr_data.summarise(pr, only_new=True)
+        self.assertEqual(found["lastReview"]["commit"], "commit1")
 
     def test_stops_when_there_is_another_page(self):
         pr = pull_request()

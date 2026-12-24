@@ -22,7 +22,7 @@ query($owner:String!,$repo:String!,$pr:Int!){
       state headRefOid headRefName baseRefName title body
       files(first:100){ pageInfo{hasNextPage} nodes{ path } }
       reviews(last:100){ pageInfo{hasPreviousPage} nodes{
-        databaseId submittedAt authorAssociation author{login}
+        databaseId submittedAt viewerDidAuthor authorAssociation author{login}
         commit{oid committedDate} body } }
       reviewThreads(first:100){ pageInfo{hasNextPage} nodes{
         id isResolved isOutdated path line
@@ -69,11 +69,16 @@ def commit_of(review):
 
 
 def last_review(pr):
-    """The latest review from review-pr, or None."""
+    """The latest review from review-pr, or None.
+
+    GitHub labels a GitHub App a contributor, so a review by whoever is signed
+    in counts whatever its label.
+    """
     found = [
         r
         for r in pr["reviews"]["nodes"]
-        if r["authorAssociation"] in TRUSTED and OUR_REVIEW.match(r["body"])
+        if (r["viewerDidAuthor"] or r["authorAssociation"] in TRUSTED)
+        and OUR_REVIEW.match(r["body"])
     ]
     return found[-1] if found else None
 
