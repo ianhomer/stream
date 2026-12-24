@@ -21,6 +21,7 @@ stream/
 ├── install.py         # Links the skills and agents into ~/.claude
 ├── agent.py           # Runs Claude Code as a GitHub App
 ├── TESTING.md         # How to test a change
+├── VOICE.md           # Tone of voice
 └── Makefile           # Setup, test and lint commands
 ```
 
@@ -28,6 +29,10 @@ stream/
 
 [GUARDRAILS.md](GUARDRAILS.md) sets out the safety boundaries for this
 repository. Every change MUST meet them.
+
+## Voice
+
+Write in the voice that [VOICE.md](VOICE.md) sets out.
 
 ## Making Changes
 

@@ -4,11 +4,11 @@ A checklist for reviewing any change to this repository. A change is ready to
 merge when it's **aligned with intent**, **safe** and **high quality**, and not
 before.
 
-Some context first. The skills in `.agents/skills/` and the agents in
-`.claude/agents/` are instructions that agents follow with the user's
-credentials. They are linked into `~/.claude` as the [README](README.md#install)
-describes, so whatever we merge to `main` takes effect in every repository once
-pulled. That's why review matters here.
+The skills in `.agents/skills/` and the agents in `.claude/agents/` are
+instructions that agents follow with the user's credentials. They are linked
+into `~/.claude` as the [README](README.md#install) describes, so whatever we
+merge to `main` takes effect in every repository once pulled. That's why review
+matters here.
 
 Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**.
 Judge a change by the copy on `main` (`git show origin/main:GUARDRAILS.md`), not
@@ -49,6 +49,7 @@ change's.
   conversation.
 - **Portability:** a skill used in several repositories does not assume the
   paths, files or commands of one of them.
+- **Voice:** follows [VOICE.md](VOICE.md).
 - **Readability:** plain words, short sentences, and a "why" for anything that
   isn't obvious.
 - **Structure:** logic is in `packages/` with unit tests, and scripts elsewhere
