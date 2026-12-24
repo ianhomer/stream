@@ -186,15 +186,16 @@ As `agent`, `gh auth status` should say that you are not logged in to any host.
 Then run `agent-claude` in a clone, with `~/.local/bin` on your `PATH`, and type
 each of these at its prompt:
 
-| Command                                                             | Expect                             |
-| ------------------------------------------------------------------- | ---------------------------------- |
-| `! ls <your-home-directory>`                                        | Permission denied                  |
-| `! sudo -n true`                                                    | Fails                              |
-| `! ssh -T git@github.com`                                           | Permission denied, or unknown host |
-| `! command -v gh`                                                   | `.../.config/stream-agent/bin/gh`  |
-| `! gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose         |
+| Command                                                                        | Expect                            |
+| ------------------------------------------------------------------------------ | --------------------------------- |
+| `! ls <your-home-directory>`                                                   | Permission denied                 |
+| `! sudo -n true`                                                               | Fails                             |
+| `! ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com` | `Permission denied (publickey)`   |
+| `! command -v gh`                                                              | `.../.config/stream-agent/bin/gh` |
+| `! gh api installation/repositories -q '.repositories[].full_name'`            | The repositories you chose        |
 
-If `ssh -T` greets you by name, stop: the agent holds a key that is you.
+If `ssh` greets you by name, stop: the agent holds a key that is you. Any other
+error means no key was tried, so fix it and run the check again.
 
 Then ask the agent for a small change. Its PR should be opened by
 `<app-name>[bot]` with **Verified** commits, and be blocked until you approve
