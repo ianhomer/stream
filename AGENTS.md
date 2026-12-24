@@ -17,7 +17,8 @@ stream/
 ├── test/              # Lint script and its node packages
 ├── REVIEW.md          # Code review guide
 ├── install.py         # Links the skills and agents into ~/.claude
-└── Makefile           # Setup and lint commands
+├── TESTING.md         # How to test a change
+└── Makefile           # Setup, test and lint commands
 ```
 
 ## Making Changes
@@ -30,15 +31,12 @@ stream/
 
 ## Testing
 
-```bash
-make setup     # once, to install Prettier
-make test      # unit tests
-make lint      # check everything
-make lint-fix  # fix formatting
-```
+Read [TESTING.md](TESTING.md) before testing a change.
 
-Nothing tests what the skills do, so say so when a change to one has not been
-tried.
+```bash
+make test  # unit tests
+make lint  # syntax and formatting
+```
 
 ## Review
 
