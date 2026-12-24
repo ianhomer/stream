@@ -39,3 +39,9 @@ Start with a line for each aspect run: `OK`, `FIX` or `NOT CHECKED`. Then, for
 each aspect, list what needs fixing, with `file:line` or the settings URL and
 what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
 you didn't check and why. Never report `OK` for something you didn't check.
+
+Give every point an ID, so that the user can refer to it: `GR1`, `GR2` for
+guardrails, `TS1` for testing and `ST1` for stream. This covers each `FIX`,
+`TIP`, question for the user and thing not checked. Number them in order within
+each aspect. Keep a point's ID for the rest of the conversation, including when
+you run the check again, and don't reuse the ID of one that is gone.
