@@ -8,6 +8,8 @@ instructions that agents follow with the user's credentials. They are linked
 into `~/.claude` as the [README](README.md#install) describes, so what is merged
 to `main` takes effect in every repository once pulled.
 
+Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**.
+
 ---
 
 ## 1. Aligned with Intent
@@ -30,8 +32,9 @@ to `main` takes effect in every repository once pulled.
   without the user asking.
 - **Shell:** variables are quoted, and external input never reaches `eval`, `rm`
   or `curl | sh` unchecked. Scripts work on macOS and Linux.
-- **Dependencies:** pinned to an exact version or a full commit SHA, with a
-  lockfile where the package manager has one.
+- **Dependencies:** pinned and listed as
+  [GUARDRAILS.md](GUARDRAILS.md#g1-dependencies-are-pinned-and-listed-in-one-place)
+  says.
 
 ## 3. High Quality
 

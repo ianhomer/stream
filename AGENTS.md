@@ -14,10 +14,16 @@ stream/
 │   ├── agents/        # Subagent definitions
 │   └── skills         # Link to ../.agents/skills
 ├── test/              # Lint script and its packages
+├── GUARDRAILS.md      # Safety boundaries for every change
 ├── REVIEW.md          # Code review guide
 ├── install.sh         # Links the skills and agents into ~/.claude
 └── Makefile           # Setup and lint commands
 ```
+
+## Guardrails
+
+[GUARDRAILS.md](GUARDRAILS.md) defines the safety boundaries for this
+repository. Every change MUST meet them.
 
 ## Making Changes
 
@@ -47,6 +53,6 @@ skill.
 
 - Shell scripts use `#!/usr/bin/env bash` and `set -e`, and work on macOS and
   Linux.
-- Pin dependencies to an exact version or a full commit SHA.
+- Pin dependencies as [GUARDRAILS.md](GUARDRAILS.md) says.
 - Don't hardcode the paths, commands or names of one repository or machine in a
   skill.
