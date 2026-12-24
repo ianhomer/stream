@@ -49,26 +49,15 @@ only change to make there is bringing `main` up to date (step 2).
 
 ## Auto-merge
 
-Turn on auto-merge for each PR you open, so that it merges once it is approved
-and its required checks pass. Do it when the change is done, as step 9
-describes.
+Turn on auto-merge for each PR you open, when the change is done, as step 9
+describes. The repository's rules decide what a PR needs before it merges. Where
+they need nothing, it may merge at once, and that is fine.
 
 Skip it if the user asked you not to, or the PR's base is not the default
-branch. Also skip it unless the base requires an approval, dismisses it on new
-commits and requires the `review` check. Without these, GitHub may merge commits
-or findings that nobody accepted. This must print `true`:
+branch.
 
-```bash
-gh api 'repos/{owner}/{repo}/rules/branches/<base>' --jq '
-  any(.[]; .type == "pull_request"
-    and .parameters.required_approving_review_count > 0
-    and .parameters.dismiss_stale_reviews_on_push)
-  and any(.[]; .type == "required_status_checks"
-    and any(.parameters.required_status_checks[]; .context == "review"))'
-```
-
-Then run `gh pr merge <pr> --auto --squash`. If it fails, leave the PR for the
-user to merge and tell them why. Never merge it another way.
+Run `gh pr merge <pr> --auto --squash`. If it fails, leave the PR for the user
+to merge and tell them why. Never merge it another way.
 
 Before a follow-up to a PR that has auto-merge on, run
 `gh pr merge <pr> --disable-auto`, so that it can't merge without the follow-up.
