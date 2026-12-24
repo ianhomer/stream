@@ -15,10 +15,16 @@ stream/
 │   └── skills         # Link to ../.agents/skills
 ├── packages/          # Python modules behind the scripts, and their tests
 ├── test/              # Lint script and its node packages
+├── GUARDRAILS.md      # Safety boundaries for every change
 ├── REVIEW.md          # Code review guide
 ├── install.py         # Links the skills and agents into ~/.claude
 └── Makefile           # Setup and lint commands
 ```
+
+## Guardrails
+
+[GUARDRAILS.md](GUARDRAILS.md) defines the safety boundaries for this
+repository. Every change MUST meet them.
 
 ## Making Changes
 
@@ -51,6 +57,6 @@ skill.
   Linux.
 - Logic goes in a module in `packages/stream/`, with unit tests in
   `packages/tests/`. A script anywhere else only calls it.
-- Pin dependencies to an exact version or a full commit SHA.
+- Pin dependencies as [GUARDRAILS.md](GUARDRAILS.md) says.
 - Don't hardcode the paths, commands or names of one repository or machine in a
   skill.
