@@ -28,8 +28,9 @@ names one as `owner/repo`, run `stream` for it and say the others were skipped.
 
 ## Rules
 
-- Only report. Don't fix files or change settings, even if the request sounds
-  like it asks for it. Offer the fixes after the report.
+- Only report while checking. Don't fix files or change settings, even if the
+  request sounds like it asks for it. Offer the fixes after the report, and see
+  [Remediation](#remediation).
 - Never run anything that changes the machine, such as an install.
 - One aspect that fails or can't be checked doesn't stop the others.
 
@@ -47,3 +48,16 @@ each aspect. Keep a point's ID for the rest of the conversation, including when
 you run the check again, and don't reuse the ID of one that is gone. Where a
 point is about a guardrail rule, write the rule's ID beside it, as in
 `GR2 (rule G1)`, so that the two aren't confused.
+
+## Remediation
+
+When the user asks for a point to be fixed, or says it is fine as it is, always
+open a PR that records that in the source of truth, with the `implement-change`
+skill. A decision that is only in the conversation is lost, and the next check
+raises the point again.
+
+- The source of truth is whatever makes the check raise the point: the code or
+  docs it found fault with, `GUARDRAILS.md`, or this skill's own checks.
+- Batch small remediations into one PR. Give a large one its own.
+- Name the point IDs in the PR description.
+- A GitHub setting is still the user's to change. Say what to change.
