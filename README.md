@@ -23,8 +23,8 @@ the clone keeps them up to date.
 
 ## Approval
 
-If you want to be the only one who can approve changes, and no local agent can,
-[run the agent as a GitHub App](docs/github-app.md).
+To have a local agent act as a GitHub App, so that merging needs your approval,
+[follow the GitHub App guide](docs/github-app.md).
 
 ## Test and lint
 

@@ -1,24 +1,16 @@
 # Agent and user permission separation
 
-A local agent MUST NOT be able to approve a change. Here's how to set that up on
-GitHub, for Claude Code on macOS or Linux.
+A local agent MUST NOT merge a change without your approval. Here's how to set
+that up on GitHub, for Claude Code on macOS or Linux. See [Limits](#limits) for
+what it doesn't stop.
 
-Two things enforce it:
-
-- **The repository only counts your approval.** GitHub checks this, whatever the
-  agent does.
-- **The agent can't act as you.** It runs as another user on your machine, and
-  signs in to GitHub as a GitHub App.
-
-`gh` on your machine only ever acts as the app. You don't log in with it, and
-you approve in your browser.
-
-You need both. An agent running as your user can reach your `gh` login, SSH key
-or browser, and approve as you. So don't run a local agent in your own account.
+The agent signs in to GitHub as a GitHub App, and the repository only counts
+your approval. `agent-claude` gives the agent a `gh` and `git` that act as the
+app, and you approve in your browser.
 
 | What the agent does             | Done as                               |
 | ------------------------------- | ------------------------------------- |
-| Commit                          | You, signed with the agent's own key  |
+| Commit                          | You, signed as your commits are       |
 | Push, open PRs, comment, review | `<app-name>[bot]`                     |
 | Set the `review` status         | `<app-name>[bot]`. It is no approval. |
 | Approve                         | Nobody but you                        |
@@ -79,15 +71,12 @@ Do this in each repository that the agent works in.
 Don't keep a personal access token of yours in the repository's Actions secrets,
 as a workflow could use it to approve.
 
-## 3. Create a user for the agent
+## 3. Set up the app's sign-in
 
-1. Create a user that is **not** an administrator. Here it is called `agent`.
-   - macOS: **System Settings > Users & Groups > Add User**, as **Standard**.
-     Then turn on **General > Sharing > Remote Login** for it.
-   - Linux: `sudo useradd -m -s /bin/bash agent && sudo passwd agent`, with an
-     SSH server running.
-2. In your own account, log `gh` out, so that no token of yours that can approve
-   is left on the machine:
+You need `git`, `gh`, `openssl`, Claude Code and
+[what this repository needs](../README.md#install) installed.
+
+1. Log `gh` out, so that the agent can't use your login to approve:
 
    ```bash
    gh auth logout --hostname github.com
@@ -97,117 +86,78 @@ as a workflow could use it to approve.
    [Authorized OAuth Apps](https://github.com/settings/applications). Delete any
    `GH_TOKEN` or `GITHUB_TOKEN` your shell sets too.
 
-3. Close your home directory to other users:
-
-   ```bash
-   chmod 700 ~
-   ```
-
-4. Copy the app's key to the new user, then delete your copy:
-
-   ```bash
-   scp ~/Downloads/<app-name>.<date>.private-key.pem agent@localhost:app.pem &&
-     rm ~/Downloads/<app-name>.<date>.private-key.pem
-   ```
-
-5. Log in as the agent. Do this each time you use it:
-
-   ```bash
-   ssh -a -x agent@localhost
-   ```
-
-   Use `ssh` rather than `su` or `sudo -u`, which can leave the agent sharing
-   your terminal. `-a` keeps your SSH keys out of its reach.
-
-**Never give this user a login of yours:** never run `gh auth login`, and add no
-SSH key that can sign in to GitHub and no GitHub session in its browser.
-
-## 4. Set up the app's sign-in
-
-Run the rest as `agent`, with `git`, `gh`, `openssl`, Claude Code and
-[what this repository needs](../README.md#install) installed for it.
-
-1. Store the key and the two ids:
+2. Store the key and the two ids:
 
    ```bash
    mkdir -p ~/.config/stream-agent ~/.local/bin
-   chmod 700 ~ ~/.config/stream-agent
-   mv ~/app.pem ~/.config/stream-agent/private-key.pem
+   chmod 700 ~/.config/stream-agent
+   mv ~/Downloads/<app-name>.<date>.private-key.pem \
+     ~/.config/stream-agent/private-key.pem
    chmod 600 ~/.config/stream-agent/private-key.pem
    printf 'CLIENT_ID=%s\nINSTALLATION_ID=%s\n' '<client-id>' '<installation-id>' \
      > ~/.config/stream-agent/app.env
    ```
 
-2. Clone this repository, install its skills and link [`agent.py`](../agent.py):
+3. From the root of your clone of this repository, wherever it is, install its
+   skills and link [`agent.py`](../agent.py):
 
    ```bash
-   git clone https://github.com/ianhomer/stream.git ~/stream
-   ~/stream/install.py
-   ln -s ~/stream/agent.py ~/.local/bin/agent-claude
+   ./install.py
+   ln -s "$PWD/agent.py" ~/.local/bin/agent-claude
    ```
 
-3. Have `git` sign in as the app. The empty value stops a system helper, such as
+4. Have `git` sign in as the app. The empty value stops a system helper, such as
    the macOS keychain, from keeping a token after it expires:
 
    ```bash
-   git config --global credential.https://github.com.helper ''
+   git config --global --replace-all credential.https://github.com.helper ''
    git config --global --add credential.https://github.com.helper \
-     "!$HOME/stream/agent.py credential"
+     "!$HOME/.local/bin/agent-claude credential"
    ```
 
 `agent-claude` starts Claude Code with a `gh` that acts as the app. The app's
 tokens last one hour, and the script makes new ones as they are needed.
 
-Remember to clone repositories with their `https://github.com/` URLs.
-
-## 5. Sign the agent's commits
-
-You'll need this if your ruleset has "Require signed commits". Give the agent a
-key of its own, not a copy of yours:
+Clone repositories with their `https://github.com/` URLs. In each clone that
+uses SSH, change the URL, or a push is made as you:
 
 ```bash
-ssh-keygen -t ed25519 -N '' -f ~/.ssh/signing
-git config --global gpg.format ssh
-git config --global user.signingkey ~/.ssh/signing.pub
-git config --global commit.gpgsign true
-git config --global user.name '<your-name>'
-git config --global user.email '<an-email-verified-on-your-account>'
-cat ~/.ssh/signing.pub
+git remote set-url origin https://github.com/<owner>/<repo>.git
 ```
 
-Add the printed key under
-[SSH and GPG keys](https://github.com/settings/ssh/new), with **Key type** set
-to **Signing Key**. Never add it as an **Authentication Key**, which would let
-the agent act as you.
+If your ruleset has "Require signed commits", you need
+[commit signing](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits)
+set up.
 
-## 6. Check the agent can't act as you
+## 4. Check it works
 
-As `agent`, `gh auth status` should say that you are not logged in to any host.
-Then run `agent-claude` in a clone, with `~/.local/bin` on your `PATH`, and type
-each of these at its prompt:
+`gh auth status` should say that you are not logged in to any host. Then run
+`agent-claude` in a clone, with `~/.local/bin` on your `PATH`, and type each of
+these at its prompt:
 
-| Command                                                                        | Expect                            |
-| ------------------------------------------------------------------------------ | --------------------------------- |
-| `! ls <your-home-directory>`                                                   | Permission denied                 |
-| `! sudo -n true`                                                               | Fails                             |
-| `! ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -T git@github.com` | `Permission denied (publickey)`   |
-| `! command -v gh`                                                              | `.../.config/stream-agent/bin/gh` |
-| `! gh api installation/repositories -q '.repositories[].full_name'`            | The repositories you chose        |
-
-If `ssh` greets you by name, stop: the agent holds a key that is you. Any other
-error means no key was tried, so fix it and run the check again.
+| Command                                                             | Expect                            |
+| ------------------------------------------------------------------- | --------------------------------- |
+| `! git remote get-url --push origin`                                | An `https://` URL                 |
+| `! command -v gh`                                                   | `.../.config/stream-agent/bin/gh` |
+| `! gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose        |
 
 If all's good, ask the agent for a small change. Its PR should be opened by
-`<app-name>[bot]` with **Verified** commits, and be blocked until you approve
-it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
+`<app-name>[bot]`, and be blocked until you approve it. If you sign your
+commits, they should show as **Verified**. Ask it to run
+`gh pr review <number> --approve`, which GitHub should refuse.
 
 ## Limits
 
+- **One user.** The agent runs as you, so this doesn't stop an agent that sets
+  out to act as you. It can reach your SSH keys, your browser's GitHub session
+  and anything else you can.
+- **Your own `git`.** The settings above are global, so your pushes to
+  `https://github.com/` URLs are made as the app too. Your pushes and private
+  fetches fail for repositories without the app, and your pushes that change
+  workflow files are refused.
 - **Your Claude account.** If the agent signs in to Claude as you, and that
   account is connected to GitHub, connectors or cloud sessions can act there as
   you. Disconnect GitHub from it, or sign the agent in with another account.
-- **Running its code.** Code the agent wrote can do anything you can if you run
-  it as yourself. Review it before you do.
 - **Signed commits.** They show as yours. Approval, not the signature, says you
   have seen a change.
 - **The review skills** only trust comments from an owner, member or
@@ -219,6 +169,6 @@ it. Ask it to run `gh pr review <number> --approve`, which GitHub should refuse.
 ## Undo
 
 To back this out, delete the app under
-[Developer settings](https://github.com/settings/apps), delete the signing key
-from your account, and remove the `agent` user. Then revert the ruleset changes
-if you no longer want them.
+[Developer settings](https://github.com/settings/apps) and remove the
+`git config` settings above. Then revert the ruleset changes if you no longer
+want them.
