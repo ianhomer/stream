@@ -67,5 +67,5 @@ not excluded.
 | `.github/workflows/build.yaml` | `ubuntu-latest` runner and its tools |
 
 These tools are expected to be on a machine already, and are the only ones that
-are not dependencies here: `bash` and the POSIX utilities, `git`, `gh` and
-`make`.
+are not dependencies here: `bash` and the POSIX utilities, `git`, `gh`, `make`
+and `openssl`.
