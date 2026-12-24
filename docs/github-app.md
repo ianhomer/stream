@@ -8,12 +8,14 @@ The agent signs in to GitHub as a GitHub App, and the repository only counts
 your approval. `agent-claude` gives the agent a `gh` and `git` that act as the
 app, and you approve in your browser.
 
-| What the agent does             | Done as                               |
-| ------------------------------- | ------------------------------------- |
-| Commit                          | You, signed as your commits are       |
-| Push, open PRs, comment, review | `<app-name>[bot]`                     |
-| Set the `review` status         | `<app-name>[bot]`. It is no approval. |
-| Approve                         | Nobody but you                        |
+| What the agent does       | Done as                               |
+| ------------------------- | ------------------------------------- |
+| Commit                    | You, signed as your commits are       |
+| Push over HTTPS           | `<app-name>[bot]`                     |
+| Push over SSH             | You                                   |
+| Open PRs, comment, review | `<app-name>[bot]`                     |
+| Set the `review` status   | `<app-name>[bot]`. It is no approval. |
+| Approve                   | Nobody but you                        |
 
 GitHub's self-approval rule goes by who opened the PR, not who the commits are
 attributed to. The app opens the agent's PRs, so you can approve them, even
@@ -125,8 +127,9 @@ You need `git`, `gh`, `openssl`, Claude Code and
 `agent-claude` starts Claude Code with a `gh` that acts as the app. The app's
 tokens last one hour, and the script makes new ones as they are needed.
 
-Clone repositories with their `https://github.com/` URLs. In each clone that
-uses SSH, change the URL, or a push is made as you:
+A clone with an `https://github.com/` URL pushes as the app. A clone that uses
+SSH pushes as you, which is fine: the app still opens the PR, so your approval
+still guards the merge. To have the app push too, change the URL:
 
 ```bash
 git remote set-url origin https://github.com/<owner>/<repo>.git
@@ -144,7 +147,6 @@ these at its prompt:
 
 | Command                                                             | Expect                            |
 | ------------------------------------------------------------------- | --------------------------------- |
-| `! git remote get-url --push origin`                                | An `https://` URL                 |
 | `! command -v gh`                                                   | `.../.config/stream-agent/bin/gh` |
 | `! gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose        |
 
