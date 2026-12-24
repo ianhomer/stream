@@ -66,21 +66,41 @@ def check(rules):
     ]
 
 
-def recommend(auto_merge, url):
+def recommend(settings, url):
     """Lines on settings that are recommended, but don't fail the check."""
-    title = "Allows auto-merge"
-    if auto_merge:
-        return [f"OK   {title}"]
-    # GitHub leaves the setting out for those who may not see it
-    if auto_merge is None:
-        return [f"SKIP {title}: not visible with your access"]
-    return [
-        f"TIP  {title}",
-        f"     Recommended: tick 'Allow auto-merge' in {url}/settings",
+    wanted = [
+        ("allow_auto_merge", True, "Allows auto-merge", "tick 'Allow auto-merge'"),
+        (
+            "allow_merge_commit",
+            False,
+            "Has merge commits disabled",
+            "untick 'Allow merge commits'",
+        ),
+        (
+            "squash_merge_commit_title",
+            "PR_TITLE",
+            "Uses the PR title for squashed commits",
+            "set the default commit message for squash merging to 'Pull "
+            "request title'",
+        ),
     ]
+    lines = []
+    for key, value, title, how in wanted:
+        found = settings.get(key)
+        # GitHub leaves a setting out for those who may not see it
+        if found is None:
+            lines.append(f"SKIP {title}: not visible with your access")
+        elif found == value:
+            lines.append(f"OK   {title}")
+        else:
+            lines += [
+                f"TIP  {title}",
+                f"     Recommended: {how} in {url}/settings",
+            ]
+    return lines
 
 
-def report(name, branch, url, rules, auto_merge):
+def report(name, branch, url, rules, settings):
     """The lines to print and the exit code."""
     lines = [f"Rulesets on {branch} of {name}"]
     failed = 0
@@ -97,11 +117,11 @@ def report(name, branch, url, rules, auto_merge):
             "is none, or set it to Active if it is Disabled or Evaluate.",
             f"{url}/settings/rules",
         ]
-    return lines + recommend(auto_merge, url), failed
+    return lines + recommend(settings, url), failed
 
 
 def fetch(repo=None):
-    """The repository's name, default branch, URL, rules and auto-merge."""
+    """The repository's name, default branch, URL, rules and settings."""
     view = ["gh", "repo", "view"] + ([repo] if repo else [])
     info = json.loads(
         run.output(view + ["--json", "nameWithOwner,defaultBranchRef,url"])
@@ -114,11 +134,8 @@ def fetch(repo=None):
         + ["--jq", ".[]"]
     )
     rules = [json.loads(line) for line in found.splitlines()]
-    auto_merge = json.loads(
-        run.output(["gh", "api", f"repos/{name}", "--jq", ".allow_auto_merge"])
-        or "null"
-    )
-    return name, branch, info["url"], rules, auto_merge
+    settings = json.loads(run.output(["gh", "api", f"repos/{name}"]))
+    return name, branch, info["url"], rules, settings
 
 
 def main(argv):

@@ -17,16 +17,23 @@ ALL = [
 ]
 
 
+RECOMMENDED = {
+    "allow_auto_merge": True,
+    "allow_merge_commit": False,
+    "squash_merge_commit_title": "PR_TITLE",
+}
+
+
 class ReportTest(unittest.TestCase):
     def test_all_pass(self):
-        lines, code = branch_rules.report("o/r", "main", "url", ALL, True)
+        lines, code = branch_rules.report("o/r", "main", "url", ALL, RECOMMENDED)
         self.assertEqual(code, 0)
-        self.assertEqual(sum(line.startswith("OK") for line in lines), 6)
+        self.assertEqual(sum(line.startswith("OK") for line in lines), 8)
 
     def test_reports_a_missing_lint_check_on_its_own(self):
         checks = {"required_status_checks": [{"context": "review"}]}
         rules = [ALL[0], {**ALL[1], "parameters": checks}, ALL[2]]
-        lines, code = branch_rules.report("o/r", "main", "url", rules, True)
+        lines, code = branch_rules.report("o/r", "main", "url", rules, RECOMMENDED)
         self.assertEqual(code, 1)
         self.assertEqual(
             [line for line in lines if line.startswith("FIX")],
@@ -34,40 +41,39 @@ class ReportTest(unittest.TestCase):
         )
 
     def test_nothing_set_up(self):
-        lines, code = branch_rules.report("o/r", "main", "url", [], True)
+        lines, code = branch_rules.report("o/r", "main", "url", [], RECOMMENDED)
         self.assertEqual(code, 1)
         self.assertEqual(sum(line.startswith("FIX") for line in lines), 5)
         self.assertIn("url/settings/rules", lines)
 
-    def test_auto_merge_is_only_recommended(self):
-        lines, code = branch_rules.report("o/r", "main", "url", ALL, False)
+    def test_settings_are_only_recommended(self):
+        settings = {
+            "allow_auto_merge": False,
+            "allow_merge_commit": True,
+            "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+        }
+        lines, code = branch_rules.report("o/r", "main", "url", ALL, settings)
         self.assertEqual(code, 0)
-        self.assertIn("TIP  Allows auto-merge", lines)
+        self.assertEqual(sum(line.startswith("TIP") for line in lines), 3)
 
-    def test_auto_merge_not_visible(self):
-        lines, _ = branch_rules.report("o/r", "main", "url", ALL, None)
-        self.assertTrue(lines[-1].startswith("SKIP"))
+    def test_settings_not_visible(self):
+        lines, _ = branch_rules.report("o/r", "main", "url", ALL, {})
+        self.assertEqual(sum(line.startswith("SKIP") for line in lines), 3)
 
 
 class FetchTest(unittest.TestCase):
-    def auto_merge(self, printed):
+    def test_reads_the_settings(self):
         info = {
             "nameWithOwner": "o/r",
             "defaultBranchRef": {"name": "main"},
             "url": "url",
         }
-        # What gh prints for the repository, its rules and the setting
-        outputs = [json.dumps(info), "", printed]
+        # What gh prints for the repository, its rules and its settings
+        outputs = [json.dumps(info), "", json.dumps(RECOMMENDED)]
         with mock.patch.object(
             branch_rules.run, "output", side_effect=outputs
         ):
-            return branch_rules.fetch()[-1]
-
-    def test_reads_auto_merge(self):
-        self.assertIs(self.auto_merge("true"), True)
-        self.assertIs(self.auto_merge("false"), False)
-        # A setting that is left out prints as an empty line
-        self.assertIsNone(self.auto_merge(""))
+            self.assertEqual(branch_rules.fetch()[-1], RECOMMENDED)
 
 
 if __name__ == "__main__":
