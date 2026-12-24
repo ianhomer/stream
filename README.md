@@ -15,7 +15,7 @@ clone of this repository on `main`, not from a worktree:
 It is safe to run again, such as after a skill is added. It never replaces
 anything already there, and says what it skipped.
 
-The scripts need Python 3.9 or later, `git` and `gh`.
+The scripts need Python 3.15, `git` and `gh`.
 
 Start a new Claude Code session to pick them up. A `git pull` in the clone
 updates them.

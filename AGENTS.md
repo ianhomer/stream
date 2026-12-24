@@ -47,8 +47,8 @@ skill.
 
 ## Conventions
 
-- Scripts are Python 3.9 or later with only the standard library, and work on
-  macOS and Linux.
+- Scripts are Python 3.15 with only the standard library, and work on macOS and
+  Linux.
 - Logic goes in a module in `packages/stream/`, with unit tests in
   `packages/tests/`. A script anywhere else only calls it.
 - Pin dependencies to an exact version or a full commit SHA.
