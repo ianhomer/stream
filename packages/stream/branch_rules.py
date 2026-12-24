@@ -1,0 +1,112 @@
+"""Check the rulesets on a repository's default branch. Only reads."""
+
+import argparse
+import json
+import sys
+
+from stream import run
+
+DESCRIPTION = """Check the active rulesets on the default branch of the
+repository, by default that of the current directory. Changes nothing. Exits 0
+if all checks pass, 1 if something needs fixing, 2 if it can't check."""
+
+
+def has_type(rules, kind):
+    return any(r["type"] == kind for r in rules)
+
+
+def dismisses_stale(rules):
+    return any(
+        r["type"] == "pull_request"
+        and r.get("parameters", {}).get("dismiss_stale_reviews_on_push")
+        for r in rules
+    )
+
+
+def requires_status(rules, context):
+    return any(
+        check["context"] == context
+        for r in rules
+        if r["type"] == "required_status_checks"
+        for check in r["parameters"]["required_status_checks"]
+    )
+
+
+def check(rules):
+    """A (passed, title, how to fix) tuple for each check."""
+    return [
+        (
+            has_type(rules, "pull_request"),
+            "Requires a pull request before merging",
+            "Tick 'Require a pull request before merging'.",
+        ),
+        (
+            dismisses_stale(rules),
+            "Dismisses stale approvals on new commits",
+            "Under the pull request rule, tick 'Dismiss stale pull request "
+            "approvals when new commits are pushed'.",
+        ),
+        (
+            requires_status(rules, "review"),
+            "Requires the review to be approved",
+            "Tick 'Require status checks to pass' and add the check 'review'.",
+        ),
+        (
+            has_type(rules, "required_signatures"),
+            "Requires signed commits",
+            "Tick 'Require signed commits'.",
+        ),
+    ]
+
+
+def report(name, branch, url, rules):
+    """The lines to print and the exit code."""
+    lines = [f"Rulesets on {branch} of {name}"]
+    failed = 0
+    for passed, title, fix in check(rules):
+        if passed:
+            lines.append(f"OK   {title}")
+        else:
+            lines += [f"FIX  {title}", f"     {fix}"]
+            failed = 1
+    if failed:
+        lines += [
+            f"Fix these in an Active ruleset that targets {branch}. Create one "
+            "if there",
+            "is none, or set it to Active if it is Disabled or Evaluate.",
+            f"{url}/settings/rules",
+        ]
+    return lines, failed
+
+
+def fetch(repo=None):
+    """The repository's name, default branch, URL and the branch's rules."""
+    view = ["gh", "repo", "view"] + ([repo] if repo else [])
+    info = json.loads(
+        run.output(view + ["--json", "nameWithOwner,defaultBranchRef,url"])
+    )
+    name = info["nameWithOwner"]
+    branch = info["defaultBranchRef"]["name"]
+    # The rules that apply to the branch, from active rulesets only, a line each
+    found = run.output(
+        ["gh", "api", "--paginate", f"repos/{name}/rules/branches/{branch}"]
+        + ["--jq", ".[]"]
+    )
+    rules = [json.loads(line) for line in found.splitlines()]
+    return name, branch, info["url"], rules
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(
+        prog="check.py", description=DESCRIPTION
+    )
+    parser.add_argument("repo", nargs="?", metavar="owner/repo")
+    args = parser.parse_args(argv)
+    try:
+        found = fetch(args.repo)
+    except run.CommandError as error:
+        print(error, file=sys.stderr)
+        return 2
+    lines, code = report(*found)
+    print("\n".join(lines))
+    return code

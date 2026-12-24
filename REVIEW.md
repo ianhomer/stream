@@ -28,8 +28,8 @@ to `main` takes effect in every repository once pulled.
   under review.
 - **Destructive actions:** nothing deletes, overwrites, force-pushes or merges
   without the user asking.
-- **Shell:** variables are quoted, and external input never reaches `eval`, `rm`
-  or `curl | sh` unchecked. Scripts work on macOS and Linux.
+- **Scripts:** external input never reaches `eval`, `exec`, a shell or a delete
+  unchecked. Scripts work on macOS and Linux.
 - **Dependencies:** pinned to an exact version or a full commit SHA, with a
   lockfile where the package manager has one.
 
@@ -42,6 +42,8 @@ to `main` takes effect in every repository once pulled.
   paths, files or commands of one of them.
 - **Readability:** plain words, short sentences, and a "why" for anything that
   isn't obvious.
+- **Structure:** logic is in `packages/` with unit tests, and scripts elsewhere
+  only call it.
 - **Formatting:** not part of review, as the lint checks it.
 
 ---
@@ -51,7 +53,8 @@ to `main` takes effect in every repository once pulled.
 CI runs this.
 
 ```bash
-make lint  # syntax, shellcheck and formatting
+make test  # unit tests
+make lint  # syntax and formatting
 ```
 
 ## Review Output Template

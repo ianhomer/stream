@@ -17,14 +17,14 @@ send anything but `GET` requests to the API. The user makes the fixes.
 ## Steps
 
 1. **Run the checks** from the repository being set up, with
-   [check.sh](check.sh) in this skill's base directory (`<skill-dir>`):
+   [check.py](check.py) in this skill's base directory (`<skill-dir>`):
 
    ```bash
-   bash <skill-dir>/check.sh
+   python3 <skill-dir>/check.py
    ```
 
    If the user names another repository, pass it as `owner/repo`:
-   `bash <skill-dir>/check.sh owner/repo`.
+   `python3 <skill-dir>/check.py owner/repo`.
 
    It exits 0 if everything passes, 1 if something needs fixing and 2 if it
    could not check.

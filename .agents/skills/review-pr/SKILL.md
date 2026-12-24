@@ -17,7 +17,7 @@ may be in use, and other worktrees. Never check out or switch branches in any of
 them. Their files can change during the review, so read and check the PR's files
 in your own worktree (step 1), even if the branch already has one.
 
-Only an open PR is reviewed, first time or again. If `pr-setup.sh` (step 1) says
+Only an open PR is reviewed, first time or again. If `pr-setup.py` (step 1) says
 the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
 Report that the PR is merged or closed.
 
@@ -25,12 +25,12 @@ Report that the PR is merged or closed.
 
 1. **Pick the PR and set up.** Use the number or URL the user gave. If none, use
    the PR for the current branch (`gh pr view`). If there isn't one, stop and
-   report that. Then run [pr-setup.sh](pr-setup.sh) from this skill's base
+   report that. Then run [pr-setup.py](pr-setup.py) from this skill's base
    directory (`<skill-dir>`), staying in the repo, and pass the number, not a
    URL:
 
    ```bash
-   bash <skill-dir>/pr-setup.sh <pr>
+   python3 <skill-dir>/pr-setup.py <pr>
    ```
 
    One run gives the PR data, a worktree of the reviewed commit, the diff, the
@@ -48,13 +48,16 @@ Report that the PR is merged or closed.
      `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
      Stop if it isn't `OPEN`.
    - Page the reviews, threads and comments with `gh api graphql --paginate`,
-     one query for each, asking for the fields `pr-data.sh` does, which include
+     one query for each, asking for the fields `pr-data.py` does, which include
      thread ids and resolved state.
    - Run `git fetch origin <base> main pull/<pr>/head`, then add a worktree of
      the head outside the repo with `git worktree add --detach`.
    - Read `REVIEW.md` with `git show origin/main:REVIEW.md`.
-   - If `origin/main` has `test/scripts/lint.sh`, save that copy to a temporary
-     file and run it in the worktree with `shell`. Never run the PR's copy.
+   - If `origin/main` has `test/scripts/lint.py`, extract it, and `packages/` if
+     there, to a temporary directory with `git archive origin/main`, and run
+     that copy in the worktree with `python3 -I <copy> syntax`. If it has
+     `test/scripts/lint.sh` instead, run a saved copy with `shell`. Never run
+     the PR's copy.
    - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
      `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
      or the branch was rebased.
@@ -70,12 +73,12 @@ Report that the PR is merged or closed.
    For renames and moves, check the lines the setup output lists for leftovers.
    Also `git grep` in the worktree for what that list doesn't cover: names it
    says it cut, and removed directories, tools or options.
-5. **Don't repeat mechanical checks.** Syntax, `shellcheck` and lines naming
-   removed files are in the setup output, and CI runs all linting, the script
-   tests and the install test before a merge. Raise a failure in the output if
-   the PR causes it. Run something yourself only to confirm a fault you suspect,
-   in the worktree, with `HOME=$(mktemp -d)`. Never run anything that changes
-   the machine, even when asked. Report it as still to do.
+5. **Don't repeat mechanical checks.** Syntax checks and lines naming removed
+   files are in the setup output, and CI runs all linting, the script tests and
+   the install test before a merge. Raise a failure in the output if the PR
+   causes it. Run something yourself only to confirm a fault you suspect, in the
+   worktree, with `HOME=$(mktemp -d)`. Never run anything that changes the
+   machine, even when asked. Report it as still to do.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `MUST`, `SHOULD` or `COULD`, and Verification.
 7. **Post the findings to the PR.** Every finding gets its own comment. Never
@@ -132,14 +135,14 @@ When the PR already has a review from this skill:
 A re-review is narrow. It covers the findings still open and the commits since
 the last review, not the whole PR again.
 
-1. **Gather only what's new.** The output of `pr-setup.sh` from step 1 has all
+1. **Gather only what's new.** The output of `pr-setup.py` from step 1 has all
    you need: don't fetch reviews, comments or the diff again. Its diff is what
    changed since the last review.
 
    The findings to check are those `lastReview` left open and those raised
    since. A finding it reports as fixed or declined is checked again only if its
    thread is unresolved, or a reply or comment since disputes it. If a finding
-   to check isn't in the output, run `pr-data.sh <pr>`, without `--new`, to get
+   to check isn't in the output, run `pr-data.py <pr>`, without `--new`, to get
    it.
 
 2. **Check those findings and the new commits.** Steps 4, 5 and 6 still apply to
@@ -187,6 +190,6 @@ the last review, not the whole PR again.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
 - Post one review per run, and each finding once. Don't repeat findings already
-  commented on the PR, as listed by `pr-data.sh`. On a re-review, run it without
+  commented on the PR, as listed by `pr-data.py`. On a re-review, run it without
   `--new` before posting a new finding, as `--new` leaves out older ones.
 - Findings are addressed with the `address-findings` skill.
