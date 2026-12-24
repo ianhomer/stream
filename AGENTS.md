@@ -19,7 +19,7 @@ stream/
 ├── GUARDRAILS.md      # Safety boundaries for every change
 ├── REVIEW.md          # Code review guide
 ├── install.py         # Links the skills and agents into ~/.claude
-├── agent.py           # Runs Claude Code as a GitHub App
+├── agent.py           # Makes git and gh act as a GitHub App
 ├── TESTING.md         # How to test a change
 ├── VOICE.md           # Tone of voice
 └── Makefile           # Setup, test and lint commands

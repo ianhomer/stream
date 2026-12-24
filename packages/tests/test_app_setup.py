@@ -5,7 +5,7 @@ from stream import app_setup, run
 
 APP = "gh: Resource not accessible by integration (HTTP 403)"
 KEY = "credential.https://github.com.helper"
-OURS = "!/home/you/.local/bin/agent-claude credential"
+OURS = "!/home/you/.local/bin/stream-agent credential"
 
 
 def config(*helpers):

@@ -1,8 +1,4 @@
-"""Run Claude Code so that git and gh act as a GitHub App.
-
-agent.py [claude options]   start Claude Code
-agent.py gh [arguments]     run gh as the app
-agent.py credential get     the app's login, for git
+"""Make git and gh act as a GitHub App, for any agent.
 
 See docs/github-app.md for the setup.
 """
@@ -22,6 +18,16 @@ from stream import run
 
 # An installation token lasts 60 minutes
 TOKEN_REUSE_SECONDS = 50 * 60
+
+
+USAGE = """usage: agent.py <command>
+
+  env               print shell code that puts the app's gh first on PATH
+  gh [arguments]    run gh as the app
+  credential get    the app's login, as a git credential helper
+  token             print an installation token
+
+See docs/github-app.md for the setup."""
 
 
 class AgentError(Exception):
@@ -119,30 +125,14 @@ def run_gh(args, directory):
 
 
 def write_shim(directory, script):
-    """A gh that runs this script, and a file that puts it first on PATH."""
+    """A gh that runs this script. Returns the directory it is in."""
     shim = directory / "bin"
     shim.mkdir(parents=True, exist_ok=True)
     gh = shim / "gh"
     command = shlex.join([sys.executable, str(script), "gh"])
     gh.write_text(f'#!/bin/sh\nexec {command} "$@"\n')
     gh.chmod(0o700)
-    env_file = directory / "env.sh"
-    env_file.write_text(f'export PATH={shlex.quote(str(shim))}:"$PATH"\n')
-    return shim, env_file
-
-
-def start_claude(args, directory, script):
-    # Stop now, not at the first push, if the app is not set up
-    token(directory)
-    shim, env_file = write_shim(directory, script)
-    environment = dict(
-        os.environ,
-        PATH=f"{shim}{os.pathsep}{os.environ.get('PATH', '')}",
-        # Claude Code runs this before each command, as a shell profile may
-        # have reordered PATH
-        CLAUDE_ENV_FILE=str(env_file),
-    )
-    os.execvpe("claude", ["claude", *args], environment)
+    return shim
 
 
 def main(argv, script):
@@ -155,8 +145,16 @@ def main(argv, script):
             if argv[1:] == ["get"]:
                 print("username=x-access-token")
                 print(f"password={token(directory)}")
+        elif argv == ["env"]:
+            # No token is needed here. If the app is not set up, the shim
+            # still comes first, so gh fails and doesn't use another login
+            shim = write_shim(directory, script)
+            print(f'export PATH={shlex.quote(str(shim))}:"$PATH"')
+        elif argv == ["token"]:
+            print(token(directory))
         else:
-            start_claude(argv, directory, script)
+            print(USAGE, file=sys.stderr)
+            return 2
     except (AgentError, KeyError, OSError, ValueError, run.CommandError) as e:
         print(f"agent.py: {e}", file=sys.stderr)
         return 1
