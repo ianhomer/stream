@@ -67,7 +67,7 @@ def titles(lines, status):
 class ReportTest(unittest.TestCase):
     def test_all_set_up(self):
         lines = report()
-        self.assertEqual(len(titles(lines, "OK")), 5)
+        self.assertEqual(len(titles(lines, "OK")), 4)
         self.assertEqual(titles(lines, "TIP"), [])
 
     def test_signed_in_as_a_user(self):
@@ -80,13 +80,40 @@ class ReportTest(unittest.TestCase):
             ],
         )
 
-    def test_git_would_push_as_the_user(self):
+    def test_pushing_over_ssh_is_fine(self):
         lines = report(remote="git@github.com:o/r.git", config=failure(""))
-        self.assertEqual(len(titles(lines, "TIP")), 2)
+        self.assertEqual(titles(lines, "TIP"), [])
+
+    def test_every_form_of_ssh_url_is_fine(self):
+        for url in (
+            "ssh://git@github.com/o/r.git",
+            "github.com:o/r.git",
+            "github-work:o/r.git",
+            "org-123@github.com:o/r.git",
+        ):
+            with self.subTest(url):
+                lines = report(remote=url, config=failure(""))
+                self.assertEqual(titles(lines, "TIP"), [])
+
+    def test_other_push_urls_are_not_ssh(self):
+        for url in (
+            "http://github.com/o/r.git",
+            "/tmp/r.git",
+            "https://token@github.com/o/r.git",
+        ):
+            with self.subTest(url):
+                self.assertEqual(len(titles(report(remote=url), "TIP")), 1)
+
+    def test_https_without_the_app_sign_in(self):
+        lines = report(config=failure(""))
+        self.assertEqual(
+            titles(lines, "TIP"),
+            ["git signs in as the app, or pushes over SSH as you"],
+        )
 
     def test_another_helper_comes_first(self):
         lines = report(config=config("", "osxkeychain", OURS))
-        self.assertEqual(titles(lines, "TIP"), ["git signs in as the app"])
+        self.assertEqual(titles(lines, "TIP"), ["git signs in as the app, or pushes over SSH as you"])
 
     def test_an_earlier_system_helper_is_dropped(self):
         lines = report(config=config("osxkeychain", "", OURS))

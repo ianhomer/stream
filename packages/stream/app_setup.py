@@ -51,19 +51,24 @@ def no_login_kept():
     return TIP, title, LOGOUT
 
 
-def pushes_over_https():
-    title = "git pushes over HTTPS, not with your SSH key"
+def is_ssh(url):
+    """Whether git uses SSH for the URL, including as host:path."""
+    if "://" in url:
+        return url.startswith("ssh://")
+    return ":" in url.split("/")[0]
+
+
+def git_signs_in_as_app():
+    title = "git signs in as the app, or pushes over SSH as you"
     try:
         url = run.output(["git", "remote", "get-url", "--push", "origin"])
     except run.CommandError as error:
         return SKIP, title, str(error)
-    if url.startswith("https://github.com/"):
+    # Pushing as yourself is fine, as the app still opens the PR
+    if is_ssh(url):
         return OK, title, None
-    return TIP, title, "Set origin to its https://github.com/ URL."
-
-
-def git_signs_in_as_app():
-    title = "git signs in as the app"
+    if not url.startswith("https://github.com/"):
+        return TIP, title, "Set origin to an SSH or https://github.com/ URL."
     try:
         # Each as key, newline, value and a null, in the order git reads them
         found = run.output(
@@ -134,7 +139,6 @@ def report(name, rules, local):
         found = [
             acts_as_app(),
             no_login_kept(),
-            pushes_over_https(),
             git_signs_in_as_app(),
         ] + found
     lines = [f"Recommended setup: the agent acts as a GitHub App ({GUIDE})"]
