@@ -44,4 +44,6 @@ Give every point an ID, so that the user can refer to it: `GR1`, `GR2` for
 guardrails, `TS1` for testing and `ST1` for stream. This covers each `FIX`,
 `TIP`, question for the user and thing not checked. Number them in order within
 each aspect. Keep a point's ID for the rest of the conversation, including when
-you run the check again, and don't reuse the ID of one that is gone.
+you run the check again, and don't reuse the ID of one that is gone. Where a
+point is about a guardrail rule, write the rule's ID beside it, as in
+`GR2 (rule G1)`, so that the two aren't confused.
