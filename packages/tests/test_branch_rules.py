@@ -7,10 +7,7 @@ from stream import branch_rules
 ALL = [
     {
         "type": "pull_request",
-        "parameters": {
-            "dismiss_stale_reviews_on_push": True,
-            "require_last_push_approval": True,
-        },
+        "parameters": {"dismiss_stale_reviews_on_push": True},
     },
     {
         "type": "required_status_checks",
@@ -33,7 +30,7 @@ class ReportTest(unittest.TestCase):
     def test_all_pass(self):
         lines, code = branch_rules.report("o/r", "main", "url", ALL, RECOMMENDED)
         self.assertEqual(code, 0)
-        self.assertEqual(sum(line.startswith("OK") for line in lines), 10)
+        self.assertEqual(sum(line.startswith("OK") for line in lines), 9)
 
     def test_reports_a_missing_lint_check_on_its_own(self):
         checks = {"required_status_checks": [{"context": "review"}]}
@@ -50,18 +47,6 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(sum(line.startswith("FIX") for line in lines), 5)
         self.assertIn("url/settings/rules", lines)
-
-    def test_last_push_approval_is_only_recommended(self):
-        parameters = {"dismiss_stale_reviews_on_push": True}
-        rules = [{**ALL[0], "parameters": parameters}, *ALL[1:]]
-        lines, code = branch_rules.report(
-            "o/r", "main", "url", rules, RECOMMENDED
-        )
-        self.assertEqual(code, 0)
-        self.assertEqual(
-            [line for line in lines if line.startswith("TIP")],
-            ["TIP  Requires approval of the most recent push"],
-        )
 
     def test_settings_are_only_recommended(self):
         settings = {

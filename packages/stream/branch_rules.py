@@ -15,9 +15,10 @@ def has_type(rules, kind):
     return any(r["type"] == kind for r in rules)
 
 
-def pull_request_has(rules, parameter):
+def dismisses_stale(rules):
     return any(
-        r["type"] == "pull_request" and r.get("parameters", {}).get(parameter)
+        r["type"] == "pull_request"
+        and r.get("parameters", {}).get("dismiss_stale_reviews_on_push")
         for r in rules
     )
 
@@ -40,7 +41,7 @@ def check(rules):
             "Tick 'Require a pull request before merging'.",
         ),
         (
-            pull_request_has(rules, "dismiss_stale_reviews_on_push"),
+            dismisses_stale(rules),
             "Dismisses stale approvals on new commits",
             "Under the pull request rule, tick 'Dismiss stale pull request "
             "approvals when new commits are pushed'.",
@@ -62,19 +63,6 @@ def check(rules):
             "Requires signed commits",
             "Tick 'Require signed commits'.",
         ),
-    ]
-
-
-def recommend_rules(rules, url):
-    """Lines on rules that are recommended, but don't fail the check."""
-    title = "Requires approval of the most recent push"
-    if pull_request_has(rules, "require_last_push_approval"):
-        return [f"OK   {title}"]
-    return [
-        f"TIP  {title}",
-        f"     Recommended: under the pull request rule in {url}/settings/rules,",
-        "     tick 'Require approval of the most recent reviewable push'. Whoever",
-        "     pushes last can't then be the approver, whoever wrote the commits.",
     ]
 
 
@@ -140,8 +128,7 @@ def report(name, branch, url, rules, settings):
             "is none, or set it to Active if it is Disabled or Evaluate.",
             f"{url}/settings/rules",
         ]
-    lines += recommend_rules(rules, url) + recommend(settings, url)
-    return lines, failed
+    return lines + recommend(settings, url), failed
 
 
 def fetch(repo=None):
