@@ -110,6 +110,17 @@ class AgentTest(unittest.TestCase):
         )
         self.assertEqual(found.stdout, f"{shim}:/usr/bin\n")
 
+    def test_env_replaces_the_shim_whole(self):
+        self.main("env")
+        gh = self.directory / "bin/gh"
+        with gh.open() as running:
+            before = gh.read_text()
+            self.main("env")
+            self.assertNotEqual(os.fstat(running.fileno()).st_ino, gh.stat().st_ino)
+            self.assertEqual(running.read(), before)
+        self.assertEqual(gh.stat().st_mode & 0o777, 0o700)
+        self.assertEqual(list(gh.parent.iterdir()), [gh])
+
     def test_env_shims_gh_even_if_the_app_is_not_set_up(self):
         (self.directory / "app.env").unlink()
         self.assertEqual(self.main("env")[0], 0)

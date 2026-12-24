@@ -155,12 +155,14 @@ For an agent that runs shell commands, start it from a shell that has the app's
 `gh`. In `bash` or `zsh`:
 
 ```bash
-stream-agent token >/dev/null && eval "$(stream-agent env)" && <your-agent>
+(stream-agent token >/dev/null && code=$(stream-agent env) &&
+  eval "$code" && <your-agent>)
 ```
 
-The first command stops you there if the app is not set up. A shell profile can
-reorder `PATH` again. If your agent can run shell code before each command, have
-it run the output of `stream-agent env` there too.
+It stops before your agent if the app is not set up. The brackets leave your own
+shell's `gh` as it was. A shell profile can reorder `PATH` again. If your agent
+can run shell code before each command, have it run the output of
+`stream-agent env` there too.
 
 ## 5. Check it works
 

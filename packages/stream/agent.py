@@ -130,8 +130,13 @@ def write_shim(directory, script):
     shim.mkdir(parents=True, exist_ok=True)
     gh = shim / "gh"
     command = shlex.join([sys.executable, str(script), "gh"])
-    gh.write_text(f'#!/bin/sh\nexec {command} "$@"\n')
-    gh.chmod(0o700)
+    # Replaced whole, as a gh running meanwhile would find a part written file
+    # and could succeed having done nothing
+    handle, temporary = tempfile.mkstemp(dir=shim)
+    with os.fdopen(handle, "w") as file:
+        file.write(f'#!/bin/sh\nexec {command} "$@"\n')
+    os.chmod(temporary, 0o700)
+    os.replace(temporary, gh)
     return shim
 
 
