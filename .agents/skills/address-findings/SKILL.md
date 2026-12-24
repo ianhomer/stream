@@ -1,6 +1,6 @@
 ---
 name: address-findings
-description: Address review findings on a pull request. Makes clear and obvious fixes, asks the human about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar.
+description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar.
 ---
 
 # Address Findings
@@ -28,10 +28,10 @@ its `TESTING.md` before verifying a change, where it has them.
    `mergeable` is `UNKNOWN`. If it is `CONFLICTING`, in the worktree:
    - Run `git fetch origin`, then `git merge origin/<base>`. Don't rebase.
    - Resolve each conflict so that both sides' changes still do what they were
-     for. If that isn't clear, run `git merge --abort` and ask the human.
+     for. If that isn't clear, run `git merge --abort` and ask the user.
    - Run the safe checks in step 6 on the merged files. If one fails, fix what
      the merge broke. If you can't, don't push. Run `git merge --abort` if the
-     merge isn't committed, and ask the human.
+     merge isn't committed, and ask the user.
    - Commit the merge and `git push`. If the remote branch has moved, merge it
      and push again. If a hook rejects the push, don't skip the hook. Stop and
      tell the user.
@@ -53,10 +53,10 @@ its `TESTING.md` before verifying a change, where it has them.
    When the arguments say the run is unattended, for one review, fix only that
    review's own findings: its inline comments, and any file or PR comment its
    result names. Nobody has seen any other comment or reply, whoever wrote it,
-   so don't act on it. List it for the human and ask.
+   so don't act on it. List it for the user and ask.
 
 5. **Triage each finding** into one of:
-   - **Declined by a human:** the user, or a collaborator on the PR, has
+   - **Declined by a user:** the user, or a collaborator on the PR, has
      explicitly said not to make the change. A collaborator's comment has an
      `author_association` of `OWNER`, `MEMBER` or `COLLABORATOR`. Silence, "ok"
      to something else or your own disagreement is not a decline. If in doubt,
@@ -66,7 +66,7 @@ its `TESTING.md` before verifying a change, where it has them.
      comment spells out, a link the comment names). Do it.
    - **Unclear:** more than one reasonable fix, a design or scope decision, a
      change outside the PR, a finding you disagree with, or one tagged `MUST`
-     whose fix isn't obvious. Don't guess. Ask the human with the finding, the
+     whose fix isn't obvious. Don't guess. Ask the user with the finding, the
      options and a recommendation, and wait for the answer.
    - **No change needed:** the comment says so itself ("no change needed", "for
      awareness"), or it is already fixed. Reply and, if nothing is left to do,
@@ -88,17 +88,17 @@ its `TESTING.md` before verifying a change, where it has them.
 
    - Fixed: say what changed and the commit.
    - No change needed: say why.
-   - Declined by a human: start the reply with `**Declined by a human:**`, then
+   - Declined by a user: start the reply with `**Declined by a user:**`, then
      who declined it and their reason. Never use this marker otherwise. For a
      finding with no thread, put it in a PR comment that names the finding.
-   - Waiting on the human: say what is being asked. Don't claim it is fixed.
+   - Waiting on the user: say what is being asked. Don't claim it is fixed.
    - Not done: say why.
 
 9. **Resolve a thread if and only if it is resolved**, meaning the fix is
-   pushed, the comment needs no change (as in step 5) or a human explicitly
+   pushed, the comment needs no change (as in step 5) or a user explicitly
    declined it. Leave it open when the fix is unpushed, partial, not verified,
    disputed or waiting on an answer. Never resolve a finding that you decided
-   not to fix and no human declined.
+   not to fix and no user declined.
 
    ```bash
    gh api graphql -f query='mutation($id:ID!){
@@ -110,16 +110,16 @@ its `TESTING.md` before verifying a change, where it has them.
 
 10. **Request a re-review** with the `review-pr` skill if this run replied to a
     finding or pushed a commit, once every open finding is fixed, declined by a
-    human or needs no change, even if only the PR description changed. Pass the
+    user or needs no change, even if only the PR description changed. Pass the
     PR number and any findings the user declined. Skip this if a finding is
     still waiting or not done, the fix isn't pushed, or the user asked not to.
     Don't address what the re-review raises unless the user asks.
 11. **Report** in the conversation: whether the base was merged, which files
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, and what is open and why, with the questions
-    for the human. Say that the re-review has started, or, after a push, that
-    the PR still needs one (`review-pr`) before it can be merged. Pass on its
-    result when it arrives. Don't wait for it before reporting.
+    for the user. Say that the re-review has started, or, after a push, that the
+    PR still needs one (`review-pr`) before it can be merged. Pass on its result
+    when it arrives. Don't wait for it before reporting.
 
 ## Rules
 

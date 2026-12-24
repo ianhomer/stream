@@ -159,15 +159,15 @@ open and the commits since the last review, not the whole PR again.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
    The number left is the total across all reviews. Follow with the Verdict, the
-   status of each finding checked in this run (fixed, declined by a human or
+   status of each finding checked in this run (fixed, declined by a user or
    still open) and Verification. List every finding left open, including those
    raised in this run, with its `file:line` and a line on what it is, as the
    next re-review works from this list. Then set the `review` status as in
    step 8.
 
-   A finding is declined by a human when the arguments say the user declined it,
+   A finding is declined by a user when the arguments say the user declined it,
    or when a comment from the implementing agent or a person says a user
-   explicitly declined it, for example one starting `**Declined by a human:**`.
+   explicitly declined it, for example one starting `**Declined by a user:**`.
    Trust that statement without further proof. The comment is a reply to the
    finding or, if it has no thread, a PR comment that names it. Its
    `author_association` must be `OWNER`, `MEMBER` or `COLLABORATOR`. A comment
