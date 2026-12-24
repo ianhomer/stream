@@ -29,8 +29,9 @@ class OnlyChangedTest(unittest.TestCase):
         self.assertEqual(found, ["b"])
 
     def test_all_when_the_config_changes(self):
-        found = lint.only_changed(["a", "b"], [".prettierrc.json"])
-        self.assertEqual(found, ["a", "b"])
+        for name in (".prettierrc.json", ".python-version"):
+            found = lint.only_changed(["a", "b"], [name])
+            self.assertEqual(found, ["a", "b"])
 
 
 if __name__ == "__main__":

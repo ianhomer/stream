@@ -18,6 +18,7 @@ EVERYTHING = (
     "Makefile",
     "packages/stream/__init__.py",
     "packages/tests/__init__.py",
+    "test/scripts/unit-tests.py",
 )
 
 

@@ -21,9 +21,13 @@ PYTHON_SHEBANG = re.compile(rb"#!.*\bpython3?\b")
 LINT_CONFIG = (
     ".prettierignore",
     ".prettierrc.json",
+    ".python-version",
+    "packages/stream/changed.py",
     "packages/stream/lint.py",
+    "packages/stream/run.py",
     "test/package.json",
     "test/pnpm-lock.yaml",
+    "test/scripts/lint.py",
 )
 
 

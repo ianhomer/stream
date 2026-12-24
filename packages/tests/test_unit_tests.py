@@ -38,6 +38,7 @@ class SelectTest(unittest.TestCase):
 
     def test_everything(self):
         self.assertIsNone(self.select("Makefile"))
+        self.assertIsNone(self.select("test/scripts/unit-tests.py"))
 
 
 if __name__ == "__main__":
