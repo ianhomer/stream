@@ -75,5 +75,5 @@ make lint  # syntax and formatting
     unreviewed code, wrong intent).
   - **SHOULD** Important quality, portability or edge-case concern.
   - **COULD** Optional polish. It still blocks the merge until it is fixed or a
-    human explicitly declines it.
+    user explicitly declines it.
 - **Verification:** which checks were run and which still need to be run.
