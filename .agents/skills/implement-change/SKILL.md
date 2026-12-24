@@ -112,10 +112,11 @@ only change to make there is bringing `main` up to date (step 2).
     merge time.
 11. **Address the first review.** When the result of the review you started in
     step 9, on a PR you opened in step 8, arrives, pass it on. If it has
-    findings, run the `address-findings` skill with the PR number, without being
-    asked. It fixes the clear ones, and asks the user about any that need a
-    decision. Don't address what a later review raises unless the user asks.
-    Skip this if the user asked you not to.
+    findings, run the `address-findings` skill with the PR number and the
+    review's URL, without being asked, and say that it is unattended. It fixes
+    the clear ones among that review's own findings, and asks the user about any
+    that need a decision. Don't address what a later review raises unless the
+    user asks. Skip this if the user asked you not to.
 
 ## PR description
 
