@@ -52,6 +52,13 @@ def check(rules):
             "Tick 'Require status checks to pass' and add the check 'review'.",
         ),
         (
+            requires_status(rules, "lint"),
+            "Requires the lint check to pass",
+            "Tick 'Require status checks to pass' and add the check 'lint'. "
+            "Add a CI job named 'lint' first if there is none, or every merge "
+            "is blocked.",
+        ),
+        (
             has_type(rules, "required_signatures"),
             "Requires signed commits",
             "Tick 'Require signed commits'.",
