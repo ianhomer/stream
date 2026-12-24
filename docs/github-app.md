@@ -164,6 +164,16 @@ shell's `gh` as it was. A shell profile can reorder `PATH` again. If your agent
 can run shell code before each command, have it run the output of
 `stream-agent env` there too.
 
+### In a sandbox
+
+The sandbox needs to read `~/.config/stream-agent`, and to write only to its
+`cache` directory, where the token is kept. Don't let it write to the rest, as
+`bin/gh` there also runs outside the sandbox. Run `stream-agent env` before the
+sandbox starts, which makes `bin/gh` and `cache`.
+
+If you set `GH_CONFIG_DIR` to a directory in there for the sandbox, make it
+first, and let the sandbox write to that too.
+
 ## 5. Check it works
 
 `gh auth status` should say that you are not logged in to any host. Then start
