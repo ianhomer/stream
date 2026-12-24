@@ -5,9 +5,10 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
-from stream import run
+from stream import changed, run
 
 DESCRIPTION = """Lint the files of the checkout it is run in. With no checks
 named, runs all. syntax: compile the Python files. format: Prettier, for every
@@ -16,6 +17,18 @@ file type it knows."""
 CHECKS = ("syntax", "format")
 PRETTIER = Path("test/node_modules/.bin/prettier")
 PYTHON_SHEBANG = re.compile(rb"#!.*\bpython3?\b")
+# A change to how files are linted can affect any of them
+LINT_CONFIG = (
+    ".prettierignore",
+    ".prettierrc.json",
+    ".python-version",
+    "packages/stream/changed.py",
+    "packages/stream/lint.py",
+    "packages/stream/run.py",
+    "test/package.json",
+    "test/pnpm-lock.yaml",
+    "test/scripts/lint.py",
+)
 
 
 def list_files(root):
@@ -27,6 +40,13 @@ def list_files(root):
     return [
         n for n in names if (root / n).is_file() and not (root / n).is_symlink()
     ]
+
+
+def only_changed(files, names):
+    """The files to lint when only the changed names are asked for."""
+    if any(name in LINT_CONFIG for name in names):
+        return files
+    return [f for f in files if f in set(names)]
 
 
 def is_python(path):
@@ -100,6 +120,7 @@ def main(argv):
     parser = argparse.ArgumentParser(prog="lint.py", description=DESCRIPTION)
     parser.add_argument("--fix", action="store_true", help="fix what it can")
     parser.add_argument("checks", nargs="*", metavar="|".join(CHECKS))
+    changed.add_arguments(parser)
     args = parser.parse_args(argv)
     unknown = [c for c in args.checks if c not in CHECKS]
     if unknown:
@@ -108,6 +129,16 @@ def main(argv):
     # The checkout it is run in, which may not be the one holding this code
     root = Path(run.output(["git", "rev-parse", "--show-toplevel"]))
     files = list_files(root)
+    if args.changed:
+        try:
+            names = changed.changed_files(root, args.base)
+        except run.CommandError as error:
+            print(error, file=sys.stderr)
+            return 1
+        files = only_changed(files, names)
+        if not files:
+            print("No files to lint in the changes")
+            return 0
     passed = True
     for name in args.checks or CHECKS:
         if name == "syntax":

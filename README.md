@@ -30,3 +30,7 @@ make test      # unit tests
 make lint      # check everything
 make lint-fix  # fix formatting
 ```
+
+Add `changed` to cover only what your branch changes, compared with
+`origin/main`, as in `make lint changed` or `make test changed`. For another
+base branch, add `BASE=origin/<branch>`.
