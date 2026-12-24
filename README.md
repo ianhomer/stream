@@ -3,8 +3,9 @@
 Skills and agents for agentic development, which you can use in any of your
 repositories. Each change is made on its own branch and pull request, then
 reviewed against the repository's own review guide, and the findings are
-addressed before it merges. You can also check that a repository's guardrails,
-testing and GitHub settings support working this way.
+addressed before it merges. The `/check` skill reports whether a repository
+meets its guardrails, has testing set up well and has the GitHub settings these
+skills need.
 
 ## Install
 
