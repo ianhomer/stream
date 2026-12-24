@@ -7,8 +7,7 @@ before.
 The skills in `.agents/skills/` and the agents in `.claude/agents/` are
 instructions that agents follow with the user's credentials. They are linked
 into `~/.claude` as the [README](README.md#install) describes, so whatever we
-merge to `main` takes effect in every repository once pulled. That's why review
-matters here.
+merge to `main` takes effect in every repository once pulled.
 
 Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**.
 Judge a change by the copy on `main` (`git show origin/main:GUARDRAILS.md`), not
