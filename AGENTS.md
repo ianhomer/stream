@@ -15,6 +15,7 @@ stream/
 │   └── skills         # Link to ../.agents/skills
 ├── test/              # Lint script and its packages
 ├── REVIEW.md          # Code review guide
+├── install.sh         # Links the skills and agents into ~/.claude
 └── Makefile           # Setup and lint commands
 ```
 
