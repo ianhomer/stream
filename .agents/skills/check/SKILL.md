@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well) and stream (GitHub is configured for these skills). Checks all of them unless one is named. Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". It only reports and never changes anything. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
+description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well) and stream (GitHub is configured for these skills). Checks all of them unless one is named. Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
 argument-hint: "[guardrails|testing|stream] [owner/repo]"
 ---
 
@@ -28,8 +28,9 @@ names one as `owner/repo`, run `stream` for it and say the others were skipped.
 
 ## Rules
 
-- Only report. Don't fix files or change settings, even if the request sounds
-  like it asks for it. Offer the fixes after the report.
+- Only report while checking. Don't fix files or change settings, even if the
+  request sounds like it asks for it. Offer the fixes after the report, and see
+  [Remediation](#remediation).
 - Never run anything that changes the machine, such as an install.
 - One aspect that fails or can't be checked doesn't stop the others.
 
@@ -47,3 +48,21 @@ each aspect. Keep a point's ID for the rest of the conversation, including when
 you run the check again, and don't reuse the ID of one that is gone. Where a
 point is about a guardrail rule, write the rule's ID beside it, as in
 `GR2 (rule G1)`, so that the two aren't confused.
+
+## Remediation
+
+When the user asks for a point to be fixed, or says it is fine as it is, always
+open a PR that records that in the source of truth, with the `implement-change`
+skill. A decision that is only in the conversation is lost, and the next check
+raises the point again.
+
+- The source of truth is whatever makes the check raise the point: the code or
+  docs it found fault with, `GUARDRAILS.md`, or this skill's own checks.
+- Don't loosen a guardrail to accept a breach of it. Leave the point open unless
+  the user explicitly asks to change the guardrail.
+- Where the source is one of this skill's own checks, open the PR in the
+  repository that holds this skill, and say that it changes the check for every
+  repository. If you can't open a PR where the source is, say so.
+- Batch small remediations into one PR. Give a large one its own.
+- Name the point IDs in the PR description.
+- A GitHub setting is still the user's to change. Say what to change.
