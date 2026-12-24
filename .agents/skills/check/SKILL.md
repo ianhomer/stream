@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well) and stream (GitHub is configured for these skills). Checks all of them unless one is named. Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
-argument-hint: "[guardrails|testing|stream] [owner/repo]"
+description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well), voice (the writing follows VOICE.md) and stream (GitHub is configured for these skills). Checks all of them unless one is named. Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|stream] [owner/repo]"
 ---
 
 # Check
@@ -16,6 +16,7 @@ what to change.
 | guardrails | Does the repository comply with every one?      | [guardrails.md](guardrails.md) |
 | testing    | Is testing set up well, and does it pass?       | [testing.md](testing.md)       |
 | stream     | Is GitHub configured the way these skills need? | [stream.md](stream.md)         |
+| voice      | Is the writing in the repository's voice?       | [voice.md](voice.md)           |
 
 Run the aspects the user names, or all of them if they name none. Read only the
 files for the aspects you run.
@@ -42,12 +43,12 @@ what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
 you didn't check and why. Never report `OK` for something you didn't check.
 
 Give every point an ID, so that the user can refer to it: `GR1`, `GR2` for
-guardrails, `TS1` for testing and `ST1` for stream. This covers each `FIX`,
-`TIP`, question for the user and thing not checked. Number them in order within
-each aspect. Keep a point's ID for the rest of the conversation, including when
-you run the check again, and don't reuse the ID of one that is gone. Where a
-point is about a guardrail rule, write the rule's ID beside it, as in
-`GR2 (rule G1)`, so that the two aren't confused.
+guardrails, `TS1` for testing, `ST1` for stream and `VO1` for voice. This covers
+each `FIX`, `TIP`, question for the user and thing not checked. Number them in
+order within each aspect. Keep a point's ID for the rest of the conversation,
+including when you run the check again, and don't reuse the ID of one that is
+gone. Where a point is about a guardrail rule, write the rule's ID beside it, as
+in `GR2 (rule G1)`, so that the two aren't confused.
 
 ## Remediation
 
