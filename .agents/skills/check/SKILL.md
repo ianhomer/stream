@@ -19,6 +19,9 @@ Check a repository and report what needs fixing.
 Run the aspects the user names, or all of them if they name none. Read only the
 files for the aspects you run.
 
+"setup stream", "set up this repository", "check the repo setup" and "check the
+branch rules" name the `stream` aspect: run only that one.
+
 Only `stream` can check a repository that isn't checked out here. If the user
 names one as `owner/repo`, run `stream` for it and say the others were skipped.
 

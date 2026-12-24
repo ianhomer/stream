@@ -12,9 +12,9 @@ tests work.
 5. **Coverage.** Find code that no test covers. Report the parts that matter,
    not a list of every file.
 6. **Run.** Run the documented test and lint commands, leaving out any that
-   change the machine or reach a live service. Report failures with their
-   output. If the setup they need is missing, report `NOT CHECKED` and give the
-   setup step.
+   change the machine, reach a live service or change files in the repository,
+   such as formatters and fixers. Report failures with their output. If the
+   setup they need is missing, report `NOT CHECKED` and give the setup step.
 
 A missing guide, a wrong command, a failing test or lint, or CI that doesn't run
 them is a `FIX`. Gaps in coverage are a `TIP`.
