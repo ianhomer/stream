@@ -151,7 +151,7 @@ def fetch(repo=None):
 
 def main(argv):
     parser = argparse.ArgumentParser(
-        prog="check.py", description=DESCRIPTION
+        prog="branch-rules.py", description=DESCRIPTION
     )
     parser.add_argument("repo", nargs="?", metavar="owner/repo")
     args = parser.parse_args(argv)
