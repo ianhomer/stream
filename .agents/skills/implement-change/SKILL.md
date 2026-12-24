@@ -110,11 +110,12 @@ only change to make there is bringing `main` up to date (step 2).
     can be merged. Don't merge, and never set the `review` commit status
     yourself. Don't wait for, watch or poll CI checks, as they are enforced at
     merge time.
-11. **Address the first review.** When the result of a PR's first review
-    arrives, pass it on. If it has findings, run the `address-findings` skill
-    with the PR number, without being asked. It fixes the clear ones, and asks
-    the user about any that need a decision. Don't address what a later review
-    raises unless the user asks. Skip this if the user asked you not to.
+11. **Address the first review.** When the result of the review you started in
+    step 9, on a PR you opened in step 8, arrives, pass it on. If it has
+    findings, run the `address-findings` skill with the PR number, without being
+    asked. It fixes the clear ones, and asks the user about any that need a
+    decision. Don't address what a later review raises unless the user asks.
+    Skip this if the user asked you not to.
 
 ## PR description
 
