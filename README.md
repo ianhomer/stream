@@ -40,3 +40,5 @@ make lint-fix  # fix formatting
 For faster feedback, add `changed` to cover only what your branch changes,
 compared with `origin/main`: `make lint changed` or `make test changed`. If your
 base is another branch, add `BASE=origin/<branch>`.
+
+TEST
