@@ -13,6 +13,8 @@ CODEOWNERS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
 OK, TIP, SKIP = "OK  ", "TIP ", "SKIP"
 
+LOGOUT = "Run: gh auth logout --hostname github.com"
+
 
 def acts_as_app():
     """Whether the gh that the agent runs is signed in as an app."""
@@ -42,8 +44,11 @@ def no_login_kept():
     except run.CommandError as error:
         if "not logged in" in str(error):
             return OK, title, None
+        # A login that is stored, but that gh can't use just now
+        if "Failed to log in" in str(error):
+            return TIP, title, LOGOUT
         return SKIP, title, str(error)
-    return TIP, title, "Run: gh auth logout --hostname github.com"
+    return TIP, title, LOGOUT
 
 
 def pushes_over_https():
@@ -60,16 +65,38 @@ def pushes_over_https():
 def git_signs_in_as_app():
     title = "git signs in as the app"
     try:
-        helpers = run.output(
-            ["git", "config", "--get-all"]
-            + ["credential.https://github.com.helper"]
-        ).split("\n")
+        # Each as key, newline, value and a null, in the order git reads them
+        found = run.output(
+            ["git", "config", "--null", "--get-regexp"]
+            + [r"^credential\.(https://github\.com\.)?helper$"]
+        )
     except run.CommandError:
-        helpers = []
-    # The empty value stops other helpers from keeping a token
-    if helpers[:1] == [""] and helpers[-1].endswith(" credential"):
-        return OK, title, None
+        found = ""
+    helpers = [e.partition("\n")[2] for e in found.split("\0") if e]
+    # An empty value drops the helpers before it, and git then asks each of
+    # the rest in turn, so the app's has to be first
+    if "" in helpers:
+        last = len(helpers) - 1 - helpers[::-1].index("")
+        first = helpers[last + 1 : last + 2]
+        if first and first[0].endswith("agent-claude credential"):
+            return OK, title, None
     return TIP, title, "Set the credential helper, as step 3 of the guide."
+
+
+def owns_everything(codeowners):
+    """Whether every file has an owner who is not a bot."""
+    covered = False
+    for line in codeowners.splitlines():
+        words = line.split("#")[0].split()
+        if not words:
+            continue
+        owners = [w for w in words[1:] if not w.endswith("[bot]")]
+        if words[0] == "*":
+            covered = bool(owners)
+        elif not owners:
+            # A later rule with no owner leaves its files to anyone
+            covered = False
+    return covered
 
 
 def approval_is_yours(name, rules):
@@ -83,13 +110,18 @@ def approval_is_yours(name, rules):
     )
     for path in CODEOWNERS:
         try:
-            run.output(["gh", "api", f"repos/{name}/contents/{path}"])
+            codeowners = run.output(
+                ["gh", "api", "-H", "Accept: application/vnd.github.raw+json"]
+                + [f"repos/{name}/contents/{path}"]
+            )
             break
         except run.CommandError as error:
             if "HTTP 404" not in str(error):
                 return SKIP, title, str(error)
     else:
-        return TIP, title, "Add .github/CODEOWNERS that names you, not the app."
+        codeowners = ""
+    if not owns_everything(codeowners):
+        return TIP, title, "Add '* @<your-login>' to .github/CODEOWNERS."
     if required:
         return OK, title, None
     return TIP, title, "Require 1 approval and review from Code Owners."

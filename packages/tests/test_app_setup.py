@@ -4,7 +4,15 @@ from unittest import mock
 from stream import app_setup, run
 
 APP = "gh: Resource not accessible by integration (HTTP 403)"
-HELPERS = "\n!/home/you/.local/bin/agent-claude credential"
+KEY = "credential.https://github.com.helper"
+OURS = "!/home/you/.local/bin/agent-claude credential"
+
+
+def config(*helpers):
+    return "".join(f"{KEY}\n{helper}\0" for helper in helpers)
+
+
+HELPERS = config("", OURS)
 RULES = [
     {
         "type": "pull_request",
@@ -27,13 +35,15 @@ def commands(**changed):
         "status": failure("You are not logged into any GitHub hosts."),
         "remote": "https://github.com/o/r.git",
         "config": HELPERS,
-        "contents": "{}",
+        "contents": "* @you",
         **changed,
     }
 
     def output(args):
         for key, result in results.items():
-            if any(key in arg.split("/") or key == arg for arg in args):
+            if any(
+                key == arg or key in arg.split("/") for arg in args
+            ):
                 if isinstance(result, Exception):
                     raise result
                 return result
@@ -73,6 +83,26 @@ class ReportTest(unittest.TestCase):
     def test_git_would_push_as_the_user(self):
         lines = report(remote="git@github.com:o/r.git", config=failure(""))
         self.assertEqual(len(titles(lines, "TIP")), 2)
+
+    def test_another_helper_comes_first(self):
+        lines = report(config=config("", "osxkeychain", OURS))
+        self.assertEqual(titles(lines, "TIP"), ["git signs in as the app"])
+
+    def test_an_earlier_system_helper_is_dropped(self):
+        lines = report(config=config("osxkeychain", "", OURS))
+        self.assertEqual(titles(lines, "TIP"), [])
+
+    def test_a_stored_login_that_fails(self):
+        lines = report(status=failure("X Failed to log in to github.com"))
+        self.assertEqual(titles(lines, "TIP"), ["gh keeps no login of yours"])
+
+    def test_codeowners_must_cover_every_file(self):
+        for text in ("", "docs/* @you", "* @app[bot]", "* @you\n/docs/"):
+            with self.subTest(text):
+                lines = report(contents=text)
+                self.assertEqual(
+                    titles(lines, "TIP"), ["Requires a code owner's approval"]
+                )
 
     def test_needs_codeowners(self):
         lines = report(contents=failure("gh: Not Found (HTTP 404)"))
