@@ -21,6 +21,16 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(sum(line.startswith("OK") for line in lines), 5)
 
+    def test_reports_a_missing_lint_check_on_its_own(self):
+        checks = {"required_status_checks": [{"context": "review"}]}
+        rules = [ALL[0], {**ALL[1], "parameters": checks}, ALL[2]]
+        lines, code = branch_rules.report("o/r", "main", "url", rules)
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            [line for line in lines if line.startswith("FIX")],
+            ["FIX  Requires the lint check to pass"],
+        )
+
     def test_nothing_set_up(self):
         lines, code = branch_rules.report("o/r", "main", "url", [])
         self.assertEqual(code, 1)
