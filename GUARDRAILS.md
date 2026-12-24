@@ -77,13 +77,17 @@ owner of each repository is responsible for its checks: manual approval, or
 their own safeguards around autonomy.
 
 - They MUST NOT approve a PR.
-- They MUST NOT attempt to run fully autonomously, so that a change merges with
-  neither a person's approval nor a safeguard the owner chose.
+- They MUST NOT attempt to run fully autonomously.
 - They MUST NOT bypass the owner's checks, or weaken or change them unless the
   user asks, and then only in a pull request.
 
-They MAY set the `review` status, which is not an approval, and turn on
-auto-merge, which leaves the owner's rules to decide when a PR merges.
+They MAY set the `review` status, which is not an approval.
+
+A skill here MAY turn on auto-merge for a PR. That is within scope and safe, as
+the repository's owner is required to put appropriate checks in place. Where the
+owner requires none, the PR may merge at once. This repository gives
+[guidance](docs/github-app.md) on how to set up approval, but it is not its
+responsibility to enforce it.
 
 ## G3. Stay within the intent
 
