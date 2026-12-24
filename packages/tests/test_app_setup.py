@@ -84,6 +84,17 @@ class ReportTest(unittest.TestCase):
         lines = report(remote="git@github.com:o/r.git", config=failure(""))
         self.assertEqual(titles(lines, "TIP"), [])
 
+    def test_every_form_of_ssh_url_is_fine(self):
+        for url in (
+            "ssh://git@github.com/o/r.git",
+            "github.com:o/r.git",
+            "github-work:o/r.git",
+            "org-123@github.com:o/r.git",
+        ):
+            with self.subTest(url):
+                lines = report(remote=url, config=failure(""))
+                self.assertEqual(titles(lines, "TIP"), [])
+
     def test_other_push_urls_are_not_ssh(self):
         for url in (
             "http://github.com/o/r.git",

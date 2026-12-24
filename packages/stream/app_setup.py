@@ -51,6 +51,13 @@ def no_login_kept():
     return TIP, title, LOGOUT
 
 
+def is_ssh(url):
+    """Whether git uses SSH for the URL, including as host:path."""
+    if "://" in url:
+        return url.startswith("ssh://")
+    return ":" in url.split("/")[0]
+
+
 def git_signs_in_as_app():
     title = "git signs in as the app, or pushes over SSH as you"
     try:
@@ -58,7 +65,7 @@ def git_signs_in_as_app():
     except run.CommandError as error:
         return SKIP, title, str(error)
     # Pushing as yourself is fine, as the app still opens the PR
-    if url.startswith(("git@", "ssh://")):
+    if is_ssh(url):
         return OK, title, None
     if not url.startswith("https://github.com/"):
         return TIP, title, "Set origin to an SSH or https://github.com/ URL."
