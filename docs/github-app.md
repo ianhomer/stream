@@ -57,7 +57,7 @@ or in a container that has only the app's key.
 5. Store the key and the two ids, using your own file name and values:
 
    ```bash
-   mkdir -p ~/.config/stream-agent/bin
+   mkdir -p ~/.config/stream-agent/bin ~/.local/bin
    chmod 700 ~/.config/stream-agent
    mv ~/Downloads/<app-name>.<date>.private-key.pem \
      ~/.config/stream-agent/private-key.pem
@@ -98,6 +98,8 @@ signature=$(printf '%s.%s' "$header" "$claims" |
   openssl dgst -sha256 -sign "$dir/private-key.pem" | b64)
 jwt="$header.$claims.$signature"
 
+# gh can only take a Bearer header as an argument, so other users of this
+# machine can see the JWT in ps while this runs. It expires within 10 minutes.
 token=$(GH_TOKEN="$jwt" "${GH_REAL:?start with agent-claude}" api \
   --method POST -H "Authorization: Bearer $jwt" \
   "app/installations/$INSTALLATION_ID/access_tokens" --jq .token)
@@ -180,8 +182,16 @@ be on your `PATH`. Then type each of these at its prompt:
 | ------------------------------------------------------------------- | --------------------------------- |
 | `! command -v gh`                                                   | `.../.config/stream-agent/bin/gh` |
 | `! gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose        |
-| `! git remote get-url origin`                                       | An `https://github.com/` URL      |
+| `! git remote get-url --push --all origin`                          | Only `https://github.com/` URLs   |
 | `! git push --dry-run origin HEAD:refs/heads/app-test`              | No error                          |
+
+Check the push URL in each repository the agent works in. Any other URL means it
+may push over SSH, as you. To fix it:
+
+- Remove any `insteadOf` or `pushInsteadOf` setting of yours that rewrites to
+  SSH. This lists them: `git config --show-origin --get-regexp '^url\.'`
+- Change a remote that uses an SSH host alias or `ssh.github.com` to
+  `git@github.com:<owner>/<repo>.git`.
 
 `gh auth status` and `gh api user` are no use here: an app is not a user.
 
@@ -204,8 +214,9 @@ with the agent, or add yourself to the bypass list.
   owner, member or collaborator. GitHub doesn't label an app as one, so:
   - a re-review doesn't find the app's earlier review, and reviews the whole PR
     again, which costs more tokens
-  - a `**Declined by a human:**` reply that the agent posts is not trusted. Tell
-    the agent which findings you declined, or reply yourself.
+  - you can't decline a finding. Replying to it, or telling the agent, doesn't
+    clear the `review` status. To merge anyway, you need to be on the ruleset's
+    bypass list.
 - A squash merged commit is authored by whoever opened the PR, so by the app.
 - Claude Code on the web and the desktop app don't use these scripts.
 
