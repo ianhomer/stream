@@ -13,11 +13,13 @@ stream/
 ├── .claude/
 │   ├── agents/        # Subagent definitions
 │   └── skills         # Link to ../.agents/skills
+├── docs/              # Guides for people
 ├── packages/          # Python modules behind the scripts, and their tests
 ├── test/              # Lint script and its node packages
 ├── GUARDRAILS.md      # Safety boundaries for every change
 ├── REVIEW.md          # Code review guide
 ├── install.py         # Links the skills and agents into ~/.claude
+├── agent.py           # Runs Claude Code as a GitHub App
 ├── TESTING.md         # How to test a change
 └── Makefile           # Setup, test and lint commands
 ```
