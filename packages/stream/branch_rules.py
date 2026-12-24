@@ -72,11 +72,9 @@ def recommend_rules(rules, url):
         return [f"OK   {title}"]
     return [
         f"TIP  {title}",
-        "     Recommended: under the pull request rule, tick 'Require approval "
-        "of the",
-        "     most recent reviewable push'. Whoever pushes last can't then be "
-        "the",
-        f"     approver, whoever wrote the commits, in {url}/settings/rules",
+        f"     Recommended: under the pull request rule in {url}/settings/rules,",
+        "     tick 'Require approval of the most recent reviewable push'. Whoever",
+        "     pushes last can't then be the approver, whoever wrote the commits.",
     ]
 
 
