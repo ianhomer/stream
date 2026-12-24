@@ -53,7 +53,8 @@ as a workflow could use it to approve.
 
 1. Open <https://github.com/settings/apps/new>.
 2. Fill in:
-   - **GitHub App name:** unique across GitHub, such as `<your-login>-agent`.
+   - **GitHub App name:** `stream`. Names are unique across GitHub, so if it is
+     taken, use `<your-login>-stream`.
    - **Homepage URL:** any URL, such as your profile.
    - **Webhook:** untick **Active**.
    - **Where can this GitHub App be installed?** Only on this account.
