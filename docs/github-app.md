@@ -15,6 +15,10 @@ app, and you approve in your browser.
 | Set the `review` status         | `<app-name>[bot]`. It is no approval. |
 | Approve                         | Nobody but you                        |
 
+GitHub's self-approval rule goes by who opened the PR, not who the commits are
+attributed to. The app opens the agent's PRs, so you can approve them, even
+though their commits are yours.
+
 ## 1. Register the app
 
 1. Open <https://github.com/settings/apps/new>.
