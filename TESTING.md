@@ -23,11 +23,11 @@ You only need to do this once. Run commands from the root of the checkout.
 
 To check everything, run each step in turn.
 
-1. Test the modules\
-   `make test`\
-   runs in: 1s
-2. Lint every file\
+1. Lint every file\
    `make lint`\
+   runs in: 1s
+2. Test the modules\
+   `make test`\
    runs in: 1s
 
 ## Selective
@@ -47,6 +47,10 @@ For quicker feedback, run the ones that match your change.
 4. `packages/stream/branch_rules.py` changed: check this repository's rules,
    which only reads\
    `python3 .agents/skills/check/branch-rules.py`\
+   runs in: 1s
+5. Only what your branch changes, compared with `origin/main`. If your base is
+   another branch, add `BASE=origin/<branch>`.\
+   `make lint changed` or `make test changed`\
    runs in: 1s
 
 ## Troubleshooting

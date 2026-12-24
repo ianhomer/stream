@@ -29,15 +29,4 @@ approval. [Follow the GitHub App guide](docs/github-app.md), then run
 
 ## Test and lint
 
-Lint checks Python syntax and formatting, and needs Node.js and `pnpm`.
-
-```bash
-make setup     # once, to install Prettier
-make test      # unit tests
-make lint      # check everything
-make lint-fix  # fix formatting
-```
-
-For faster feedback, add `changed` to cover only what your branch changes,
-compared with `origin/main`: `make lint changed` or `make test changed`. If your
-base is another branch, add `BASE=origin/<branch>`.
+See [TESTING.md](TESTING.md) for how to lint and test a change.
