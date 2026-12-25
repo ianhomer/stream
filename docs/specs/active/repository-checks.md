@@ -19,10 +19,12 @@ tell by eye what is missing.
 - It covers the guardrails, testing, voice and GitHub settings.
 - Guardrails and voice are judged by the repository's own guides. Testing and
   GitHub settings are judged by the standard that comes with the check.
-- The owner or a user can choose not to follow any of these, a guardrail
-  included. The choice MUST be recorded: in the pull request if it is for that
-  change alone, or in a decision record if it is long standing or wide ranging.
-- A choice recorded in a pull request has a prominent section of its own, so
+- The owner or a user can make an exemption from any of these, a guardrail
+  included. An exemption isn't an end state: it says whether what it covers will
+  be fixed later, or the rule will be changed.
+- An exemption MUST be recorded: in the pull request if it is for that change
+  alone, or in a decision record if it is long standing or wide ranging.
+- An exemption recorded in a pull request has a prominent section of its own, so
   that the reviewer can't miss it.
 - Checking changes nothing.
 - One aspect that can't be checked doesn't stop the others.
@@ -30,8 +32,9 @@ tell by eye what is missing.
   reported as passing.
 - Each failure and recommendation says where the problem is and what to change.
 - Each point can be referred to by name.
-- A point that is fixed, or accepted in a decision record, is not raised again.
-  Accepting a point never loosens a guardrail unasked.
+- A point that is fixed is not raised again. One with an exemption in a decision
+  record is listed as an exemption, not a failure, until it is fixed or the rule
+  is changed. An exemption never changes the rule itself.
 
 ## Out of scope
 
@@ -42,5 +45,5 @@ tell by eye what is missing.
 
 ## Success
 
-After acting on the report, a repository has no failures left, and points that
-are fixed, or accepted in a decision record, don't come back.
+After acting on the report, a repository has no failures left, fixed points
+don't come back, and each exemption that is left says how it will end.
