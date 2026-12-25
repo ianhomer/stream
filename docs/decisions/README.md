@@ -1,0 +1,20 @@
+# Decision log
+
+Why things are the way they are, one decision per file.
+
+To add one, create `STR<nnn>-<title>.md` with the next number. Its front matter
+has:
+
+- `id`: `STR<nnn>`
+- `status`: `proposed`, `accepted`, `deprecated` or `superseded`
+- `date`: when it was decided
+- `scope`: the paths it applies to
+- `supersedes`: the `id` it replaces, if any
+- `tags`: words to search by
+
+Then give it these sections, under a title that states the decision:
+
+- **Context:** what led to it.
+- **Decision:** what we do.
+- **Consequences:** what follows from it, good and bad.
+- **Rejected alternatives:** what else we considered, and why not.

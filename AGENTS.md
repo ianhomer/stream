@@ -14,6 +14,8 @@ stream/
 │   ├── agents/        # Subagent definitions
 │   └── skills         # Link to ../.agents/skills
 ├── docs/              # Guides for people
+│   ├── decisions/     # Why things are the way they are
+│   └── specs/         # What we want and why
 ├── packages/          # Python modules behind the scripts, and their tests
 ├── test/              # Lint script and its node packages
 ├── GUARDRAILS.md      # Safety boundaries for every change
@@ -33,6 +35,15 @@ repository. Every change MUST meet them.
 ## Voice
 
 Write in the voice that [VOICE.md](VOICE.md) sets out.
+
+## Decisions and specs
+
+Record design decisions in [docs/decisions](docs/decisions/README.md), and read
+it before changing what a decision covers.
+
+Specs of what we want and why are in [docs/specs](docs/specs/README.md). Write a
+spec before building something new, and read the active ones that cover your
+change.
 
 ## Making Changes
 
