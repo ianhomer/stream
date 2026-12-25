@@ -4,7 +4,9 @@ status: accepted
 date: 2026-12-24
 scope:
   - agent.py
-  - packages/stream/agent.py
+    - packages/stream/agent.py
+  - packages/stream/app_setup.py
+
   - docs/github-app.md
   - .agents/skills/check/**
 tags: [github, approval, credentials, security]
@@ -32,12 +34,15 @@ reports what is missing as a recommendation.
   a push can do what you can, including change workflows.
 - The token is cached in a directory of its own, so that a sandbox can write
   there without being able to change the `gh` that runs outside it.
+- Without last-push approval, someone who pushes to a PR opened by another
+  account can approve their own commits.
 - It doesn't stop an agent that sets out to act as you. See the
   [limits](../github-app.md#limits).
 
 ## Rejected alternatives
 
-- Your own `gh` login: the agent could approve its own changes.
+- Your own `gh` login: you couldn't approve the PRs that the agent opens, and it
+  could merge them with your admin bypass, or approve other people's PRs as you.
 - A separate user on your machine for the agent: we didn't want to create one.
 - Require approval of the most recent reviewable push: you couldn't approve a PR
   that you had pushed to last.
