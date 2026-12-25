@@ -17,3 +17,10 @@ Then give it these sections, under a title that states the aim:
 - **Requirements:** what must be true, without saying how.
 - **Out of scope:** what we don't set out to do.
 - **Success:** how we know the need is met.
+
+## Wants
+
+A spec that isn't agreed yet goes in `wants/<id>.md`, with `status: want`. It
+has the same front matter and sections, and marks each open question with
+`TODO`. It doesn't bind a change, and nothing is built from it. Once agreed,
+settle its TODOs, move it to `active/` and set `status: active`.
