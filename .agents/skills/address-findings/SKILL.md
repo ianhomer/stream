@@ -90,7 +90,11 @@ its `TESTING.md` before verifying a change, where it has them.
    - No change needed: say why.
    - Declined by a user: start the reply with `**Declined by a user:**`, then
      who declined it and their reason. Never use this marker otherwise. For a
-     finding with no thread, put it in a PR comment that names the finding.
+     finding with no thread, put it in a PR comment that names the finding. If
+     the finding is that the PR breaks one of the repository's guides, also
+     record it in the PR description, as
+     [PR description](../implement-change/SKILL.md#pr-description) says for a
+     divergence.
    - Waiting on the user: say what is being asked. Don't claim it is fixed.
    - Not done: say why.
 

@@ -39,6 +39,10 @@ that, and otherwise `stream`, saying the other aspects were skipped.
   [Remediation](#remediation).
 - Never run anything that changes the machine, such as an install.
 - One aspect that fails or can't be checked doesn't stop the others.
+- Where the `AGENTS.md` of the repository being checked says it keeps decision
+  records, read its accepted ones. If you can't, say so, and never use another
+  repository's. Don't raise a point that one of them accepts. List it as
+  accepted, with a link to the record. A record accepts only what it names.
 
 ## Report
 
@@ -62,13 +66,16 @@ open a PR that records that in the source of truth, with the `implement-change`
 skill. A decision that is only in the conversation is lost, and the next check
 raises the point again.
 
-- The source of truth is whatever makes the check raise the point: the code or
-  docs it found fault with, `GUARDRAILS.md`, or this skill's own checks.
-- Don't loosen a guardrail to accept a breach of it. Leave the point open unless
-  the user explicitly asks to change the guardrail.
-- Where the source is one of this skill's own checks, open the PR in the
-  repository that holds this skill, and say that it changes the check for every
-  repository. If you can't open a PR where the source is, say so.
+- To fix a point, change whatever makes the check raise it: the code or docs it
+  found fault with, `GUARDRAILS.md`, or this skill's own checks.
+- To accept a point, the user chooses not to follow the rule in this repository.
+  Record that in a decision record there, which says who chose it and why. Mark
+  it accepted, as the user chose it. If `AGENTS.md` doesn't say where decision
+  records are, add that in the same PR. Don't loosen the guardrail itself,
+  unless the user explicitly asks to change it.
+- Where the user wants to change one of this skill's own checks, open the PR in
+  the repository that holds this skill, and say that it changes the check for
+  every repository. If you can't open a PR where the source is, say so.
 - Batch small remediations into one PR. Give a large one its own.
 - Name the point IDs in the PR description.
 - A GitHub setting is still the user's to change. Say what to change.
