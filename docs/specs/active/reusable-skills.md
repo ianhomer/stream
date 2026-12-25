@@ -9,8 +9,8 @@ tags: [skills, agents, install, portability]
 
 ## Need
 
-Ways of working that are written for one repository get copied to the next, and
-the copies drift apart.
+A developer who works across repositories copies ways of working from one to the
+next, and the copies drift apart.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ the copies drift apart.
   guide doesn't stop the work.
 - Installing is one command, which is safe to run again and replaces nothing.
 - An improvement reaches every repository without installing it again.
-- You can use one part without taking the rest.
+- You can cherry-pick a part, with what it depends on.
 - They avoid tying you to one agent harness, where they can.
 - Dependencies are few and pinned.
 
