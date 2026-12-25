@@ -4,7 +4,9 @@ status: accepted
 date: 2026-12-24
 scope:
   - packages/**
-  - "**/*.py"
+    - "**/*.py"
+  - "**/*.sh"
+
 tags: [python, testing, dependencies]
 ---
 
