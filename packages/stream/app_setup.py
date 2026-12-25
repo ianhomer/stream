@@ -24,7 +24,7 @@ def acts_as_app():
     """Whether the gh that the agent runs is signed in as an app."""
     title = ACTS_AS_APP
     try:
-        login = run.output(["gh", "api", "user", "--jq", ".login"])
+        login = run.repeatable(["gh", "api", "user", "--jq", ".login"])
     except run.CommandError as error:
         # What GitHub says to an app's token, which has no user
         if "not accessible by integration" in str(error):
@@ -119,7 +119,7 @@ def approval_is_yours(name, rules):
     )
     for path in CODEOWNERS:
         try:
-            codeowners = run.output(
+            codeowners = run.repeatable(
                 ["gh", "api", "-H", "Accept: application/vnd.github.raw+json"]
                 + [f"repos/{name}/contents/{path}"]
             )

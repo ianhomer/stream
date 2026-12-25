@@ -171,7 +171,7 @@ def summarise(pr, only_new=False):
 
 def fetch(number, only_new=False):
     """Ask GitHub about a PR of the current directory's repository."""
-    response = run.output(
+    response = run.repeatable(
         ["gh", "api", "graphql", "-F", "owner={owner}", "-F", "repo={repo}"]
         + ["-F", f"pr={number}", "-f", f"query={QUERY}"]
     )

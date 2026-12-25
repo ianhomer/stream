@@ -48,7 +48,7 @@ def git_config(*args):
 
 def fetch_refs(number):
     """The commits to look at, by what they are, and the default branch's."""
-    response = run.output(
+    response = run.repeatable(
         ["gh", "api", "graphql", "-F", "owner={owner}", "-F", "repo={repo}"]
         + ["-F", f"pr={number}", "-f", f"query={QUERY}"]
     )
@@ -68,7 +68,7 @@ def fetch_refs(number):
 
 def fetch_commits(default, tip):
     """Every commit of tip that isn't on the default branch."""
-    found = run.output(
+    found = run.repeatable(
         ["gh", "api", "--paginate", "-q", FIELDS]
         + [f"repos/{{owner}}/{{repo}}/compare/{default}...{tip}?per_page=100"]
     )

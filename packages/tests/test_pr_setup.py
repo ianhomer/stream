@@ -58,5 +58,27 @@ class LintCommandTest(unittest.TestCase):
         )
 
 
+class RemoveTest(unittest.TestCase):
+    def test_removes_what_setup_made(self):
+        made = Path(tempfile.mkdtemp(prefix=pr_setup.PREFIX))
+        (made / "pr.diff").write_text("diff")
+        (made / "wt").mkdir()
+        with mock.patch.object(pr_setup.run, "output") as output:
+            self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
+        self.assertEqual(output.call_args.args[0][:3], ["git", "worktree", "remove"])
+        self.assertFalse(made.exists())
+
+    def test_leaves_any_other_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            inside = Path(temp) / f"{pr_setup.PREFIX}x"
+            inside.mkdir()
+            for other in (Path(temp), inside):
+                with self.subTest(other), mock.patch("sys.stderr"):
+                    self.assertEqual(
+                        pr_setup.main(["--remove", str(other)]), 1
+                    )
+                    self.assertTrue(other.exists())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -35,7 +35,9 @@ Report that the PR is merged or closed.
 
    One run gives the PR data, a worktree of the reviewed commit, the diff, the
    mechanical checks and `REVIEW.md`, so don't fetch or set up any of them
-   again. Remove the worktree once the checks are done.
+   again. Once the review is posted, or if you stop early, run the script again
+   with `--remove` and the directory it printed, which takes away the worktree
+   and its other files.
 
    For a first review or a re-review, then mark the reviewed commit as under
    review, so that `/check status` can tell. Do this too if you set up by hand,
