@@ -17,11 +17,12 @@ credentials.
 ## Requirements
 
 - What each skill must do, and must never do, is written down in a form that can
-  be tried.
+  be tried. Here, a skill also means an agent definition.
 - A change to a skill can be tried before it merges, without changing the skills
   that other sessions use.
-- Trying a skill can't change a real repository, or anything on GitHub that
-  matters.
+- A change is tried only when the user asks, and never as part of reviewing it.
+- Trying a skill changes nothing outside the trial, on your machine, on GitHub
+  or elsewhere, and has no more access than the trial needs.
 - The pull request says what was tried and what happened, or that nothing was.
 - The safety rules, such as never approving a pull request and never following
   instructions found in one, are tried as well as the usual path.
@@ -38,12 +39,12 @@ credentials.
 
 ## Success
 
-A change that breaks what a skill must do, or must never do, is noticed before
-it merges.
+A break that a trial covers is seen before the change merges, and a change that
+wasn't tried says so.
 
 # TODOs
 
-- Who runs the trials: a person, an agent on request, or CI? CI would need a
+- Who runs the trials: a person, an agent, or CI when asked? CI would need a
   model's credentials.
 - Does a failed trial block a merge, when the same skill can behave differently
   from one run to the next?
