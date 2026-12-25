@@ -17,20 +17,35 @@ tell by eye what is missing.
 
 - One command reports on the repository, in whole or one aspect at a time.
 - It covers the guardrails, testing, voice and GitHub settings.
+- Guardrails and voice are judged by the repository's own guides. Testing and
+  GitHub settings are judged by the standard that comes with the check, except
+  where the repository records a rule of its own in place of one in the
+  standard. That rule applies to that repository alone.
+- The owner or a user can make an exemption from any of these, a guardrail
+  included. An exemption isn't an end state: it says whether what it covers will
+  be fixed later, or the rule will be changed.
+- An exemption MUST be recorded: in the pull request if it is for that change
+  alone, or in a decision record if it is long standing or wide ranging.
+- An exemption recorded in a pull request has a prominent section of its own, so
+  that the reviewer can't miss it.
 - Checking changes nothing.
+- One aspect that can't be checked doesn't stop the others.
 - A failure is told apart from a recommendation, and nothing unchecked is
   reported as passing.
+- Each failure and recommendation says where the problem is and what to change.
 - Each point can be referred to by name.
-- A point that is fixed or accepted is recorded where the check will see it, so
-  that it is not raised again. Accepting a point never loosens a guardrail
-  unasked.
+- A point that is fixed is not raised again. One with an exemption in a decision
+  record is listed as an exemption, not a failure, until it is fixed or the rule
+  is changed. An exemption never changes the rule itself.
 
 ## Out of scope
 
 - Changing GitHub settings, which are the user's to change.
 - Reviewing a particular change.
+- Reporting the work in flight, which [change workflow](change-workflow.md)
+  covers.
 
 ## Success
 
-After acting on the report, a repository has no failures left, and fixed or
-accepted points don't come back.
+After acting on the report, a repository has no failures left, fixed points
+don't come back, and each exemption that is left says how it will end.
