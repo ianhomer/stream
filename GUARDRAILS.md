@@ -8,6 +8,21 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
 [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174).
 
+## Changing or not following a guardrail
+
+- This file MUST only be changed in a pull request that does nothing else, and
+  whose title says that it changes the guardrails. The one exception is an
+  update that G1 asks for, to its manifest table or its list of exclusions,
+  which goes in the change that causes it.
+- A user MAY choose not to follow a guardrail. An agent MUST NOT choose that for
+  them.
+- That choice MUST be recorded: in a prominent section of the pull request's
+  description if it is for that change alone, or in an accepted decision record
+  if it is long standing or wide ranging. It says which rule isn't followed, who
+  chose that and why.
+- A recorded choice covers only what it names. It doesn't change the guardrail
+  or add an exclusion to it.
+
 ---
 
 ## G1. Dependencies are pinned and listed in one place
