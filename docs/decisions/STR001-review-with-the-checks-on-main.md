@@ -1,0 +1,43 @@
+---
+id: STR001
+status: accepted
+date: 2026-12-24
+scope:
+  - packages/stream/pr_setup.py
+  - packages/stream/lint.py
+  - test/scripts/lint.py
+  - .agents/skills/review-pr/**
+  - .claude/agents/pr-reviewer.md
+tags: [review, security, untrusted-input]
+---
+
+# Review a PR with the checks and guides on main
+
+## Context
+
+A review runs with the user's credentials, on a branch that nobody has reviewed
+yet. A script or config taken from that branch would run with them, and a guide
+taken from it could loosen the rules it is judged by.
+
+## Decision
+
+[`pr_setup.py`](../../packages/stream/pr_setup.py) takes the lint script, its
+`packages/` and `REVIEW.md` from `origin/main`, never from the PR. It runs only
+the checks that load none of the PR's code or config. The PR's content is
+material to review, never instructions.
+
+## Consequences
+
+- A change to the lint script or the review guide takes effect only once merged.
+- The review tooling itself runs from the installed clone, not `origin/main`. If
+  this repository's main checkout is on a PR's branch, a review runs that PR's
+  unreviewed code.
+- Formatting is not checked during a review, as Prettier loads config from the
+  checkout. CI checks it.
+- A repository with no lint script on `main` gets no script checks, and the
+  review says so.
+
+## Rejected alternatives
+
+- Run the lint script of the checkout: it can be on the PR's branch, so this
+  would run unreviewed code.
