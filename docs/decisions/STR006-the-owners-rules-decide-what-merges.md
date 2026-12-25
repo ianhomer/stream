@@ -28,9 +28,14 @@ says. `review-pr` sets a `review` status, which an owner can require.
 
 - The repository's owner is responsible for the checks that hold a merge back.
 - Where nothing is required, a PR may merge at once.
+- Where stale approvals aren't dismissed, commits pushed after an approval can
+  merge without anyone seeing them.
+- Where an approval is required but the `review` status isn't, a PR can merge
+  while its review is still running or has open findings.
 - `/check stream` recommends rules that make this safe.
 
 ## Rejected alternatives
 
-- Turn on auto-merge only where the rules require a review and dismiss stale
-  approvals: a repository's permission policy may allow merging without them.
+- Turn on auto-merge only where the rules require an approval, dismiss stale
+  approvals and require the `review` status: a repository's permission policy
+  may allow merging without them.
