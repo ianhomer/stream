@@ -18,9 +18,14 @@ every step by hand.
 - Asking for a change is enough to get a pull request for it.
 - Each pull request does one thing, on its own branch.
 - Work on one change doesn't disturb another, or the main checkout.
+- Pushed history isn't rewritten.
+- A pull request can be understood without the conversation that led to it.
+- What was checked and what wasn't is reported, and nothing unchecked is
+  reported as passing.
 - Each change is reviewed against the repository's own guide, unless you ask for
   no review. Whether the review must pass before merging is left to the owner's
   rules.
+- A review counts only for the commits it covered.
 - Findings are fixed, declined by a user or left open, and none is lost.
 - A re-review covers only what is new or still open.
 - You can see the work in flight, and what needs you.
@@ -36,4 +41,5 @@ every step by hand.
 ## Success
 
 You ask for a change and get a reviewed pull request without driving each step,
-and are asked only for decisions that are yours.
+and are asked only for decisions that are yours. The pull request alone tells
+you what changed and why, what was checked and what is still open.
