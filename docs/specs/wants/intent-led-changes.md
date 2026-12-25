@@ -48,3 +48,7 @@ decisions. Does the intent need to widen before this is built?
 **TODO:** reviews read the guides on `main`
 ([STR001](../../decisions/STR001-review-with-the-checks-on-main.md)). Should
 they read specs and decisions from there too?
+
+**TODO:** how does agreeing a spec first fit with
+[change workflow](../active/change-workflow.md), where asking for a change is
+enough to get a pull request?
