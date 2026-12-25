@@ -17,9 +17,14 @@ tell by eye what is missing.
 
 - One command reports on the repository, in whole or one aspect at a time.
 - It covers the guardrails, testing, voice and GitHub settings.
+- Guardrails and voice are judged by the repository's own guides. Testing and
+  GitHub settings are judged by the standard that comes with the check, which
+  the owner can choose not to follow.
 - Checking changes nothing.
+- One aspect that can't be checked doesn't stop the others.
 - A failure is told apart from a recommendation, and nothing unchecked is
   reported as passing.
+- Each point says where the problem is and what to change.
 - Each point can be referred to by name.
 - A point that is fixed or accepted is recorded where the check will see it, so
   that it is not raised again. Accepting a point never loosens a guardrail
@@ -29,6 +34,8 @@ tell by eye what is missing.
 
 - Changing GitHub settings, which are the user's to change.
 - Reviewing a particular change.
+- Reporting the work in flight, which [change workflow](change-workflow.md)
+  covers.
 
 ## Success
 
