@@ -18,7 +18,9 @@ every step by hand.
 - Asking for a change is enough to get a pull request for it.
 - Each pull request does one thing, on its own branch.
 - Work on one change doesn't disturb another, or the main checkout.
-- Each change is reviewed against the repository's own guide.
+- Each change is reviewed against the repository's own guide, unless you ask for
+  no review. Whether the review must pass before merging is left to the owner's
+  rules.
 - Findings are fixed, declined by a user or left open, and none is lost.
 - A re-review covers only what is new or still open.
 - You can see the work in flight, and what needs you.
@@ -33,5 +35,5 @@ every step by hand.
 
 ## Success
 
-You ask for a change and next hear about it when the pull request is ready for
-you, or needs a decision.
+You ask for a change and get a reviewed pull request without driving each step,
+and are asked only for decisions that are yours.
