@@ -1,0 +1,33 @@
+---
+id: STR003
+status: accepted
+date: 2026-12-24
+scope:
+  - packages/**
+  - "**/*.py"
+  - "**/*.sh"
+tags: [python, testing, dependencies]
+---
+
+# Write scripts in Python, using only the standard library
+
+## Context
+
+The scripts behind the skills were shell, and nothing tested them.
+
+## Decision
+
+Logic goes in modules in `packages/stream/`, with unit tests in
+`packages/tests/`. A script anywhere else only calls it. The modules use only
+the standard library, and run on macOS and Linux with the Python in
+[`.python-version`](../../.python-version).
+
+## Consequences
+
+- The scripts can be unit tested.
+- There are no Python packages to install or pin.
+- You need that Python version on your machine.
+
+## Rejected alternatives
+
+- Shell scripts: hard to test.
