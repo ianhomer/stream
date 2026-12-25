@@ -44,6 +44,9 @@ is not led wrong by an out of date one.
 # TODOs
 
 - What makes a choice worth recording?
+- How does a person accept a decision? Should an agent's record stay `proposed`
+  until a person says otherwise, as a PR [may merge at
+  once](../../decisions/STR006-the-owners-rules-decide-what-merges.md)?
 - How does a skill find another repository's decisions? Its `AGENTS.md` could
   say, as this one does.
 - [G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention
