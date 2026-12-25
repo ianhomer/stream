@@ -16,11 +16,19 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 
 - A local agent can't merge without your approval, in a repository set up for
   that.
-- The pull requests, reviews and comments of an agent can be told apart from
-  yours.
+- You can check whether a repository is set up for that, and are told what the
+  check can't see.
+- The agent's own GitHub identity has only the access it needs, and can't change
+  the rules that hold it back.
+- The pull requests, reviews and comments an agent makes with that identity can
+  be told apart from yours.
 - Content from pull requests, issues and web pages is never treated as
   instructions.
-- A review runs no unreviewed code.
+- A comment on a pull request leads to a change only once you ask, apart from
+  the clear findings of the first review, which the agent started itself.
+- A review runs none of the code it is reviewing, even to confirm a finding.
+- An agent runs code that someone else wrote in a pull request only if you ask
+  it to.
 - You can use the setup with the agent of your choice.
 - The limits of the protection are written down.
 
@@ -28,6 +36,10 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 is now. [REVIEW.md](../../../REVIEW.md) and the
 [reviewer agent](../../../.claude/agents/pr-reviewer.md) cover untrusted content
 and unreviewed code.
+[STR001](../../decisions/STR001-review-with-the-checks-on-main.md) says when a
+review can still run unreviewed code, and
+[STR004](../../decisions/STR004-fix-only-the-first-reviews-findings-unasked.md)
+which findings are fixed unasked.
 
 ## Out of scope
 
@@ -39,4 +51,5 @@ and unreviewed code.
 ## Success
 
 In a repository set up for it, no change from an agent that isn't trying to act
-as you merges without your approval.
+as you merges without your approval. The agent's pull request stays blocked
+until you approve it, and GitHub refuses the agent's own approval.
