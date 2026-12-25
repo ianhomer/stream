@@ -20,6 +20,11 @@ records stop being true, and an agent follows them just as faithfully.
 - Only a person accepts a decision.
 - A change is made with the decisions that cover it, and a review says where it
   goes against one.
+- A change is judged by the decisions on the default branch, so that it can't
+  loosen the one it is judged by. A decision that the change adds or replaces is
+  under review with it.
+- A repository's `AGENTS.md` says where its decisions are, and the skills look
+  there.
 - For any part of the repository, you can find the decisions that cover it.
 - Each record says enough to act on: what we do, and why.
 - Where a choice that guides later changes has no record, that is pointed out.
@@ -47,13 +52,8 @@ is not led wrong by an out of date one.
 - How does a person accept a decision? Should an agent's record stay `proposed`
   until a person says otherwise, as a PR
   [may merge at once](../../decisions/STR006-the-owners-rules-decide-what-merges.md)?
-- How does a skill find another repository's decisions? Its `AGENTS.md` could
-  say, as this one does.
 - [G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention
   decisions. Does the intent need to widen before this is built?
-- Reviews read the guides on `main`
-  ([STR001](../../decisions/STR001-review-with-the-checks-on-main.md)). Should
-  they read decisions from there too?
 - How do we tell that a record says enough to act on? A script can't, so it may
   take an agent's judgement.
 - Is finding out of date records another aspect of `/check`, as in

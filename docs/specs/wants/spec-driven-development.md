@@ -20,7 +20,13 @@ that wasn't wanted, or that was ruled out.
 - Only a person agrees a spec.
 - A change is made with the specs that cover it, and a review says where it goes
   against one.
+- A change is judged by the specs on the default branch, so that it can't loosen
+  the spec it is judged by. A change to a spec is under review like any other.
+- A repository's `AGENTS.md` says where its specs are, and the skills look
+  there.
 - For any part of the repository, you can find the specs that cover it.
+- A requirement can be referred to by name, so that a review can say which one a
+  change goes against.
 - Each spec says enough to act on: what to aim for, and why.
 - A spec's open questions are listed, so you can see what is left to agree.
 - A spec that has been met can be told apart from one still being built.
@@ -47,13 +53,8 @@ A new session builds what was agreed, without being told it again.
 - How does agreeing a spec first fit with
   [change workflow](../active/change-workflow.md), where asking for a change is
   enough to get a pull request?
-- How does a skill find another repository's specs? Its `AGENTS.md` could say,
-  as this one does.
 - [G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention specs.
   Does the intent need to widen before this is built?
-- Reviews read the guides on `main`
-  ([STR001](../../decisions/STR001-review-with-the-checks-on-main.md)). Should
-  they read specs from there too?
 - Which statuses does a spec need besides `want` and `active`, such as `met` or
   `retired`?
 - Is finding out of date specs another aspect of `/check`, as in
