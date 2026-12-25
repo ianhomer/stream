@@ -91,11 +91,11 @@ its `TESTING.md` before verifying a change, where it has them.
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its description (`gh pr view <pr> --json body,author`) and
    change only what the fixes made out of date, with
-   `gh pr edit <pr> --body-file <file>`: what changed, and under Testing which
-   checks you ran, their results and what you couldn't run. If neither you nor
-   the user opened the PR, don't edit its description, apart from recording an
-   exemption as step 8 says. Say the rest in one PR comment instead. If you
-   can't tell who opened it, ask the user.
+   `gh pr edit <pr> --body-file <file>`: what changed, and under Testing what
+   you tried that CI doesn't check, and what wasn't tried. Leave out checks that
+   CI runs. If neither you nor the user opened the PR, don't edit its
+   description, apart from recording an exemption as step 8 says. Say the rest
+   in one PR comment instead. If you can't tell who opened it, ask the user.
 
 8. **Reply on each finding** in its thread:
 

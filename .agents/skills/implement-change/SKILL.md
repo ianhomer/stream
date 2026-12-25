@@ -218,8 +218,8 @@ The problem or request, in one to three sentences.
 
 ## Testing
 
-- What was run and the result.
-- What was not run.
+- What was tried that CI doesn't check, and the result.
+- What wasn't tried.
 
 ## Manual steps
 
@@ -231,4 +231,6 @@ machine, in a `bash` block with a line on when and why.
 Anything else to know, such as risks.
 ```
 
-Don't paste the diff, list every file or claim a check that wasn't run.
+Don't paste the diff, list every file or claim a check that wasn't run. Leave
+out checks that CI runs, whether or not you ran them too, as CI reports them
+itself.
