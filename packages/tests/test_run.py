@@ -64,6 +64,25 @@ class OutputTest(unittest.TestCase):
                 run.output(python(code), limit=1)
             self.assertFalse(lock.exists())
 
+    def test_what_it_started_can_tidy_up_too(self):
+        with tempfile.TemporaryDirectory() as temp:
+            lock = Path(temp) / "lock"
+            child = (
+                "import pathlib, signal, sys, time;"
+                f"lock = pathlib.Path({str(lock)!r});"
+                "signal.signal(signal.SIGTERM, lambda *_:"
+                " (time.sleep(0.5), lock.unlink(), sys.exit(1)));"
+                "lock.touch(); time.sleep(20)"
+            )
+            code = (
+                "import subprocess, sys, time;"
+                f"subprocess.Popen([sys.executable, '-c', {child!r}]);"
+                "time.sleep(20)"
+            )
+            with self.assertRaises(run.TimedOut):
+                run.output(python(code), limit=1.5)
+            self.assertFalse(lock.exists())
+
     def test_a_command_ends_when_we_are_told_to(self):
         with tempfile.TemporaryDirectory() as temp:
             started = Path(temp) / "pid"

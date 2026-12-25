@@ -63,13 +63,22 @@ def stop(process):
     """Stop a command and all that it started, such as git's transports."""
 
     def send(number):
-        # The group is gone once everything in it has ended
-        with contextlib.suppress(ProcessLookupError, PermissionError):
+        """Signal the group. False once everything in it has ended."""
+        try:
             os.killpg(process.pid, number)
+        except (ProcessLookupError, PermissionError):
+            return False
+        return True
 
     send(signal.SIGTERM)
-    with contextlib.suppress(subprocess.TimeoutExpired):
-        process.wait(TIDY_LIMIT)
+    deadline = time.monotonic() + TIDY_LIMIT
+    # What it started can need longer than it does, so wait for the group.
+    # Polling also clears away the command itself, which counts until then
+    while time.monotonic() < deadline:
+        process.poll()
+        if not send(0):
+            break
+        time.sleep(0.05)
     send(signal.SIGKILL)
     process.wait()
 
