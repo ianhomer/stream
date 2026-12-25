@@ -1,0 +1,35 @@
+---
+id: reusable-skills
+status: active
+date: 2026-12-25
+tags: [skills, agents, install, portability]
+---
+
+# Share skills across repositories
+
+## Need
+
+Ways of working that are written for one repository get copied to the next, and
+the copies drift apart.
+
+## Requirements
+
+- One copy of each skill and agent serves every repository.
+- A skill doesn't assume the paths, commands or names of one repository or
+  machine.
+- What differs between repositories comes from their own guides, and a missing
+  guide doesn't stop the work.
+- Installing is one command, which is safe to run again and replaces nothing.
+- An improvement reaches every repository without installing it again.
+- You can use one part without taking the rest.
+- They avoid tying you to one agent harness, where they can.
+- Dependencies are few and pinned.
+
+## Out of scope
+
+- Instructions that apply to one repository only, which belong there.
+
+## Success
+
+You can use the skills in a repository that has never seen them, without
+changing them.
