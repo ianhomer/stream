@@ -44,7 +44,8 @@ that, and otherwise `stream`, saying the other aspects were skipped.
   repository's. A point that one of them makes an exemption for isn't a failure.
   List it as an exemption, with a link to the record and how it will end, until
   it is fixed or the rule is changed. If the record doesn't say how it will end,
-  raise that as a `TIP`. A record covers only what it names.
+  the point is still a failure: say what the record lacks. A record covers only
+  what it names.
 
 ## Report
 

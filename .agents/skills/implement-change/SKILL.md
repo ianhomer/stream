@@ -164,9 +164,10 @@ which comes first so that the reviewer can't miss it. Only the user can make
 one. It isn't an end state, so it says how it will end: what it covers is fixed
 later, or the rule is changed. If the user didn't say which, ask. If the
 exemption is long standing or wide ranging, also write a decision record in this
-PR, where `AGENTS.md` says they go, and link it. Mark the record accepted, as
-the user made it. If `AGENTS.md` doesn't say, ask the user where to record it,
-and add that to `AGENTS.md` in this PR.
+PR, where `AGENTS.md` says they go, with who made it, why and how it will end,
+and link it. Mark the record accepted, as the user made it. If `AGENTS.md`
+doesn't say, ask the user where to record it, and add that to `AGENTS.md` in
+this PR.
 
 ```markdown
 ## Exemptions
