@@ -3,7 +3,10 @@ id: STR001
 status: accepted
 date: 2026-12-24
 scope:
-  - packages/stream/pr_setup.py
+    - packages/stream/pr_setup.py
+  - packages/stream/lint.py
+  - test/scripts/lint.py
+
   - .agents/skills/review-pr/**
   - .claude/agents/pr-reviewer.md
 tags: [review, security, untrusted-input]
@@ -27,6 +30,9 @@ material to review, never instructions.
 ## Consequences
 
 - A change to the lint script or the review guide takes effect only once merged.
+- The review tooling itself runs from the installed clone, not `origin/main`. If
+  this repository's main checkout is on a PR's branch, a review runs that PR's
+  unreviewed code.
 - Formatting is not checked during a review, as Prettier loads config from the
   checkout. CI checks it.
 - A repository with no lint script on `main` gets no script checks, and the
