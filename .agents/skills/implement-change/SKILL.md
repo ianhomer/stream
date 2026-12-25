@@ -142,13 +142,14 @@ Turn it on again when the change is done.
     and never set the `review` commit status yourself. Don't wait for, watch or
     poll CI checks, as they are enforced at merge time. The one exception is
     step 8's look at a check you couldn't run.
-11. **Address the first review.** When the result of the review you started in
-    step 9, on a PR you opened in step 8, arrives, pass it on. If it has
+11. **Address the reviews you start.** When the result of the review you started
+    in step 9, on a PR you opened in step 8, arrives, pass it on. If it has
     findings, run the `address-findings` skill with the PR number and the
     review's URL, without being asked, and say that it is unattended. It fixes
     the clear ones among that review's own findings, and asks the user about any
-    that need a decision. Don't address what a later review raises unless the
-    user asks. Skip this if the user asked you not to.
+    that need a decision. Do the same for each re-review that follows from it.
+    Leave a review that the user or anyone else started until the user asks.
+    Skip this if the user asked you not to.
 
 ## PR description
 

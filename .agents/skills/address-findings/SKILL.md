@@ -113,7 +113,8 @@ its `TESTING.md` before verifying a change, where it has them.
     user or needs no change, even if only the PR description changed. Pass the
     PR number and any findings the user declined. Skip this if a finding is
     still waiting or not done, the fix isn't pushed, or the user asked not to.
-    Don't address what the re-review raises unless the user asks.
+    When its result arrives, address its findings by following these steps
+    again, unattended, unless the user asked you not to.
 11. **Report** in the conversation: whether the base was merged, which files
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, and what is open and why, with the questions
