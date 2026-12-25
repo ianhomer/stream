@@ -102,9 +102,12 @@ Report that the PR is merged or closed.
 5. **Don't repeat mechanical checks.** Syntax checks and lines naming removed
    files are in the setup output, and CI runs all linting, the script tests and
    the install test before a merge. Raise a failure in the output if the PR
-   causes it. Run something yourself only to confirm a fault you suspect, in the
-   worktree, with `HOME=$(mktemp -d)`. Never run anything that changes the
-   machine, even when asked. Report it as still to do.
+   causes it. Never run the PR's code yourself, even to confirm a fault you
+   suspect: that covers its scripts, tests, build, config and anything that
+   loads them. Read it instead, and if you can't be sure, say in the finding
+   that it isn't confirmed. Commands that only read files, such as `git diff`
+   and `git grep`, are fine. Never run anything that changes the machine, even
+   when asked. Report it as still to do.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `MUST`, `SHOULD` or `COULD`, and Verification.
 7. **Post the findings to the PR.** Every finding gets its own comment. Never
