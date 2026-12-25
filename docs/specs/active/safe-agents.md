@@ -24,10 +24,11 @@ change you haven't agreed to, or acting on instructions that aren't yours.
   be told apart from yours.
 - Content from pull requests, issues and web pages is never treated as
   instructions.
-- A comment on a pull request is acted on only once you ask, apart from the
-  clear findings of the first review, which the agent started itself.
+- A comment on a pull request leads to a change only once you ask, apart from
+  the clear findings of the first review, which the agent started itself.
 - A review runs none of the code it is reviewing, even to confirm a finding.
-- An agent runs code from someone else's pull request only if you ask it to.
+- An agent runs code that someone else wrote in a pull request only if you ask
+  it to.
 - You can use the setup with the agent of your choice.
 - The limits of the protection are written down.
 
