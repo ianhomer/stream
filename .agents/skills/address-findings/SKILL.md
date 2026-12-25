@@ -96,8 +96,9 @@ its `TESTING.md` before verifying a change, where it has them.
      finding with no thread, put it in a PR comment that names the finding. If
      the finding is that the PR breaks one of the repository's guides, also
      record it in the PR description, as
-     [PR description](../implement-change/SKILL.md#pr-description) says for a
-     divergence.
+     [PR description](../implement-change/SKILL.md#pr-description) says for an
+     exemption. If the user didn't say how it will end, ask, and leave the
+     finding open until they do.
    - Waiting on the user: say what is being asked. Don't claim it is fixed.
    - Not done: say why.
 
