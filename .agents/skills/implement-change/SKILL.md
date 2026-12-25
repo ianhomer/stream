@@ -51,24 +51,27 @@ only change to make there is bringing `main` up to date (step 2).
 
 A branch that already exists can hold commits that nobody you work for has seen.
 Running its lint, tests or build runs that code with the user's credentials, and
-a commit or push can too, through hooks kept in the repository. So before any of
-these, and again after a pull brings in commits, check who wrote what the branch
-adds:
+a pull, merge, commit or push can too, through hooks kept in the repository. So
+before any of these, check who wrote what the branch adds. GitHub lists that, so
+there is no need to pull first. Check again when the branch has new commits:
 
 ```bash
 git config user.email
 gh api --paginate repos/{owner}/{repo}/pulls/<pr>/commits \
-  -q '.[] | [.sha[0:7], .commit.author.email, .commit.verification.verified] | @tsv'
+  -q '.[] | [.sha[0:7], .commit.author.email, .commit.committer.email, .commit.verification.verified] | @tsv'
 ```
 
-- A commit is the user's, or yours for them, when it has their email address.
-  Anyone can write that address, so if the user signs commits
-  (`git config commit.gpgsign` prints `true`), it must be verified too.
+- A commit is the user's, or yours for them, when both the author and the
+  committer have their email address. Anyone can write that address, so if the
+  user signs commits (`git config commit.gpgsign` prints `true`), it must be
+  verified too. The signature is the committer's, so on its own it doesn't show
+  who the author is.
+- GitHub lists at most 250 commits. If there are that many, you can't tell.
 - If any commit is someone else's, or you can't tell, name the commits and who
   wrote them, and ask the user before you run anything. Being asked to work on
   the PR isn't an answer to that.
-- Until the user agrees, you can read and edit files, but don't run checks,
-  commit or push. Report the checks as not run.
+- Until the user agrees, you can `git fetch`, read and edit files, but don't
+  pull, merge, run checks, commit or push. Report the checks as not run.
 
 ## Auto-merge
 
@@ -90,13 +93,11 @@ Turn it on again when the change is done.
 
 1. **Check the starting point.** Run `git worktree list`, and remove the
    [worktrees](#worktrees) of PRs that are merged or closed.
-   - For a follow-up, check the PR is still open (`gh pr view <pr>`), then use
-     its branch's worktree, adding one if it has none
+   - For a follow-up, check the PR is still open (`gh pr view <pr>`), check who
+     wrote it, as [Code that someone else wrote](#code-that-someone-else-wrote)
+     says, then use its branch's worktree, adding one if it has none
      (`git worktree add <dir> <branch>`), and run `git pull --no-rebase` there
-     to pick up remote commits. Before running anything there, see
-     [Code that someone else wrote](#code-that-someone-else-wrote), and do the
-     same for an unmerged PR that you branch from. If it was merged or closed,
-     start a new branch.
+     to pick up remote commits. If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `main`** in the main checkout, for a new change or a follow-up, so
@@ -120,7 +121,9 @@ Turn it on again when the change is done.
    an unmerged PR, use `origin/<that-branch>` in place of `origin/main`.
 
 4. **Make the change.** Keep it to what was asked. Mention other problems you
-   notice rather than fixing them.
+   notice rather than fixing them. If you branched from an unmerged PR, first
+   check who wrote it, as
+   [Code that someone else wrote](#code-that-someone-else-wrote) says.
 5. **Verify** as `TESTING.md` or `AGENTS.md` describes for the files changed,
    including what it says about worktrees. Run every check CI runs on those
    files that only reads or builds inside the worktree. CI is no substitute, as

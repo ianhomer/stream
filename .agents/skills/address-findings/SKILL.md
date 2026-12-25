@@ -17,8 +17,10 @@ its `TESTING.md` before verifying a change, where it has them.
 2. **Use the PR's worktree.** Get the branch with
    `gh pr view <pr> --json headRefName`, and follow
    [Worktrees](../implement-change/SKILL.md#worktrees).
-   - Before running anything on the branch, see
-     [Code that someone else wrote](../implement-change/SKILL.md#code-that-someone-else-wrote).
+   - Before you pull, merge or run anything on the branch, check who wrote it,
+     as
+     [Code that someone else wrote](../implement-change/SKILL.md#code-that-someone-else-wrote)
+     says.
    - Find the branch in `git worktree list`. If it has no worktree, add one:
      `git fetch origin`, then
      `git worktree add ~/.worktrees/<repo>/<type>-<short-name> <branch>`.
