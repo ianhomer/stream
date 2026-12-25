@@ -41,8 +41,9 @@ Write in the voice that [VOICE.md](VOICE.md) sets out.
 Record design decisions in [docs/decisions](docs/decisions/README.md), and read
 it before changing what a decision covers.
 
-Specs of what we want and why are in [docs/specs](docs/specs/README.md). Read
-the active ones that cover your change.
+Specs of what we want and why are in [docs/specs](docs/specs/README.md). Write a
+spec before building something new, and read the active ones that cover your
+change.
 
 ## Making Changes
 
