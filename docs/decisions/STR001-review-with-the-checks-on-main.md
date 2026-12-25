@@ -3,10 +3,9 @@ id: STR001
 status: accepted
 date: 2026-12-24
 scope:
-    - packages/stream/pr_setup.py
+  - packages/stream/pr_setup.py
   - packages/stream/lint.py
   - test/scripts/lint.py
-
   - .agents/skills/review-pr/**
   - .claude/agents/pr-reviewer.md
 tags: [review, security, untrusted-input]
