@@ -13,8 +13,13 @@ open the PR and turn on [auto-merge](#auto-merge) without asking again.
 
 In this skill, `<main-checkout>` is the first path that `git worktree list`
 prints, and `<repo>` is its directory name. `<default>` is the repository's
-default branch, often `main`. Get it with
-`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
+default branch, often `main`. Get it with `pr.py default-branch`.
+
+For anything on GitHub, use the scripts of the `review-pr` skill, not `gh`. They
+have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
+`python3 <skill-dir>/../review-pr/pr.py`, where `<skill-dir>` is this skill's
+base directory. Run it from the PR's worktree, and give it the PR's number, not
+a URL.
 
 ## One change, one PR
 
@@ -83,18 +88,18 @@ they need nothing, it may merge at once, and that is fine.
 Skip it if the user asked you not to, or the PR's base is not the default
 branch.
 
-Run `gh pr merge <pr> --auto --squash`. If it fails, leave the PR for the user
-to merge and tell them why. Never merge it another way.
+Run `pr.py auto-merge <pr> on`. If it fails, leave the PR for the user to merge
+and tell them why. Never merge it another way.
 
 Before a follow-up to a PR that has auto-merge on, run
-`gh pr merge <pr> --disable-auto`, so that it can't merge without the follow-up.
-Turn it on again when the change is done.
+`pr.py auto-merge <pr> off`, so that it can't merge without the follow-up. Turn
+it on again when the change is done.
 
 ## Steps
 
 1. **Check the starting point.** Run `git worktree list`, and remove the
    [worktrees](#worktrees) of PRs that are merged or closed.
-   - For a follow-up, check the PR is still open (`gh pr view <pr>`), check who
+   - For a follow-up, check the PR is still open (`pr.py view <pr>`), check who
      wrote it, as [Code that someone else wrote](#code-that-someone-else-wrote)
      says, then use its branch's worktree, adding one if it has none
      (`git worktree add <dir> <branch>`), and run `git pull --no-rebase` there
@@ -146,12 +151,13 @@ Turn it on again when the change is done.
      further changes as new commits, and don't amend or rebase commits that are
      already pushed. If a push is rejected, merge the remote branch and push
      again.
-8. **Open the PR** with `gh pr create --base <default>`, using the commit style
-   for the title and the description below. If the change needs an unmerged PR,
-   use its branch as the `--base` instead of `<default>`. If the branch already
-   has a PR, update its description with `gh pr edit` when it no longer matches.
+8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
+   commit style for the title and the description below. If the change needs an
+   unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
+   update its description with `pr.py edit <pr> --file <file>` when it no longer
+   matches.
 
-   If a check couldn't run, look once at its result now (`gh pr checks <pr>`)
+   If a check couldn't run, look once at its result now (`pr.py checks <pr>`)
    and fix a failure before step 9. If it hasn't finished, report it as not run.
    Don't wait for it.
 

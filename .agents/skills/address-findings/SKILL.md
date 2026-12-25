@@ -9,13 +9,18 @@ Work through the open review comments on a PR, for example those posted by the
 `review-pr` skill. Follow the repository's `AGENTS.md` and `REVIEW.md`, and read
 its `TESTING.md` before verifying a change, where it has them.
 
+For anything on GitHub, use the scripts of the `review-pr` skill, not `gh`. They
+have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
+`python3 <skill-dir>/../review-pr/pr.py`, where `<skill-dir>` is this skill's
+base directory. Run it from the repo, and give it the PR's number, not a URL.
+
 ## Steps
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR
-   from this conversation or for the current branch (`gh pr view`). If it isn't
+   from this conversation or for the current branch (`pr.py view`). If it isn't
    clear which, ask.
-2. **Use the PR's worktree.** Get the branch with
-   `gh pr view <pr> --json headRefName`, and follow
+2. **Use the PR's worktree.** Get the branch, `headRefName`, with
+   `pr.py view <pr>`, and follow
    [Worktrees](../implement-change/SKILL.md#worktrees).
    - Before you pull, merge or run anything on the branch, check who wrote it,
      as
@@ -28,9 +33,9 @@ its `TESTING.md` before verifying a change, where it has them.
    - Run `git pull --no-rebase` there, then make, verify and commit all changes
      there.
    - Never commit to or push the default branch.
-3. **Resolve any conflicts first**, before changing anything for a finding. Run
-   `gh pr view <pr> --json mergeable,baseRefName`, again after a moment if
-   `mergeable` is `UNKNOWN`. If it is `CONFLICTING`, in the worktree:
+3. **Resolve any conflicts first**, before changing anything for a finding. Look
+   at `mergeable` and `baseRefName` in `pr.py view <pr>`. If it is
+   `CONFLICTING`, in the worktree:
    - Run `git fetch origin`, then `git merge origin/<base>`. Don't rebase.
    - Resolve each conflict so that both sides' changes still do what they were
      for. If that isn't clear, run `git merge --abort` and ask the user.
@@ -51,9 +56,7 @@ its `TESTING.md` before verifying a change, where it has them.
    ```
 
    Skip threads already resolved. Also check `reviews` and `comments` for
-   findings that have no thread. If it stops with `too much to fetch`, page
-   through the same data with `gh api graphql --paginate`, which keeps the
-   thread ids.
+   findings that have no thread.
 
    When the arguments say the run is unattended, for one review, fix only
    findings that it, or an earlier review you started on this PR, raised and
@@ -89,22 +92,23 @@ its `TESTING.md` before verifying a change, where it has them.
    and push again. Never force-push.
 
    Then keep the PR itself up to date, so that it can be understood without this
-   conversation. Read its description (`gh pr view <pr> --json body,author`) and
-   change only what the fixes made out of date, with
-   `gh pr edit <pr> --body-file <file>`: what changed, and under Testing what
-   you tried that CI doesn't check, and what wasn't tried. Leave out checks that
-   CI runs. If neither you nor the user opened the PR, don't edit its
-   description, apart from recording an exemption as step 8 says. Say the rest
-   in one PR comment instead. If you can't tell who opened it, ask the user.
+   conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
+   only what the fixes made out of date, with `pr.py edit <pr> --file <file>`:
+   what changed, and under Testing what you tried that CI doesn't check, and
+   what wasn't tried. Leave out checks that CI runs. If neither you nor the user
+   opened the PR, don't edit its description, apart from recording an exemption
+   as step 8 says. Say the rest in one PR comment instead
+   (`pr.py comment <pr> --file <file>`). If you can't tell who opened it, ask
+   the user.
 
 8. **Reply on each finding** in its thread:
 
    ```bash
-   gh api repos/{owner}/{repo}/pulls/<pr>/comments/<comment-id>/replies \
-     -f body='Fixed in <short-sha>: <what changed>.'
+   pr.py reply <pr> <comment-id> --file <file>
    ```
 
-   - Fixed: say what changed and the commit.
+   - Fixed: say what changed and the commit, as in
+     `Fixed in <short-sha>: <what changed>.`
    - No change needed: say why.
    - Declined by a user: start the reply with `**Declined by a user:**`, then
      who declined it and their reason. Never use this marker otherwise. For a
@@ -124,8 +128,7 @@ its `TESTING.md` before verifying a change, where it has them.
    not to fix and no user declined.
 
    ```bash
-   gh api graphql -f query='mutation($id:ID!){
-     resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<thread-id>
+   pr.py resolve <thread-id>
    ```
 
    Don't resolve threads started by someone else's finding that you only partly
