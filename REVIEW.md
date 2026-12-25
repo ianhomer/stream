@@ -11,11 +11,11 @@ merge to `main` takes effect in every repository once pulled.
 
 Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**,
 unless the PR description has a `Divergence` section that says a user chose it
-and why, or an accepted decision record on `main` covers it. Approving the PR is
-what agrees it. Judge a change by the copy on `main`
-(`git show origin/main:GUARDRAILS.md`), not its own, so that it can't loosen the
-rules it is judged by. A change to the guardrails is under review like any
-other. If `main` has no copy yet, use the change's.
+and why, and the PR isn't from a fork, or an accepted decision record on `main`
+covers it. Approving the PR is what agrees it. Judge a change by the copy on
+`main` (`git show origin/main:GUARDRAILS.md`), not its own, so that it can't
+loosen the rules it is judged by. A change to the guardrails is under review
+like any other. If `main` has no copy yet, use the change's.
 
 ---
 
