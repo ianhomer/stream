@@ -166,6 +166,24 @@ def set_resolved(thread, resolved):
     return "resolved" if resolved else "reopened"
 
 
+def check_finding(finding):
+    if not isinstance(finding, dict) or not set(finding) <= {
+        "path",
+        "line",
+        "body",
+    }:
+        raise Refused("a finding has path, line and body, and nothing else")
+    for key in ("path", "body"):
+        text = finding.get(key, "" if key == "body" else "none")
+        if not isinstance(text, str) or not text.strip():
+            raise Refused(f"the {key} of a finding is text")
+    if "line" in finding:
+        if type(finding["line"]) is not int or finding["line"] < 1:
+            raise Refused("the line of a finding is a number from 1")
+        if "path" not in finding:
+            raise Refused("a finding with a line needs a path")
+
+
 def parse_review(text):
     """A review's body, its findings and how many findings are open in all."""
     review = json.loads(text)
@@ -184,17 +202,10 @@ def parse_review(text):
         raise Refused("a review needs a body")
     if not pr_data.OUR_REVIEW.match(body):
         raise Refused("the body has to start with **Verdict, **Re-review or **Exemptions")
+    if not isinstance(findings, list):
+        raise Refused("findings is a list")
     for finding in findings:
-        if not isinstance(finding, dict) or not set(finding) <= {
-            "path",
-            "line",
-            "body",
-        }:
-            raise Refused("a finding has path, line and body, and nothing else")
-        if not finding.get("body", "").strip():
-            raise Refused("a finding needs a body")
-        if "line" in finding and "path" not in finding:
-            raise Refused("a finding with a line needs a path")
+        check_finding(finding)
     if type(remaining) is not int or remaining < len(findings):
         raise Refused("open counts every open finding, these included")
     return body, findings, remaining
@@ -321,13 +332,12 @@ def main(argv):
         # As it goes, so that what was posted before a failure is known
         for line in act(args):
             print(line, flush=True)
-    except run.TimedOut as error:
-        print(
-            f"{error}. It may have gone through, so look before trying again.",
-            file=sys.stderr,
-        )
-        return 1
     except (run.CommandError, Refused, OSError, ValueError) as error:
         print(error, file=sys.stderr)
+        if isinstance(error, run.CommandError) and run.unsure(error):
+            print(
+                "It may have gone through, so look before trying again.",
+                file=sys.stderr,
+            )
         return 1
     return 0

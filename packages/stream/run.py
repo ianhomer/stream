@@ -155,6 +155,11 @@ def may_pass(error):
     return any(fault.lower() in text for fault in PASSING)
 
 
+def unsure(error):
+    """Whether a command that failed may have taken effect all the same."""
+    return isinstance(error, TimedOut) or may_pass(error)
+
+
 def repeatable(args, **options):
     """As output, trying again after a fault that is likely to pass.
 

@@ -12,7 +12,7 @@ its `TESTING.md` before verifying a change, where it has them.
 For anything on GitHub, use the scripts of the `review-pr` skill, not `gh`. They
 have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
 `python3 <skill-dir>/../review-pr/pr.py`, where `<skill-dir>` is this skill's
-base directory. Run it from the repo.
+base directory. Run it from the repo, and give it the PR's number, not a URL.
 
 ## Steps
 

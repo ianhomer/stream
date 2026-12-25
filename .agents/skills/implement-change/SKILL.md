@@ -18,7 +18,8 @@ default branch, often `main`. Get it with `pr.py default-branch`.
 For anything on GitHub, use the scripts of the `review-pr` skill, not `gh`. They
 have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
 `python3 <skill-dir>/../review-pr/pr.py`, where `<skill-dir>` is this skill's
-base directory. Run it from the PR's worktree.
+base directory. Run it from the PR's worktree, and give it the PR's number, not
+a URL.
 
 ## One change, one PR
 

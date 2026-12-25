@@ -113,6 +113,17 @@ class ReviewTest(unittest.TestCase):
                 findings=[{**finding, "line": 1}], open=1
             ),
             "an empty finding": review(findings=[{"body": ""}], open=1),
+            "no list of findings": review(findings=None),
+            "a finding that is text": review(findings=["body"], open=1),
+            "a body that is not text": review(
+                findings=[{"body": None}], open=1
+            ),
+            "a line that is not a number": review(
+                findings=[{**finding, "path": "a.md", "line": "3"}], open=1
+            ),
+            "a line before the first": review(
+                findings=[{**finding, "path": "a.md", "line": 0}], open=1
+            ),
             "not JSON": "text",
         }.items():
             with self.subTest(name):
@@ -133,13 +144,27 @@ class ReviewTest(unittest.TestCase):
 
 class ActionsTest(unittest.TestCase):
     def test_posts_only_once(self):
-        fault = run.TimedOut(["gh"], 60)
-        for args in (("comment", "1"), ("reply", "1", "2"),
-                     ("create", "--title", "t", "--base", "b")):
-            with self.subTest(args):
-                code, text, calls = act(*args, text="text", results=[fault])
-                self.assertEqual((code, len(calls)), (1, 1))
-                self.assertIn("look before trying again", text)
+        faults = (
+            run.TimedOut(["gh"], 60),
+            run.CommandError(["gh"], 1, "gh: Bad Gateway (HTTP 502)"),
+        )
+        commands = (
+            ("comment", "1"),
+            ("reply", "1", "2"),
+            ("create", "--title", "t", "--base", "b"),
+        )
+        for fault in faults:
+            for args in commands:
+                with self.subTest((str(fault), args)):
+                    code, text, calls = act(*args, text="b", results=[fault])
+                    self.assertEqual((code, len(calls)), (1, 1))
+                    self.assertIn("look before trying again", text)
+
+    def test_a_rejection_did_not_go_through(self):
+        fault = run.CommandError(["gh"], 1, "gh: Invalid (HTTP 422)")
+        code, text, _ = act("comment", "1", text="b", results=[fault])
+        self.assertEqual(code, 1)
+        self.assertNotIn("look before", text)
 
     def test_repeats_what_does_no_harm(self):
         fault = run.TimedOut(["gh"], 60)

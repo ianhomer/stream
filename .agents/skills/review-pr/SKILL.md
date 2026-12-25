@@ -125,12 +125,19 @@ They have time limits, and can't approve or merge a PR.
      raised them, whether in a thread, a review body or a PR comment. The status
      is `success` only when it is 0.
 
-   Give the user the review URL that it prints. If it fails part way, what it
-   printed is posted. Post the rest one at a time with
-   `pr.py comment <pr> --file <file>`, adding
-   `--path <file> --commit <reviewed-sha>` for one about a file in the diff, and
-   then set the status with
-   `pr.py result <reviewed-sha> --open <n> --url <review-url>`.
+   Give the user the review URL that it prints. If it fails, what it printed is
+   posted:
+   - If it printed no `review:` line and says it may have gone through, look for
+     the review with `pr-data.py <pr>` first. If it isn't there, run the same
+     command again.
+   - If it printed no `review:` line and GitHub rejected it, for example because
+     a line isn't in the diff, put that right in the JSON and run it again.
+   - If the review is posted but some of its findings or the status aren't,
+     don't run it again. Post the rest one at a time with
+     `pr.py comment <pr> --file <file>`, adding
+     `--path <file> --commit <reviewed-sha>` for one about a file in the diff,
+     and then set the status with
+     `pr.py result <reviewed-sha> --open <n> --url <review-url>`.
 
 8. **Leave other commits alone.** Never set the status of a commit you didn't
    review. If the head has moved since step 1, still use the reviewed commit and
