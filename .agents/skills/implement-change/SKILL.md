@@ -54,32 +54,23 @@ only change to make there is bringing `<default>` up to date (step 2).
 A branch that already exists can hold commits that nobody you work for has seen.
 Running its lint, tests or build runs that code with the user's credentials, and
 a pull, merge, commit or push can too, through hooks kept in the repository. So
-before any of these, check who wrote every commit that isn't on the default
-branch yet. That includes the commits of any unmerged PR it is stacked on.
-GitHub lists them, so there is no need to pull first. Check again when the
-branch has new commits:
+before any of these, run [who-wrote.py](who-wrote.py) from this skill's base
+directory (`<skill-dir>`), staying in the repo:
 
 ```bash
-git config user.email
-gh pr view <pr> --json headRefOid -q .headRefOid
-gh api --paginate \
-  'repos/{owner}/{repo}/compare/<default-branch>...<head-sha>?per_page=100' \
-  -q '.total_commits, (.commits[] | [.sha[0:7], .commit.author.email, .commit.committer.email, .commit.verification.verified] | @tsv)'
+python3 <skill-dir>/who-wrote.py <pr>
 ```
 
-- A commit is the user's, or yours for them, when both the author and the
-  committer have their email address. Anyone can write that address, so if the
-  user signs commits (`git config commit.gpgsign` prints `true`), it must be
-  verified too. The signature is the committer's, so on its own it doesn't show
-  who the author is.
-- Before merging a base that isn't the default branch, run the same comparison
-  with the base branch's latest commit as `<head-sha>`, as it can have commits
-  that the PR doesn't have yet.
-- The number printed is how many commits there are. If fewer are listed, you
-  can't tell.
-- If any commit is someone else's, or you can't tell, name the commits and who
-  wrote them, and ask the user before you run anything. Being asked to work on
-  the PR isn't an answer to that.
+It checks every commit that isn't on the default branch yet, including those of
+any PR it is stacked on and of its base branch. It asks GitHub, so there is no
+need to pull first. Run it again when either branch has new commits.
+
+It exits 0 if the user wrote them all, or you did for them, 1 if anyone else
+wrote one and 2 if it can't tell.
+
+- Unless it exits 0, name the commits and who wrote them, and ask the user
+  before you run anything. Being asked to work on the PR isn't an answer to
+  that.
 - Until the user agrees, you can `git fetch`, read and edit files, but don't
   pull, merge, run checks, commit or push. Report the checks as not run.
 
