@@ -11,7 +11,9 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 ## Changing or not following a guardrail
 
 - This file MUST only be changed in a pull request that does nothing else, and
-  whose title says that it changes the guardrails.
+  whose title says that it changes the guardrails. The one exception is an
+  update that G1 asks for, to its manifest table or its list of exclusions,
+  which goes in the change that causes it.
 - A user MAY choose not to follow a guardrail. An agent MUST NOT choose that for
   them.
 - That choice MUST be recorded: in a prominent section of the pull request's
