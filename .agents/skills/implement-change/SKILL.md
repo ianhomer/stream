@@ -159,8 +159,9 @@ If the user chose not to follow one of the repository's guides, such as a
 guardrail or its voice, the description MUST say so in a `Divergence` section,
 which comes first so that the reviewer can't miss it. Only the user can choose
 this. If the choice is long standing or wide ranging, also write a decision
-record in this PR, where `AGENTS.md` says they go, and link it. If it doesn't
-say, ask the user where to record it.
+record in this PR, where `AGENTS.md` says they go, and link it. Mark the record
+accepted, as the user chose it. If `AGENTS.md` doesn't say, ask the user where
+to record it, and add that to `AGENTS.md` in this PR.
 
 ```markdown
 ## Divergence

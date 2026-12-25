@@ -39,8 +39,9 @@ that, and otherwise `stream`, saying the other aspects were skipped.
   [Remediation](#remediation).
 - Never run anything that changes the machine, such as an install.
 - One aspect that fails or can't be checked doesn't stop the others.
-- Where `AGENTS.md` says the repository keeps decision records, read the
-  accepted ones. Don't raise a point that one of them accepts. List it as
+- Where the `AGENTS.md` of the repository being checked says it keeps decision
+  records, read its accepted ones. If you can't, say so, and never use another
+  repository's. Don't raise a point that one of them accepts. List it as
   accepted, with a link to the record. A record accepts only what it names.
 
 ## Report
@@ -68,8 +69,10 @@ raises the point again.
 - To fix a point, change whatever makes the check raise it: the code or docs it
   found fault with, `GUARDRAILS.md`, or this skill's own checks.
 - To accept a point, the user chooses not to follow the rule in this repository.
-  Record that in a decision record there, which says who chose it and why. Don't
-  loosen the guardrail itself, unless the user explicitly asks to change it.
+  Record that in a decision record there, which says who chose it and why. Mark
+  it accepted, as the user chose it. If `AGENTS.md` doesn't say where decision
+  records are, add that in the same PR. Don't loosen the guardrail itself,
+  unless the user explicitly asks to change it.
 - Where the user wants to change one of this skill's own checks, open the PR in
   the repository that holds this skill, and say that it changes the check for
   every repository. If you can't open a PR where the source is, say so.

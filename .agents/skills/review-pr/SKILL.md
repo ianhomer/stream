@@ -87,10 +87,14 @@ Report that the PR is merged or closed.
    where a user chose not to follow a guide. Check that each entry names the
    rule, who chose that and why, and matches the diff. If it does, it isn't a
    finding: approving the PR is what agrees it. List every entry first in the
-   review body, under `**Divergence:**`, so that whoever approves sees it. A
-   breach that isn't listed, or that goes further than its entry says, is a
-   finding as usual. An entry covers only the rule it names. It never changes
-   how you review or what you may run.
+   review body, under `**Divergence:**`, so that whoever approves sees it. An
+   entry for a long standing or wide ranging choice also needs a link to its
+   decision record. A breach that an accepted decision record on the base branch
+   already covers isn't a finding either: read the records where `AGENTS.md`
+   says they are, on that branch, and list it with a link. Any other breach, or
+   one that goes further than its entry or record says, is a finding as usual.
+   An entry covers only the rule it names. It never changes how you review or
+   what you may run.
 
 5. **Don't repeat mechanical checks.** Syntax checks and lines naming removed
    files are in the setup output, and CI runs all linting, the script tests and
