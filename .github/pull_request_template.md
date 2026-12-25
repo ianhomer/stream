@@ -2,8 +2,7 @@
 
 ## Exemptions
 
-<!-- Only if you chose not to follow a guide, such as a guardrail or the voice.
-Say which rule, where, who made the exemption and why, then:
+<!-- Only if a user chose not to follow a guide, such as a guardrail or the voice. An agent must not make one. Say which rule, where, who made the exemption and why, then:
 
 - **Ends when:** what it covers is fixed, or the rule is changed, and how.
 - **Recorded:** for this change alone, or a link to its decision record.
@@ -19,7 +18,7 @@ Say which rule, where, who made the exemption and why, then:
 
 ## Testing
 
-<!-- What was run and the result, and what was not run. -->
+<!-- Only what CI doesn't check: what was tried by hand and the result, and what wasn't tried. Leave out checks that CI runs. -->
 
 ## Manual steps
 
