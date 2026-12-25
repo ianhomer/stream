@@ -18,8 +18,7 @@ every step by hand.
 - Asking for a change is enough to get a pull request for it.
 - Each pull request does one thing, on its own branch.
 - Work on one change doesn't disturb another, or the main checkout.
-- No work is lost: pushed history isn't rewritten, and uncommitted work isn't
-  discarded.
+- Pushed history isn't rewritten.
 - A pull request can be understood without the conversation that led to it.
 - What was checked and what wasn't is reported, and nothing unchecked is
   reported as passing.
