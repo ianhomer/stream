@@ -24,7 +24,7 @@ tell by eye what is missing.
 - One aspect that can't be checked doesn't stop the others.
 - A failure is told apart from a recommendation, and nothing unchecked is
   reported as passing.
-- Each point says where the problem is and what to change.
+- Each failure and recommendation says where the problem is and what to change.
 - Each point can be referred to by name.
 - A point that is fixed or accepted is recorded where the check will see it, so
   that it is not raised again. Accepting a point never loosens a guardrail
