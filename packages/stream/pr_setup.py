@@ -157,12 +157,24 @@ def setup(number):
 
     head, base = data["head"], data["base"]
     default = data["defaultBranch"]
-    last = (data["lastReview"] or {}).get("commit")
     run.repeatable(
         ["git", "fetch", "-q", "origin", base, default, f"pull/{number}/head"],
         limit=run.TRANSFER_LIMIT,
     )
     directory = Path(tempfile.mkdtemp(prefix=PREFIX))
+    try:
+        show(directory, data)
+    except BaseException:
+        # Its path may not have been printed, so nobody else can remove it
+        remove(directory)
+        raise
+
+
+def show(directory, data):
+    """Add a worktree to the directory and print what a review needs."""
+    head, base = data["head"], data["base"]
+    default = data["defaultBranch"]
+    last = (data["lastReview"] or {}).get("commit")
     worktree = directory / "wt"
     run.output(
         ["git", "worktree", "add", "-q", "--detach", str(worktree), head],

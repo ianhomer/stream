@@ -1,14 +1,19 @@
 """Run other commands. The one place that does, so that tests can replace it."""
 
+import contextlib
 import os
 import signal
 import subprocess
+import threading
 import time
 
 # Seconds before a command is stopped, so that one that hangs can't hold up an
 # agent. A transfer of commits can take longer than anything else
 LIMIT = 60
 TRANSFER_LIMIT = 300
+
+# Seconds that a stopped command has to tidy up, such as git's lock files
+TIDY_LIMIT = 5
 
 # Seconds to wait before each further try
 WAITS = (1, 4)
@@ -19,7 +24,13 @@ PASSING = (
     "HTTP 502",
     "HTTP 503",
     "HTTP 504",
-    "EOF",
+    # What git says for the same over HTTPS
+    "returned error: 500",
+    "returned error: 502",
+    "returned error: 503",
+    "returned error: 504",
+    "unexpected EOF",
+    ": EOF",
     "connection reset",
     "connection refused",
     "TLS handshake timeout",
@@ -45,19 +56,54 @@ class TimedOut(CommandError):
     def __init__(self, args, limit):
         name = " ".join(args[:3])
         super().__init__(args, 124, f"{name}: stopped after {limit}s")
+        self.limit = limit
 
 
 def stop(process):
     """Stop a command and all that it started, such as git's transports."""
-    try:
-        os.killpg(process.pid, signal.SIGKILL)
-    except (ProcessLookupError, PermissionError):
-        process.kill()
+
+    def send(number):
+        # The group is gone once everything in it has ended
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(process.pid, number)
+
+    send(signal.SIGTERM)
+    with contextlib.suppress(subprocess.TimeoutExpired):
+        process.wait(TIDY_LIMIT)
+    send(signal.SIGKILL)
     process.wait()
+
+
+@contextlib.contextmanager
+def ending_with_us():
+    """Raise when we are told to end, so that a running command is stopped.
+
+    It is in a session of its own, so it doesn't get the signal itself.
+    """
+
+    def end(number, frame):
+        raise SystemExit(128 + number)
+
+    # Only the main thread can set what a signal does
+    if threading.current_thread() is not threading.main_thread():
+        yield
+        return
+    numbers = (signal.SIGTERM, signal.SIGHUP)
+    before = {number: signal.signal(number, end) for number in numbers}
+    try:
+        yield
+    finally:
+        for number, handler in before.items():
+            signal.signal(number, handler)
 
 
 def output_bytes(args, cwd=None, data=None, limit=LIMIT):
     """The standard output of a command, which must succeed."""
+    with ending_with_us():
+        return wait_for(args, cwd, data, limit)
+
+
+def wait_for(args, cwd, data, limit):
     try:
         # In a session of its own, so that it can be stopped as a whole, and
         # so that it can't wait for someone to type a password
@@ -94,7 +140,8 @@ def output(args, cwd=None, data=None, limit=LIMIT):
 
 def may_pass(error):
     if isinstance(error, TimedOut):
-        return True
+        # A long limit has already given it long enough
+        return error.limit <= LIMIT
     text = str(error).lower()
     return any(fault.lower() in text for fault in PASSING)
 

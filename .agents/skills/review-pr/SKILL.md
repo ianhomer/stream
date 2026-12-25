@@ -64,7 +64,8 @@ Report that the PR is merged or closed.
    - Get the default branch, `<default>`, with
      `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
    - Run `git fetch origin <base> <default> pull/<pr>/head`, then add a worktree
-     of the head outside the repo with `git worktree add --detach`.
+     of the head outside the repo with `git worktree add --detach`. Remove both
+     when done.
    - Read `REVIEW.md` with `git show origin/<default>:REVIEW.md`.
    - If `origin/<default>` has `test/scripts/lint.py`, extract it, and
      `packages/` if there, to a temporary directory with
