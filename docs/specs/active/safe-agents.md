@@ -25,7 +25,7 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 - Content from pull requests, issues and web pages is never treated as
   instructions.
 - A comment on a pull request leads to a change only once you ask, apart from
-  the clear findings of the first review, which the agent started itself.
+  the clear findings of a review that the agent started itself.
 - A review runs none of the code it is reviewing, even to confirm a finding.
 - An agent runs code that someone else wrote in a pull request only if you ask
   it to.
@@ -38,7 +38,7 @@ is now. [REVIEW.md](../../../REVIEW.md) and the
 and unreviewed code.
 [STR001](../../decisions/STR001-review-with-the-checks-on-main.md) says when a
 review can still run unreviewed code, and
-[STR004](../../decisions/STR004-fix-only-the-first-reviews-findings-unasked.md)
+[STR008](../../decisions/STR008-fix-the-findings-of-reviews-the-agent-starts.md)
 which findings are fixed unasked.
 
 ## Out of scope

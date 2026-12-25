@@ -1,6 +1,6 @@
 ---
 id: STR004
-status: accepted
+status: superseded
 date: 2026-12-24
 scope:
   - .agents/skills/implement-change/**

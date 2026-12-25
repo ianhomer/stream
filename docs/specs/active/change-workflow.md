@@ -28,6 +28,8 @@ every step by hand.
 - A review counts only for the commits it covered.
 - Findings are fixed, declined by a user or left open, and none is lost.
 - A re-review covers only what is new or still open.
+- Rounds of fixes and re-reviews are limited, and then you are asked how to go
+  on.
 - You can see the work in flight, and what needs you.
 - A decision that needs a person is asked, not guessed.
 - What merges is decided by the repository's owner.
