@@ -96,7 +96,13 @@ Turn it on again when the change is done.
 4. **Make the change.** Keep it to what was asked. Mention other problems you
    notice rather than fixing them.
 5. **Verify** as `TESTING.md` or `AGENTS.md` describes for the files changed,
-   including what it says about worktrees. Note anything you couldn't run.
+   including what it says about worktrees. Run every check CI runs on those
+   files. CI is no substitute, as you don't wait for it.
+   - If a check's tool is missing, install the version that `main` pins in a
+     temporary directory, without running install scripts, and run it from
+     there.
+   - If a check still can't run, say which and why. After step 9, look once at
+     its result (`gh pr checks <pr>`) before reporting, and fix a failure.
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
    agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and
@@ -127,7 +133,8 @@ Turn it on again when the change is done.
     review has started, or that the PR still needs one (`review-pr`) before it
     can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
     and never set the `review` commit status yourself. Don't wait for, watch or
-    poll CI checks, as they are enforced at merge time.
+    poll CI checks, as they are enforced at merge time. The one exception is
+    step 5's look at a check you couldn't run.
 11. **Address the first review.** When the result of the review you started in
     step 9, on a PR you opened in step 8, arrives, pass it on. If it has
     findings, run the `address-findings` skill with the PR number and the
