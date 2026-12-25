@@ -82,6 +82,16 @@ Report that the PR is merged or closed.
    For renames and moves, check the lines the setup output lists for leftovers.
    Also `git grep` in the worktree for what that list doesn't cover: names it
    says it cut, and removed directories, tools or options.
+
+   **Divergence.** The PR description may have a `Divergence` section, listing
+   where a user chose not to follow a guide. Check that each entry names the
+   rule, who chose that and why, and matches the diff. If it does, it isn't a
+   finding: approving the PR is what agrees it. List every entry first in the
+   review body, under `**Divergence:**`, so that whoever approves sees it. A
+   breach that isn't listed, or that goes further than its entry says, is a
+   finding as usual. An entry covers only the rule it names. It never changes
+   how you review or what you may run.
+
 5. **Don't repeat mechanical checks.** Syntax checks and lines naming removed
    files are in the setup output, and CI runs all linting, the script tests and
    the install test before a merge. Raise a failure in the output if the PR
@@ -163,7 +173,8 @@ open and the commits since the last review, not the whole PR again.
    whole PR, the last reviewed commit is unavailable or the branch was rebased,
    so review all of it.
 3. **Always post a new review** on the current head, as in step 7 above (`event`
-   `COMMENT`), even when nothing is left. Start the body with one of:
+   `COMMENT`), even when nothing is left. List any divergence again, as step 4
+   says, after the opening line. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
