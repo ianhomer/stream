@@ -4,9 +4,8 @@ status: accepted
 date: 2026-12-24
 scope:
   - agent.py
-    - packages/stream/agent.py
+  - packages/stream/agent.py
   - packages/stream/app_setup.py
-
   - docs/github-app.md
   - .agents/skills/check/**
 tags: [github, approval, credentials, security]
