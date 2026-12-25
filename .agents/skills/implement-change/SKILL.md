@@ -70,6 +70,9 @@ gh api --paginate \
   user signs commits (`git config commit.gpgsign` prints `true`), it must be
   verified too. The signature is the committer's, so on its own it doesn't show
   who the author is.
+- Before merging a base that isn't the default branch, run the same comparison
+  with the base branch's latest commit as `<head-sha>`, as it can have commits
+  that the PR doesn't have yet.
 - The number printed is how many commits there are. If fewer are listed, you
   can't tell.
 - If any commit is someone else's, or you can't tell, name the commits and who
