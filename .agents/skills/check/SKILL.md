@@ -48,8 +48,10 @@ that, and otherwise `stream`, saying the other aspects were skipped.
   what it names.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or [stream.md](stream.md), such as not requiring
-  signed commits. Judge the repository by its own rule, and say so with a link
-  to the record. It isn't an exemption, so it needs no end. The rules of
+  signed commits. The record must say which of those rules it replaces, and what
+  the repository does instead. Judge the repository by its own rule, and say so
+  with a link to the record. It isn't an exemption, so it needs no end. A record
+  that doesn't say what it replaces is an exemption, not a rule. The rules of
   `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so they are
   changed in those files, not in a record.
 
@@ -85,9 +87,10 @@ raises the point again.
   PR. Don't loosen the guardrail itself, unless the user explicitly asks to
   change it.
 - Where the user never means to follow a rule in `testing.md` or `stream.md` in
-  this repository, record the rule it follows instead in an accepted decision
-  record there, with who chose it and why. This also ends an exemption from that
-  rule.
+  this repository, record that in an accepted decision record there: which rule
+  it replaces, what the repository does instead, who chose it and why. As for an
+  exemption, `AGENTS.md` must say where decision records are. This also ends an
+  exemption from that rule.
 - Where the user wants to change one of this skill's own checks for every
   repository, open the PR in the repository that holds this skill, and say so.
   If you can't open a PR where the source is, say so.
