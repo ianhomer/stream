@@ -12,20 +12,22 @@ tags: [install, skills, agents]
 
 ## Context
 
-We want the skills and agents in every repository. Installing them by copying
-shell commands from the README failed when run a second time.
+We want the skills and agents in every repository, and kept up to date by a
+`git pull`, without installing them again. Installing them with shell commands
+copied from the README failed when run a second time.
 
 ## Decision
 
 [`install.py`](../../install.py) links each skill and agent into `~/.claude`, or
 `$CLAUDE_CONFIG_DIR`. It is safe to run again, never replaces what is already
-there and refuses to run from a worktree.
+there and refuses to run from a worktree, which holds unmerged work and whose
+links would break once it is removed.
 
 ## Consequences
 
 - A `git pull` in the clone updates what is installed.
-- The installed skills are whatever the main checkout has checked out, so work
-  on this repository happens in a worktree.
+- The installed skills are whatever the main checkout has checked out, so if it
+  is in use, work on this repository happens in a worktree.
 - What merges to `main` takes effect in every repository once pulled, so
   [REVIEW.md](../../REVIEW.md) judges changes with that in mind.
 - A new skill or agent needs another run, and a removed one leaves its link
