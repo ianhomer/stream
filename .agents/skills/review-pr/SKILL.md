@@ -35,7 +35,9 @@ Report that the PR is merged or closed.
 
    One run gives the PR data, a worktree of the reviewed commit, the diff, the
    mechanical checks and `REVIEW.md`, so don't fetch or set up any of them
-   again. Remove the worktree once the checks are done.
+   again. Once the review is posted, or if you stop early, run the script again
+   with `--remove` and the directory it printed, which takes away the worktree
+   and its other files.
 
    For a first review or a re-review, then mark the reviewed commit as under
    review, so that `/check status` can tell. Do this too if you set up by hand,
@@ -62,7 +64,8 @@ Report that the PR is merged or closed.
    - Get the default branch, `<default>`, with
      `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
    - Run `git fetch origin <base> <default> pull/<pr>/head`, then add a worktree
-     of the head outside the repo with `git worktree add --detach`.
+     of the head outside the repo with `git worktree add --detach`. Remove both
+     when done.
    - Read `REVIEW.md` with `git show origin/<default>:REVIEW.md`.
    - If `origin/<default>` has `test/scripts/lint.py`, extract it, and
      `packages/` if there, to a temporary directory with

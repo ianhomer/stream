@@ -2,6 +2,7 @@
 
 import argparse
 import io
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -13,7 +14,14 @@ from stream import pr_data, run
 DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
 the diff, mechanical checks and REVIEW.md. The diff is what changed since the
 last review-pr review, or the whole PR if there is none. Does nothing more if
-the PR isn't open."""
+the PR isn't open. With --remove, take away what an earlier run made, given the
+directory that it printed."""
+
+# What the directories that this makes are called
+PREFIX = "stream-review-"
+
+# Seconds for the lint script, which only compiles files
+CHECK_LIMIT = 120
 
 # Larger diffs are only written to a file, so the output isn't cut off
 MAX_DIFF_BYTES = 15000
@@ -69,12 +77,16 @@ def script_checks(worktree, into, default):
     command = lint_command(into, default)
     if command is None:
         return [f"Not run: origin/{default} has no lint script in test/scripts"]
-    done = subprocess.run(
-        command,
-        cwd=worktree,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-    )
+    try:
+        done = subprocess.run(
+            command,
+            cwd=worktree,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=CHECK_LIMIT,
+        )
+    except subprocess.TimeoutExpired:
+        return [f"Not finished: stopped after {CHECK_LIMIT}s"]
     return cut(done.stdout.decode("utf-8", "replace").splitlines(), 40)
 
 
@@ -117,6 +129,22 @@ def is_ancestor(commit, head):
     return True
 
 
+def remove(directory):
+    """Remove a directory that setup made, and its worktree."""
+    directory = directory.resolve()
+    made_here = Path(tempfile.gettempdir()).resolve()
+    if directory.parent != made_here or not directory.name.startswith(PREFIX):
+        raise ValueError(f"not made by this script: {directory}")
+    worktree = directory / "wt"
+    if worktree.exists():
+        run.output(
+            ["git", "worktree", "remove", "--force", str(worktree)],
+            limit=run.TRANSFER_LIMIT,
+        )
+    if directory.exists():
+        shutil.rmtree(directory)
+
+
 def setup(number):
     data = pr_data.fetch(number, only_new=True)
     if data["state"] != "OPEN":
@@ -129,14 +157,28 @@ def setup(number):
 
     head, base = data["head"], data["base"]
     default = data["defaultBranch"]
-    last = (data["lastReview"] or {}).get("commit")
-    run.output(
-        ["git", "fetch", "-q", "origin", base, default, f"pull/{number}/head"]
+    run.repeatable(
+        ["git", "fetch", "-q", "origin", base, default, f"pull/{number}/head"],
+        limit=run.TRANSFER_LIMIT,
     )
-    directory = Path(tempfile.mkdtemp())
+    directory = Path(tempfile.mkdtemp(prefix=PREFIX))
+    try:
+        show(directory, data)
+    except BaseException:
+        # Its path may not have been printed, so nobody else can remove it
+        remove(directory)
+        raise
+
+
+def show(directory, data):
+    """Add a worktree to the directory and print what a review needs."""
+    head, base = data["head"], data["base"]
+    default = data["defaultBranch"]
+    last = (data["lastReview"] or {}).get("commit")
     worktree = directory / "wt"
     run.output(
-        ["git", "worktree", "add", "-q", "--detach", str(worktree), head]
+        ["git", "worktree", "add", "-q", "--detach", str(worktree), head],
+        limit=run.TRANSFER_LIMIT,
     )
 
     # Only what is new since the last review, unless that commit is gone or the
@@ -154,7 +196,7 @@ def setup(number):
     print()
     print(f"== Reviewed commit: {head}")
     print(f"== Worktree: {worktree}")
-    print(f"Remove it with: git worktree remove --force {worktree}")
+    print(f"When done, remove it all with: pr-setup.py --remove {directory}")
     print()
     print(f"== Diff {since}: {diff_file}")
     if len(diff) <= MAX_DIFF_BYTES:
@@ -165,9 +207,8 @@ def setup(number):
 
     print()
     print("== Script checks")
-    lint_dir = directory / "lint"
-    lint_dir.mkdir()
-    print("\n".join(script_checks(worktree, lint_dir, default)))
+    with tempfile.TemporaryDirectory() as lint_dir:
+        print("\n".join(script_checks(worktree, Path(lint_dir), default)))
 
     print()
     print("== Lines naming a file the PR removes or renames")
@@ -185,11 +226,16 @@ def main(argv):
     parser = argparse.ArgumentParser(
         prog="pr-setup.py", description=DESCRIPTION
     )
-    parser.add_argument("pr", type=pr_data.pr_number)
+    what = parser.add_mutually_exclusive_group(required=True)
+    what.add_argument("pr", nargs="?", type=pr_data.pr_number)
+    what.add_argument("--remove", type=Path, metavar="directory")
     args = parser.parse_args(argv)
     try:
-        setup(args.pr)
-    except (run.CommandError, pr_data.TooMuch) as error:
+        if args.remove:
+            remove(args.remove)
+        else:
+            setup(args.pr)
+    except (run.CommandError, pr_data.TooMuch, ValueError) as error:
         print(error, file=sys.stderr)
         return 1
     return 0

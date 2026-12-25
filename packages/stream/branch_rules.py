@@ -142,17 +142,17 @@ def fetch(repo=None):
     """The repository's name, default branch, URL, rules and settings."""
     view = ["gh", "repo", "view"] + ([repo] if repo else [])
     info = json.loads(
-        run.output(view + ["--json", "nameWithOwner,defaultBranchRef,url"])
+        run.repeatable(view + ["--json", "nameWithOwner,defaultBranchRef,url"])
     )
     name = info["nameWithOwner"]
     branch = info["defaultBranchRef"]["name"]
     # The rules that apply to the branch, from active rulesets only, a line each
-    found = run.output(
+    found = run.repeatable(
         ["gh", "api", "--paginate", f"repos/{name}/rules/branches/{branch}"]
         + ["--jq", ".[]"]
     )
     rules = [json.loads(line) for line in found.splitlines()]
-    settings = json.loads(run.output(["gh", "api", f"repos/{name}"]))
+    settings = json.loads(run.repeatable(["gh", "api", f"repos/{name}"]))
     return name, branch, info["url"], rules, settings
 
 
