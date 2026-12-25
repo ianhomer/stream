@@ -97,12 +97,14 @@ Turn it on again when the change is done.
    notice rather than fixing them.
 5. **Verify** as `TESTING.md` or `AGENTS.md` describes for the files changed,
    including what it says about worktrees. Run every check CI runs on those
-   files. CI is no substitute, as you don't wait for it.
-   - If a check's tool is missing, install the version that `main` pins in a
-     temporary directory, without running install scripts, and run it from
-     there.
-   - If a check still can't run, say which and why. After step 9, look once at
-     its result (`gh pr checks <pr>`) before reporting, and fix a failure.
+   files that only reads or builds inside the worktree. CI is no substitute, as
+   you don't wait for it. A check that installs, deploys, changes the machine or
+   needs CI's secrets is one that can't run.
+   - If a check's tool is missing, copy the manifest and lockfile that pin it on
+     `main` to a temporary directory, install from them with a frozen lockfile
+     and without install scripts, and run it from there. If `main` doesn't pin
+     it that way, the check can't run.
+   - If a check can't run, say which and why.
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
    agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and
@@ -116,6 +118,11 @@ Turn it on again when the change is done.
    the title and the description below. If the change needs an unmerged PR, use
    its branch as the `--base` instead of `main`. If the branch already has a PR,
    update its description with `gh pr edit` when it no longer matches.
+
+   If a check couldn't run, look once at its result now (`gh pr checks <pr>`)
+   and fix a failure before step 9. If it hasn't finished, report it as not run.
+   Don't wait for it.
+
 9. **Turn on [auto-merge](#auto-merge)** and **start a review** of a new PR,
    with the `review-pr` skill, passing only the PR number, only once you think
    the change is done. Each review costs tokens, so don't start one on work you
