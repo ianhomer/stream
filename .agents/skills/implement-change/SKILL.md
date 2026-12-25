@@ -12,7 +12,9 @@ verifying, where it has them. Asking for a change is permission to commit, push,
 open the PR and turn on [auto-merge](#auto-merge) without asking again.
 
 In this skill, `<main-checkout>` is the first path that `git worktree list`
-prints, and `<repo>` is its directory name.
+prints, and `<repo>` is its directory name. `<default>` is the repository's
+default branch, often `main`. Get it with
+`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
 
 ## One change, one PR
 
@@ -25,8 +27,8 @@ its own.
   what an open PR does. Add it to that PR.
 - If the user says to combine changes, or to split them differently, do that.
 - If it's unclear whether a change is independent, ask.
-- Branch each independent change from `main`. If it needs another unmerged PR,
-  branch from that PR's branch, use it as the `--base`, and say so in the
+- Branch each independent change from `<default>`. If it needs another unmerged
+  PR, branch from that PR's branch, use it as the `--base`, and say so in the
   description.
 
 ## Worktrees
@@ -34,7 +36,7 @@ its own.
 Make each change in its own worktree, so that we can work on several at once.
 The main checkout may be in use, by the user, by other sessions or as live
 configuration. Never switch its branch, edit files in it or commit there. The
-only change to make there is bringing `main` up to date (step 2).
+only change to make there is bringing `<default>` up to date (step 2).
 
 - Worktrees live in `~/.worktrees/<repo>/<type>-<short-name>`.
 - Read, edit, verify and commit with paths inside the worktree. Use
@@ -42,7 +44,7 @@ only change to make there is bringing `main` up to date (step 2).
   there.
 - `git worktree list` shows where each branch is checked out. A branch can only
   be checked out once, so reuse its worktree if it has one. If the main checkout
-  has it, ask the user to switch that to `main` first.
+  has it, ask the user to switch that to `<default>` first.
 - Once a PR is merged or closed, remove its worktree with
   `git worktree remove <dir>`. Don't add `--force`: if it refuses, there is
   uncommitted work, so leave it and tell the user.
@@ -73,25 +75,26 @@ Turn it on again when the change is done.
      to pick up remote commits. If it was merged or closed, start a new branch.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
-2. **Update `main`** in the main checkout, for a new change or a follow-up, so
-   that the main checkout has what has been merged:
-   - If `git -C <main-checkout> branch --show-current` prints `main`, run
-     `git -C <main-checkout> pull --ff-only origin main`.
-   - If not, run `git -C <main-checkout> fetch origin main:main`, which updates
-     `main` without switching to it. Then tell the user that the main checkout
-     doesn't have the latest `main`, and what is checked out there.
+2. **Update `<default>`** in the main checkout, for a new change or a follow-up,
+   so that the main checkout has what has been merged:
+   - If `git -C <main-checkout> branch --show-current` prints `<default>`, run
+     `git -C <main-checkout> pull --ff-only origin <default>`.
+   - If not, run `git -C <main-checkout> fetch origin <default>:<default>`,
+     which updates `<default>` without switching to it. Then tell the user that
+     the main checkout doesn't have the latest `<default>`, and what is checked
+     out there.
    - If either fails, don't force, stash or merge. Carry on, and tell the user.
 3. **Create a branch and worktree** for an independent change from the latest
-   `main`, before editing:
+   `<default>`, before editing:
 
    ```bash
    git fetch origin
    git worktree add -b <type>/<short-name> --no-track \
-     ~/.worktrees/<repo>/<type>-<short-name> origin/main
+     ~/.worktrees/<repo>/<type>-<short-name> origin/<default>
    ```
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
-   an unmerged PR, use `origin/<that-branch>` in place of `origin/main`.
+   an unmerged PR, use `origin/<that-branch>` in place of `origin/<default>`.
 
 4. **Make the change.** Keep it to what was asked. Mention other problems you
    notice rather than fixing them.
@@ -101,23 +104,24 @@ Turn it on again when the change is done.
    you don't wait for it. A check that installs, deploys, changes the machine or
    needs CI's secrets is one that can't run.
    - If a check's tool is missing, copy the manifest and lockfile that pin it on
-     `main` to a temporary directory, install from them with a frozen lockfile
-     and without install scripts, and run it from there. If `main` doesn't pin
-     it that way, the check can't run.
+     `<default>` to a temporary directory, install from them with a frozen
+     lockfile and without install scripts, and run it from there. If `<default>`
+     doesn't pin it that way, the check can't run.
    - If a check can't run, say which and why.
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
    agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and
    no "Generated with" line, even if your default instructions add one.
-7. **Push** with `git push -u origin HEAD`. Never push `main` without asking.
+7. **Push** with `git push -u origin HEAD`. Never push `<default>` without
+   asking.
    - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
      further changes as new commits, and don't amend or rebase commits that are
      already pushed. If a push is rejected, merge the remote branch and push
      again.
-8. **Open the PR** with `gh pr create --base main`, using the commit style for
-   the title and the description below. If the change needs an unmerged PR, use
-   its branch as the `--base` instead of `main`. If the branch already has a PR,
-   update its description with `gh pr edit` when it no longer matches.
+8. **Open the PR** with `gh pr create --base <default>`, using the commit style
+   for the title and the description below. If the change needs an unmerged PR,
+   use its branch as the `--base` instead of `<default>`. If the branch already
+   has a PR, update its description with `gh pr edit` when it no longer matches.
 
    If a check couldn't run, look once at its result now (`gh pr checks <pr>`)
    and fix a failure before step 9. If it hasn't finished, report it as not run.

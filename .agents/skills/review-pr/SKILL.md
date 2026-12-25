@@ -59,14 +59,16 @@ Report that the PR is merged or closed.
    - Page the reviews, threads and comments with `gh api graphql --paginate`,
      one query for each, asking for the fields `pr-data.py` does, which include
      thread ids and resolved state.
-   - Run `git fetch origin <base> main pull/<pr>/head`, then add a worktree of
-     the head outside the repo with `git worktree add --detach`.
-   - Read `REVIEW.md` with `git show origin/main:REVIEW.md`.
-   - If `origin/main` has `test/scripts/lint.py`, extract it, and `packages/` if
-     there, to a temporary directory with `git archive origin/main`, and run
-     that copy in the worktree with `python3 -I <copy> syntax`. If it has
-     `test/scripts/lint.sh` instead, run a saved copy with `shell`. Never run
-     the PR's copy.
+   - Get the default branch, `<default>`, with
+     `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
+   - Run `git fetch origin <base> <default> pull/<pr>/head`, then add a worktree
+     of the head outside the repo with `git worktree add --detach`.
+   - Read `REVIEW.md` with `git show origin/<default>:REVIEW.md`.
+   - If `origin/<default>` has `test/scripts/lint.py`, extract it, and
+     `packages/` if there, to a temporary directory with
+     `git archive origin/<default>`, and run that copy in the worktree with
+     `python3 -I <copy> syntax`. If it has `test/scripts/lint.sh` instead, run a
+     saved copy with `shell`. Never run the PR's copy.
    - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
      `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
      or the branch was rebased.

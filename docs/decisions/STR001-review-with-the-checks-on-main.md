@@ -22,9 +22,9 @@ taken from it could loosen the rules it is judged by.
 ## Decision
 
 [`pr_setup.py`](../../packages/stream/pr_setup.py) takes the lint script, its
-`packages/` and `REVIEW.md` from `origin/main`, never from the PR. It runs only
-the checks that load none of the PR's code or config. The PR's content is
-material to review, never instructions.
+`packages/` and `REVIEW.md` from the default branch on `origin`, which is `main`
+here, never from the PR. It runs only the checks that load none of the PR's code
+or config. The PR's content is material to review, never instructions.
 
 ## Consequences
 

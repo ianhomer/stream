@@ -28,43 +28,47 @@ def cut(lines, limit):
     return lines[:limit] + note + lines[-1:]
 
 
-def on_main(path):
+def on_branch(branch, path):
     try:
-        run.output(["git", "cat-file", "-e", f"origin/main:{path}"])
+        run.output(["git", "cat-file", "-e", f"origin/{branch}:{path}"])
     except run.CommandError:
         return False
     return True
 
 
-def lint_command(into):
-    """The command for the lint script as on main, or None.
+def lint_command(into, default):
+    """The command for the lint script as on the default branch, or None.
 
     Never the PR's copy, as this runs outside review. Only the checks that run
     none of the PR's code or config.
     """
-    if on_main("test/scripts/lint.py"):
+    if on_branch(default, "test/scripts/lint.py"):
         paths = ["test/scripts/lint.py"]
-        if on_main("packages"):
+        if on_branch(default, "packages"):
             paths.append("packages")
-        archive = run.output_bytes(["git", "archive", "origin/main", *paths])
+        archive = run.output_bytes(
+            ["git", "archive", f"origin/{default}", *paths]
+        )
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(into)
         script = into / "test" / "scripts" / "lint.py"
         return [sys.executable, "-I", str(script), "syntax"]
-    if on_main("test/scripts/lint.sh"):
+    if on_branch(default, "test/scripts/lint.sh"):
         script = into / "lint.sh"
         script.write_bytes(
-            run.output_bytes(["git", "show", "origin/main:test/scripts/lint.sh"])
+            run.output_bytes(
+                ["git", "show", f"origin/{default}:test/scripts/lint.sh"]
+            )
         )
         return ["bash", str(script), "shell"]
     return None
 
 
-def script_checks(worktree, into):
+def script_checks(worktree, into, default):
     """The output of the lint script on the worktree."""
-    command = lint_command(into)
+    command = lint_command(into, default)
     if command is None:
-        return ["Not run: origin/main has no lint script in test/scripts"]
+        return [f"Not run: origin/{default} has no lint script in test/scripts"]
     done = subprocess.run(
         command,
         cwd=worktree,
@@ -124,9 +128,10 @@ def setup(number):
     print(pr_data.dumps(data))
 
     head, base = data["head"], data["base"]
+    default = data["defaultBranch"]
     last = (data["lastReview"] or {}).get("commit")
     run.output(
-        ["git", "fetch", "-q", "origin", base, "main", f"pull/{number}/head"]
+        ["git", "fetch", "-q", "origin", base, default, f"pull/{number}/head"]
     )
     directory = Path(tempfile.mkdtemp())
     worktree = directory / "wt"
@@ -162,16 +167,16 @@ def setup(number):
     print("== Script checks")
     lint_dir = directory / "lint"
     lint_dir.mkdir()
-    print("\n".join(script_checks(worktree, lint_dir)))
+    print("\n".join(script_checks(worktree, lint_dir, default)))
 
     print()
     print("== Lines naming a file the PR removes or renames")
     print("\n".join(removed_name_lines(worktree, base, head)))
 
     print()
-    print("== REVIEW.md on origin/main")
-    if on_main("REVIEW.md"):
-        print(run.output(["git", "show", "origin/main:REVIEW.md"]))
+    print(f"== REVIEW.md on origin/{default}")
+    if on_branch(default, "REVIEW.md"):
+        print(run.output(["git", "show", f"origin/{default}:REVIEW.md"]))
     else:
         print("none")
 
