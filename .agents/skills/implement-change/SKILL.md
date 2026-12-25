@@ -52,13 +52,17 @@ only change to make there is bringing `main` up to date (step 2).
 A branch that already exists can hold commits that nobody you work for has seen.
 Running its lint, tests or build runs that code with the user's credentials, and
 a pull, merge, commit or push can too, through hooks kept in the repository. So
-before any of these, check who wrote what the branch adds. GitHub lists that, so
-there is no need to pull first. Check again when the branch has new commits:
+before any of these, check who wrote every commit that isn't on the default
+branch yet. That includes the commits of any unmerged PR it is stacked on.
+GitHub lists them, so there is no need to pull first. Check again when the
+branch has new commits:
 
 ```bash
 git config user.email
-gh api --paginate repos/{owner}/{repo}/pulls/<pr>/commits \
-  -q '.[] | [.sha[0:7], .commit.author.email, .commit.committer.email, .commit.verification.verified] | @tsv'
+gh pr view <pr> --json headRefOid -q .headRefOid
+gh api --paginate \
+  'repos/{owner}/{repo}/compare/<default-branch>...<head-sha>?per_page=100' \
+  -q '.total_commits, (.commits[] | [.sha[0:7], .commit.author.email, .commit.committer.email, .commit.verification.verified] | @tsv)'
 ```
 
 - A commit is the user's, or yours for them, when both the author and the
@@ -66,7 +70,8 @@ gh api --paginate repos/{owner}/{repo}/pulls/<pr>/commits \
   user signs commits (`git config commit.gpgsign` prints `true`), it must be
   verified too. The signature is the committer's, so on its own it doesn't show
   who the author is.
-- GitHub lists at most 250 commits. If there are that many, you can't tell.
+- The number printed is how many commits there are. If fewer are listed, you
+  can't tell.
 - If any commit is someone else's, or you can't tell, name the commits and who
   wrote them, and ask the user before you run anything. Being asked to work on
   the PR isn't an answer to that.
