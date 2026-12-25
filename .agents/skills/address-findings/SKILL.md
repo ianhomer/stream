@@ -88,8 +88,9 @@ its `TESTING.md` before verifying a change, where it has them.
    change only what the fixes made out of date, with
    `gh pr edit <pr> --body-file <file>`: what changed, and under Testing which
    checks you ran, their results and what you couldn't run. If neither you nor
-   the user opened the PR, don't edit its description. Say it in one PR comment
-   instead.
+   the user opened the PR, don't edit its description, apart from recording an
+   exemption as step 8 says. Say the rest in one PR comment instead. If you
+   can't tell who opened it, ask the user.
 
 8. **Reply on each finding** in its thread:
 
