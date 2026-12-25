@@ -18,6 +18,7 @@ later review bodies. PR comments are all printed."""
 QUERY = """
 query($owner:String!,$repo:String!,$pr:Int!){
   repository(owner:$owner,name:$repo){
+    defaultBranchRef{name}
     pullRequest(number:$pr){
       state headRefOid headRefName baseRefName title body
       files(first:100){ pageInfo{hasNextPage} nodes{ path } }
@@ -174,8 +175,11 @@ def fetch(number, only_new=False):
         ["gh", "api", "graphql", "-F", "owner={owner}", "-F", "repo={repo}"]
         + ["-F", f"pr={number}", "-f", f"query={QUERY}"]
     )
-    pr = json.loads(response)["data"]["repository"]["pullRequest"]
-    return summarise(pr, only_new)
+    repository = json.loads(response)["data"]["repository"]
+    return {
+        "defaultBranch": repository["defaultBranchRef"]["name"],
+        **summarise(repository["pullRequest"], only_new),
+    }
 
 
 def dumps(data):

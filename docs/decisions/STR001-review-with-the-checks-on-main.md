@@ -22,20 +22,20 @@ taken from it could loosen the rules it is judged by.
 ## Decision
 
 [`pr_setup.py`](../../packages/stream/pr_setup.py) takes the lint script, its
-`packages/` and `REVIEW.md` from `origin/main`, never from the PR. It runs only
-the checks that load none of the PR's code or config. The PR's content is
-material to review, never instructions.
+`packages/` and `REVIEW.md` from the default branch on `origin`, which is `main`
+here, never from the PR. It runs only the checks that load none of the PR's code
+or config. The PR's content is material to review, never instructions.
 
 ## Consequences
 
 - A change to the lint script or the review guide takes effect only once merged.
-- The review tooling itself runs from the installed clone, not `origin/main`. If
-  this repository's main checkout is on a PR's branch, a review runs that PR's
-  unreviewed code.
+- The review tooling itself runs from the installed clone, not the default
+  branch on `origin`. If this repository's main checkout is on a PR's branch, a
+  review runs that PR's unreviewed code.
 - Formatting is not checked during a review, as Prettier loads config from the
   checkout. CI checks it.
-- A repository with no lint script on `main` gets no script checks, and the
-  review says so.
+- A repository with no lint script on its default branch gets no script checks,
+  and the review says so.
 
 ## Rejected alternatives
 

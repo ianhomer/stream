@@ -22,7 +22,7 @@ its `TESTING.md` before verifying a change, where it has them.
      `git worktree add ~/.worktrees/<repo>/<type>-<short-name> <branch>`.
    - Run `git pull --no-rebase` there, then make, verify and commit all changes
      there.
-   - Never commit to or push `main`.
+   - Never commit to or push the default branch.
 3. **Resolve any conflicts first**, before changing anything for a finding. Run
    `gh pr view <pr> --json mergeable,baseRefName`, again after a moment if
    `mergeable` is `UNKNOWN`. If it is `CONFLICTING`, in the worktree:

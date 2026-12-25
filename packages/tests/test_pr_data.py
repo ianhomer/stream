@@ -1,4 +1,6 @@
+import json
 import unittest
+from unittest import mock
 
 from stream import pr_data
 
@@ -89,6 +91,19 @@ class SummariseTest(unittest.TestCase):
         pr["files"]["pageInfo"]["hasNextPage"] = True
         with self.assertRaisesRegex(pr_data.TooMuch, "too much to fetch"):
             pr_data.summarise(pr)
+
+
+class FetchTest(unittest.TestCase):
+    def test_gives_the_default_branch(self):
+        repository = {
+            "defaultBranchRef": {"name": "trunk"},
+            "pullRequest": pull_request(),
+        }
+        response = json.dumps({"data": {"repository": repository}})
+        with mock.patch.object(pr_data.run, "output", return_value=response):
+            found = pr_data.fetch(1)
+        self.assertEqual(found["defaultBranch"], "trunk")
+        self.assertEqual(found["state"], "OPEN")
 
 
 if __name__ == "__main__":

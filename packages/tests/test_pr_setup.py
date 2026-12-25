@@ -18,13 +18,18 @@ class CutTest(unittest.TestCase):
 
 
 class LintCommandTest(unittest.TestCase):
-    def command(self, present):
-        with tempfile.TemporaryDirectory() as temp:
-            with mock.patch.object(pr_setup, "on_main", present.__contains__):
-                with mock.patch.object(
-                    pr_setup.run, "output_bytes", return_value=b""
-                ):
-                    return pr_setup.lint_command(Path(temp))
+    def command(self, present, default="main"):
+        def on_branch(branch, path):
+            return branch == default and path in present
+
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            mock.patch.object(pr_setup, "on_branch", on_branch),
+            mock.patch.object(
+                pr_setup.run, "output_bytes", return_value=b""
+            ) as self.ran,
+        ):
+            return pr_setup.lint_command(Path(temp), default)
 
     def test_uses_a_shell_lint_script(self):
         command = self.command({"test/scripts/lint.sh"})
@@ -38,6 +43,19 @@ class LintCommandTest(unittest.TestCase):
             command = self.command({"test/scripts/lint.py", "packages"})
         self.assertEqual(command[:2], [sys.executable, "-I"])
         self.assertEqual(command[-1], "syntax")
+
+    def test_takes_the_script_from_the_default_branch(self):
+        self.command({"test/scripts/lint.sh"}, "trunk")
+        self.assertEqual(
+            self.ran.call_args.args[0],
+            ["git", "show", "origin/trunk:test/scripts/lint.sh"],
+        )
+        with mock.patch.object(pr_setup.tarfile, "open"):
+            self.command({"test/scripts/lint.py"}, "trunk")
+        self.assertEqual(
+            self.ran.call_args.args[0],
+            ["git", "archive", "origin/trunk", "test/scripts/lint.py"],
+        )
 
 
 if __name__ == "__main__":
