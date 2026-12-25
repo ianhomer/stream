@@ -158,19 +158,23 @@ Turn it on again when the change is done.
 Write for someone who hasn't seen the conversation. Start with the point, use
 plain words and short sentences, and leave out sections with nothing to say.
 
-If the user chose not to follow one of the repository's guides, such as a
-guardrail or its voice, the description MUST say so in a `Divergence` section,
-which comes first so that the reviewer can't miss it. Only the user can choose
-this. If the choice is long standing or wide ranging, also write a decision
-record in this PR, where `AGENTS.md` says they go, and link it. Mark the record
-accepted, as the user chose it. If `AGENTS.md` doesn't say, ask the user where
-to record it, and add that to `AGENTS.md` in this PR.
+If the user makes an exemption from one of the repository's guides, such as a
+guardrail or its voice, the description MUST say so in an `Exemptions` section,
+which comes first so that the reviewer can't miss it. Only the user can make
+one. It isn't an end state, so it says how it will end: what it covers is fixed
+later, or the rule is changed. If the user didn't say which, ask. If the
+exemption is long standing or wide ranging, also write a decision record in this
+PR, where `AGENTS.md` says they go, with who made it, why and how it will end,
+and link it. Mark the record accepted, as the user made it. If `AGENTS.md`
+doesn't say, ask the user where to record it, and add that to `AGENTS.md` in
+this PR.
 
 ```markdown
-## Divergence
+## Exemptions
 
-- The rule that isn't followed, where, who chose that and why. Say whether it is
-  for this change alone, or link its decision record.
+- The rule it is from, where, who made it and why.
+  - **Ends when:** what it covers is fixed, or the rule is changed, and how.
+  - **Recorded:** for this change alone, or a link to its decision record.
 
 ## Why
 

@@ -41,8 +41,11 @@ that, and otherwise `stream`, saying the other aspects were skipped.
 - One aspect that fails or can't be checked doesn't stop the others.
 - Where the `AGENTS.md` of the repository being checked says it keeps decision
   records, read its accepted ones. If you can't, say so, and never use another
-  repository's. Don't raise a point that one of them accepts. List it as
-  accepted, with a link to the record. A record accepts only what it names.
+  repository's. A point that one of them makes an exemption for isn't a failure.
+  List it as an exemption, with a link to the record and how it will end, until
+  it is fixed or the rule is changed. If the record doesn't say how it will end,
+  the point is still a failure: say what the record lacks. A record covers only
+  what it names.
 
 ## Report
 
@@ -68,11 +71,13 @@ raises the point again.
 
 - To fix a point, change whatever makes the check raise it: the code or docs it
   found fault with, `GUARDRAILS.md`, or this skill's own checks.
-- To accept a point, the user chooses not to follow the rule in this repository.
-  Record that in a decision record there, which says who chose it and why. Mark
-  it accepted, as the user chose it. If `AGENTS.md` doesn't say where decision
-  records are, add that in the same PR. Don't loosen the guardrail itself,
-  unless the user explicitly asks to change it.
+- To accept a point, the user makes an exemption from the rule in this
+  repository. Record it in a decision record there, which says who made it, why,
+  and how it will end: what it covers is fixed later, or the rule is changed. If
+  the user didn't say which, ask. Mark the record accepted, as the user made it.
+  If `AGENTS.md` doesn't say where decision records are, add that in the same
+  PR. Don't loosen the guardrail itself, unless the user explicitly asks to
+  change it.
 - Where the user wants to change one of this skill's own checks, open the PR in
   the repository that holds this skill, and say that it changes the check for
   every repository. If you can't open a PR where the source is, say so.
