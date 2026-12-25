@@ -20,7 +20,8 @@ its `TESTING.md` before verifying a change, where it has them.
    - Before you pull, merge or run anything on the branch, check who wrote it,
      as
      [Code that someone else wrote](../implement-change/SKILL.md#code-that-someone-else-wrote)
-     says.
+     says. From this skill, the script is
+     `<skill-dir>/../implement-change/who-wrote.py`.
    - Find the branch in `git worktree list`. If it has no worktree, add one:
      `git fetch origin`, then
      `git worktree add ~/.worktrees/<repo>/<type>-<short-name> <branch>`.
