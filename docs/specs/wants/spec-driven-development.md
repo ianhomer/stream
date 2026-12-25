@@ -42,9 +42,9 @@ A new session builds what was agreed, without being told it again.
 # TODOs
 
 - What counts as new enough to need a spec?
-- How does agreeing a spec first fit with [change
-  workflow](../active/change-workflow.md), where asking for a change is enough
-  to get a pull request?
+- How does agreeing a spec first fit with
+  [change workflow](../active/change-workflow.md), where asking for a change is
+  enough to get a pull request?
 - How does a skill find another repository's specs? Its `AGENTS.md` could say,
   as this one does.
 - [G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention specs.
@@ -54,5 +54,5 @@ A new session builds what was agreed, without being told it again.
   they read specs from there too?
 - Which statuses does a spec need besides `want` and `active`, such as `met` or
   `retired`?
-- Is finding out of date specs another aspect of `/check`, as in [repository
-  checks](../active/repository-checks.md)?
+- Is finding out of date specs another aspect of `/check`, as in
+  [repository checks](../active/repository-checks.md)?
