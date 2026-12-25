@@ -24,6 +24,7 @@ that wasn't wanted, or that was ruled out.
 - Each spec says enough to act on: what to aim for, and why.
 - A spec's open questions are listed, so you can see what is left to agree.
 - A spec that has been met can be told apart from one still being built.
+- A replaced or retired spec is no longer followed, and is still there to read.
 - You can see which specs are vague, out of date or in conflict, with a
   suggestion for putting each right. You decide what to do.
 - A repository without specs works as it does now.
@@ -33,6 +34,7 @@ that wasn't wanted, or that was ruled out.
 - A tracker of tasks, priorities or dates.
 - Requiring a repository to keep specs.
 - Writing specs for what is already built.
+- Rewriting specs unasked.
 - Proving that the code meets a spec.
 
 ## Success
