@@ -18,7 +18,9 @@ tell by eye what is missing.
 - One command reports on the repository, in whole or one aspect at a time.
 - It covers the guardrails, testing, voice and GitHub settings.
 - Guardrails and voice are judged by the repository's own guides. Testing and
-  GitHub settings are judged by the standard that comes with the check.
+  GitHub settings are judged by the standard that comes with the check, except
+  where the repository records a rule of its own in place of one in the
+  standard. That rule applies to that repository alone.
 - The owner or a user can make an exemption from any of these, a guardrail
   included. An exemption isn't an end state: it says whether what it covers will
   be fixed later, or the rule will be changed.
