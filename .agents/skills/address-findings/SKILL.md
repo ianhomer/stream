@@ -82,6 +82,15 @@ its `TESTING.md` before verifying a change, where it has them.
    they are unrelated) with a conventional message that names the findings
    addressed, then `git push`. If the push is rejected, merge the remote branch
    and push again. Never force-push.
+
+   Then keep the PR itself up to date, so that it can be understood without this
+   conversation. Read its description (`gh pr view <pr> --json body,author`) and
+   change only what the fixes made out of date, with
+   `gh pr edit <pr> --body-file <file>`: what changed, and under Testing which
+   checks you ran, their results and what you couldn't run. If neither you nor
+   the user opened the PR, don't edit its description. Say it in one PR comment
+   instead.
+
 8. **Reply on each finding** in its thread:
 
    ```bash
