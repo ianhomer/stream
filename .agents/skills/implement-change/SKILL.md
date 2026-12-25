@@ -141,7 +141,7 @@ Turn it on again when the change is done.
     can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
     and never set the `review` commit status yourself. Don't wait for, watch or
     poll CI checks, as they are enforced at merge time. The one exception is
-    step 5's look at a check you couldn't run.
+    step 8's look at a check you couldn't run.
 11. **Address the first review.** When the result of the review you started in
     step 9, on a PR you opened in step 8, arrives, pass it on. If it has
     findings, run the `address-findings` skill with the PR number and the
