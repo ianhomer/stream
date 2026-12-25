@@ -9,9 +9,9 @@ tags: [check, guardrails, testing, voice, github]
 
 ## Need
 
-Working quickly with agents relies on a repository that states its limits, can
-be tested and is configured to hold back what isn't ready. It is hard to tell by
-eye what is missing.
+A repository's owner who works with agents relies on it stating its limits,
+being testable and being configured to hold back what isn't ready. It is hard to
+tell by eye what is missing.
 
 ## Requirements
 
@@ -21,8 +21,9 @@ eye what is missing.
 - A failure is told apart from a recommendation, and nothing unchecked is
   reported as passing.
 - Each point can be referred to by name.
-- A point that is fixed or accepted is recorded in the repository, so that it is
-  not raised again.
+- A point that is fixed or accepted is recorded where the check will see it, so
+  that it is not raised again. Accepting a point never loosens a guardrail
+  unasked.
 
 ## Out of scope
 
@@ -31,5 +32,5 @@ eye what is missing.
 
 ## Success
 
-After acting on the report, a repository passes it, and stays passing without
-the same points coming back.
+After acting on the report, a repository has no failures left, and fixed or
+accepted points don't come back.
