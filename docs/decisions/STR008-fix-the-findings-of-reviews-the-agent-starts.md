@@ -25,9 +25,9 @@ something acts on them.
 ## Decision
 
 The agent addresses each review it started on a PR that it opened or was asked
-to address, re-reviews included. Unattended, it fixes only the clear findings of
-that review, and asks about those that need a decision. Any other comment or
-reply waits for the user, whoever wrote it.
+to address, re-reviews included. Unattended, it fixes only the clear findings
+that those reviews raised, and asks about those that need a decision. Any other
+comment or reply waits for the user, whoever wrote it.
 
 After three rounds of fixes and re-review on a PR, it stops and asks the user,
 who can tell it to go on or settle a deadlock.
