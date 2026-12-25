@@ -24,7 +24,7 @@ records stop being true, and an agent follows them just as faithfully.
   loosen the one it is judged by. A decision that the change adds or replaces is
   under review with it.
 - A repository's `AGENTS.md` says where its decisions are, and the skills look
-  there.
+  there. A review reads that from the default branch too.
 - For any part of the repository, you can find the decisions that cover it.
 - Each record says enough to act on: what we do, and why.
 - Where a choice that guides later changes has no record, that is pointed out.

@@ -23,7 +23,7 @@ that wasn't wanted, or that was ruled out.
 - A change is judged by the specs on the default branch, so that it can't loosen
   the spec it is judged by. A change to a spec is under review like any other.
 - A repository's `AGENTS.md` says where its specs are, and the skills look
-  there.
+  there. A review reads that from the default branch too.
 - For any part of the repository, you can find the specs that cover it.
 - A requirement can be referred to by name, so that a review can say which one a
   change goes against.
