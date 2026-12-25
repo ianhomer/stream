@@ -74,6 +74,8 @@ skill.
   Linux.
 - Logic goes in a module in `packages/stream/`, with unit tests in
   `packages/tests/`. A script anywhere else only calls it.
+- A skill calls GitHub only through a script, never `gh` itself. See
+  [STR009](docs/decisions/STR009-call-github-only-through-scripts.md).
 - Pin dependencies as [GUARDRAILS.md](GUARDRAILS.md) says.
 - Don't hardcode the paths, commands or names of one repository or machine in a
   skill.

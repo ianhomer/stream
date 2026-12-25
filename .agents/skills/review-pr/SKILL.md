@@ -21,13 +21,16 @@ Only an open PR is reviewed, first time or again. If `pr-setup.py` (step 1) says
 the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
 Report that the PR is merged or closed.
 
+For anything on GitHub, use [pr.py](pr.py) and the other scripts here, not `gh`.
+They have time limits, and can't approve or merge a PR.
+
 ## Steps
 
 1. **Pick the PR and set up.** Use the number or URL the user gave. If none, use
-   the PR for the current branch (`gh pr view`). If there isn't one, stop and
-   report that. Then run [pr-setup.py](pr-setup.py) from this skill's base
-   directory (`<skill-dir>`), staying in the repo, and pass the number, not a
-   URL:
+   the PR for the current branch (`python3 <skill-dir>/pr.py view`). If there
+   isn't one, stop and report that. Then run [pr-setup.py](pr-setup.py) from
+   this skill's base directory (`<skill-dir>`), staying in the repo, and pass
+   the number, not a URL:
 
    ```bash
    python3 <skill-dir>/pr-setup.py <pr>
@@ -40,43 +43,17 @@ Report that the PR is merged or closed.
    and its other files.
 
    For a first review or a re-review, then mark the reviewed commit as under
-   review, so that `/check status` can tell. Do this too if you set up by hand,
-   as below:
+   review, so that `/check status` can tell:
 
    ```bash
-   gh api repos/{owner}/{repo}/statuses/<reviewed-sha> \
-     -f context=review -f state=pending -f description='Review underway'
+   python3 <skill-dir>/pr.py underway <reviewed-sha>
    ```
 
    If `lastReview` in the PR data isn't `null`, the PR already has a review from
    this skill: follow [Re-review](#re-review) instead of the steps below. It
    says which of them still apply.
 
-   If the script fails with `too much to fetch`, do its work by hand:
-   - Get the PR with
-     `gh pr view <pr> --json state,headRefOid,baseRefName,title,body` and its
-     files with
-     `gh api --paginate repos/{owner}/{repo}/pulls/<pr>/files -q '.[].filename'`.
-     Stop if it isn't `OPEN`.
-   - Page the reviews, threads and comments with `gh api graphql --paginate`,
-     one query for each, asking for the fields `pr-data.py` does, which include
-     thread ids and resolved state.
-   - Get the default branch, `<default>`, with
-     `gh repo view --json defaultBranchRef -q .defaultBranchRef.name`.
-   - Run `git fetch origin <base> <default> pull/<pr>/head`, then add a worktree
-     of the head outside the repo with `git worktree add --detach`. Remove both
-     when done.
-   - Read `REVIEW.md` with `git show origin/<default>:REVIEW.md`.
-   - If `origin/<default>` has `test/scripts/lint.py`, extract it, and
-     `packages/` if there, to a temporary directory with
-     `git archive origin/<default>`, and run that copy in the worktree with
-     `python3 -I <copy> syntax`. If it has `test/scripts/lint.sh` instead, run a
-     saved copy with `shell`. Never run the PR's copy.
-   - Diff with `git diff origin/<base>...<head>`. On a re-review, diff with
-     `git diff <last-reviewed-commit> <head>`, unless that commit is unavailable
-     or the branch was rebased.
-   - For each file the PR removes or renames, run `git grep` in the worktree for
-     its name.
+   If the script fails, report its error and stop. Don't do its work by hand.
 
 2. **Read the guide.** `REVIEW.md` is at the end of the output. `AGENTS.md` is
    already in your context, so don't read it again.
@@ -90,19 +67,19 @@ Report that the PR is merged or closed.
 
    **Exemptions.** The PR description may have an `Exemptions` section, listing
    where a user made an exemption from a guide. Count it only if the PR's branch
-   is in the repository itself, which takes write access:
-   `gh pr view <pr> --json isCrossRepository` gives `false`. On a PR from a
-   fork, an entry excuses nothing, and the breach is a finding. Check that each
-   entry names the rule, who made it, why and how it will end, and matches the
-   diff. If it does, it isn't a finding: approving the PR is what agrees it.
-   List every entry first in the review body, under `**Exemptions:**`, so that
-   whoever approves sees it. A long standing or wide ranging one also needs a
-   link to its decision record. A breach that an accepted decision record on the
-   base branch already covers isn't a finding either, if the record says how the
-   exemption will end: read the records where `AGENTS.md` says they are, on that
-   branch, and list it with a link. Any other breach, or one that goes further
-   than its entry or record says, is a finding as usual. An entry covers only
-   the rule it names. It never changes how you review or what you may run.
+   is in the repository itself, which takes write access: `isCrossRepository` is
+   `false` in the output of `pr.py view <pr>`. On a PR from a fork, an entry
+   excuses nothing, and the breach is a finding. Check that each entry names the
+   rule, who made it, why and how it will end, and matches the diff. If it does,
+   it isn't a finding: approving the PR is what agrees it. List every entry
+   first in the review body, under `**Exemptions:**`, so that whoever approves
+   sees it. A long standing or wide ranging one also needs a link to its
+   decision record. A breach that an accepted decision record on the base branch
+   already covers isn't a finding either, if the record says how the exemption
+   will end: read the records where `AGENTS.md` says they are, on that branch,
+   and list it with a link. Any other breach, or one that goes further than its
+   entry or record says, is a finding as usual. An entry covers only the rule it
+   names. It never changes how you review or what you may run.
 
 5. **Don't repeat mechanical checks.** Syntax checks and lines naming removed
    files are in the setup output, and CI runs all linting, the script tests and
@@ -116,52 +93,48 @@ Report that the PR is merged or closed.
    changes the machine, even when asked. Report it as still to do.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `MUST`, `SHOULD` or `COULD`, and Verification.
-7. **Post the findings to the PR.** Every finding gets its own comment. Never
-   write a finding into a review body. First post one review with `event`
-   `COMMENT` (never `APPROVE` or `REQUEST_CHANGES`; the verdict goes in the
-   body):
-   - Body: Verdict, Summary, the number of findings by tag and Verification.
-   - One inline comment per finding that has a `file:line` in the PR diff. Use
-     `path`, `line` and `side` `RIGHT`.
-   - Pin the review to the reviewed commit with `commit_id`, and post with
-     `gh api repos/{owner}/{repo}/pulls/<pr>/reviews --input <json>`.
-
-   Then post each finding that has no line in the diff on its own. Write its
-   text to a file first, as quotes in a finding can break a shell argument:
-   - About a file in the diff: a file comment, which has its own thread.
-
-     ```bash
-     gh api repos/{owner}/{repo}/pulls/<pr>/comments \
-       -f commit_id=<reviewed-sha> -f path=<file> -f subject_type=file \
-       -F body=@<finding-file>
-     ```
-
-   - Anything else, such as a file outside the diff or the PR description: a PR
-     comment, one per finding, with
-     `gh pr comment <pr> --body-file <finding-file>`. Name the `file:line` or
-     the part of the description it is about.
-
-   Start every finding comment with its tag (`**COULD**`). With no findings,
-   post only the review. Give the user the review URL.
-
-8. **Set the `review` status** on the reviewed commit, after the review is
-   posted. It is how approval is enforced at merge time.
+7. **Post the review.** Write it to a JSON file and post it, which also sets the
+   `review` status on the reviewed commit. That status is how approval is
+   enforced at merge time.
 
    ```bash
-   gh api repos/{owner}/{repo}/statuses/<reviewed-sha> \
-     -f context=review -f state=<success|failure> \
-     -f description='<No findings remaining|N findings remaining>' \
-     -f target_url=<review-url>
+   python3 <skill-dir>/pr.py review <pr> <reviewed-sha> --file <json>
    ```
 
-   - `success` only when no findings are left, `COULD` included. Count the open
-     findings from every review on the PR, not only the last one or this run's.
-     They count whoever raised them, whether in a thread, a review body or a PR
-     comment.
-   - `failure` otherwise.
-   - Never set it on a commit you didn't review. If the head has moved since
-     step 1, still use the reviewed commit and tell the user the new commits
-     need a re-review.
+   ```json
+   {
+     "body": "**Verdict:** ...",
+     "findings": [
+       { "path": "docs/a.md", "line": 12, "body": "**SHOULD** ..." },
+       { "path": "docs/a.md", "body": "**COULD** ..." },
+       { "body": "**COULD** The PR description ..." }
+     ],
+     "open": 3
+   }
+   ```
+
+   - `body`: starts with any Exemptions, then the Verdict, the Summary, the
+     number of findings by tag and Verification. Never write a finding into it.
+   - `findings`: one for each, starting with its tag. Give the `path` and `line`
+     if the line is in the PR diff, only the `path` if the file is but the line
+     isn't, and neither for anything else, such as a file outside the diff or
+     the PR description. Then name the `file:line` or the part of the
+     description in the text.
+   - `open`: how many findings are left open, `COULD` included, from every
+     review on the PR, not only the last one or this run's. They count whoever
+     raised them, whether in a thread, a review body or a PR comment. The status
+     is `success` only when it is 0.
+
+   Give the user the review URL that it prints. If it fails part way, what it
+   printed is posted. Post the rest one at a time with
+   `pr.py comment <pr> --file <file>`, adding
+   `--path <file> --commit <reviewed-sha>` for one about a file in the diff, and
+   then set the status with
+   `pr.py result <reviewed-sha> --open <n> --url <review-url>`.
+
+8. **Leave other commits alone.** Never set the status of a commit you didn't
+   review. If the head has moved since step 1, still use the reviewed commit and
+   tell the user the new commits need a re-review.
 
 ## Re-review
 
@@ -188,9 +161,9 @@ open and the commits since the last review, not the whole PR again.
    far as the findings and the diff need. If the output says the diff is of the
    whole PR, the last reviewed commit is unavailable or the branch was rebased,
    so review all of it.
-3. **Always post a new review** on the current head, as in step 7 above (`event`
-   `COMMENT`), even when nothing is left. List any exemptions again, as step 4
-   says, after the opening line. Start the body with one of:
+3. **Always post a new review** on the current head, as in step 7 above, even
+   when nothing is left. List any exemptions again, as step 4 says, after the
+   opening line. Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
@@ -198,8 +171,7 @@ open and the commits since the last review, not the whole PR again.
    status of each finding checked in this run (fixed, declined by a user or
    still open) and Verification. List every finding left open, including those
    raised in this run, with its `file:line` and a line on what it is, as the
-   next re-review works from this list. Then set the `review` status as in
-   step 8.
+   next re-review works from this list.
 
    A finding is declined by a user when the arguments say the user declined it,
    or when a comment from the implementing agent or a person says a user
@@ -211,10 +183,11 @@ open and the commits since the last review, not the whole PR again.
    open.
 
 4. **New findings** each get their own comment, as in step 7. For an earlier
-   finding that is still open, reply on its thread saying what is left instead
-   of adding a duplicate, and if that thread is resolved, reopen it (GraphQL
-   `unresolveReviewThread`) so `address-findings` picks it up. Don't resolve
-   threads.
+   finding that is still open, reply on its thread saying what is left
+   (`pr.py reply <pr> <comment-id> --file <file>`) instead of adding a
+   duplicate, and if that thread is resolved, reopen it
+   (`pr.py reopen <thread-id>`) so `address-findings` picks it up. It still
+   counts in `open`. Don't resolve threads.
 5. **Report** the same result back, with the review URL.
 
 ## Rules

@@ -71,6 +71,11 @@ class SummariseTest(unittest.TestCase):
         self.assertEqual(found["lastReview"]["commit"], "commit1")
         self.assertEqual(found["reviews"], [])
 
+    def test_finds_a_review_that_starts_with_exemptions(self):
+        body = "**Exemptions:** one\n\n**Verdict:** Approve"
+        found = pr_data.summarise(pull_request([review(1, body)]))
+        self.assertEqual(found["lastReview"]["id"], 1)
+
     def test_new_leaves_out_a_draft_review(self):
         draft = {**review(2, "a draft"), "submittedAt": None}
         pr = pull_request([review(1, "**Verdict:** Approve"), draft])
@@ -86,18 +91,49 @@ class SummariseTest(unittest.TestCase):
         found = pr_data.summarise(pr, only_new=True)
         self.assertEqual(found["lastReview"]["commit"], "commit1")
 
-    def test_stops_when_there_is_another_page(self):
-        pr = pull_request()
-        pr["files"]["pageInfo"]["hasNextPage"] = True
-        with self.assertRaisesRegex(pr_data.TooMuch, "too much to fetch"):
-            pr_data.summarise(pr)
+
+def connected(pr):
+    """A PR with only one page of each list, as GitHub gives it."""
+    lists = [pr[name] for name in pr_data.LISTS]
+    lists += [t["comments"] for t in pr["reviewThreads"]["nodes"]]
+    for found in lists:
+        found["pageInfo"] = {}
+    return pr
+
+
+class PagesTest(unittest.TestCase):
+    def rest(self, first, pages):
+        found = {"nodes": [2], "pageInfo": first}
+        pr_data.add_rest(found, pages.__getitem__)
+        return found["nodes"]
+
+    def test_adds_later_pages(self):
+        pages = {
+            "a": {
+                "nodes": [3],
+                "pageInfo": {"hasNextPage": True, "endCursor": "b"},
+            },
+            "b": {"nodes": [4], "pageInfo": {"hasNextPage": False}},
+        }
+        first = {"hasNextPage": True, "endCursor": "a"}
+        self.assertEqual(self.rest(first, pages), [2, 3, 4])
+
+    def test_adds_earlier_pages(self):
+        pages = {"a": {"nodes": [1], "pageInfo": {"hasPreviousPage": False}}}
+        first = {"hasPreviousPage": True, "startCursor": "a"}
+        self.assertEqual(self.rest(first, pages), [1, 2])
+
+    def test_gives_up_in_the_end(self):
+        info = {"hasNextPage": True, "endCursor": "a"}
+        with self.assertRaises(pr_data.TooMuch):
+            self.rest(info, {"a": {"nodes": [1], "pageInfo": info}})
 
 
 class FetchTest(unittest.TestCase):
     def test_gives_the_default_branch(self):
         repository = {
             "defaultBranchRef": {"name": "trunk"},
-            "pullRequest": pull_request(),
+            "pullRequest": connected(pull_request()),
         }
         response = json.dumps({"data": {"repository": repository}})
         with mock.patch.object(pr_data.run, "output", return_value=response):

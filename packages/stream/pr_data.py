@@ -1,4 +1,4 @@
-"""What an agent needs to know about a PR, as compact JSON in one request.
+"""What an agent needs to know about a PR, as compact JSON.
 
 GitHub's REST output is mostly user objects and URLs, which cost tokens.
 """
@@ -15,45 +15,122 @@ With --new, if the PR has a review from review-pr, print only what a re-review
 needs: unresolved threads, threads from or commented on since that review, and
 later review bodies. PR comments are all printed."""
 
-QUERY = """
-query($owner:String!,$repo:String!,$pr:Int!){
-  repository(owner:$owner,name:$repo){
-    defaultBranchRef{name}
-    pullRequest(number:$pr){
+THREAD_COMMENT = """databaseId createdAt authorAssociation author{login}
+  pullRequestReview{databaseId} body"""
+
+# What to ask for of each list, and whether to start from its end
+LISTS = {
+    "files": ("path", False),
+    "reviews": (
+        """databaseId submittedAt viewerDidAuthor authorAssociation
+        author{login} commit{oid committedDate} body""",
+        True,
+    ),
+    "reviewThreads": (
+        f"""id isResolved isOutdated path line
+        comments(first:50){{ pageInfo{{hasNextPage endCursor}}
+          nodes{{ {THREAD_COMMENT} }} }}""",
+        False,
+    ),
+    "comments": ("createdAt authorAssociation author{login} body", True),
+}
+
+# A hundred of each, so far more than any PR that can be reviewed
+MAX_PAGES = 50
+
+
+def page_of(name, cursor=None):
+    """The part of a query for a page of one of the lists."""
+    fields, from_end = LISTS[name]
+    where = "last:100" if from_end else "first:100"
+    if cursor:
+        where += f",{'before' if from_end else 'after'}:$cursor"
+    info = "hasPreviousPage startCursor" if from_end else "hasNextPage endCursor"
+    return f"{name}({where}){{ pageInfo{{{info}}} nodes{{ {fields} }} }}"
+
+
+QUERY = f"""
+query($owner:String!,$repo:String!,$pr:Int!){{
+  repository(owner:$owner,name:$repo){{
+    defaultBranchRef{{name}}
+    pullRequest(number:$pr){{
       state headRefOid headRefName baseRefName title body
-      files(first:100){ pageInfo{hasNextPage} nodes{ path } }
-      reviews(last:100){ pageInfo{hasPreviousPage} nodes{
-        databaseId submittedAt viewerDidAuthor authorAssociation author{login}
-        commit{oid committedDate} body } }
-      reviewThreads(first:100){ pageInfo{hasNextPage} nodes{
-        id isResolved isOutdated path line
-        comments(first:50){ pageInfo{hasNextPage} nodes{
-          databaseId createdAt authorAssociation author{login}
-          pullRequestReview{databaseId} body } } } }
-      comments(last:100){ pageInfo{hasPreviousPage} nodes{
-        createdAt authorAssociation author{login} body } }
-    }
-  }
-}"""
+      {" ".join(page_of(name) for name in LISTS)}
+    }}
+  }}
+}}"""
+
+THREAD_QUERY = f"""
+query($id:ID!,$cursor:String!){{
+  node(id:$id){{ ... on PullRequestReviewThread{{
+    comments(first:100,after:$cursor){{ pageInfo{{hasNextPage endCursor}}
+      nodes{{ {THREAD_COMMENT} }} }} }} }}
+}}"""
 
 TRUSTED = ("OWNER", "MEMBER", "COLLABORATOR")
-OUR_REVIEW = re.compile(r"\*\*(Verdict|Re-review)")
+OUR_REVIEW = re.compile(r"\*\*(Verdict|Re-review|Exemptions)")
 
 
 class TooMuch(Exception):
     pass
 
 
-def has_more(value):
-    """Whether any connection in the response has another page."""
-    if isinstance(value, dict):
-        info = value.get("pageInfo") or {}
-        if info.get("hasNextPage") or info.get("hasPreviousPage"):
-            return True
-        return any(has_more(v) for v in value.values())
-    if isinstance(value, list):
-        return any(has_more(v) for v in value)
-    return False
+def ask(query, *fields):
+    """What GitHub's GraphQL API gives for a query that only reads."""
+    response = run.repeatable(
+        ["gh", "api", "graphql", *fields, "-f", f"query={query}"]
+    )
+    return json.loads(response)["data"]
+
+
+def add_rest(found, next_page):
+    """Add the other pages of a list to its first, in order.
+
+    next_page gives the page at a cursor.
+    """
+    pages = 1
+    while True:
+        info = found["pageInfo"]
+        if info.get("hasNextPage"):
+            page = next_page(info["endCursor"])
+            found["nodes"] += page["nodes"]
+        elif info.get("hasPreviousPage"):
+            page = next_page(info["startCursor"])
+            found["nodes"] = page["nodes"] + found["nodes"]
+        else:
+            return
+        found["pageInfo"] = page["pageInfo"]
+        pages += 1
+        if pages > MAX_PAGES:
+            raise TooMuch("too much to fetch")
+
+
+def fetch_all(number):
+    """The repository and PR of the query, with every page of each list."""
+    which = ["-F", "owner={owner}", "-F", "repo={repo}", "-F", f"pr={number}"]
+    repository = ask(QUERY, *which)["repository"]
+    pr = repository["pullRequest"]
+    for name in LISTS:
+
+        def next_page(cursor, name=name):
+            query = f"""
+query($owner:String!,$repo:String!,$pr:Int!,$cursor:String!){{
+  repository(owner:$owner,name:$repo){{ pullRequest(number:$pr){{
+    {page_of(name, cursor)}
+  }} }}
+}}"""
+            page = ask(query, *which, "-f", f"cursor={cursor}")
+            return page["repository"]["pullRequest"][name]
+
+        add_rest(pr[name], next_page)
+    for thread in pr["reviewThreads"]["nodes"]:
+
+        def next_comments(cursor, thread=thread):
+            fields = ["-f", f"id={thread['id']}", "-f", f"cursor={cursor}"]
+            return ask(THREAD_QUERY, *fields)["node"]["comments"]
+
+        add_rest(thread["comments"], next_comments)
+    return repository
 
 
 def entry(node):
@@ -86,10 +163,6 @@ def last_review(pr):
 
 def summarise(pr, only_new=False):
     """The pullRequest of the response, cut down to what an agent needs."""
-    if has_more(pr):
-        raise TooMuch(
-            "too much to fetch in one page, use gh api --paginate"
-        )
     last = last_review(pr)
     new = only_new and last is not None
     # The reviewed commit, not the post time, so that nothing said while that
@@ -171,11 +244,7 @@ def summarise(pr, only_new=False):
 
 def fetch(number, only_new=False):
     """Ask GitHub about a PR of the current directory's repository."""
-    response = run.repeatable(
-        ["gh", "api", "graphql", "-F", "owner={owner}", "-F", "repo={repo}"]
-        + ["-F", f"pr={number}", "-f", f"query={QUERY}"]
-    )
-    repository = json.loads(response)["data"]["repository"]
+    repository = fetch_all(number)
     return {
         "defaultBranch": repository["defaultBranchRef"]["name"],
         **summarise(repository["pullRequest"], only_new),
