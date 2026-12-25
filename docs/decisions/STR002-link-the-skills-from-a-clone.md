@@ -1,0 +1,36 @@
+---
+id: STR002
+status: accepted
+date: 2026-12-24
+scope:
+  - install.py
+  - packages/stream/install.py
+tags: [install, skills, agents]
+---
+
+# Install by linking to the main checkout of a clone
+
+## Context
+
+We want the skills and agents in every repository. Installing them by copying
+shell commands from the README failed when run a second time.
+
+## Decision
+
+[`install.py`](../../install.py) links each skill and agent into `~/.claude`, or
+`$CLAUDE_CONFIG_DIR`. It is safe to run again, never replaces what is already
+there and refuses to run from a worktree.
+
+## Consequences
+
+- A `git pull` in the clone updates what is installed.
+- The installed skills are whatever the main checkout has checked out, so work
+  on this repository happens in a worktree.
+- What merges to `main` takes effect in every repository once pulled, so
+  [REVIEW.md](../../REVIEW.md) judges changes with that in mind.
+- A new skill or agent needs another run, and a removed one leaves its link
+  behind.
+
+## Rejected alternatives
+
+- Shell commands to copy from the README: they failed when run again.
