@@ -21,7 +21,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 - An exemption MUST be recorded: in a prominent section of the pull request's
   description if it is for that change alone, or in an accepted decision record
   if it is long standing or wide ranging. It says which rule it is from, who
-  made it and why.
+  made it, why and how it will end.
 - An exemption covers only what it names. It doesn't change the guardrail or add
   an exclusion to it.
 
