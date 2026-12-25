@@ -141,6 +141,24 @@ class ReportTest(unittest.TestCase):
         lines = report(rules=[], local=False)
         self.assertEqual(titles(lines, "OK"), [])
         self.assertEqual(len(titles(lines, "TIP")), 1)
+        skipped = titles(lines, "SKIP")
+        self.assertIn("gh acts as a GitHub App, not as you", skipped)
+        self.assertIn("gh keeps no login of yours", skipped)
+        self.assertIn(
+            "git signs in as the app, or pushes over SSH as you", skipped
+        )
+
+    def test_says_what_it_cannot_see(self):
+        for local in (True, False):
+            with self.subTest(local):
+                by_hand = titles(report(local=local), "SKIP")[-1]
+                for part in (
+                    "Administration or Workflows permission",
+                    "bypass list",
+                    "Actions can't approve PRs",
+                    "personal access token",
+                ):
+                    self.assertIn(part, by_hand)
 
 
 if __name__ == "__main__":

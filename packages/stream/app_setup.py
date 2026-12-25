@@ -13,12 +13,16 @@ CODEOWNERS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
 OK, TIP, SKIP = "OK  ", "TIP ", "SKIP"
 
+ACTS_AS_APP = "gh acts as a GitHub App, not as you"
+NO_LOGIN = "gh keeps no login of yours"
+GIT_SIGN_IN = "git signs in as the app, or pushes over SSH as you"
+
 LOGOUT = "Run: gh auth logout --hostname github.com"
 
 
 def acts_as_app():
     """Whether the gh that the agent runs is signed in as an app."""
-    title = "gh acts as a GitHub App, not as you"
+    title = ACTS_AS_APP
     try:
         login = run.output(["gh", "api", "user", "--jq", ".login"])
     except run.CommandError as error:
@@ -31,7 +35,7 @@ def acts_as_app():
 
 def no_login_kept():
     """Whether gh has no login of its own to fall back on."""
-    title = "gh keeps no login of yours"
+    title = NO_LOGIN
     try:
         gh = agent.real_gh(agent.config_dir())
         # Without the tokens, to see what gh has stored
@@ -59,7 +63,7 @@ def is_ssh(url):
 
 
 def git_signs_in_as_app():
-    title = "git signs in as the app, or pushes over SSH as you"
+    title = GIT_SIGN_IN
     try:
         url = run.output(["git", "remote", "get-url", "--push", "origin"])
     except run.CommandError as error:
@@ -141,13 +145,20 @@ def report(name, rules, local):
             no_login_kept(),
             git_signs_in_as_app(),
         ] + found
+    else:
+        why = "Run the check from a checkout of it, in the agent's session."
+        found = [
+            (SKIP, title, why)
+            for title in (ACTS_AS_APP, NO_LOGIN, GIT_SIGN_IN)
+        ] + found
     lines = [f"Recommended setup: the agent acts as a GitHub App ({GUIDE})"]
     for status, title, detail in found:
         lines.append(f"{status} {title}")
         if detail:
             lines.append(f"     {detail}")
     lines.append(
-        "SKIP Check by hand: the app has no Administration permission and is "
-        "not on the bypass list, and Actions can't approve PRs"
+        "SKIP Check by hand: the app has no Administration or Workflows "
+        "permission and is not on the bypass list, Actions can't approve PRs, "
+        "and no Actions secret holds a personal access token of yours"
     )
     return lines

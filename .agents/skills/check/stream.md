@@ -70,6 +70,7 @@ and reports what is missing as a `TIP`:
 - The default branch requires a code owner's approval.
 
 The sign-in checks are of the checkout you run in, so run the check from the
-agent's session. They are left out for a repository named as `owner/repo`. The
-script can't see the app's permissions, the bypass list or whether Actions can
-approve PRs, so report those as not checked.
+agent's session. For a repository named as `owner/repo`, they are reported as
+`SKIP`. The script can't see the app's permissions, the bypass list, whether
+Actions can approve PRs or whether an Actions secret holds a personal access
+token of yours. Report every `SKIP` as not checked.
