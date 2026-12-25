@@ -146,7 +146,10 @@ def report(name, rules, local):
             git_signs_in_as_app(),
         ] + found
     else:
-        why = "Run the check from a checkout of it, in the agent's session."
+        why = (
+            "Run the check from a checkout of it, without naming it, in the "
+            "agent's session."
+        )
         found = [
             (SKIP, title, why)
             for title in (ACTS_AS_APP, NO_LOGIN, GIT_SIGN_IN)
