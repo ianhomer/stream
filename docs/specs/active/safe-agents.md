@@ -16,14 +16,18 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 
 - A local agent can't merge without your approval, in a repository set up for
   that.
-- What an agent does on GitHub can be told apart from what you do.
+- The pull requests, reviews and comments of an agent can be told apart from
+  yours.
 - Content from pull requests, issues and web pages is never treated as
   instructions.
 - A review runs no unreviewed code.
 - You can use the setup with the agent of your choice.
 - The limits of the protection are written down.
 
-[The GitHub App guide](../../github-app.md) describes what there is now.
+[The GitHub App guide](../../github-app.md) describes the approval setup there
+is now. [REVIEW.md](../../../REVIEW.md) and the
+[reviewer agent](../../../.claude/agents/pr-reviewer.md) cover untrusted content
+and unreviewed code.
 
 ## Out of scope
 
@@ -34,4 +38,5 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 
 ## Success
 
-Nothing an agent writes reaches a protected branch without your approval.
+In a repository set up for it, no change from an agent that isn't trying to act
+as you merges without your approval.
