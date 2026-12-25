@@ -1,0 +1,36 @@
+---
+id: STR006
+status: accepted
+date: 2026-12-24
+scope:
+  - .agents/skills/**
+  - GUARDRAILS.md
+tags: [merge, approval, autonomy, auto-merge]
+---
+
+# Turn on auto-merge and leave the repository's rules to decide what merges
+
+## Context
+
+An approved PR with passing checks should merge without a further step. The
+skills run in other people's repositories, whose owners choose different
+safeguards.
+
+## Decision
+
+`implement-change` turns on auto-merge for the PRs it opens against the default
+branch, without checking the repository's rules first. Skills never approve a PR
+or bypass the owner's checks, as
+[G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
+says. `review-pr` sets a `review` status, which an owner can require.
+
+## Consequences
+
+- The repository's owner is responsible for the checks that hold a merge back.
+- Where nothing is required, a PR may merge at once.
+- `/check stream` recommends rules that make this safe.
+
+## Rejected alternatives
+
+- Turn on auto-merge only where the rules require a review and dismiss stale
+  approvals: a repository's permission policy may allow merging without them.
