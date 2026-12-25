@@ -36,19 +36,16 @@ or build something that was ruled out.
 A new session makes a change that fits what was agreed, without being told it
 again.
 
-**TODO:** what counts as new enough to need a spec?
+# TODOs
 
-**TODO:** how does a skill find another repository's specs and decisions? Its
-`AGENTS.md` could say, as this one does.
-
-**TODO:**
-[G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention specs or
-decisions. Does the intent need to widen before this is built?
-
-**TODO:** reviews read the guides on `main`
-([STR001](../../decisions/STR001-review-with-the-checks-on-main.md)). Should
-they read specs and decisions from there too?
-
-**TODO:** how does agreeing a spec first fit with
-[change workflow](../active/change-workflow.md), where asking for a change is
-enough to get a pull request?
+- What counts as new enough to need a spec?
+- How does a skill find another repository's specs and decisions? Its
+  `AGENTS.md` could say, as this one does.
+- [G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention specs
+  or decisions. Does the intent need to widen before this is built?
+- Reviews read the guides on `main`
+  ([STR001](../../decisions/STR001-review-with-the-checks-on-main.md)). Should
+  they read specs and decisions from there too?
+- How does agreeing a spec first fit with [change
+  workflow](../active/change-workflow.md), where asking for a change is enough
+  to get a pull request?

@@ -41,14 +41,13 @@ An agent new to the repository can tell from its records what to do and why, and
 is not led wrong by an out of date one. You don't have to reread them all to
 know that.
 
-**TODO:** is this another aspect of `/check`, as in
-[repository checks](../active/repository-checks.md)?
+# TODOs
 
-**TODO:** which statuses does a spec need besides `want` and `active`, such as
-`met` or `retired`?
-
-**TODO:** can what a script can check, such as front matter, links and `scope`
-paths, run in CI?
-
-**TODO:** how do we tell that a record says enough to act on? A script can't, so
-it may take an agent's judgement.
+- Is this another aspect of `/check`, as in [repository
+  checks](../active/repository-checks.md)?
+- Which statuses does a spec need besides `want` and `active`, such as `met` or
+  `retired`?
+- Can what a script can check, such as front matter, links and `scope` paths,
+  run in CI?
+- How do we tell that a record says enough to act on? A script can't, so it may
+  take an agent's judgement.

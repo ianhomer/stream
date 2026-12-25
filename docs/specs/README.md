@@ -21,6 +21,10 @@ Then give it these sections, under a title that states the aim:
 ## Wants
 
 A spec that isn't agreed yet goes in `wants/<id>.md`, with `status: want`. It
-has the same front matter and sections, and marks each open question with
-`TODO`. It doesn't bind a change, and nothing is built from it. Once agreed,
-settle its TODOs, move it to `active/` and set `status: active`.
+has the same front matter and sections. It doesn't bind a change, and nothing is
+built from it.
+
+List its open questions in a last section headed `# TODOs`, one bullet each.
+When a question is settled, write the answer into the spec and remove the
+bullet. Once none are left and the spec is agreed, remove the section, move it
+to `active/` and set `status: active`.
