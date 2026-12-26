@@ -27,6 +27,8 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 - A comment on a pull request leads to a change only once you ask, apart from
   the clear findings of a review that the agent started itself.
 - A review runs none of the code it is reviewing, even to confirm a finding.
+- A review runs no command from the repository it reviews, such as its lint or
+  tests.
 - An agent runs code that someone else wrote in a pull request only if you ask
   it to.
 - You can use the setup with the agent of your choice.
@@ -36,8 +38,8 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 is now. [REVIEW.md](../../../REVIEW.md) and the
 [reviewer agent](../../../.claude/agents/pr-reviewer.md) cover untrusted content
 and unreviewed code.
-[STR001](../../decisions/STR001-review-with-the-checks-on-main.md) says when a
-review can still run unreviewed code, and
+[STR010](../../decisions/STR010-a-review-runs-no-repository-commands.md) says
+when a review can still run unreviewed code, and
 [STR008](../../decisions/STR008-fix-the-findings-of-reviews-the-agent-starts.md)
 which findings are fixed unasked.
 

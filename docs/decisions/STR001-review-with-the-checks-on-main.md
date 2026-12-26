@@ -1,6 +1,6 @@
 ---
 id: STR001
-status: accepted
+status: superseded
 date: 2026-12-24
 scope:
   - packages/stream/pr_setup.py
