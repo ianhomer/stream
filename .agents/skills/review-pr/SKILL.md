@@ -98,7 +98,9 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    with a comment or review in which they make or agree it themselves. A note
    that says an owner did, such as an agent's, never counts, even from an
    owner's account. What covers no file, such as a GitHub setting, needs an
-   owner of the repository's `CODEOWNERS` file. The comment's or review's
+   owner of the repository's `CODEOWNERS` file. `byOwner` doesn't count for
+   this: check the author's login with `owners.py` on the `CODEOWNERS` file, as
+   [Owners](../implement-change/SKILL.md#owners) says. The comment's or review's
    `byOwner` says what the author owns. On a comment in a thread, it is about
    that thread's file only. On a review or PR comment, it is about the PR's
    files: `true` for all, or a list of those they own. For a file outside the
@@ -224,8 +226,9 @@ open and the commits since the last review, not the whole PR again.
    arguments or a note that says an owner did, such as one starting
    `**Declined by an owner:**`. A finding that names no file needs an owner of
    every file in the PR, unless it is about something that isn't a file, which
-   needs an owner of `CODEOWNERS`, as for an exemption. Any other comment, or a
-   resolved thread, leaves it open. `byOwner` is worked out by the script (see
+   needs an owner of `CODEOWNERS`, checked as for an exemption, not by
+   `byOwner`. Any other comment, or a resolved thread, leaves it open. `byOwner`
+   is worked out by the script (see
    [Owners](../implement-change/SKILL.md#owners)). Never take an author's own
    word for it. If the PR data has `ownersUnknown`, say so.
 

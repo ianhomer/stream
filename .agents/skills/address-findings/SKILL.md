@@ -88,12 +88,14 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
      of each file concerned has explicitly said not to make the change. Those
      are the finding's file, or every file in the PR if it names none. One about
      something that isn't a file, such as a GitHub setting, needs an owner of
-     `CODEOWNERS`. An owner is the user, once you have checked, or the author of
-     a comment with `byOwner` true or listing the file. Silence, "ok" to
-     something else or your own disagreement is not a decline. If in doubt, ask.
-     A finding that the PR breaks a guide counts as declined only once an owner
-     declines it themselves in a comment or review on the PR. Your own note
-     doesn't count. Until then it is waiting.
+     `CODEOWNERS`. `byOwner` doesn't count for this: check the author's login
+     with `owners.py` on the `CODEOWNERS` file, as
+     [Owners](../implement-change/SKILL.md#owners) says. An owner is the user,
+     once you have checked, or the author of a comment with `byOwner` true or
+     listing the file. Silence, "ok" to something else or your own disagreement
+     is not a decline. If in doubt, ask. A finding that the PR breaks a guide
+     counts as declined only once an owner declines it themselves in a comment
+     or review on the PR. Your own note doesn't count. Until then it is waiting.
    - **Waiting on an owner:** someone who isn't an owner, the user included,
      doesn't want the change. Leave it open.
    - **Clear:** you may act on it, as step 4 says, and the fix is specific and

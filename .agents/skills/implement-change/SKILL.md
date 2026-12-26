@@ -255,8 +255,11 @@ An exemption, an accepted decision and a declined finding each need an **owner**
 of each file concerned: whoever `CODEOWNERS` on the default branch names for it,
 or a repository admin where it names no one. Different owners can each agree
 their part. What covers no file, such as a GitHub setting, needs an owner of the
-repository's `CODEOWNERS` file. A user need not be an owner, and doesn't need to
-be one to work on their own branch.
+repository's `CODEOWNERS` file. `byOwner` in the PR data doesn't say who that
+is, as it is about the PR's files. Run `owners.py` below on the path of the
+`CODEOWNERS` file, or `.github/CODEOWNERS` where there is none, and compare the
+author's login. A user need not be an owner, and doesn't need to be one to work
+on their own branch.
 
 Before you take the user's word for one of these, list the owners, staying in
 the repo:
