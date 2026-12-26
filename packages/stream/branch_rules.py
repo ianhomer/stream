@@ -34,7 +34,7 @@ def requires_status(rules, context):
 
 def tests_latest_base(rules):
     """Whether a PR has to pass its checks with the latest base to merge."""
-    return has_type(rules, "merge_queue") or any(
+    return any(
         r["type"] == "required_status_checks"
         and r.get("parameters", {}).get("strict_required_status_checks_policy")
         for r in rules

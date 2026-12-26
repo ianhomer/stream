@@ -84,11 +84,6 @@ class ReportTest(unittest.TestCase):
             ["TIP  Requires checks to pass with the latest base"],
         )
 
-    def test_a_merge_queue_tests_with_the_latest_base(self):
-        self.assertTrue(
-            branch_rules.tests_latest_base([{"type": "merge_queue"}])
-        )
-
     def test_settings_are_only_recommended(self):
         settings = {
             "allow_auto_merge": False,
