@@ -117,3 +117,17 @@ aim not to tie you to one agent harness. What may merge, and how much autonomy
 an agent has, is for each repository's owner to decide.
 
 A change MUST NOT take this repository beyond that intent.
+
+## G4. Tests are isolated
+
+A test here is an automated test, such as those that `make test` runs. Checks
+that a user asks to run by hand are not tests. Tests run on every pull request,
+and on our own machines with our own credentials, so they have to give the same
+result wherever they run.
+
+- A test MUST NOT call an external service, such as GitHub, a package registry
+  or a model. It uses a stand-in instead.
+- A test MUST NOT use the personal or system Git config of the machine it runs
+  on. It sets what it needs itself.
+- These cover whatever a test starts, such as a command or a child process.
+- A CI job MAY download the dependencies that G1 pins, to set itself up.

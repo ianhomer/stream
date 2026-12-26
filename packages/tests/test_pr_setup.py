@@ -1,3 +1,4 @@
+import io
 import os
 import subprocess
 import tempfile
@@ -19,10 +20,8 @@ class UnreviewedCodeTest(unittest.TestCase):
         root = Path(temp.name).resolve()
         repo, ran = root / "repo", root / "ran"
         repo.mkdir()
-        # Leave out the config of whoever runs the tests
-        isolated = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
-        isolated["HOME"] = str(root)
-        patched = mock.patch.dict(os.environ, isolated)
+        # Review directories go under the home directory
+        patched = mock.patch.dict(os.environ, {"HOME": str(root)})
         patched.start()
         self.addCleanup(patched.stop)
 
@@ -46,6 +45,7 @@ class UnreviewedCodeTest(unittest.TestCase):
 
         git("init", "-q")
         (repo / "file.txt").write_text("base")
+        (repo / "AGENTS.md").write_text("rules on main")
         git("update-ref", "refs/remotes/origin/main", commit())
         programs = repo / "programs"
         programs.mkdir()
@@ -60,6 +60,7 @@ class UnreviewedCodeTest(unittest.TestCase):
             (programs / name).chmod(0o755)
         (repo / ".gitattributes").write_text("*.txt diff=named\n")
         (repo / "file.txt").write_text("head")
+        (repo / "AGENTS.md").write_text("rules of the PR")
         head = commit()
         git("config", "core.hooksPath", "programs")
         git("config", "hook.named.command", "programs/config-hook")
@@ -80,9 +81,12 @@ class UnreviewedCodeTest(unittest.TestCase):
         with (
             mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
             mock.patch.object(pr_setup.run, "repeatable"),
-            mock.patch("sys.stdout"),
+            mock.patch("sys.stdout", new_callable=io.StringIO) as printed,
         ):
             self.assertEqual(pr_setup.main(["1"]), 0)
+            guides = printed.getvalue().split("== AGENTS.md on origin/main")[1]
+            self.assertIn("rules on main", guides)
+            self.assertNotIn("rules of the PR", guides)
             [made] = (root / ".worktrees" / "repo").iterdir()
             self.assertRegex(made.name, r"^pr-1-.+-review$")
             self.assertTrue((made / "wt-review" / "file.txt").exists())
