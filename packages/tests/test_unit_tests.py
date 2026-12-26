@@ -14,9 +14,12 @@ class SelectTest(unittest.TestCase):
             "stream/low.py": "",
             "stream/high.py": "from stream import low\n",
             "stream/other.py": "",
+            "stream/middle.py": "from . import other\n",
+            "stream/upper.py": "from .middle import thing\n",
             "tests/test_high.py": "from stream import high\n",
             "tests/test_other.py": "from stream.other import thing\n",
             "tests/test_skills.py": "",
+            "tests/test_upper.py": "from stream import upper\n",
         }
         for name, source in files.items():
             path = self.root / "packages" / name
@@ -29,6 +32,12 @@ class SelectTest(unittest.TestCase):
     def test_follows_imports(self):
         found = self.select("packages/stream/low.py")
         self.assertEqual(found, ["tests.test_high"])
+
+    def test_follows_relative_imports(self):
+        found = self.select("packages/stream/middle.py")
+        self.assertEqual(found, ["tests.test_upper"])
+        found = self.select("packages/stream/other.py")
+        self.assertEqual(found, ["tests.test_other", "tests.test_upper"])
 
     def test_a_changed_test(self):
         found = self.select("packages/tests/test_other.py")

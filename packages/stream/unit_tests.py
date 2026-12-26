@@ -33,11 +33,16 @@ def imports(path):
         return set()
     found = set()
     for node in ast.walk(ast.parse(path.read_bytes())):
-        if isinstance(node, ast.ImportFrom) and node.module == "stream":
-            found.update(alias.name for alias in node.names)
-        elif isinstance(node, ast.ImportFrom):
-            parts = (node.module or "").split(".")
-            if parts[0] == "stream":
+        if isinstance(node, ast.ImportFrom):
+            parts = node.module.split(".") if node.module else []
+            # In the package itself, from . is from stream
+            if node.level == 1 and path.parent.name == "stream":
+                parts = ["stream", *parts]
+            elif node.level:
+                continue
+            if parts == ["stream"]:
+                found.update(alias.name for alias in node.names)
+            elif parts[:1] == ["stream"]:
                 found.add(parts[1])
         elif isinstance(node, ast.Import):
             for alias in node.names:
