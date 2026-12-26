@@ -55,5 +55,5 @@ without opening the logs.
   access than reading.
 - What about CI that isn't GitHub Actions?
 - [The GitHub App guide](../../github-app.md#1-register-the-app) already grants
-  read access to Actions for these logs, which no script uses. Should it be left
-  out until this is built?
+  read access to Actions for these logs. Does anything else need it, such as
+  `pr.py checks`? If not, should it be left out until this is built?
