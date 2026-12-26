@@ -2,8 +2,11 @@
 
 Why things are the way they are, one decision per file.
 
-To add one, create `STR<nnn>-<title>.md` with the next number. Its front matter
-has:
+When one is superseded, set its `status` to `superseded` and move it to
+[superseded](superseded).
+
+To add one, create `STR<nnn>-<title>.md` with the next number, counting the
+superseded ones. Its front matter has:
 
 - `id`: `STR<nnn>`
 - `status`: `proposed`, `accepted`, `deprecated` or `superseded`
