@@ -212,10 +212,12 @@ in a new PR.
 
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
-    review has started, or that the PR still needs one (`review-pr`) before it
-    can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
-    and never set the `review` commit status yourself. Don't wait for, watch or
-    poll CI checks, as they are enforced at merge time.
+    review has started, or that the PR still needs one (`review-pr`). Say
+    whether auto-merge is on, and that the PR can merge before its review passes
+    unless the repository requires the `review` status. Don't say that a review
+    holds the merge back unless you know that it does. Don't merge the PR
+    yourself, and never set the `review` commit status yourself. Don't wait for,
+    watch or poll CI checks, as they are enforced at merge time.
 11. **Address the reviews you start.** When the result of a review you started
     in step 9 arrives, pass it on. If it has findings, and you opened the PR,
     now or earlier, or were asked to address it, run the `address-findings`
