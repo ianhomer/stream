@@ -22,12 +22,12 @@ python3 <skill-dir>/../review-pr/owners.py --by <login> <path>...
 
 Give it what is concerned:
 
-| What                                 | Give                |
-| ------------------------------------ | ------------------- |
-| An exemption or a decision           | each file it covers |
-| A finding about a file               | that file           |
-| A finding that names no file         | `--pr <number>`     |
-| Something not a file, like a setting | `--no-file`         |
+| What                                    | Give                |
+| --------------------------------------- | ------------------- |
+| An exemption or a decision              | each file it covers |
+| A finding about a file                  | that file           |
+| A finding on the PR's files, none named | `--pr <number>`     |
+| Something not a file, like a setting    | `--no-file`         |
 
 Where it covers files too, give both.
 
@@ -39,7 +39,8 @@ and don't work it out from `byOwner`.
 
 Without `--by`, the script prints who owns the paths and who `gh` is signed in
 as. If that is `unknown` or an app, ask the user for their GitHub login, then
-check it.
+check it. An owner can decline an ordinary finding here, once checked, without
+commenting on the PR. A declined guide breach can't be settled here, as below.
 
 If it doesn't count, don't record the exemption, acceptance or decline. If they
 own only some of the files, record what they agreed, and that it doesn't count
