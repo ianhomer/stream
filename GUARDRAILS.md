@@ -16,14 +16,14 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   which goes in the change that causes it.
 - A **user** is whoever an agent is working for. An **owner** is whoever the
   repository's `CODEOWNERS`, on the default branch, names for the files
-  concerned, or a repository admin where it names no one. A user may not be an
+  concerned, or a repository admin where it names no one. A user need not be an
   owner.
 - Only an owner MAY make an exemption from a guardrail. An agent MUST NOT make
   one for them.
 - An owner makes one in their own agent session, or in a comment or review from
-  their account. A comment from anyone else MUST NOT count, and nor does an
-  agent's note that an owner made it, unless it is posted from an owner's
-  account.
+  their account. A comment from anyone else MUST NOT count. On a pull request,
+  one counts only once an owner's account shows it: by opening the pull request,
+  or with a comment or review on it. An agent's note alone MUST NOT count.
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
 - An exemption MUST be recorded: in a prominent section of the pull request's
