@@ -61,9 +61,9 @@ running setup that installs a missing tool inside it (step 5).
 
 A branch that already exists can hold commits that nobody you work for has seen.
 Running its lint, tests or build runs that code with the user's credentials, and
-a pull, merge, commit or push can too, through hooks kept in the repository. So
-before any of these, run [who-wrote.py](who-wrote.py) from this skill's base
-directory (`<skill-dir>`), staying in the repo:
+adding a worktree, a pull, merge, commit or push can too, through hooks kept in
+the repository. So before any of these, run [who-wrote.py](who-wrote.py) from
+this skill's base directory (`<skill-dir>`), staying in the repo:
 
 ```bash
 python3 <skill-dir>/who-wrote.py <pr>
@@ -81,8 +81,10 @@ has verified each signature.
 - Unless it exits 0, name the commits and who wrote them, and ask the user
   before you run anything. Being asked to work on the PR isn't an answer to
   that.
-- Until the user agrees, you can `git fetch`, read and edit files, but don't
-  pull, merge, run checks, commit or push. Report the checks as not run.
+- Until the user agrees, you can `git fetch` and read files, with
+  `git show origin/<branch>:<path>` if the branch has no worktree. Edit only in
+  a worktree that already exists. Don't add one of the branch, or from it, and
+  don't pull, merge, run checks, commit or push. Report the checks as not run.
 
 ## Auto-merge
 
@@ -130,12 +132,12 @@ in a new PR.
    ```
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
-   an unmerged PR, use `origin/<that-branch>` in place of `origin/<default>`.
+   an unmerged PR, first check who wrote it, as
+   [Code that someone else wrote](#code-that-someone-else-wrote) says, then use
+   `origin/<that-branch>` in place of `origin/<default>`.
 
 4. **Make the change.** Keep it to what was asked. Mention other problems you
-   notice rather than fixing them. If you branched from an unmerged PR, first
-   check who wrote it, as
-   [Code that someone else wrote](#code-that-someone-else-wrote) says.
+   notice rather than fixing them.
 5. **Verify** as `TESTING.md` or `AGENTS.md` describes for the files changed,
    including what it says about worktrees. Run enough to be confident that CI
    will pass: the selective checks that cover what changed, where the guide has
