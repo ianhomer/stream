@@ -179,10 +179,11 @@ it on again when the change is done.
    and fix a failure before step 9. If it hasn't finished, report it as not run.
    Don't wait for it.
 
-9. **Turn on [auto-merge](#auto-merge)** and **start a review** of a new PR,
-   with the `review-pr` skill, passing only the PR number, only once you think
-   the change is done. Each review costs tokens, so don't start one on work you
-   expect to change. It is done when:
+9. **Turn on [auto-merge](#auto-merge)** and **start a review**, with the
+   `review-pr` skill, passing only the PR number, only once you think the change
+   is done. Review a new PR, and again after each follow-up, as a review covers
+   only the commits it saw. Each review costs tokens, so don't start one on work
+   you expect to change. It is done when:
    - everything asked for on this PR is in it, with no further commits planned,
      including for requests that arrived while you were working
    - verification has run and nothing it found is left to fix
@@ -199,7 +200,7 @@ it on again when the change is done.
     poll CI checks, as they are enforced at merge time. The one exception is
     step 8's look at a check you couldn't run.
 11. **Address the reviews you start.** When the result of the review you started
-    in step 9, on a PR you opened in step 8, arrives, pass it on. If it has
+    in step 9, on a PR that you opened, now or earlier, arrives, pass it on. If it has
     findings, run the `address-findings` skill with the PR number and the
     review's URL, without being asked, and say that it is unattended. It fixes
     the clear ones among the findings your reviews raised that are still open,
