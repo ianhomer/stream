@@ -159,6 +159,14 @@ class ReportTest(unittest.TestCase):
         lines = report(status=status)
         self.assertEqual(titles(lines, "TIP"), ["gh keeps no login of yours"])
 
+    def test_a_stored_login_that_times_out(self):
+        status = (
+            "  ✓ Logged in to github.com account a[bot] (GH_TOKEN)\n"
+            "  X Timeout trying to log in to github.com account you (keyring)"
+        )
+        lines = report(status=status)
+        self.assertEqual(titles(lines, "TIP"), ["gh keeps no login of yours"])
+
     def test_codeowners_must_cover_every_file(self):
         for text in ("", "docs/* @you", "* @app[bot]", "* @you\n/docs/"):
             with self.subTest(text):

@@ -28,6 +28,9 @@ LOGOUT = "Run: gh auth logout --hostname github.com"
 # How gh auth status ends the line for a login that it takes from a variable
 FROM_ENVIRONMENT = ("(GH_TOKEN)", "(GITHUB_TOKEN)")
 
+# How it starts the line for each login, whether or not it could use it
+LOGIN_LINES = ("Logged in to", "Failed to log in", "Timeout trying to log in")
+
 
 def acts_as_app():
     """Whether the gh that the agent runs is signed in as an app."""
@@ -48,7 +51,7 @@ def only_from_environment(status):
     logins = [
         line.rstrip()
         for line in status.splitlines()
-        if "Logged in to" in line or "Failed to log in" in line
+        if any(start in line for start in LOGIN_LINES)
     ]
     return bool(logins) and all(
         line.endswith(FROM_ENVIRONMENT) for line in logins
