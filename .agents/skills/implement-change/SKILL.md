@@ -81,9 +81,10 @@ has verified each signature.
 - Unless it exits 0, name the commits and who wrote them, and ask the user
   before you run anything. Being asked to work on the PR isn't an answer to
   that.
-- Until the user agrees, you can `git fetch`, read and edit files, but don't add
-  a worktree of the branch, pull, merge, run checks, commit or push. Report the
-  checks as not run.
+- Until the user agrees, you can `git fetch` and read files, with
+  `git show origin/<branch>:<path>` if the branch has no worktree. Edit only in
+  a worktree that already exists. Don't add one of the branch, or from it, and
+  don't pull, merge, run checks, commit or push. Report the checks as not run.
 
 ## Auto-merge
 

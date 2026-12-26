@@ -28,8 +28,8 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
    - If `isCrossRepository` in `pr.py view <pr>` is `true`, the PR is from a
      fork, so its branch isn't on `origin`. Don't add a worktree or push. Tell
      the user, and stop.
-   - Before you pull, merge or run anything on the branch, check who wrote it,
-     as
+   - Before you add a worktree, pull, merge or run anything on the branch, check
+     who wrote it, as
      [Code that someone else wrote](../implement-change/SKILL.md#code-that-someone-else-wrote)
      says. From this skill, the script is
      `<skill-dir>/../implement-change/who-wrote.py`.
