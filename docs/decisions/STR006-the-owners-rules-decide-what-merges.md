@@ -25,9 +25,9 @@ or bypass the owner's checks, as
 [G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
 says. `review-pr` sets a `review` status, which an owner can require.
 
-It squashes where the repository allows that, so that each PR lands as one
-commit. Elsewhere it uses the default that GitHub gives: the method last used by
-whoever is signed in, or the repository's own.
+Auto-merge squashes where the repository allows that, so that each PR lands as
+one commit. Elsewhere it uses the default that GitHub gives: the method last
+used by whoever is signed in, or the repository's own.
 
 ## Consequences
 
