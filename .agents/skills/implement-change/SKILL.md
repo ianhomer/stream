@@ -153,6 +153,8 @@ it on again when the change is done.
      further changes as new commits, and don't amend or rebase commits that are
      already pushed. If a push is rejected, merge the remote branch and push
      again.
+   - If it is refused for lack of permission, follow
+     [When you can't push](#when-you-cant-push).
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title and the description below. If the change needs an
    unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
@@ -192,6 +194,59 @@ it on again when the change is done.
     [limit on rounds](../address-findings/SKILL.md#limit-on-rounds). Leave a
     review that the user or anyone else started until the user asks. Skip this
     if the user asked you not to.
+
+## When you can't push
+
+A push can be refused because you lack a permission, such as a GitHub App that
+may not change workflow files. The limit is deliberate, so don't try another
+remote, login or token. The user pushes instead, once they have seen what they
+are pushing.
+
+1. Push what you can. Put the refused changes in their own commit, after the
+   others, without rewriting any that are already pushed.
+2. Open the PR if anything was pushed, and say in its description what is
+   missing. Leave [auto-merge](#auto-merge) off, turning it off if it is on, and
+   don't start a review.
+3. Set the branch's upstream, so that a plain `git push` works, whether or not
+   the branch is on the remote yet:
+
+   ```bash
+   git -C <worktree> config branch.<branch>.remote origin
+   git -C <worktree> config branch.<branch>.merge refs/heads/<branch>
+   ```
+
+4. Say why the push was refused, and give the user these steps, filled in.
+   1. Change to the worktree:
+
+      ```bash
+      cd <worktree>
+      ```
+
+   2. Inspect what `<sha>` adds to `<pushed>`, in the git tool they prefer. Ask
+      them to, as they push with their own access, and a changed workflow can
+      run as soon as it arrives. Don't give a command or show the diff for this,
+      as their check must not rely on you.
+   3. Push:
+
+      ```bash
+      git -c url.git@<host>:.insteadOf=https://<host>/ push
+      ```
+
+   `<sha>` is the commit to push, the worktree's `HEAD`, so don't commit there
+   until they have pushed. `<pushed>` is `origin/<branch>`, or the base, such as
+   `origin/<default>`, if the branch isn't on the remote yet.
+
+   `insteadOf` only rewrites a URL that starts exactly as it says. Copy the
+   start of `git config --get remote.origin.url`, up to the path, into its
+   value, including any `user@`.
+
+   `insteadOf` pushes over SSH for this command only, as an HTTPS push may sign
+   in as you were just refused. Tell them to run it in their own terminal, not
+   through your session, which may rewrite SSH to HTTPS.
+
+5. When they say they have pushed, run `git fetch origin` and check that
+   `origin/<branch>` has `<sha>`. Then carry on from where you left off. In this
+   skill, that is step 8.
 
 ## PR description
 
