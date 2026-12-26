@@ -179,9 +179,10 @@ it on again when the change is done.
    after every push, a follow-up's included. Turn [auto-merge](#auto-merge) off
    if it is on, then run `pr.py checks <pr> --commit <sha> --wait <name>...`,
    with the full id of the pushed commit and the names of the CI checks that
-   cover what couldn't run. Fix a failure before step 9. While one is unfinished
-   or not listed, run that again, up to three times. If it still is, or there is
-   no CI for it, report it as not run and leave auto-merge off.
+   cover what couldn't run. A check passes only on `success`: treat any other
+   result, or no result, as not run. Fix a failure before step 9. While one is
+   unfinished or not listed, run that again, up to three times. If it still is,
+   or there is no CI for it, report it as not run and leave auto-merge off.
 
 9. **Turn on [auto-merge](#auto-merge)** and **start a review** of a new PR,
    with the `review-pr` skill, passing only the PR number, only once you think

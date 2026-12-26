@@ -244,6 +244,10 @@ class ActionsTest(unittest.TestCase):
         self.assertEqual(len(calls), 3)
         self.assertIn("success: lint", text)
 
+    def test_counts_every_check_of_a_name(self):
+        results = [("lint", "not finished"), ("lint", "success")]
+        self.assertTrue(pr_actions.unfinished(results, ["lint"]))
+
     def test_lists_checks(self):
         found = {
             "statusCheckRollup": [

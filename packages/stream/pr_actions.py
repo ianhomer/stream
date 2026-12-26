@@ -125,11 +125,12 @@ def check_results(number):
 def unfinished(results, names):
     """Whether CI has yet to start or finish, or to list one of the named
     checks. The review status isn't CI."""
-    found = {name: result for name, result in results if name != "review"}
+    # A list, as two checks can have the same name
+    found = [(name, result) for name, result in results if name != "review"]
     waiting = ("not finished", "pending", "expected")
-    if not found or not set(names) <= set(found):
+    if not found or not set(names) <= {name for name, _ in found}:
         return True
-    return any(result in waiting for result in found.values())
+    return any(result in waiting for _, result in found)
 
 
 def checks(number, names=None, commit=None):
