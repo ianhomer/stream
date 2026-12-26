@@ -33,6 +33,10 @@ defines, the file system monitor and diff drivers for the Git commands it runs.
 ## Consequences
 
 - A change to the lint script or the review guide takes effect only once merged.
+- The PR is checked out in `~/.worktrees/<repo>/pr-*-review`, beside the
+  worktrees that changes are made in. The folder is not a sandbox. A tool that
+  you have told to trust everything under `~/.worktrees` also trusts the PR
+  there.
 - Filter drivers are still on, so that Git LFS works. If your Git config sets
   `filter.<name>.smudge` or `process` to a relative path, adding the worktree
   can run the PR's copy of it. We mean to close this gap, but it isn't a
