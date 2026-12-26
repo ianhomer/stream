@@ -192,6 +192,10 @@ it on again when the change is done.
    Don't ask whether it's done. If it isn't, start the review when it is. Skip
    the review if the user asked not to have one.
 
+   If a review of an earlier push is still running, wait for its result before
+   you start this one, and leave auto-merge off until then. Otherwise the new
+   review could pass without the earlier one's findings.
+
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
     review has started, or that the PR still needs one (`review-pr`) before it
@@ -199,11 +203,11 @@ it on again when the change is done.
     and never set the `review` commit status yourself. Don't wait for, watch or
     poll CI checks, as they are enforced at merge time. The one exception is
     step 8's look at a check you couldn't run.
-11. **Address the reviews you start.** When the result of the review you started
-    in step 9, on a PR that you opened, now or earlier, arrives, pass it on. If it has
-    findings, run the `address-findings` skill with the PR number and the
-    review's URL, without being asked, and say that it is unattended. It fixes
-    the clear ones among the findings your reviews raised that are still open,
+11. **Address the reviews you start.** When the result of a review you started
+    in step 9 arrives, pass it on. If it has findings, and you opened the PR,
+    now or earlier, or were asked to address it, run the `address-findings`
+    skill with the PR number and the review's URL, without being asked, and say
+    that it is unattended. It fixes the clear ones among the findings your reviews raised that are still open,
     and asks the user about any that need a decision. Do the same for each
     re-review that follows from it, up to the
     [limit on rounds](../address-findings/SKILL.md#limit-on-rounds). Leave a
