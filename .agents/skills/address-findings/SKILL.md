@@ -35,7 +35,10 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
      `<skill-dir>/../implement-change/who-wrote.py`.
    - Find the branch in `git worktree list`. If it has no worktree, add one:
      `git fetch origin`, then
-     `git worktree add ~/.worktrees/<repo>/<type>-<short-name> <branch>`.
+     `git worktree add <worktrees>/<type>-<short-name> <branch>`, where
+     `<worktrees>` is what
+     `python3 <skill-dir>/../implement-change/worktrees.py` prints. If it fails,
+     tell the user why, and stop.
    - Run `git pull --no-rebase` there, then make, verify and commit all changes
      there.
    - Never commit to or push the default branch.

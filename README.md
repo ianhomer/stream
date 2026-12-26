@@ -58,6 +58,18 @@ It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
 the clone keeps the skills up to date.
 
+## Where worktrees go
+
+Changes and reviews are made in worktrees, in `~/.worktrees/<repo>/`. To use
+another folder, such as one that your agent's sandbox can write to, set
+`STREAM_WORKTREES_DIR` to its absolute path in the environment that your agent
+runs in. Worktrees then go in `$STREAM_WORKTREES_DIR/<repo>/`. In Claude Code,
+you can set it under `env` in `settings.json`.
+
+A sandbox also has to allow writes to the main checkout's `.git`, which adding a
+worktree changes. Reviews check out unreviewed PR code here, so don't choose a
+folder inside one that your agent, editor or other tools trust.
+
 ## Require your approval
 
 A local agent that uses your GitHub login can act as you. To have merging need
