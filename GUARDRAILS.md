@@ -117,3 +117,14 @@ aim not to tie you to one agent harness. What may merge, and how much autonomy
 an agent has, is for each repository's owner to decide.
 
 A change MUST NOT take this repository beyond that intent.
+
+## G4. Tests don't call external services
+
+Tests run on every pull request, and on our own machines with our own
+credentials. They have to give the same result wherever they run, and change
+nothing outside it.
+
+- A test MUST NOT call an external service, such as GitHub, a package registry
+  or a model. It uses a stand-in instead.
+- This covers whatever a test starts, such as a command or a child process.
+- A CI job MAY download the dependencies that G1 pins, to set itself up.
