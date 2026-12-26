@@ -128,6 +128,15 @@ class StepLogTest(unittest.TestCase):
             ("open-pr", "done", "7", "feat/a"),
         )
 
+    def test_pr_actions_log_the_pr_they_are_given(self):
+        with (
+            mock.patch.object(pr_actions, "set_resolved", return_value="ok"),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            pr_actions.main(["resolve", "abc", "--pr", "7"])
+        (event,) = self.events()
+        self.assertEqual((event["step"], event["pr"]), ("resolve", "7"))
+
     def test_pr_actions_log_a_failure(self):
         error = pr_actions.Refused("no")
         with (

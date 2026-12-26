@@ -166,7 +166,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    not to fix and no owner declined.
 
    ```bash
-   pr.py resolve <thread-id>
+   pr.py resolve <thread-id> --pr <pr>
    ```
 
    Don't resolve threads started by someone else's finding that you only partly

@@ -288,6 +288,11 @@ def parse(argv):
                 command.add_argument("commit", type=commit_id)
             elif argument == "thread":
                 command.add_argument("thread", type=thread_id)
+            elif argument == "of-pr":
+                # Only for the step log, as these name no PR otherwise
+                command.add_argument(
+                    "--pr", type=pr_data.pr_number, help="for the step log"
+                )
             elif argument == "file":
                 command.add_argument("--file", type=Path, required=True)
         return command
@@ -307,8 +312,10 @@ def parse(argv):
     command = add("auto-merge", "turn auto-merge on or off", "pr")
     command.add_argument("switch", choices=("on", "off"))
     add("checks", "print the result of each check", "pr")
-    add("underway", "mark a commit as under review", "commit")
-    command = add("result", "set the status a review ends with", "commit")
+    add("underway", "mark a commit as under review", "commit", "of-pr")
+    command = add(
+        "result", "set the status a review ends with", "commit", "of-pr"
+    )
     command.add_argument("--open", type=int, required=True)
     command.add_argument("--url", required=True, help="of the review")
     add("review", "post a review and set the status", "pr", "commit", "file")
@@ -320,8 +327,8 @@ def parse(argv):
     command = add("reply", "reply to a review comment", "pr")
     command.add_argument("comment", type=pr_data.pr_number)
     command.add_argument("--file", type=Path, required=True)
-    add("resolve", "resolve a thread", "thread")
-    add("reopen", "reopen a resolved thread", "thread")
+    add("resolve", "resolve a thread", "thread", "of-pr")
+    add("reopen", "reopen a resolved thread", "thread", "of-pr")
     return parser.parse_args(argv)
 
 
