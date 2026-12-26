@@ -17,7 +17,7 @@ later review bodies. PR comments are all printed. byOwner says whether the autho
 owns the thread's file or, for anything else, the PR's files: true for all,
 false for none, or the list of those they own."""
 
-THREAD_COMMENT = """databaseId createdAt author{login}
+THREAD_COMMENT = """databaseId createdAt viewerDidAuthor author{login}
   pullRequestReview{databaseId} body"""
 
 # What to ask for of each list, and whether to start from its end
@@ -34,7 +34,7 @@ LISTS = {
           nodes{{ {THREAD_COMMENT} }} }}""",
         False,
     ),
-    "comments": ("createdAt author{login} body", True),
+    "comments": ("createdAt viewerDidAuthor author{login} body", True),
 }
 
 # A hundred of each, so far more than any PR that can be reviewed
@@ -143,6 +143,7 @@ def author_of(node):
 def entry(node, owns, paths):
     return {
         "createdAt": node["createdAt"],
+        "viewerDidAuthor": node["viewerDidAuthor"],
         "author": author_of(node),
         "byOwner": owns(author_of(node), paths),
         "body": node["body"],
@@ -223,6 +224,7 @@ def summarise(pr, only_new=False, owns=owns_none):
         "reviews": [
             {
                 "submittedAt": r["submittedAt"],
+                "viewerDidAuthor": r["viewerDidAuthor"],
                 "author": author_of(r),
                 "byOwner": owns(author_of(r), paths),
                 "commit": commit_of(r).get("oid"),

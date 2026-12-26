@@ -22,13 +22,14 @@ GitHub only labels someone `OWNER` on a repository under their own account.
 An exemption, an accepted decision and a declined finding each need an owner of
 each file concerned. An owner of a file is whoever `CODEOWNERS` on the default
 branch names for it, or a repository admin where it names no one. Different
-owners can each agree their part.
+owners can each agree their part. What covers no file needs an owner of the
+`CODEOWNERS` file.
 
 An owner says so in their own agent session, or in a comment or review from
-their account. On a pull request, an exemption or accepted decision counts only
-once an owner confirms it with a comment or review on it. Opening the pull
-request, or an agent's note, isn't enough, as an agent may open it from the
-owner's account and others can edit its description.
+their account. On a pull request, an exemption, accepted decision or declined
+guide breach counts only once an owner confirms it with a comment or review on
+it. Opening the pull request, or an agent's note, isn't enough, as an agent may
+open it from the owner's account and others can edit its description.
 
 A user doesn't need to be an owner to work on their own branch.
 

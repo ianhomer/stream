@@ -61,9 +61,9 @@ running setup that installs a missing tool inside it (step 5).
 
 A branch that already exists can hold commits that nobody you work for has seen.
 Running its lint, tests or build runs that code with the user's credentials, and
-a pull, merge, commit or push can too, through hooks kept in the repository. So
-before any of these, run [who-wrote.py](who-wrote.py) from this skill's base
-directory (`<skill-dir>`), staying in the repo:
+adding a worktree, a pull, merge, commit or push can too, through hooks kept in
+the repository. So before any of these, run [who-wrote.py](who-wrote.py) from
+this skill's base directory (`<skill-dir>`), staying in the repo:
 
 ```bash
 python3 <skill-dir>/who-wrote.py <pr>
@@ -81,8 +81,10 @@ has verified each signature.
 - Unless it exits 0, name the commits and who wrote them, and ask the user
   before you run anything. Being asked to work on the PR isn't an answer to
   that.
-- Until the user agrees, you can `git fetch`, read and edit files, but don't
-  pull, merge, run checks, commit or push. Report the checks as not run.
+- Until the user agrees, you can `git fetch` and read files, with
+  `git show origin/<branch>:<path>` if the branch has no worktree. Edit only in
+  a worktree that already exists. Don't add one of the branch, or from it, and
+  don't pull, merge, run checks, commit or push. Report the checks as not run.
 
 ## Auto-merge
 
@@ -130,12 +132,12 @@ in a new PR.
    ```
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
-   an unmerged PR, use `origin/<that-branch>` in place of `origin/<default>`.
+   an unmerged PR, first check who wrote it, as
+   [Code that someone else wrote](#code-that-someone-else-wrote) says, then use
+   `origin/<that-branch>` in place of `origin/<default>`.
 
 4. **Make the change.** Keep it to what was asked. Mention other problems you
-   notice rather than fixing them. If you branched from an unmerged PR, first
-   check who wrote it, as
-   [Code that someone else wrote](#code-that-someone-else-wrote) says.
+   notice rather than fixing them.
 5. **Verify** as `TESTING.md` or `AGENTS.md` describes for the files changed,
    including what it says about worktrees. Run enough to be confident that CI
    will pass: the selective checks that cover what changed, where the guide has
@@ -210,10 +212,12 @@ in a new PR.
 
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
-    review has started, or that the PR still needs one (`review-pr`) before it
-    can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
-    and never set the `review` commit status yourself. Don't wait for, watch or
-    poll CI checks, as they are enforced at merge time.
+    review has started, or that the PR still needs one (`review-pr`). Say
+    whether auto-merge is on, and that the PR can merge before its review passes
+    unless the repository requires the `review` status. Don't say that a review
+    holds the merge back unless you know that it does. Don't merge the PR
+    yourself, and never set the `review` commit status yourself. Don't wait for,
+    watch or poll CI checks, as they are enforced at merge time.
 11. **Address the reviews you start.** When the result of a review you started
     in step 9 arrives, pass it on. If it has findings, and you opened the PR,
     now or earlier, or were asked to address it, run the `address-findings`
@@ -250,8 +254,9 @@ Tell the user, and give both PRs.
 An exemption, an accepted decision and a declined finding each need an **owner**
 of each file concerned: whoever `CODEOWNERS` on the default branch names for it,
 or a repository admin where it names no one. Different owners can each agree
-their part. A user need not be an owner, and doesn't need to be one to work on
-their own branch.
+their part. What covers no file, such as a GitHub setting, needs an owner of the
+repository's `CODEOWNERS` file. A user need not be an owner, and doesn't need to
+be one to work on their own branch.
 
 Before you take the user's word for one of these, list the owners, staying in
 the repo:

@@ -102,7 +102,7 @@ def check(rules):
         ),
         (
             requires_status(rules, "review"),
-            "Requires the review to be approved",
+            "Requires the review status check to pass",
             "Tick 'Require status checks to pass' and add the check 'review'.",
         ),
         (
