@@ -225,6 +225,10 @@ are pushing.
    `<sha>` is the commit to push. `<pushed>` is `origin/<branch>`, or the base,
    such as `origin/<default>`, if the branch isn't on the remote yet.
 
+   `insteadOf` only rewrites a URL that starts exactly as it says. Copy the
+   start of `git config --get remote.origin.url`, up to the path, into its
+   value, including any `user@`.
+
    `insteadOf` pushes over SSH for this command only, as an HTTPS push may sign
    in as you were just refused. Tell them to run it in their own terminal, not
    through your session, which may rewrite SSH to HTTPS.
