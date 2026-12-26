@@ -45,7 +45,9 @@ def page_of(name, cursor=None):
     where = "last:100" if from_end else "first:100"
     if cursor:
         where += f",{'before' if from_end else 'after'}:$cursor"
-    info = "hasPreviousPage startCursor" if from_end else "hasNextPage endCursor"
+    info = (
+        "hasPreviousPage startCursor" if from_end else "hasNextPage endCursor"
+    )
     return f"{name}({where}){{ pageInfo{{{info}}} nodes{{ {fields} }} }}"
 
 
@@ -264,9 +266,7 @@ def pr_number(text):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(
-        prog="pr-data.py", description=DESCRIPTION
-    )
+    parser = argparse.ArgumentParser(prog="pr-data.py", description=DESCRIPTION)
     parser.add_argument("pr", type=pr_number)
     parser.add_argument("--new", action="store_true")
     args = parser.parse_args(argv)

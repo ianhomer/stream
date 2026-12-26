@@ -115,9 +115,7 @@ class AgentTest(unittest.TestCase):
             self.main("credential", "get", stdin=asked),
             (0, "username=x-access-token\npassword=ghs_a\n"),
         )
-        self.assertEqual(
-            self.main("credential", "store", stdin=asked), (0, "")
-        )
+        self.assertEqual(self.main("credential", "store", stdin=asked), (0, ""))
 
     def test_gives_no_token_for_anywhere_else(self):
         for asked in (
@@ -171,7 +169,9 @@ class AgentTest(unittest.TestCase):
         with gh.open() as running:
             before = gh.read_text()
             self.main("env")
-            self.assertNotEqual(os.fstat(running.fileno()).st_ino, gh.stat().st_ino)
+            self.assertNotEqual(
+                os.fstat(running.fileno()).st_ino, gh.stat().st_ino
+            )
             self.assertEqual(running.read(), before)
         self.assertEqual(gh.stat().st_mode & 0o777, 0o700)
         self.assertEqual(list(gh.parent.iterdir()), [gh])

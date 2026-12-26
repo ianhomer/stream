@@ -136,7 +136,9 @@ class ReviewTest(unittest.TestCase):
             json.dumps({"html_url": URL}),
             run.CommandError(["gh"], 1, "HTTP 422"),
         ]
-        code, printed, calls = act("review", "1", SHA, text=text, results=results)
+        code, printed, calls = act(
+            "review", "1", SHA, text=text, results=results
+        )
         self.assertEqual(code, 1)
         self.assertIn(f"review: {URL}", printed)
         self.assertEqual(len(calls), 2)
@@ -187,8 +189,9 @@ class ActionsTest(unittest.TestCase):
                 act(*args)
 
     def test_creates_against_the_default_branch(self):
-        _, _, calls = act("create", "--title", "t", text="b",
-                          results=["trunk", URL])
+        _, _, calls = act(
+            "create", "--title", "t", text="b", results=["trunk", URL]
+        )
         command, data = calls[1]
         self.assertEqual(command[command.index("--base") + 1], "trunk")
         self.assertEqual(data, "b")

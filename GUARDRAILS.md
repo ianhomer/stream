@@ -61,12 +61,13 @@ so we keep them pinned and in one place, where we can see them.
 - A new manifest SHOULD NOT be added if an existing one can hold the entry.
 - A new or renamed manifest MUST be added to this table in the same change.
 
-| Manifest                                     | Lists                 |
-| -------------------------------------------- | --------------------- |
-| [`.node-version`](.node-version)             | Node.js version       |
-| [`.python-version`](.python-version)         | Python version        |
-| [`test/package.json`](test/package.json)     | Node packages, `pnpm` |
-| [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml) | Node lockfile         |
+| Manifest                                         | Lists                 |
+| ------------------------------------------------ | --------------------- |
+| [`.node-version`](.node-version)                 | Node.js version       |
+| [`.python-version`](.python-version)             | Python version        |
+| [`test/package.json`](test/package.json)         | Node packages, `pnpm` |
+| [`test/pnpm-lock.yaml`](test/pnpm-lock.yaml)     | Node lockfile         |
+| [`test/requirements.txt`](test/requirements.txt) | Python packages       |
 
 CI actions are listed in the workflows that use them, in `.github/workflows/`.
 

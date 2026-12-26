@@ -25,7 +25,8 @@ the standard library, and run on macOS and Linux with the Python in
 ## Consequences
 
 - The scripts can be unit tested.
-- There are no Python packages to install or pin.
+- The scripts need no Python packages. Lint does: `ruff`, pinned in
+  [`test/requirements.txt`](../../test/requirements.txt).
 - You need that Python version on your machine.
 
 ## Rejected alternatives

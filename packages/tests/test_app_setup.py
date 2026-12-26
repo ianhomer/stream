@@ -41,9 +41,7 @@ def commands(**changed):
 
     def output(args):
         for key, result in results.items():
-            if any(
-                key == arg or key in arg.split("/") for arg in args
-            ):
+            if any(key == arg or key in arg.split("/") for arg in args):
                 if isinstance(result, Exception):
                     raise result
                 return result
@@ -113,7 +111,10 @@ class ReportTest(unittest.TestCase):
 
     def test_another_helper_comes_first(self):
         lines = report(config=config("", "osxkeychain", OURS))
-        self.assertEqual(titles(lines, "TIP"), ["git signs in as the app, or pushes over SSH as you"])
+        self.assertEqual(
+            titles(lines, "TIP"),
+            ["git signs in as the app, or pushes over SSH as you"],
+        )
 
     def test_an_earlier_system_helper_is_dropped(self):
         lines = report(config=config("osxkeychain", "", OURS))

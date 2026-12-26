@@ -101,7 +101,13 @@ class UnreviewedCodeTest(unittest.TestCase):
         git("update-ref", "refs/remotes/origin/main", commit())
         programs = repo / "programs"
         programs.mkdir()
-        for name in ("post-checkout", "fsmonitor", "textconv", "external", "config-hook"):
+        for name in (
+            "post-checkout",
+            "fsmonitor",
+            "textconv",
+            "external",
+            "config-hook",
+        ):
             (programs / name).write_text(f'#!/bin/sh\necho {name} >>"{ran}"\n')
             (programs / name).chmod(0o755)
         (repo / ".gitattributes").write_text("*.txt diff=named\n")
@@ -183,7 +189,9 @@ class RemoveTest(unittest.TestCase):
         (made / pr_setup.WORKTREE).mkdir()
         with mock.patch.object(pr_setup.run, "output") as output:
             self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
-        self.assertEqual(output.call_args.args[0][:3], ["git", "worktree", "remove"])
+        self.assertEqual(
+            output.call_args.args[0][:3], ["git", "worktree", "remove"]
+        )
         self.assertFalse(made.exists())
 
     def test_a_failed_setup_leaves_nothing(self):
