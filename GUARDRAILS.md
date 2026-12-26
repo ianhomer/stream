@@ -53,8 +53,7 @@ an agent has, is for each repository's owner to decide.
   and scripts here MUST hold to the same bounds.
 - Asking for a change approves committing and pushing it and opening its pull
   request. The repository's rules decide what merges. Where they require no
-  checks, approval to merge is implied, which `/check` MUST report as a gap,
-  recommending required checks.
+  checks, approval to merge is implied.
 - Within those bounds, the skills, agents and scripts here SHOULD encourage flow
   efficiency, security, codification and automation, so that the user makes
   decisions with low cognitive noise.
