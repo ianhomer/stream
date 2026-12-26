@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from stream import pr_setup
+from stream import pr_setup, worktrees
 
 
 class UnreviewedCodeTest(unittest.TestCase):
@@ -24,6 +24,7 @@ class UnreviewedCodeTest(unittest.TestCase):
         patched = mock.patch.dict(os.environ, {"HOME": str(root)})
         patched.start()
         self.addCleanup(patched.stop)
+        os.environ.pop(worktrees.VARIABLE, None)
 
         def git(*args):
             config = ["user.name=test", "user.email=test@example.com"]
@@ -95,25 +96,17 @@ class UnreviewedCodeTest(unittest.TestCase):
         self.assertEqual(ran.read_text() if ran.exists() else "", "")
 
 
-class ReviewRootTest(unittest.TestCase):
-    def test_is_named_after_the_main_checkout(self):
-        listed = "worktree /src/repo\nHEAD abc\n\nworktree /other/linked"
-        with mock.patch.object(pr_setup.run, "output", return_value=listed):
-            self.assertEqual(
-                pr_setup.review_root(), Path.home() / ".worktrees" / "repo"
-            )
-
-
 class RemoveTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
-        patched = mock.patch.object(
-            pr_setup, "review_root", return_value=self.root
-        )
-        patched.start()
-        self.addCleanup(patched.stop)
+        for name in ("folder", "prepare"):
+            patched = mock.patch.object(
+                pr_setup.worktrees, name, return_value=self.root
+            )
+            patched.start()
+            self.addCleanup(patched.stop)
 
     def make(self):
         made = tempfile.mkdtemp(

@@ -44,7 +44,17 @@ configuration. Never switch its branch, edit files in it or commit there. The
 only changes to make there are bringing `<default>` up to date (step 2) and
 running setup that installs a missing tool inside it (step 5).
 
-- Worktrees live in `~/.worktrees/<repo>/<type>-<short-name>`.
+- Worktrees live in `<worktrees>/<type>-<short-name>`. Get `<worktrees>` from
+  [worktrees.py](worktrees.py) before you create a branch or a worktree, and
+  never build or guess it:
+
+  ```bash
+  python3 <skill-dir>/worktrees.py  # from inside the repository
+  ```
+
+  If it fails, tell the user what it printed, and stop. Don't use another
+  folder.
+
 - Read, edit, verify and commit with paths inside the worktree. Use
   `git -C <dir>` or `cd <dir> && ...` in each command, as the shell may not stay
   there.
@@ -128,7 +138,7 @@ in a new PR.
    ```bash
    git fetch origin
    git worktree add -b <type>/<short-name> --no-track \
-     ~/.worktrees/<repo>/<type>-<short-name> origin/<default>
+     <worktrees>/<type>-<short-name> origin/<default>
    ```
 
    `<type>` is `fix`, `feat`, `refactor`, `docs` or `chore`. If the change needs
@@ -252,10 +262,9 @@ Tell the user, and give both PRs.
 ## Commands for the user
 
 In a command you ask the user to run, write a path in their home directory with
-`~`, such as `cd ~/.worktrees/<repo>/<type>-<short-name>`, not
-`/Users/<username>/...` or `/home/<username>/...`. It is shorter, and keeps
-their username out of PRs and replies. A shell doesn't expand `~` inside quotes,
-so leave it outside them.
+`~`, such as `cd ~/<path>`, not `/Users/<username>/...` or
+`/home/<username>/...`. It is shorter, and keeps their username out of PRs and
+replies. A shell doesn't expand `~` inside quotes, so leave it outside them.
 
 ## When you can't push
 

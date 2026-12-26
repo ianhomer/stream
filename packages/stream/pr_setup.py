@@ -8,7 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from stream import pr_data, run
+from stream import pr_data, run, worktrees
 
 DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
 the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
@@ -119,18 +119,10 @@ def is_ancestor(commit, head):
     return True
 
 
-def review_root():
-    """Where review directories go: beside the implementation's worktrees."""
-    listed = run.output(["git", "worktree", "list", "--porcelain"])
-    # The first one listed is the main checkout
-    main_checkout = Path(listed.splitlines()[0].removeprefix("worktree "))
-    return Path.home() / ".worktrees" / main_checkout.name
-
-
 def remove(directory):
     """Remove a directory that setup made, and its worktree."""
     directory = directory.resolve()
-    made_here = review_root().resolve()
+    made_here = worktrees.folder().resolve()
     name = directory.name
     ours = name.startswith(PREFIX) and name.endswith(SUFFIX)
     # A branch's name can look like ours, but only a worktree has .git in it
@@ -174,8 +166,7 @@ def setup(number):
         ["git", "fetch", "-q", "origin", base, default, f"pull/{number}/head"],
         limit=run.TRANSFER_LIMIT,
     )
-    root = review_root()
-    root.mkdir(parents=True, exist_ok=True)
+    root = worktrees.prepare()
     remove_stale(root)
     prefix = f"{PREFIX}{number}-"
     directory = Path(tempfile.mkdtemp(prefix=prefix, suffix=SUFFIX, dir=root))
