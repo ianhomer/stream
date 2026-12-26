@@ -1,6 +1,7 @@
 """The one way to lint this repository. It never runs what it checks."""
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -97,8 +98,31 @@ def pinned_node(version, home):
     return None
 
 
-def find_tool(root, tool):
-    """The tool that make setup installed, or None."""
+def pinned_version(root, name):
+    """The version of a lint tool that its manifest pins, or None."""
+    if name == "prettier":
+        manifest = json.loads((root / "test/package.json").read_text())
+        return manifest["devDependencies"].get(name)
+    lines = (root / "test/requirements.txt").read_text().splitlines()
+    pins = dict(line.split("==", 1) for line in lines if "==" in line)
+    return pins.get(name)
+
+
+def on_path(root, name, env=None):
+    """The tool on PATH, if it is the pinned version, or None."""
+    found = shutil.which(name)
+    if not found:
+        return None
+    try:
+        printed = run.output([found, "--version"], env=env).split()
+    except run.CommandError:
+        return None
+    return Path(found) if pinned_version(root, name) in printed else None
+
+
+def find_tool(root, tool, env=None):
+    """The tool that make setup installed, else one of the same version on
+    PATH, or None."""
     if os.access(root / tool, os.X_OK):
         return root / tool
     # A new worktree has no packages, so use those of the main checkout
@@ -107,14 +131,10 @@ def find_tool(root, tool):
         cwd=root,
     )
     found = Path(common).parent / tool
-    return found if os.access(found, os.X_OK) else None
+    return found if os.access(found, os.X_OK) else on_path(root, tool.name, env)
 
 
 def check_prettier(root, files, fix):
-    prettier = find_tool(root, PRETTIER)
-    if prettier is None:
-        print("prettier not found. Run: make setup", flush=True)
-        return False
     version = (root / ".node-version").read_text().strip()
     node = pinned_node(version, Path.home())
     if node is None:
@@ -123,6 +143,11 @@ def check_prettier(root, files, fix):
     # First, so that Prettier runs with it and not another
     env = dict(os.environ)
     env["PATH"] = f"{node}{os.pathsep}{env.get('PATH', '')}"
+    # With the pinned node, as a prettier on PATH needs one to say its version
+    prettier = find_tool(root, PRETTIER, env)
+    if prettier is None:
+        print("prettier not found. Run: make setup", flush=True)
+        return False
     done = subprocess.run(
         [str(prettier), "--ignore-unknown", "--write" if fix else "--check"]
         + ["--log-level", "warn", *files],

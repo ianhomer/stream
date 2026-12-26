@@ -137,10 +137,12 @@ it on again when the change is done.
    check who wrote it, as
    [Code that someone else wrote](#code-that-someone-else-wrote) says.
 5. **Verify** as `TESTING.md` or `AGENTS.md` describes for the files changed,
-   including what it says about worktrees. Run every check CI runs on those
-   files that only reads or builds inside the worktree. CI is no substitute, as
-   you don't wait for it. A check that installs, deploys, changes the machine or
-   needs CI's secrets is one that can't run.
+   including what it says about worktrees. Run enough to be confident that CI
+   will pass: the selective checks that cover what changed, where the guide has
+   them, and more only where they don't cover it. Only run what reads or builds
+   inside the worktree. CI is no substitute, as you don't wait for it. A check
+   that installs, deploys, changes the machine or needs CI's secrets is one that
+   can't run.
    - If a check's tool is missing, run the setup step for it in the main
      checkout, so that it stays installed for later sessions, then run the check
      again. Take the step from the main checkout's copy of `TESTING.md` or
@@ -156,7 +158,19 @@ it on again when the change is done.
      directory, install from them with a frozen lockfile and without install
      scripts, and run it from there. If `<default>` doesn't pin it that way, the
      check can't run.
-   - If a check can't run, say which and why.
+   - Before you give up on a tool, look for a copy of the pinned version that is
+     already on the machine.
+   - If a check can't run, say which and why, and what the user has to do so
+     that it runs next time.
+
+   CI is the gate, not where a fault should be found: aim for it never to fail.
+   So verify before every push, a follow-up's or a fix's included, and don't
+   wait on CI in place of it. If CI fails all the same, fix the failure and also
+   what let it through locally, such as the testing guide or the setup, in a
+   pull request, so that it is caught before the next push. Never weaken a
+   check, and don't change the checks that CI runs or requires unless the user
+   asks.
+
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
    agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and
@@ -174,10 +188,6 @@ it on again when the change is done.
    unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
    update its description with `pr.py edit <pr> --file <file>` when it no longer
    matches.
-
-   If a check couldn't run, look once at its result now (`pr.py checks <pr>`)
-   and fix a failure before step 9. If it hasn't finished, report it as not run.
-   Don't wait for it.
 
 9. **Turn on [auto-merge](#auto-merge)** and **start a review**, with the
    `review-pr` skill, passing only the PR number, only once you think the change
@@ -201,8 +211,7 @@ it on again when the change is done.
     review has started, or that the PR still needs one (`review-pr`) before it
     can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
     and never set the `review` commit status yourself. Don't wait for, watch or
-    poll CI checks, as they are enforced at merge time. The one exception is
-    step 8's look at a check you couldn't run.
+    poll CI checks, as they are enforced at merge time.
 11. **Address the reviews you start.** When the result of a review you started
     in step 9 arrives, pass it on. If it has findings, and you opened the PR,
     now or earlier, or were asked to address it, run the `address-findings`

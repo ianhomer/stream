@@ -22,6 +22,9 @@ every step by hand.
 - A pull request can be understood without the conversation that led to it.
 - What was checked and what wasn't is reported, and nothing unchecked is
   reported as passing.
+- A change is verified before it is pushed, with the checks that cover it, so
+  that CI doesn't fail. When CI does fail, what let the fault through is fixed
+  too.
 - Each change is reviewed against the repository's own guide, unless you ask for
   no review. Whether the review must pass before merging is left to the owner's
   rules.

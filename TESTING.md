@@ -84,8 +84,9 @@ session using the checkout.
 
 ### Lint problems
 
-- **`prettier not found` or `ruff not found`:** run `make setup` in the main
-  checkout.
+- **`prettier not found` or `ruff not found`:** lint uses the copy that
+  `make setup` installs, or one on `PATH` of the same version. Run `make setup`
+  in the main checkout.
 - **`node <version> not found`:** lint only runs the Node.js in
   [`.node-version`](.node-version), from `PATH` or `nvm`. Install that version.
 - **Python formatting fails:** `make lint-fix` runs `ruff format`.

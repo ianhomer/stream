@@ -109,10 +109,49 @@ class PrettierTest(unittest.TestCase):
         path = run.call_args.kwargs["env"]["PATH"]
         self.assertEqual(path.split(os.pathsep)[0], str(Path("/pinned/bin")))
 
+    def test_looks_for_prettier_with_the_pinned_node(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / ".node-version").write_text("2.0.0\n")
+            with (
+                mock.patch.object(
+                    lint, "pinned_node", return_value=Path("/pinned/bin")
+                ),
+                mock.patch.object(lint, "find_tool", return_value=None) as find,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                lint.check_prettier(root, ["notes.md"], False)
+        path = find.call_args.args[2]["PATH"]
+        self.assertEqual(path.split(os.pathsep)[0], str(Path("/pinned/bin")))
+
     def test_does_not_run_without_the_pinned_node(self):
         passed, run = self.check(None)
         self.assertFalse(passed)
         run.assert_not_called()
+
+
+class OnPathTest(unittest.TestCase):
+    def find(self, name, printed):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "test").mkdir()
+            (root / "test/package.json").write_text(
+                '{"devDependencies": {"prettier": "1.2.3"}}'
+            )
+            (root / "test/requirements.txt").write_text("ruff==4.5.6\n")
+            with (
+                mock.patch.object(lint.shutil, "which", return_value=name),
+                mock.patch.object(lint.run, "output", return_value=printed),
+            ):
+                return lint.on_path(root, name)
+
+    def test_takes_the_pinned_version(self):
+        self.assertEqual(self.find("prettier", "1.2.3"), Path("prettier"))
+        self.assertEqual(self.find("ruff", "ruff 4.5.6"), Path("ruff"))
+
+    def test_takes_no_other_version(self):
+        self.assertIsNone(self.find("prettier", "1.2.4"))
+        self.assertIsNone(self.find("ruff", "ruff 4.5.60"))
 
 
 class OnlyChangedTest(unittest.TestCase):
