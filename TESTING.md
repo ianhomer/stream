@@ -95,4 +95,6 @@ session using the checkout.
 
 - Tests must not reach GitHub or change the machine. Replace `run.output`, and
   use a temporary directory for files.
+- Tests don't see your own or the system's Git config, so set what a test needs
+  in the test.
 - A new test file goes in `packages/tests/` and is named `test_*.py`.
