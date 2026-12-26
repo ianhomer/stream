@@ -14,7 +14,9 @@ class RefusedTest(unittest.TestCase):
             ("diff", "--ext-diff"),
             ("show", "--textc"),
             ("log", "--show-signature"),
-            ("log", "--format=%G?"),
+            ("log", "--remerge-diff"),
+            ("show", "--diff-merges=r"),
+            ("diff", "--output=a"),
             ("grep", "--open-files-in-pager=less"),
             ("grep", "-nOless"),
         ):
@@ -24,7 +26,11 @@ class RefusedTest(unittest.TestCase):
 
     def test_options_that_only_read(self):
         pr_git.check("diff", ["--text", "--stat", "-Oorder"])
-        pr_git.check("grep", ["-n", "-e", "x", "--", "-O"])
+        pr_git.check("grep", ["-n", "-e", "x", "--", "a"])
+
+    def test_options_after_a_separator(self):
+        with self.assertRaises(pr_git.Refused):
+            pr_git.check("grep", ["-e", "--", "-O./x"])
 
     def test_only_commands_that_read(self):
         with self.assertRaises(pr_git.Refused):
@@ -78,6 +84,29 @@ class GitTest(unittest.TestCase):
                 self.assertIn("+", out)
         self.assertEqual(self.read("grep", "two")[0], 0)
         self.assertFalse(self.ran.exists())
+
+    def test_no_signature_check_in_any_format(self):
+        commit = self.git("cat-file", "commit", "HEAD")
+        headers, message = commit.split("\n\n", 1)
+        signed = (
+            f"{headers}\ngpgsig -----BEGIN PGP SIGNATURE-----\n x\n"
+            f" -----END PGP SIGNATURE-----\n\n{message}\n"
+        )
+        made = run.output(
+            ["git", "-C", str(self.repo), "hash-object", "-t", "commit"]
+            + ["-w", "--stdin"],
+            data=signed.encode(),
+        )
+        self.git("config", "gpg.program", "./evil.sh")
+        self.read("log", "-1", "--format=%+G?", made)
+        self.assertFalse(self.ran.exists())
+        self.git("log", "-1", "--format=%+G?", made)
+        self.assertTrue(self.ran.exists())
+
+    def test_keeps_the_output_of_a_failure(self):
+        code, out = self.read("diff", "--exit-code")
+        self.assertEqual(code, 1)
+        self.assertIn("+two", out)
 
     def test_git_alone_would(self):
         self.git("diff")

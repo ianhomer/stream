@@ -22,13 +22,27 @@ COMMANDS = {
     "show": ["--no-ext-diff", "--no-textconv", "--no-show-signature"],
 }
 
-# Options that would turn one of those back on, or run another program
+# Options that would turn one of those back on, run another program, such as a
+# merge driver, or write a file
 FORBIDDEN = (
+    "--diff-merges",
     "--ext-diff",
-    "--textconv",
-    "--show-signature",
     "--open-files-in-pager",
+    "--output",
+    "--remerge-diff",
+    "--show-signature",
+    "--textconv",
 )
+
+# A format can check signatures in too many ways to refuse each, so there is no
+# program to check them with. log.diffMerges can ask for a merge driver
+CONFIG = {
+    "gpg.program": os.devnull,
+    "gpg.openpgp.program": os.devnull,
+    "gpg.ssh.program": os.devnull,
+    "gpg.x509.program": os.devnull,
+    "log.diffMerges": "separate",
+}
 
 
 class Refused(Exception):
@@ -38,9 +52,8 @@ class Refused(Exception):
 def check(command, arguments):
     if command not in COMMANDS:
         raise Refused(f"not a command this runs: {command}")
+    # Those after -- too, as it can be the pattern that grep's -e takes
     for argument in arguments:
-        if argument == "--":
-            return
         name = argument.split("=")[0]
         # Git takes the start of a long option for all of it. --text is its own
         forbidden = (
@@ -55,9 +68,10 @@ def check(command, arguments):
             and argument.startswith("-")
             and "O" in argument
         )
-        # %G in a format checks signatures, with the program that config names
-        if forbidden or pager or "%G" in argument:
-            raise Refused(f"can run a program, so not allowed: {argument}")
+        if forbidden or pager:
+            raise Refused(
+                f"not allowed, as it can do more than read: {argument}"
+            )
 
 
 def main(argv):
@@ -68,7 +82,7 @@ def main(argv):
     environment = dict(os.environ)
     try:
         check(command, arguments)
-        pr_setup.set_safe_config(environment)
+        pr_setup.set_safe_config(environment, CONFIG)
         found = run.output_bytes(
             ["git", "-C", worktree, "--no-pager", command]
             + COMMANDS[command]
@@ -79,9 +93,11 @@ def main(argv):
         print(error, file=sys.stderr)
         return 2
     except run.CommandError as error:
-        # git grep exits with 1, and prints nothing, when nothing matches
-        if command != "grep" or error.code != 1:
+        # 1 is grep finding nothing, or diff --exit-code finding a difference
+        if error.code != 1:
             print(error, file=sys.stderr)
+        # Such as diff --check, which exits with 2 and lists what it found
+        sys.stdout.buffer.write(error.output)
         return error.code
     sys.stdout.buffer.write(found)
     return 0

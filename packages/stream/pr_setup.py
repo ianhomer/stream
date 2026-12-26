@@ -59,9 +59,10 @@ def config_hooks():
     return sorted(names)
 
 
-def set_safe_config(env):
-    """Give SAFE_CONFIG to every git command started with this environment."""
-    config = dict(SAFE_CONFIG)
+def set_safe_config(env, more=()):
+    """Give SAFE_CONFIG, and more, to every git command started with this
+    environment."""
+    config = {**SAFE_CONFIG, **dict(more)}
     for name in config_hooks():
         config[f"hook.{name}.enabled"] = "false"
     count = int(env.get("GIT_CONFIG_COUNT") or 0)
