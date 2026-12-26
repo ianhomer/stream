@@ -33,7 +33,8 @@ tell by eye what is missing.
 - An exemption MUST be recorded: in the pull request if it is for that change
   alone, or in a decision record if it is long standing or wide ranging.
 - An exemption recorded in a pull request counts only once an owner confirms it
-  there. One in a decision record on the default branch counts as it stands.
+  there. One in an accepted decision record on the default branch counts as it
+  stands.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 - A default branch that needs no check or approval to merge is always reported
