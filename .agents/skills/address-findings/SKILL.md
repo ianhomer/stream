@@ -162,8 +162,9 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, and what is open and why, with the questions
     for the user. Say that the re-review has started, or, after a push, that the
-    PR still needs one (`review-pr`) before it can be merged. Pass on its result
-    when it arrives. Don't wait for it before reporting.
+    PR still needs one (`review-pr`), and that the PR can merge before it passes
+    unless the repository requires the `review` status. Pass on its result when
+    it arrives. Don't wait for it before reporting.
 
 ## Limit on rounds
 
@@ -179,7 +180,8 @@ allows three more.
   briefly instead.
 - Don't approve, request changes, merge or dismiss reviews.
 - Never set the `review` commit status. Only `review-pr` does. New commits don't
-  have it, so a push needs a re-review (step 10) before the PR can be merged.
+  have it, so a push needs a re-review (step 10). Only a repository that
+  requires the status holds the merge until then.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.
