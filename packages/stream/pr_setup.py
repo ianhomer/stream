@@ -185,7 +185,9 @@ def remove(directory):
     made_here = review_root().resolve()
     name = directory.name
     ours = name.startswith(PREFIX) and name.endswith(SUFFIX)
-    if directory.parent != made_here or not ours:
+    # A branch's name can look like ours, but only a worktree has .git in it
+    worktree_itself = (directory / ".git").exists()
+    if directory.parent != made_here or not ours or worktree_itself:
         raise ValueError(f"not made by this script: {directory}")
     worktree = directory / WORKTREE
     if worktree.exists():

@@ -198,7 +198,10 @@ class RemoveTest(unittest.TestCase):
         implementation = self.root / "docs-code-review"
         nested = implementation / "pr-1-x-review"
         nested.mkdir(parents=True)
-        for other in (self.root, implementation, nested):
+        lookalike = self.root / "pr-setup-review"
+        lookalike.mkdir()
+        (lookalike / ".git").write_text("gitdir: elsewhere")
+        for other in (self.root, implementation, nested, lookalike):
             with self.subTest(other), mock.patch("sys.stderr"):
                 self.assertEqual(pr_setup.main(["--remove", str(other)]), 1)
                 self.assertTrue(other.exists())
