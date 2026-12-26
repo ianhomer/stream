@@ -109,14 +109,26 @@ responsibility to enforce it.
 
 ## G3. Stay within the intent
 
-This repository gives you skills, agents and scripts for agentic development, to
-use in your own repositories. They help make a change on its own branch and pull
-request, review it, address the findings, check how a repository is set up, and
-let an agent act on GitHub as an app. They are parts to use or cherry-pick, and
-aim not to tie you to one agent harness. What may merge, and how much autonomy
-an agent has, is for each repository's owner to decide.
+**Purpose:** a flow for making safe changes that the user governs.
 
-A change MUST NOT take this repository beyond that intent.
+**Scope:** skills, agents and scripts for agentic development, to use in your
+own repositories. They help make a change on its own branch and pull request,
+review it, address the findings, check how a repository is set up, and let an
+agent act on GitHub as an app. They are parts to use or cherry-pick, and aim not
+to tie you to one agent harness. What may merge, and how much autonomy an agent
+has, is for each repository's owner to decide.
+
+- A change MUST NOT take this repository beyond that purpose and scope.
+- An agent MUST NOT go beyond what the user has approved, whether in setting
+  guardrails, the scope of the repository or a change to it. The skills, agents
+  and scripts here MUST hold to the same bounds.
+- Asking for a change approves committing and pushing it and opening its pull
+  request. The repository's rules decide what merges. Where they require no
+  checks, approval to merge is implied, which `/check` MUST report as a gap,
+  recommending required checks.
+- Within those bounds, the skills, agents and scripts here SHOULD encourage flow
+  efficiency, security, codification and automation, so that the user makes
+  decisions with low cognitive noise.
 
 ## G4. Tests are isolated
 
