@@ -52,7 +52,7 @@ is not led wrong by an out of date one.
 - How does a person accept a decision? Should an agent's record stay `proposed`
   until a person says otherwise, as a PR
   [may merge at once](../../decisions/STR006-the-owners-rules-decide-what-merges.md)?
-- [G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention
+- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention
   decisions. Does the intent need to widen before this is built?
 - How do we tell that a record says enough to act on? A script can't, so it may
   take an agent's judgement.

@@ -41,7 +41,7 @@ other. If `main` has no copy yet, use the change's.
 - **Scripts:** external input never reaches `eval`, `exec`, a shell or a delete
   unchecked. Scripts work on macOS and Linux.
 - **Dependencies:** pinned and listed as
-  [GUARDRAILS.md](GUARDRAILS.md#g1-dependencies-are-pinned-and-listed-in-one-place)
+  [GUARDRAILS.md](GUARDRAILS.md#g4-dependencies-are-pinned-and-listed-in-one-place)
   says.
 
 ## 3. High Quality
