@@ -19,6 +19,9 @@ harness.
 
 ## Decision
 
+Nothing is logged unless `STREAM_DEBUG` is `true`. It is off by default, so that
+no file is written unless someone wants to follow the steps.
+
 Everything logs to one file, `steps.csv`, in the folder that `STREAM_LOG_DIR`
 names, by default `~/.local/state/stream`. Each line is one event, with no
 header:
@@ -40,6 +43,7 @@ Scripts log what they change, with no `skill`. An agent logs a step itself, with
 
 - Two sessions on the same pull request show as one timeline.
 - It is a record, not proof.
+- A step taken while logging is off can't be seen later.
 - An agent runs one more command for each step that no script does.
 - A sandbox needs to write to the folder, and a sandboxed agent may use a
   different folder from your own shell.

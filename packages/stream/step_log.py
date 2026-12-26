@@ -11,9 +11,11 @@ from pathlib import Path
 
 from stream import run
 
-DESCRIPTION = """Log a step that a skill took, or show the log. It is steps.csv,
-in the folder that STREAM_LOG_DIR names, or in ~/.local/state/stream if that is
-unset or empty."""
+DESCRIPTION = """Log a step that a skill took, or show the log. Steps are only
+logged when STREAM_DEBUG is true. The log is steps.csv, in the folder that
+STREAM_LOG_DIR names, or in ~/.local/state/stream if that is unset or empty."""
+
+SWITCH = "STREAM_DEBUG"
 
 VARIABLE = "STREAM_LOG_DIR"
 NAME = "steps.csv"
@@ -41,6 +43,10 @@ LOCK_WAIT = 0.01
 
 # Seconds between looks for new lines
 FOLLOW_WAIT = 1
+
+
+def enabled():
+    return os.environ.get(SWITCH, "").lower() == "true"
 
 
 def log_file():
@@ -115,6 +121,8 @@ def found(look):
 def record(step, status, pr=None, skill="", note="", branch=None):
     """Log a step. It never raises, as failing to log must not fail the step.
     Why it couldn't, or None. A branch of None means the current one."""
+    if not enabled():
+        return None
     try:
         path = log_file()
         # Before git, so that nothing runs where there's nowhere to log
@@ -180,7 +188,8 @@ def show(path, repo, pr, limit, follow):
     lines, offset = read_lines(path)
     events = matching(lines, repo, pr)[-limit:]
     if not events and not follow:
-        print(f"No steps logged in {path}")
+        hint = "" if enabled() else f". Set {SWITCH}=true to log them"
+        print(f"No steps logged in {path}{hint}")
     while True:
         for event in events:
             print(format_event(event), flush=True)

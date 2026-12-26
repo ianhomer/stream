@@ -16,7 +16,10 @@ class StepLogTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.folder = Path(directory.name) / "log"
         self.path = self.folder / "steps.csv"
-        self.patch(os.environ, {"STREAM_LOG_DIR": str(self.folder)})
+        self.patch(
+            os.environ,
+            {"STREAM_LOG_DIR": str(self.folder), "STREAM_DEBUG": "true"},
+        )
         self.output = mock.patch.object(
             step_log.run, "output", side_effect=self.git
         ).start()
@@ -49,6 +52,21 @@ class StepLogTest(unittest.TestCase):
             [event[c] for c in step_log.COLUMNS[1:]],
             ["app", "feat/a", "3", "implement", "push", "done", ""],
         )
+
+    def test_logs_nothing_unless_debug_is_true(self):
+        for value in (None, "", "false", "1"):
+            with self.subTest(value=value), mock.patch.dict(os.environ):
+                os.environ.pop("STREAM_DEBUG")
+                if value is not None:
+                    os.environ["STREAM_DEBUG"] = value
+                self.assertIsNone(step_log.record("push", "done"))
+                self.assertFalse(self.folder.exists())
+        self.output.assert_not_called()
+
+    def test_says_how_to_turn_logging_on(self):
+        self.patch(os.environ, {"STREAM_DEBUG": "false"})
+        _, out, _ = self.run_main("show")
+        self.assertIn("Set STREAM_DEBUG=true", out)
 
     def test_logs_a_step_that_names_no_skill(self):
         code, _, err = self.run_main("log", "--step", "push")
