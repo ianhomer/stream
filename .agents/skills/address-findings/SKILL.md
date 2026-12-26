@@ -101,13 +101,12 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
-   only what the fixes made out of date, with `pr.py edit <pr> --file <file>`:
-   what changed, and under Testing what you tried that CI doesn't check, and
-   what wasn't tried. Leave out checks that CI runs. If neither you nor the user
-   opened the PR, don't edit its description, apart from recording an exemption
-   as step 8 says. Say the rest in one PR comment instead
-   (`pr.py comment <pr> --file <file>`). If you can't tell who opened it, ask
-   the user.
+   only what the fixes made out of date, with `pr.py edit <pr> --file <file>`,
+   keeping to the [PR description](../implement-change/SKILL.md#pr-description)
+   format. If neither you nor the user opened the PR, don't edit its
+   description, apart from recording an exemption as step 8 says. Say the rest
+   in one PR comment instead (`pr.py comment <pr> --file <file>`). If you can't
+   tell who opened it, ask the user.
 
 8. **Reply on each finding** in its thread:
 

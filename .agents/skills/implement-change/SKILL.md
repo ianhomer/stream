@@ -252,13 +252,30 @@ are pushing.
 
 ## PR description
 
-Write for someone who hasn't seen the conversation. Start with the point, use
-plain words and short sentences, and leave out sections with nothing to say.
+The description is a handover. Write for someone who hasn't seen the
+conversation and can read the diff. Start with the point, and use plain words
+and short sentences.
+
+It has two parts:
+
+- **Why:** the problem or request, and what should be true once it is merged.
+  The review judges the diff against this. It opens the description, with no
+  heading.
+- **Handover:** only what the reader needs to act on or decide, such as a choice
+  you made that they didn't ask for, manual testing you recommend and what it
+  should show, what wasn't verified, and risks. It goes under a `## Handover`
+  heading, as short paragraphs with no subheadings. Leave the section out if
+  there's nothing to say.
+
+Each thing you add costs the reader attention, so leave out general advice and
+anything that wouldn't change what they do. Use a todo (`- [ ]`) only for a step
+they must do themselves, such as cleaning up an existing machine, and say when
+and why. Put a command in a `bash` block.
 
 If the user makes an exemption from one of the repository's guides, such as a
-guardrail or its voice, the description MUST say so in an `Exemptions` section,
-which comes first so that the reviewer can't miss it. Only the user can make
-one. It isn't an end state, so it says how it will end: what it covers is fixed
+guardrail or its voice, the Handover MUST start with it, marked ⚠️
+**EXEMPTIONS** so that the reviewer can't miss it. Only the user can make one.
+It isn't an end state, so it says how it will end: what it covers is fixed
 later, or the rule is changed. If the user didn't say which, ask. If the
 exemption is long standing or wide ranging, also write a decision record in this
 PR, where `AGENTS.md` says they go, with who made it, why and how it will end,
@@ -267,33 +284,17 @@ doesn't say, ask the user where to record it, and add that to `AGENTS.md` in
 this PR.
 
 ```markdown
-## Exemptions
+The problem or request, and what should be true once this is merged.
 
-- The rule it is from, where, who made it and why.
-  - **Ends when:** what it covers is fixed, or the rule is changed, and how.
-  - **Recorded:** for this change alone, or a link to its decision record.
+## Handover
 
-## Why
+⚠️ **EXEMPTIONS** The rule, where, who made it and why. It ends when what it covers
+is fixed, or the rule is changed, and how. It is for this change alone, or has a
+decision record, linked here.
 
-The problem or request, in one to three sentences.
+What to check or try, what wasn't verified and what could go wrong.
 
-## What
-
-- One bullet per change, saying what is different now.
-
-## Testing
-
-- What was tried that CI doesn't check, and the result.
-- What wasn't tried.
-
-## Manual steps
-
-Commands the user needs to run themselves, such as cleaning up an existing
-machine, in a `bash` block with a line on when and why.
-
-## Notes
-
-Anything else to know, such as risks.
+- [ ] A step the reader must do, when and why.
 ```
 
 Don't paste the diff, list every file or claim a check that wasn't run. Leave
