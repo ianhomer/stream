@@ -45,9 +45,11 @@ PASSING = (
 class CommandError(Exception):
     """A command failed. Its message is what the command printed."""
 
-    def __init__(self, args, code, message):
+    def __init__(self, args, code, message, output=b""):
         super().__init__(message or f"{args[0]} exited with {code}")
         self.code = code
+        # What it wrote to standard output before it failed
+        self.output = output
 
 
 class TimedOut(CommandError):
@@ -138,7 +140,7 @@ def wait_for(args, cwd, data, limit, env=None):
             raise
     if process.returncode:
         message = err.decode("utf-8", "replace").strip()
-        raise CommandError(args, process.returncode, message)
+        raise CommandError(args, process.returncode, message, out)
     return out
 
 

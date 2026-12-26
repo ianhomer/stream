@@ -3,6 +3,7 @@ id: STR010
 status: accepted
 date: 2026-12-26
 scope:
+  - packages/stream/pr_git.py
   - packages/stream/pr_setup.py
   - .agents/skills/review-pr/**
   - .claude/agents/pr-reviewer.md
@@ -34,9 +35,12 @@ instructions.
 Git config can name a program by a relative path, which Git may then run from
 the PR's worktree. So `pr_setup.py` turns off hooks, including those that config
 defines, the file system monitor and diff drivers for the Git commands it runs.
+The review runs its own Git commands in the worktree through
+[`pr-git.py`](../../packages/stream/pr_git.py), which does the same.
 
 ## Consequences
 
+- That the review uses `pr-git.py` rests on the reviewer following the skill.
 - A review finds syntax, formatting and lint faults only by reading. CI is what
   checks for them, so a repository without CI has nothing that does.
 - A change to the review guide takes effect only once merged.
