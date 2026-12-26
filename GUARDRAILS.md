@@ -60,14 +60,12 @@ Here an agent is the non-deterministic part, including the skills and agents
 that guide it, and logic is the deterministic part, such as a script.
 
 - An agent or any logic in this repository MUST NOT approve a PR.
-- An agent or any logic in this repository MUST NOT attempt to run fully
-  autonomously.
-- An agent or any logic in this repository MUST NOT bypass the owner's checks,
-  or weaken or change them unless the user asks, and then only in a pull
-  request.
+- An agent MUST NOT attempt to run fully autonomously.
+- An agent MUST NOT bypass the owner's checks, or weaken or change them unless
+  the user asks, and then only in a pull request.
 
-An agent or any logic in this repository MAY set the `review` status, which is
-not an approval.
+An agent in this repository MAY set the `review` status, which is not an
+approval.
 
 A skill here MAY turn on auto-merge for a PR. That is within scope and safe, as
 the repository's owner is required to put appropriate checks in place. Where the
