@@ -42,8 +42,8 @@ Record design decisions in [docs/decisions](docs/decisions/README.md), and read
 it before changing what a decision covers.
 
 Specs of what we want and why are in [docs/specs](docs/specs/README.md). Write a
-spec before building something new, and read the active ones that cover your
-change.
+spec before building something new, and read the active and work in progress
+ones that cover your change.
 
 ## Making Changes
 

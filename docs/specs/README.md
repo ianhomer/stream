@@ -3,8 +3,9 @@
 What we want and why. Write a spec before building something new. This is an
 experiment in spec driven development.
 
-Create each agreed spec as `active/<id>.md`, where `<id>` is a short name for
-what it covers. Its front matter has:
+Create each agreed spec as `active/<id>.md`, unless it is
+[work in progress](#work-in-progress). `<id>` is a short name for what it
+covers. Its front matter has:
 
 - `id`: the same as the file name
 - `status`: `active`
@@ -17,6 +18,13 @@ Then give it these sections, under a title that states the aim:
 - **Requirements:** what must be true, without saying how.
 - **Out of scope:** what we don't set out to do.
 - **Success:** how we know the need is met.
+
+## Work in progress
+
+An agreed spec that is only partly met, and that we have prioritised to
+complete, goes in `wip/<id>.md`, with `status: wip`. It has the same front
+matter and sections, and no open questions. It binds a change as an active spec
+does. Move it to `active/` and set `status: active` once it is met.
 
 ## Wants
 
