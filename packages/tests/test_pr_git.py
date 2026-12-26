@@ -28,6 +28,11 @@ class RefusedTest(unittest.TestCase):
         pr_git.check("diff", ["--text", "--stat", "-Oorder"])
         pr_git.check("grep", ["-n", "-e", "x", "--", "a"])
 
+    def test_a_pattern_like_an_option(self):
+        pr_git.check("grep", ["-e--output", "-eOPEN"])
+        with self.assertRaisesRegex(pr_git.Refused, "use -e<text>"):
+            pr_git.check("grep", ["-e", "--output"])
+
     def test_options_after_a_separator(self):
         with self.assertRaises(pr_git.Refused):
             pr_git.check("grep", ["-e", "--", "-O./x"])

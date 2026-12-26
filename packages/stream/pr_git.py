@@ -72,8 +72,10 @@ def check(command, arguments):
             and "O" in argument
         )
         if forbidden or pager:
+            hint = ". To search for it, use -e<text>"
             raise Refused(
                 f"not allowed, as it can do more than read: {argument}"
+                + (hint if command == "grep" else "")
             )
 
 
