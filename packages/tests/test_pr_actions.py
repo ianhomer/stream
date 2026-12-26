@@ -223,6 +223,27 @@ class ActionsTest(unittest.TestCase):
             _, text, _ = act("checks", "1", "--wait", results=results)
         self.assertIn("failure: lint", text)
 
+    def test_waits_for_the_named_check_of_the_pushed_commit(self):
+        def found(head, *names):
+            checks = [{"name": n, "conclusion": "SUCCESS"} for n in names]
+            return json.dumps({"headRefOid": head, "statusCheckRollup": checks})
+
+        old, new = "a" * 40, "b" * 40
+        results = [found(old, "lint"), found(new, "quick")]
+        results.append(found(new, "quick", "lint"))
+        with mock.patch.object(pr_actions.time, "sleep"):
+            _, text, calls = act(
+                "checks",
+                "1",
+                "--commit",
+                new,
+                "--wait",
+                "lint",
+                results=results,
+            )
+        self.assertEqual(len(calls), 3)
+        self.assertIn("success: lint", text)
+
     def test_lists_checks(self):
         found = {
             "statusCheckRollup": [

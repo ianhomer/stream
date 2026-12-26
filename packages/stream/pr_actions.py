@@ -106,37 +106,51 @@ def auto_merge(number, on):
 
 
 def check_results(number):
-    """The name and result of each check on the head commit."""
+    """The head commit, and the name and result of each check on it."""
     found = json.loads(
         run.repeatable(
-            ["gh", "pr", "view", str(number), "--json", "statusCheckRollup"]
+            ["gh", "pr", "view", str(number)]
+            + ["--json", "headRefOid,statusCheckRollup"]
         )
-    )["statusCheckRollup"]
+    )
     results = []
-    for check in found:
+    for check in found["statusCheckRollup"]:
         # A check run has no conclusion until it completes
         result = check.get("state") or check.get("conclusion") or "not finished"
         name = check.get("context") or check.get("name")
         results.append((name, result.lower()))
-    return results
+    return found.get("headRefOid"), results
 
 
-def unfinished(results):
-    """Whether CI has yet to start or finish. The review status isn't CI."""
-    found = [result for name, result in results if name != "review"]
+def unfinished(results, names):
+    """Whether CI has yet to start or finish, or to list one of the named
+    checks. The review status isn't CI."""
+    found = {name: result for name, result in results if name != "review"}
     waiting = ("not finished", "pending", "expected")
-    return not found or any(result in waiting for result in found)
+    if not found or not set(names) <= set(found):
+        return True
+    return any(result in waiting for result in found.values())
 
 
-def checks(number, wait=False):
-    """A line for each check on the head commit, with its result."""
-    results = check_results(number)
-    for _ in range(CHECK_LOOKS if wait else 0):
-        if not unfinished(results):
+def checks(number, names=None, commit=None):
+    """A line for each check on the head commit, with its result.
+
+    Waits for them if names is a list, which may be empty, and until commit is
+    the head, as GitHub can be slow to see a push.
+    """
+    head, results = check_results(number)
+    for _ in range(0 if names is None else CHECK_LOOKS):
+        stale = commit and head != commit
+        if not stale and not unfinished(results, names):
             break
         time.sleep(CHECK_WAIT)
-        results = check_results(number)
+        head, results = check_results(number)
+    # Results of another commit would say nothing about this one
+    if commit and head != commit:
+        return f"GitHub doesn't have {commit} as the head yet"
     lines = [f"{result}: {name}" for name, result in results]
+    listed = {name for name, _ in results}
+    lines += [f"not listed: {n}" for n in names or [] if n not in listed]
     return "\n".join(lines) or "no checks have started"
 
 
@@ -304,7 +318,13 @@ def parse(argv):
     command.add_argument("switch", choices=("on", "off"))
     command = add("checks", "print the result of each check", "pr")
     command.add_argument(
-        "--wait", action="store_true", help="first give them time to finish"
+        "--wait",
+        nargs="*",
+        metavar="check",
+        help="first give them, and any named, time to finish",
+    )
+    command.add_argument(
+        "--commit", type=commit_id, help="the pushed commit to see results of"
     )
     add("underway", "mark a commit as under review", "commit")
     command = add("result", "set the status a review ends with", "commit")
@@ -339,7 +359,7 @@ def act(args):
     elif command == "auto-merge":
         yield auto_merge(args.pr, args.switch == "on")
     elif command == "checks":
-        yield checks(args.pr, args.wait)
+        yield checks(args.pr, args.wait, args.commit)
     elif command == "underway":
         yield underway(args.commit)
     elif command == "result":

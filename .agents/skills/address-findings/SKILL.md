@@ -98,13 +98,16 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
    and push again. Never force-push. If it is refused for lack of permission,
    follow
    [When you can't push](../implement-change/SKILL.md#when-you-cant-push). Once
-   the user's push has landed, update the PR as below, taking out any note of
-   what was missing, turn auto-merge back on if you turned it off, and go on to
-   step 8 of this skill.
+   the user's push has landed, carry on as below, taking out any note of what
+   was missing when you update the PR.
 
-   If a check couldn't run, get CI's result before you reply or ask for a
-   re-review, as step 8 of
-   [implement-change](../implement-change/SKILL.md#steps) says.
+   If a check couldn't run, get CI's result for the pushed commit before you
+   reply or ask for a re-review, as step 8 of
+   [implement-change](../implement-change/SKILL.md#steps) says, which turns
+   auto-merge off meanwhile.
+
+   Turn auto-merge back on if you or that step turned it off, unless a check is
+   failed or not run. Ask for the re-review in step 10 either way.
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
