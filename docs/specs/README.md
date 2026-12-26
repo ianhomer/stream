@@ -18,6 +18,13 @@ Then give it these sections, under a title that states the aim:
 - **Out of scope:** what we don't set out to do.
 - **Success:** how we know the need is met.
 
+## Work in progress
+
+An agreed spec that is only partly met, and that we have prioritised to
+complete, goes in `wip/<id>.md`, with `status: wip`. It has the same front
+matter and sections, and no open questions. It binds a change as an active spec
+does. Move it to `active/` and set `status: active` once it is met.
+
 ## Wants
 
 A spec that isn't agreed yet goes in `wants/<id>.md`, with `status: want`. It

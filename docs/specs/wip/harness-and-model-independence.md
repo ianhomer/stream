@@ -1,6 +1,6 @@
 ---
 id: harness-and-model-independence
-status: active
+status: wip
 date: 2026-12-26
 tags: [agents, harness, models, install, portability, worktrees, sandbox]
 ---
@@ -17,8 +17,8 @@ A harness also decides where an agent may write, such as with a sandbox. Skills
 that name a folder of their own fail there, and can leave work half done, such
 as a branch with no worktree.
 
-[Reusable skills](reusable-skills.md) and [safe agents](safe-agents.md) also ask
-things of a harness.
+[Reusable skills](../active/reusable-skills.md) and
+[safe agents](../active/safe-agents.md) also ask things of a harness.
 
 ## Requirements
 
