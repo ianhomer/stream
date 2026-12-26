@@ -93,9 +93,23 @@ def edit(number, title=None, body=None, base=None):
     return run.repeatable(command, data=data)
 
 
+def merge_method():
+    """Squash where the repository allows it, else its default for us: the
+    method last used, or the repository's own."""
+    found = json.loads(
+        run.repeatable(
+            ["gh", "repo", "view", "--json"]
+            + ["squashMergeAllowed,viewerDefaultMergeMethod"]
+        )
+    )
+    if found["squashMergeAllowed"]:
+        return "squash"
+    return found["viewerDefaultMergeMethod"].lower()
+
+
 def auto_merge(number, on):
     """Let the repository's rules decide when a PR merges, or stop that."""
-    options = ["--auto", "--squash"] if on else ["--disable-auto"]
+    options = ["--auto", f"--{merge_method()}"] if on else ["--disable-auto"]
     run.repeatable(["gh", "pr", "merge", str(number), *options])
     return f"auto-merge is {'on' if on else 'off'}"
 

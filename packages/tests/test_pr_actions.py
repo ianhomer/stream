@@ -55,6 +55,12 @@ def review(**changed):
     )
 
 
+def merge_settings(squash, default):
+    return json.dumps(
+        {"squashMergeAllowed": squash, "viewerDefaultMergeMethod": default}
+    )
+
+
 def sent(call):
     """The path and payload of a call that posts something."""
     command, data = call
@@ -179,11 +185,28 @@ class ActionsTest(unittest.TestCase):
                 code, _, calls = act(*args, results=[fault, "{}"])
                 self.assertEqual((code, len(calls)), (0, 2))
 
-    def test_never_merges_or_approves_directly(self):
-        _, _, calls = act("auto-merge", "1", "on")
+    def test_auto_merge_squashes_where_allowed(self):
+        repo = merge_settings(True, "MERGE")
+        _, _, calls = act("auto-merge", "1", "on", results=[repo, ""])
         self.assertEqual(
-            calls[0][0], ["gh", "pr", "merge", "1", "--auto", "--squash"]
+            calls[1][0], ["gh", "pr", "merge", "1", "--auto", "--squash"]
         )
+
+    def test_auto_merge_uses_the_default_where_squash_is_not_allowed(self):
+        for method in ("MERGE", "REBASE"):
+            with self.subTest(method):
+                repo = merge_settings(False, method)
+                _, _, calls = act("auto-merge", "1", "on", results=[repo, ""])
+                self.assertEqual(calls[1][0][-1], f"--{method.lower()}")
+
+    def test_turning_auto_merge_off_needs_no_method(self):
+        _, _, calls = act("auto-merge", "1", "off")
+        self.assertEqual(
+            [command for command, _ in calls],
+            [["gh", "pr", "merge", "1", "--disable-auto"]],
+        )
+
+    def test_never_merges_or_approves_directly(self):
         for args in (("merge", "1"), ("approve", "1")):
             with self.subTest(args), self.assertRaises(SystemExit):
                 act(*args)
