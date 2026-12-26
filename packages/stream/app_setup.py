@@ -20,7 +20,7 @@ GIT_SIGN_IN = "git signs in as the app, or pushes over SSH as you"
 UNSCOPED_KEY = "credential.helper"
 SCOPE_HELPER = (
     "Remove stream-agent from credential.helper, and set it on "
-    "credential.https://github.com.helper, as step 4 of the guide."
+    "credential.https://github.com.helper, as step 3 of the guide."
 )
 
 LOGOUT = "Run: gh auth logout --hostname github.com"
