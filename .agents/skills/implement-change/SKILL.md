@@ -230,7 +230,9 @@ A PR can merge while you are still making changes to it. After a push to its
 branch, run `pr.py view <pr>`. If `state` is `MERGED` and `headRefOid` isn't the
 commit you pushed, what came after `headRefOid` missed the merge. Open a new PR
 for it. `<base>` is `<default>`, unless the merged PR was stacked on a branch
-that hasn't merged yet: then it is that branch, `baseRefName`.
+that hasn't merged yet: then it is that branch, `baseRefName`. Then check who
+wrote its PR, as [Code that someone else wrote](#code-that-someone-else-wrote)
+says, before the steps below.
 
 1. Run `git fetch origin`, then create a new branch and worktree from
    `origin/<base>`, as step 3 does.
