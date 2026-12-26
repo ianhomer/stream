@@ -21,10 +21,11 @@ def review(number, body, association="OWNER", ours=False):
     }
 
 
-def thread(name, resolved, created):
+def thread(name, resolved, created, ours=False):
     comment = {
         "databaseId": 1,
         "createdAt": created,
+        "viewerDidAuthor": ours,
         "authorAssociation": "OWNER",
         "author": None,
         "pullRequestReview": None,
@@ -90,6 +91,25 @@ class SummariseTest(unittest.TestCase):
         pr = pull_request([review(1, body, "CONTRIBUTOR", ours=True)])
         found = pr_data.summarise(pr, only_new=True)
         self.assertEqual(found["lastReview"]["commit"], "commit1")
+
+    def test_says_which_comments_the_signed_in_account_wrote(self):
+        pr = pull_request(
+            [review(1, "ours", ours=True), review(2, "theirs")],
+            [thread("ours", False, NEW, ours=True), thread("not", False, NEW)],
+        )
+        pr["comments"]["nodes"] = thread("", False, NEW, True)["comments"][
+            "nodes"
+        ]
+        found = pr_data.summarise(pr)
+        threads = [t["comments"][0] for t in found["threads"]]
+        for name, entries, expected in (
+            ("reviews", found["reviews"], [True, False]),
+            ("threads", threads, [True, False]),
+            ("comments", found["comments"], [True]),
+        ):
+            with self.subTest(name):
+                ours = [e["viewerDidAuthor"] for e in entries]
+                self.assertEqual(ours, expected)
 
 
 def connected(pr):
