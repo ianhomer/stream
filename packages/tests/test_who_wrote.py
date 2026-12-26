@@ -26,10 +26,11 @@ def page(commits, total=None):
 
 
 def who(pages, base="main", base_exists=True, email=USER, signs="true",
-        state="OPEN"):
+        state="OPEN", fork=False):
     """The exit code and output, given what GitHub lists for each commit."""
     pr = {
         "state": state,
+        "isCrossRepository": fork,
         "headRefOid": "head",
         "baseRefName": base,
         "baseRef": {"target": {"oid": "base"}} if base_exists else None,
@@ -75,7 +76,6 @@ class WhoWroteTest(unittest.TestCase):
             "both": commit("a", OTHER, OTHER),
             "author only": commit("a", author=OTHER),
             "signed by the committer": commit("a", committer=OTHER),
-            "not verified": commit("a", verified=False),
             "no address": commit("a", author=None),
         }.items():
             with self.subTest(name):
@@ -84,13 +84,30 @@ class WhoWroteTest(unittest.TestCase):
                 self.assertEqual(text.count("ASK  "), 1)
                 self.assertIn("ASK  a ", text)
 
-    def test_says_when_signatures_are_not_checked(self):
-        pages = {"head": page([commit("a", verified=False)])}
-        for signs in (None, "false"):
-            with self.subTest(signs):
+    def test_an_unverified_address_proves_nothing(self):
+        for name, verified, signs in (
+            ("not verified", False, "true"),
+            ("signing not set", False, None),
+            ("signing off", False, "false"),
+            ("verified, but the user doesn't sign", True, "false"),
+        ):
+            with self.subTest(name):
+                pages = {"head": page([commit("a", verified=verified)])}
                 code, text = who(pages, signs=signs)
-                self.assertEqual(code, 0)
-                self.assertIn("Signatures were not checked", text)
+                self.assertEqual(code, 2)
+                self.assertIn("ASK  a has the user's address", text)
+                self.assertNotIn("The user wrote every commit", text)
+
+    def test_someone_elses_outweighs_unverified(self):
+        found = [commit("a", verified=False), commit("b", OTHER, OTHER)]
+        code, _ = who({"head": page(found)})
+        self.assertEqual(code, 1)
+
+    def test_a_fork(self):
+        code, text = who({"head": page([commit("a")])}, fork=True)
+        self.assertEqual(code, 1)
+        self.assertIn("ASK  PR 1 is from a fork", text)
+        self.assertNotIn("The user wrote every commit", text)
 
     def test_checks_the_latest_commits_of_a_base_branch(self):
         pages = {
