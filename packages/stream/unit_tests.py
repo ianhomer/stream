@@ -10,7 +10,8 @@ from pathlib import Path
 from stream import changed, run
 
 DESCRIPTION = """Run the unit tests of the checkout it is run in. With
---changed, only the test files that changed or that import a changed module."""
+--changed, only the test files that changed, that import a changed module or that
+read a changed file."""
 
 # A change to one of these can affect every test
 EVERYTHING = (
@@ -20,6 +21,10 @@ EVERYTHING = (
     "packages/tests/__init__.py",
     "test/scripts/unit-tests.py",
 )
+
+# Tests that read files of the repository, which no import shows, by where
+# those files are
+READS = {"tests.test_skills": (".agents/skills/", ".claude/agents/")}
 
 
 def imports(path):
@@ -69,6 +74,10 @@ def select(root, names):
         for test in sorted((packages / "tests").glob("test_*.py"))
         if f"packages/tests/{test.name}" in names
         or modules & depends_on(packages, test)
+        or any(
+            name.startswith(READS.get(f"tests.{test.stem}", ()))
+            for name in names
+        )
     ]
 
 

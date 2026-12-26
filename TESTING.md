@@ -99,3 +99,6 @@ session using the checkout.
 - Tests don't see your own or the system's Git config, so set what a test needs
   in the test.
 - A new test file goes in `packages/tests/` and is named `test_*.py`.
+- List a test that reads files of the repository in `READS` in
+  [`unit_tests.py`](packages/stream/unit_tests.py), or `make test-changed` can
+  miss it.
