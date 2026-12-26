@@ -182,6 +182,8 @@ ships, and what misses the merge goes in a new PR.
      again.
    - If it is refused for lack of permission, follow
      [When you can't push](#when-you-cant-push).
+   - If the branch already had a PR, check it after the push, as
+     [When the PR merged first](#when-the-pr-merged-first) says.
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title and the description below. If the change needs an
    unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
@@ -221,6 +223,23 @@ ships, and what misses the merge goes in a new PR.
     [limit on rounds](../address-findings/SKILL.md#limit-on-rounds). Leave a
     review that the user or anyone else started until the user asks. Skip this
     if the user asked you not to.
+
+## When the PR merged first
+
+A PR can merge while you are still making changes to it. After a push to its
+branch, run `pr.py view <pr>`. If `state` is `MERGED` and `headRefOid` isn't the
+commit you pushed, what came after `headRefOid` missed the merge. Open a new PR
+for it:
+
+1. Run `git fetch origin`, then create a new branch and worktree from
+   `origin/<default>`, as step 3 does.
+2. Cherry-pick the commits that missed, leaving out merges:
+   `git rev-list --reverse --no-merges <headRefOid>..<branch> ^origin/<default>`
+   lists them.
+3. Carry on from step 5 with the new branch. In the description, link the merged
+   PR.
+
+Tell the user, and give both PRs.
 
 ## Commands for the user
 
@@ -279,8 +298,9 @@ are pushing.
    through your session, which may rewrite SSH to HTTPS.
 
 5. When they say they have pushed, run `git fetch origin` and check that
-   `origin/<branch>` has `<sha>`. Then carry on from where you left off. In this
-   skill, that is step 8.
+   `origin/<branch>` has `<sha>`. If the branch already had a PR, check it as
+   [When the PR merged first](#when-the-pr-merged-first) says. Then carry on
+   from where you left off. In this skill, that is step 8.
 
 ## PR description
 
