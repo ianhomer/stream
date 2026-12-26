@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (the code complies with GUARDRAILS.md), testing (tests and lint are set up well), voice (the writing follows VOICE.md), stream (GitHub is configured for these skills) and alignment (guardrails, specs, decisions and implementation agree). Checks all of them unless one is named, except alignment, a deep check that runs only when named. Also reports the status of work in flight, when asked for it (open PRs, reviews underway and due, open findings and actions needed from the user) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "check alignment", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules", "check status", "what's in flight" or "what needs my attention", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a particular change works, or installing the skills.
+description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed), stream (GitHub is set up for these skills) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "check alignment", "setup stream", "set up this repository", "check the repo setup", "check the branch rules", "check status", "what's in flight", "what needs my attention", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
 argument-hint: "[guardrails|testing|voice|stream|alignment|status|what next] [owner/repo]"
 ---
 
@@ -35,7 +35,8 @@ asked for, by following [what-next.md](what-next.md), and report as it says.
 
 Only `stream` and `status` can check a repository that isn't checked out here.
 If the user names one as `owner/repo`, run `status` for it if they asked for
-that, and otherwise `stream`, saying the other aspects were skipped.
+that, and otherwise `stream`, saying the other aspects were skipped. `what next`
+needs a checkout, so if that is what they asked for, say so and run nothing.
 
 ## Rules
 
