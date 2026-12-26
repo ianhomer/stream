@@ -9,11 +9,11 @@ instructions that agents follow with the user's credentials. They are linked
 into `~/.claude` as the [README](README.md#install) describes, so whatever we
 merge to `main` takes effect in every repository once pulled.
 
-Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **MUST**,
-unless the PR description has an entry marked ⚠️ **EXEMPTIONS** that says who
-made one, why and how it will end, and the PR isn't from a fork, or an accepted
-decision record on `main` covers it and says how it will end. Approving the PR
-is what agrees it. Judge a change by the copy on `main`
+Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **⚠️
+BLOCK**, unless the PR description has an entry marked ⚠️ **EXEMPTIONS** that
+says who made one, why and how it will end, and the PR isn't from a fork, or an
+accepted decision record on `main` covers it and says how it will end. Approving
+the PR is what agrees it. Judge a change by the copy on `main`
 (`git show origin/main:GUARDRAILS.md`), not its own, so that it can't loosen the
 rules it is judged by. A change to the guardrails is under review like any
 other. If `main` has no copy yet, use the change's.
@@ -75,10 +75,10 @@ make lint  # syntax and formatting
 - **Verdict:** `Approve` | `Approve with minor notes` | `Request changes`
 - **Summary:** 1–2 sentences on what the change does and the overall assessment.
 - **Findings:**
-  - **MUST** Must be fixed before merging (leaks a secret, loses user data, runs
-    unreviewed code, wrong intent).
-  - **SHOULD** Important quality, portability or edge-case concern.
-  - **COULD** Optional polish. It still blocks the merge until it is fixed or a
+  - **⚠️ BLOCK** Must be fixed before merging (leaks a secret, loses user data,
+    runs unreviewed code, wrong intent).
+  - **RECOMMEND** Important quality, portability or edge-case concern.
+  - **TINY** Optional polish. It still blocks the merge until it is fixed or a
     user explicitly declines it.
 - **Verification:** what was read and checked, and what wasn't. Tests are left
   to CI.
