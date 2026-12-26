@@ -94,10 +94,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `false` in the output of `pr.py view <pr>`. On a PR from a fork, an entry
    excuses nothing, and the breach is a finding. Check that each entry names the
    rule, which owner made it, why and how it will end, and matches the diff. It
-   also needs an owner of each file it covers, through their account:
-   `authorByOwner`, or `byOwner` on a comment or review that makes or agrees it.
-   Each is true for all the PR's files, or lists those the author owns. Naming
-   an owner isn't enough. A decision record that the PR marks accepted needs the
+   also needs an owner of each file it covers to confirm it from their account:
+   `byOwner` on a comment or review that makes or agrees it, true for all the
+   PR's files or listing those the author owns. Opening the PR, or naming an
+   owner, isn't enough. A decision record that the PR marks accepted needs the
    same. If it does, it isn't a finding: approving the PR is what agrees it.
    List every entry first in the review body, under `**Exemptions:**`, so that
    whoever approves sees it. A long standing or wide ranging one also needs a

@@ -58,7 +58,7 @@ query($owner:String!,$repo:String!,$pr:Int!){{
   repository(owner:$owner,name:$repo){{
     defaultBranchRef{{name}}
     pullRequest(number:$pr){{
-      state headRefOid headRefName baseRefName title body author{{login}}
+      state headRefOid headRefName baseRefName title body
       {" ".join(page_of(name) for name in LISTS)}
     }}
   }}
@@ -218,7 +218,6 @@ def summarise(pr, only_new=False, owns=owns_none):
         "base": pr["baseRefName"],
         "title": pr["title"],
         "body": pr["body"],
-        "authorByOwner": owns(author_of(pr), paths),
         "files": paths,
         "lastReview": previous,
         "reviews": [

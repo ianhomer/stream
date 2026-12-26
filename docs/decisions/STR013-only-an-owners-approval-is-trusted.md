@@ -25,16 +25,18 @@ branch names for it, or a repository admin where it names no one. Different
 owners can each agree their part.
 
 An owner says so in their own agent session, or in a comment or review from
-their account. An agent's note that an owner did counts only if it is posted
-from an owner's account.
+their account. On a pull request, an exemption or accepted decision counts only
+once an owner confirms it with a comment or review on it. Opening the pull
+request, or an agent's note, isn't enough, as an agent may open it from the
+owner's account and others can edit its description.
 
 A user doesn't need to be an owner to work on their own branch.
 
 ## Consequences
 
 - `pr-data.py` marks what an owner wrote, so agents don't judge it.
-- Where the agent acts as a GitHub App, a review can't see what an owner said in
-  a session. The owner has to comment on the PR too.
+- An owner who settles a point in a session still has to comment on or review
+  the pull request for it to count there.
 - In a session, an agent asks GitHub who the owners are, but may have to take
   the user's word for who they are.
 - If GitHub won't say who the owners are, such as a team the token can't read,

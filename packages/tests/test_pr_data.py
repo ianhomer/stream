@@ -46,7 +46,6 @@ def pull_request(reviews=(), threads=()):
         "baseRefName": "main",
         "title": "title",
         "body": "body",
-        "author": {"login": "boss"},
         "files": {
             "pageInfo": {"hasNextPage": False},
             "nodes": [{"path": "file"}],
@@ -107,7 +106,6 @@ class SummariseTest(unittest.TestCase):
         self.assertEqual(
             [r["byOwner"] for r in found["reviews"]], [True, False]
         )
-        self.assertTrue(found["authorByOwner"])
 
 
 def connected(pr):
@@ -176,7 +174,7 @@ class OwnersUnknownTest(unittest.TestCase):
         ):
             found = pr_data.fetch(1)
         self.assertEqual(found["ownersUnknown"], "HTTP 403")
-        self.assertFalse(found["authorByOwner"])
+        self.assertEqual(found["reviews"], [])
 
 
 if __name__ == "__main__":
