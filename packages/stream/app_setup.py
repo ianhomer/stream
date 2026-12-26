@@ -25,6 +25,12 @@ SCOPE_HELPER = (
 
 LOGOUT = "Run: gh auth logout --hostname github.com"
 
+# How gh auth status ends the line for a login that it takes from a variable
+FROM_ENVIRONMENT = ("(GH_TOKEN)", "(GITHUB_TOKEN)")
+
+# How it starts the line for each login, whether or not it could use it
+LOGIN_LINES = ("Logged in to", "Failed to log in", "Timeout trying to log in")
+
 
 def acts_as_app():
     """Whether the gh that the agent runs is signed in as an app."""
@@ -39,25 +45,41 @@ def acts_as_app():
     return TIP, title, f"gh is signed in as {login}. See step 4 of the guide."
 
 
+def only_from_environment(status):
+    """Whether every login that gh reports came from a variable, so that none
+    is stored. A wrapper that stands in for gh can set one again."""
+    logins = [
+        line.rstrip()
+        for line in status.splitlines()
+        if any(start in line for start in LOGIN_LINES)
+    ]
+    return bool(logins) and all(
+        line.endswith(FROM_ENVIRONMENT) for line in logins
+    )
+
+
 def no_login_kept():
     """Whether gh has no login of its own to fall back on."""
     title = NO_LOGIN
     try:
         gh = agent.real_gh(agent.config_dir())
         # Without the tokens, to see what gh has stored
-        run.output(
+        status = run.output(
             ["env", "-u", "GH_TOKEN", "-u", "GITHUB_TOKEN", gh]
             + ["auth", "status", "--hostname", "github.com"]
         )
     except agent.AgentError as error:
         return SKIP, title, str(error)
     except run.CommandError as error:
-        if "not logged in" in str(error):
+        found = error.output.decode("utf-8", "replace") + str(error)
+        if "not logged in" in str(error) or only_from_environment(found):
             return OK, title, None
         # A login that is stored, but that gh can't use just now
         if "Failed to log in" in str(error):
             return TIP, title, LOGOUT
         return SKIP, title, str(error)
+    if only_from_environment(status):
+        return OK, title, None
     return TIP, title, LOGOUT
 
 
