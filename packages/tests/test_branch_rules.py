@@ -39,7 +39,7 @@ class ReportTest(unittest.TestCase):
             "o/r", "main", "url", ALL, RECOMMENDED
         )
         self.assertEqual(code, 0)
-        self.assertEqual(sum(line.startswith("OK") for line in lines), 11)
+        self.assertEqual(sum(line.startswith("OK") for line in lines), 12)
 
     def test_reports_a_missing_lint_check_on_its_own(self):
         contexts = [{"context": "review"}, {"context": "test"}]
@@ -70,8 +70,27 @@ class ReportTest(unittest.TestCase):
     def test_nothing_set_up(self):
         lines, code = branch_rules.report("o/r", "main", "url", [], RECOMMENDED)
         self.assertEqual(code, 1)
-        self.assertEqual(sum(line.startswith("FIX") for line in lines), 6)
+        self.assertEqual(sum(line.startswith("FIX") for line in lines), 7)
         self.assertIn("url/settings/rules", lines)
+
+    def test_any_check_or_approval_holds_back_merges(self):
+        checks = {"required_status_checks": [{"context": "ci"}]}
+        approval = {"required_approving_review_count": 1}
+        for rule in (
+            {"type": "required_status_checks", "parameters": checks},
+            {"type": "pull_request", "parameters": approval},
+            {"type": "workflows"},
+            {"type": "code_quality"},
+            {"type": "code_scanning"},
+            {"type": "required_deployments"},
+        ):
+            with self.subTest(rule=rule["type"]):
+                self.assertTrue(branch_rules.holds_back_merges([rule]))
+
+    def test_a_pull_request_alone_holds_back_nothing(self):
+        parameters = {"required_approving_review_count": 0}
+        rules = [{"type": "pull_request", "parameters": parameters}]
+        self.assertFalse(branch_rules.holds_back_merges(rules))
 
     def test_up_to_date_branches_are_only_recommended(self):
         parameters = {

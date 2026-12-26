@@ -68,6 +68,9 @@ needs a checkout, so if that is what they asked for, say so and run nothing.
   that doesn't say what it replaces is an exemption, not a rule. The rules of
   `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so they are
   changed in those files, not in a record.
+- No record changes one point: a default branch that needs no check or approval
+  to merge is always a `FIX`, as a change can then merge with nothing to hold it
+  back.
 
 ## Report
 
@@ -106,6 +109,8 @@ raises the point again.
   it replaces, what the repository does instead, who chose it and why. As for an
   exemption, `AGENTS.md` must say where decision records are. This also ends an
   exemption from that rule.
+- A default branch that needs no check or approval to merge can't be accepted in
+  a record. Say that only requiring one fixes it.
 - Where the user wants to change one of this skill's own checks for every
   repository, open the PR in the repository that holds this skill, and say so.
   If you can't open a PR where the source is, say so.
