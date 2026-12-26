@@ -106,19 +106,20 @@ def ending_with_us():
             signal.signal(number, handler)
 
 
-def output_bytes(args, cwd=None, data=None, limit=LIMIT):
+def output_bytes(args, cwd=None, data=None, limit=LIMIT, env=None):
     """The standard output of a command, which must succeed."""
     with ending_with_us():
-        return wait_for(args, cwd, data, limit)
+        return wait_for(args, cwd, data, limit, env)
 
 
-def wait_for(args, cwd, data, limit):
+def wait_for(args, cwd, data, limit, env=None):
     try:
         # In a session of its own, so that it can be stopped as a whole, and
         # so that it can't wait for someone to type a password
         process = subprocess.Popen(
             args,
             cwd=cwd,
+            env=env,
             stdin=subprocess.DEVNULL if data is None else subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -141,9 +142,9 @@ def wait_for(args, cwd, data, limit):
     return out
 
 
-def output(args, cwd=None, data=None, limit=LIMIT):
+def output(args, cwd=None, data=None, limit=LIMIT, env=None):
     """As output_bytes, as text without the final newline."""
-    found = output_bytes(args, cwd, data, limit)
+    found = output_bytes(args, cwd, data, limit, env)
     return found.decode("utf-8", "replace").rstrip("\n")
 
 

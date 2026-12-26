@@ -89,11 +89,10 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
      awareness"), or it is already fixed. Reply and, if nothing is left to do,
      resolve.
 6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
-   findings don't cover. Before you commit, run every check that CI runs on
-   those files, as step 5 of
-   [implement-change](../implement-change/SKILL.md#steps) says, and `git grep`
-   for leftovers. Don't run anything that changes the machine unless the user
-   asks.
+   findings don't cover. Before you commit, run the checks that cover those
+   changes, as step 5 of [implement-change](../implement-change/SKILL.md#steps)
+   says, and `git grep` for leftovers. Don't run anything that changes the
+   machine unless the user asks.
 7. **Commit and push** if anything changed: one commit (or one per finding if
    they are unrelated) with a conventional message that names the findings
    addressed, then `git push`. If the push is rejected, merge the remote branch

@@ -19,10 +19,12 @@ have found the faults, but late, and it holds the agent up on every push.
 
 ## Decision
 
-The skills run every check that CI runs before each push, and don't wait on CI.
-CI is the gate that holds a fault back, not where we expect to find one. When CI
-fails on something that wasn't caught locally, the local verification is
-improved as well as the fault being fixed. We aim for CI never to fail.
+Before each push, the skills run enough to be confident that CI will pass, the
+selective checks that cover the change where there are any, and don't wait on
+CI. CI is the gate that holds a fault back, not where we expect to find one.
+When CI fails on something that wasn't caught locally, the local verification is
+improved as well as the fault being fixed, never by weakening a check. We aim
+for CI never to fail.
 
 ## Consequences
 
@@ -32,6 +34,8 @@ improved as well as the fault being fixed. We aim for CI never to fail.
 - What holds a failure back from merging is the repository's required checks.
 
 ## Rejected alternatives
+
+- Run every check before each push: more than is needed for confidence.
 
 - Wait for CI's result when a check couldn't run: slow, and it leaves the local
   verification as weak as it was.
