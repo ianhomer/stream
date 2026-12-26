@@ -56,12 +56,12 @@ The skills, agents and scripts here run in other people's repositories. The
 owner of each repository is responsible for its checks: manual approval, or
 their own safeguards around autonomy.
 
-- They MUST NOT approve a PR.
-- They MUST NOT attempt to run fully autonomously.
-- They MUST NOT bypass the owner's checks, or weaken or change them unless the
-  user asks, and then only in a pull request.
+- An agent MUST NOT approve a PR.
+- An agent MUST NOT attempt to run fully autonomously.
+- An agent MUST NOT bypass the owner's checks, or weaken or change them unless
+  the user asks, and then only in a pull request.
 
-They MAY set the `review` status, which is not an approval.
+An agent MAY set the `review` status, which is not an approval.
 
 A skill here MAY turn on auto-merge for a PR. That is within scope and safe, as
 the repository's owner is required to put appropriate checks in place. Where the
