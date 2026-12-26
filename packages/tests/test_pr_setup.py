@@ -19,10 +19,8 @@ class UnreviewedCodeTest(unittest.TestCase):
         root = Path(temp.name).resolve()
         repo, ran = root / "repo", root / "ran"
         repo.mkdir()
-        # Leave out the config of whoever runs the tests
-        isolated = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
-        isolated["HOME"] = str(root)
-        patched = mock.patch.dict(os.environ, isolated)
+        # Review directories go under the home directory
+        patched = mock.patch.dict(os.environ, {"HOME": str(root)})
         patched.start()
         self.addCleanup(patched.stop)
 
