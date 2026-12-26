@@ -34,6 +34,8 @@ tell by eye what is missing.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 - Checking changes nothing.
+- Checking runs no command from the repository it checks, such as its lint or
+  tests.
 - One aspect that can't be checked doesn't stop the others.
 - A failure is told apart from a recommendation, and nothing unchecked is
   reported as passing.
