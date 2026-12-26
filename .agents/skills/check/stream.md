@@ -50,7 +50,10 @@ The repository needs CI jobs named `lint` and `test` before those checks are
 required. Without its job a check never reports, and every merge is blocked. Say
 so when reporting it.
 
-No decision record changes the first, as [the rules](SKILL.md#rules) say.
+No decision record changes the first, as [the rules](SKILL.md#rules) say. A
+required status check, approval, workflow, deployment, code scan or code quality
+rule meets it. An approval that only some files need, from code owners or named
+reviewers, doesn't.
 
 Classic branch protection doesn't count, as the standard is a ruleset.
 

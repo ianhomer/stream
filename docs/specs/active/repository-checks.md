@@ -27,8 +27,9 @@ tell by eye what is missing.
   where the repository records a rule of its own in place of one in the
   standard. That rule applies to that repository alone.
 - The owner or a user can make an exemption from any of these, a guardrail
-  included. An exemption isn't an end state: it says whether what it covers will
-  be fixed later, or the rule will be changed.
+  included, apart from needing no check or approval to merge, below. An
+  exemption isn't an end state: it says whether what it covers will be fixed
+  later, or the rule will be changed.
 - An exemption MUST be recorded: in the pull request if it is for that change
   alone, or in a decision record if it is long standing or wide ranging.
 - An exemption recorded in a pull request is prominent in its description,
@@ -43,7 +44,8 @@ tell by eye what is missing.
 - Each point can be referred to by name.
 - A point that is fixed is not raised again. One with an exemption in a decision
   record is listed as an exemption, not a failure, until it is fixed or the rule
-  is changed. An exemption never changes the rule itself.
+  is changed. An exemption never changes the rule itself. Needing no check or
+  approval to merge stays a failure.
 
 ## Out of scope
 
