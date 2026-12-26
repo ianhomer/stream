@@ -89,7 +89,9 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
 7. **Commit and push** if anything changed: one commit (or one per finding if
    they are unrelated) with a conventional message that names the findings
    addressed, then `git push`. If the push is rejected, merge the remote branch
-   and push again. Never force-push.
+   and push again. Never force-push. If it is refused for lack of permission,
+   follow
+   [When you can't push](../implement-change/SKILL.md#when-you-cant-push).
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
