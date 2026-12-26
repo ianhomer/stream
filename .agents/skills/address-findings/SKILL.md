@@ -100,8 +100,7 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
    follow
    [When you can't push](../implement-change/SKILL.md#when-you-cant-push). Once
    the user's push has landed, update the PR as below, taking out any note of
-   what was missing, turn auto-merge back on if you turned it off, and go on to
-   step 8 of this skill.
+   what was missing, and go on to step 8 of this skill.
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
