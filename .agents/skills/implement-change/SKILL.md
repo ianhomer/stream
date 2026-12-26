@@ -197,6 +197,14 @@ it on again when the change is done.
     review that the user or anyone else started until the user asks. Skip this
     if the user asked you not to.
 
+## Commands for the user
+
+In a command you ask the user to run, write a path in their home directory with
+`~`, such as `cd ~/.worktrees/<repo>/<type>-<short-name>`, not
+`/Users/<username>/...` or `/home/<username>/...`. It is shorter, and keeps
+their username out of PRs and replies. A shell doesn't expand `~` inside quotes,
+so leave it outside them.
+
 ## When you can't push
 
 A push can be refused because you lack a permission, such as a GitHub App that

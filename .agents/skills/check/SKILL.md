@@ -9,6 +9,10 @@ argument-hint: "[guardrails|testing|voice|stream|alignment|status] [owner/repo]"
 Check a repository and report what needs fixing. We report, and the user decides
 what to change.
 
+Write any command for the user to run as
+[Commands for the user](../implement-change/SKILL.md#commands-for-the-user)
+says.
+
 ## Aspects
 
 | Aspect     | Question                                                  | How                            | Default |
