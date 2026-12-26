@@ -86,8 +86,8 @@ session using the checkout.
 
 - **`prettier not found` or `ruff not found`:** run `make setup` in the main
   checkout.
-- **`node: not found`:** lint falls back to the newest Node.js that `nvm` has.
-  If there is none, install the version in `.node-version`.
+- **`node <version> not found`:** lint only runs the Node.js in
+  [`.node-version`](.node-version), from `PATH` or `nvm`. Install that version.
 - **Python formatting fails:** `make lint-fix` runs `ruff format`.
 - **Markdown formatting fails:** Prettier wraps Markdown, so don't wrap by hand.
 

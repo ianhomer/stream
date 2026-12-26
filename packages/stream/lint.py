@@ -20,6 +20,7 @@ RUFF = Path("test/.venv/bin/ruff")
 PYTHON_SHEBANG = re.compile(rb"#!.*\bpython3?\b")
 # A change to how files are linted can affect any of them
 LINT_CONFIG = (
+    ".node-version",
     ".prettierignore",
     ".prettierrc.json",
     ".python-version",
@@ -74,17 +75,26 @@ def check_syntax(root, files):
     return passed
 
 
-def newest_node(home):
-    """The directory of the newest node that nvm has, or None."""
-    found = []
-    for base in (".nvm", ".local/share/nvm"):
-        for pattern in ("versions/node/v*/bin/node", "v*/bin/node"):
-            for node in (home / base).glob(pattern):
-                if os.access(node, os.X_OK):
-                    version = node.parent.parent.name
-                    numbers = [int(n) for n in re.findall(r"\d+", version)]
-                    found.append((numbers, node.parent))
-    return max(found)[1] if found else None
+def node_version(node):
+    """What a node says its version is, or nothing if it can't say."""
+    try:
+        return run.output([str(node), "--version"])
+    except run.CommandError:
+        return ""
+
+
+def pinned_node(version, home):
+    """The directory of the node of this version, on PATH or from nvm, or
+    None."""
+    found = shutil.which("node")
+    if found and node_version(found) == f"v{version}":
+        return Path(found).parent
+    # Agents and GUI clients may not have nvm's node on PATH
+    for base in (".nvm/versions/node", ".local/share/nvm"):
+        node = home / base / f"v{version}" / "bin" / "node"
+        if os.access(node, os.X_OK):
+            return node.parent
+    return None
 
 
 def find_tool(root, tool):
@@ -105,11 +115,14 @@ def check_prettier(root, files, fix):
     if prettier is None:
         print("prettier not found. Run: make setup", flush=True)
         return False
+    version = (root / ".node-version").read_text().strip()
+    node = pinned_node(version, Path.home())
+    if node is None:
+        print(f"node {version} not found. Install it.", flush=True)
+        return False
+    # First, so that Prettier runs with it and not another
     env = dict(os.environ)
-    # Agents and GUI clients may not have node on PATH
-    node = None if shutil.which("node") else newest_node(Path.home())
-    if node:
-        env["PATH"] = f"{env.get('PATH', '')}{os.pathsep}{node}"
+    env["PATH"] = f"{node}{os.pathsep}{env.get('PATH', '')}"
     done = subprocess.run(
         [str(prettier), "--ignore-unknown", "--write" if fix else "--check"]
         + ["--log-level", "warn", *files],

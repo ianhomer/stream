@@ -59,6 +59,33 @@ class RuffTest(unittest.TestCase):
         self.assertFalse(passed)
 
 
+class PinnedNodeTest(unittest.TestCase):
+    def find(self, on_path, installed=()):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            for version in installed:
+                node = home / ".nvm/versions/node" / version / "bin/node"
+                node.parent.mkdir(parents=True)
+                node.touch(mode=0o755)
+            path = "/usr/bin/node" if on_path else None
+            with (
+                mock.patch.object(lint.shutil, "which", return_value=path),
+                mock.patch.object(lint.run, "output", return_value=on_path),
+            ):
+                found = lint.pinned_node("2.0.0", home)
+            return found and found.as_posix().removeprefix(home.as_posix())
+
+    def test_uses_the_node_on_path_of_that_version(self):
+        self.assertEqual(self.find("v2.0.0"), "/usr/bin")
+
+    def test_takes_that_version_from_nvm(self):
+        found = self.find("v3.0.0", ["v2.0.0", "v3.0.0"])
+        self.assertEqual(found, "/.nvm/versions/node/v2.0.0/bin")
+
+    def test_takes_no_other_version(self):
+        self.assertIsNone(self.find("v3.0.0", ["v3.0.0"]))
+
+
 class OnlyChangedTest(unittest.TestCase):
     def test_keeps_the_changed_files(self):
         found = lint.only_changed(["a", "b"], ["b", "removed"])
