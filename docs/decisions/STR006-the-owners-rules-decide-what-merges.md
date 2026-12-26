@@ -30,9 +30,8 @@ says. `review-pr` sets a `review` status, which an owner can require.
 - Where nothing is required, a PR may merge at once.
 - An approved PR whose checks pass ships, even while further changes to it are
   being made, such as fixes for findings. A change that misses the merge goes in
-  a new PR. So `address-findings` leaves auto-merge on while it fixes findings.
-  `implement-change` may still hold a merge back, for a follow-up you ask for or
-  while an earlier review is running.
+  a new PR. So the skills don't turn auto-merge off to wait for them, unless the
+  user asks.
 - Where stale approvals aren't dismissed, commits pushed after an approval can
   merge without anyone seeing them.
 - Where an approval is required but the `review` status isn't, a PR can merge

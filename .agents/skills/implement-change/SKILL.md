@@ -96,9 +96,9 @@ branch.
 Run `pr.py auto-merge <pr> on`. If it fails, leave the PR for the user to merge
 and tell them why. Never merge it another way.
 
-Before a follow-up to a PR that has auto-merge on, run
-`pr.py auto-merge <pr> off`, so that it can't merge without the follow-up. Turn
-it on again when the change is done.
+Don't turn it off to wait for further changes, unless the user asks you to hold
+the merge. A PR that the rules let through ships, and what misses the merge goes
+in a new PR.
 
 ## Steps
 
@@ -205,8 +205,8 @@ it on again when the change is done.
    the review if the user asked not to have one.
 
    If a review of an earlier push is still running, wait for its result before
-   you start this one, and leave auto-merge off until then. Otherwise the new
-   review could pass without the earlier one's findings.
+   you start this one. Otherwise the new review could pass without the earlier
+   one's findings.
 
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
@@ -263,8 +263,7 @@ are pushing.
 1. Push what you can. Put the refused changes in their own commit, after the
    others, without rewriting any that are already pushed.
 2. Open the PR if anything was pushed, and say in its description what is
-   missing. Leave [auto-merge](#auto-merge) off, turning it off if it is on, and
-   don't start a review.
+   missing. Don't turn on [auto-merge](#auto-merge) or start a review.
 3. Set the branch's upstream, so that a plain `git push` works, whether or not
    the branch is on the remote yet:
 
