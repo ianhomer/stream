@@ -41,7 +41,8 @@ its own.
 Make each change in its own worktree, so that we can work on several at once.
 The main checkout may be in use, by the user, by other sessions or as live
 configuration. Never switch its branch, edit files in it or commit there. The
-only change to make there is bringing `<default>` up to date (step 2).
+only changes to make there are bringing `<default>` up to date (step 2) and
+running the repository's setup for a missing tool (step 5).
 
 - Worktrees live in `~/.worktrees/<repo>/<type>-<short-name>`.
 - Read, edit, verify and commit with paths inside the worktree. Use
@@ -140,10 +141,16 @@ it on again when the change is done.
    files that only reads or builds inside the worktree. CI is no substitute, as
    you don't wait for it. A check that installs, deploys, changes the machine or
    needs CI's secrets is one that can't run.
-   - If a check's tool is missing, copy the manifest and lockfile that pin it on
-     `<default>` to a temporary directory, install from them with a frozen
-     lockfile and without install scripts, and run it from there. If `<default>`
-     doesn't pin it that way, the check can't run.
+   - If a check's tool is missing, run the setup step that `TESTING.md` or
+     `AGENTS.md` gives for it in the main checkout, so that it stays installed
+     for later sessions, then run the check again. Only do this when the main
+     checkout is on `<default>`, up to date and with no uncommitted changes, so
+     that you run only setup that has been merged.
+   - If you can't run setup there, or the tool is still missing, say why. Then
+     copy the manifest and lockfile that pin it on `<default>` to a temporary
+     directory, install from them with a frozen lockfile and without install
+     scripts, and run it from there. If `<default>` doesn't pin it that way, the
+     check can't run.
    - If a check can't run, say which and why.
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
