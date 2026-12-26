@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed), stream (GitHub is set up for these skills) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "check alignment", "setup stream", "set up this repository", "check the repo setup", "check the branch rules", "check status", "what's in flight", "what needs my attention", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|stream|alignment|status|what next] [owner/repo]"
+description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|alignment|status|what next] [owner/repo]"
 ---
 
 # Check
@@ -19,7 +19,6 @@ says.
 | ---------- | --------------------------------------------------------- | ------------------------------ | ------- |
 | guardrails | Does the repository comply with every one?                | [guardrails.md](guardrails.md) | Yes     |
 | testing    | Is testing set up well?                                   | [testing.md](testing.md)       | Yes     |
-| stream     | Is GitHub configured the way these skills need?           | [stream.md](stream.md)         | Yes     |
 | voice      | Is the writing in the repository's voice?                 | [voice.md](voice.md)           | Yes     |
 | alignment  | Do guardrails, specs, decisions and implementation agree? | [alignment.md](alignment.md)   | No      |
 
@@ -27,8 +26,8 @@ Run the aspects the user names, or the default ones if they name none.
 `alignment` is a deep check, which reads much of the repository, so run it only
 when the user names it. Read only the files for the aspects you run.
 
-"setup stream", "set up this repository", "check the repo setup" and "check the
-branch rules" name the `stream` aspect: run only that one.
+GitHub settings aren't an aspect: the
+[`stream-healthcheck`](../stream-healthcheck/SKILL.md) skill checks them.
 
 `status` isn't an aspect: it reports on the work, not the repository. Run it
 only when asked for, by following [status.md](status.md), and report as it says
@@ -37,10 +36,9 @@ instead of as [Report](#report) does.
 `what next` isn't an aspect either: it recommends changes. Run it only when
 asked for, by following [what-next.md](what-next.md), and report as it says.
 
-Only `stream` and `status` can check a repository that isn't checked out here.
-If the user names one as `owner/repo`, run `status` for it if they asked for
-that, and otherwise `stream`, saying the other aspects were skipped. `what next`
-needs a checkout, so if that is what they asked for, say so and run nothing.
+Only `status` can check a repository that isn't checked out here. If the user
+names one as `owner/repo` and asks for anything else, say that it needs a
+checkout and run nothing.
 
 ## Rules
 
@@ -65,16 +63,14 @@ needs a checkout, so if that is what they asked for, say so and run nothing.
   covers only what it names. [Owners](../implement-change/owners.md) says who
   can make one.
 - An accepted record can also set the repository's own rule in place of one in
-  [testing.md](testing.md) or [stream.md](stream.md), such as not requiring
-  signed commits. The record must say which of those rules it replaces, and what
-  the repository does instead. Judge the repository by its own rule, and say so
-  with a link to the record. It isn't an exemption, so it needs no end. A record
-  that doesn't say what it replaces is an exemption, not a rule. The rules of
-  `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so they are
-  changed in those files, not in a record.
-- No record changes one point: a default branch that needs no check or approval
-  to merge is always a `FIX`, as a change can then merge with nothing to hold it
-  back.
+  [testing.md](testing.md) or the
+  [healthcheck](../stream-healthcheck/SKILL.md#what-is-checked), such as not
+  requiring signed commits. The record must say which of those rules it
+  replaces, and what the repository does instead. Judge the repository by its
+  own rule, and say so with a link to the record. It isn't an exemption, so it
+  needs no end. A record that doesn't say what it replaces is an exemption, not
+  a rule. The rules of `GUARDRAILS.md` and `VOICE.md` are already the
+  repository's own, so they are changed in those files, not in a record.
 
 ## Report
 
@@ -84,13 +80,12 @@ what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
 you didn't check and why. Never report `OK` for something you didn't check.
 
 Give every point an ID, so that the user can refer to it: `GR1`, `GR2` for
-guardrails, `TS1` for testing, `ST1` for stream, `VO1` for voice, `AL1` for
-alignment and `NX1` for what next. This covers each `FIX`, `TIP`, question for
-the user and thing not checked. Number them in order within each aspect. Keep a
-point's ID for the rest of the conversation, including when you run the check
-again, and don't reuse the ID of one that is gone. Where a point is about a
-guardrail rule, write the rule's ID beside it, as in `GR2 (rule G1)`, so that
-the two aren't confused.
+guardrails, `TS1` for testing, `VO1` for voice, `AL1` for alignment and `NX1`
+for what next. This covers each `FIX`, `TIP`, question for the user and thing
+not checked. Number them in order within each aspect. Keep a point's ID for the
+rest of the conversation, including when you run the check again, and don't
+reuse the ID of one that is gone. Where a point is about a guardrail rule, write
+the rule's ID beside it, as in `GR2 (rule G1)`, so that the two aren't confused.
 
 ## Remediation
 
@@ -107,11 +102,11 @@ the conversation is lost, and the next check raises the point again.
   record accepted, as an owner made it. If `AGENTS.md` doesn't say where
   decision records are, add that in the same PR. Don't loosen the guardrail
   itself, unless an owner explicitly asks to change it.
-- Where an owner never means to follow a rule in `testing.md` or `stream.md` in
-  this repository, record that in an accepted decision record there: which rule
-  it replaces, what the repository does instead, who chose it and why. As for an
-  exemption, `AGENTS.md` must say where decision records are. This also ends an
-  exemption from that rule.
+- Where an owner never means to follow a rule in `testing.md` or the healthcheck
+  in this repository, record that in an accepted decision record there: which
+  rule it replaces, what the repository does instead, who chose it and why. As
+  for an exemption, `AGENTS.md` must say where decision records are. This also
+  ends an exemption from that rule.
 - A default branch that needs no check or approval to merge can't be accepted in
   a record. Say that only requiring one fixes it.
 - Where the user wants to change one of this skill's own checks for every
