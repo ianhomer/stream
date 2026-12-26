@@ -205,38 +205,34 @@ are pushing.
 2. Open the PR if anything was pushed, and say in its description what is
    missing. Leave [auto-merge](#auto-merge) off, turning it off if it is on, and
    don't start a review.
-3. Say why the push was refused, and give the user these steps, filled in, each
-   with its own command.
+3. Say why the push was refused, and give the user these steps, filled in.
    1. Change to the worktree:
 
       ```bash
       cd <worktree>
       ```
 
-   2. Inspect the diff. Ask them to read it, as they push with their own access,
-      and a changed workflow can run as soon as it arrives.
+   2. Inspect what `<sha>` adds to `<pushed>`, in the git tool they prefer. Ask
+      them to, as they push with their own access, and a changed workflow can
+      run as soon as it arrives. Don't give a command or show the diff for this,
+      as their check must not rely on you.
+   3. Push that commit:
 
       ```bash
-      git log -p --first-parent <pushed>..<sha>
-      ```
-
-   3. Push exactly what they read:
-
-      ```bash
-      git push git@<host>:<owner>/<repo>.git <sha>:refs/heads/<branch>
+      git -c url.git@<host>:.insteadOf=https://<host>/ push origin <sha>:refs/heads/<branch>
       ```
 
    `<sha>` is the commit to push. `<pushed>` is `origin/<branch>`, or the base,
    such as `origin/<default>`, if the branch isn't on the remote yet.
 
-   Keep the SSH URL, even if the remote's is HTTPS, as an HTTPS push may sign in
-   as you were just refused. Tell them to run it in their own terminal, not
+   `insteadOf` pushes over SSH for this command only, as an HTTPS push may sign
+   in as you were just refused. Tell them to run it in their own terminal, not
    through your session, which may rewrite SSH to HTTPS.
 
 4. When they say they have pushed, run `git fetch origin` and check that
-   `origin/<branch>` has `<sha>`. A push by URL sets no upstream, so run
-   `git -C <worktree> branch --set-upstream-to=origin/<branch>`. Then carry on
-   from where you left off. In this skill, that is step 8.
+   `origin/<branch>` has `<sha>`. Pushing a commit by its SHA sets no upstream,
+   so run `git -C <worktree> branch --set-upstream-to=origin/<branch>`. Then
+   carry on from where you left off. In this skill, that is step 8.
 
 ## PR description
 
