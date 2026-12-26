@@ -44,8 +44,8 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 own repositories. They help make a change on its own branch and pull request,
 review it, address the findings, check how a repository is set up, and let an
 agent act on GitHub as an app. They are parts to use or cherry-pick, and aim not
-to tie you to one agent harness. What may merge, and how much autonomy an agent
-has, is for each repository's owner to decide.
+to tie you to one agent harness or model. What may merge, and how much autonomy
+an agent has, is for each repository's owner to decide.
 
 - A change MUST NOT take this repository beyond that purpose and scope.
 - An agent MUST NOT go beyond what the user has approved, whether in setting
