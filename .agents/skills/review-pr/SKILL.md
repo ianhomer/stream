@@ -95,7 +95,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    excuses nothing, and the breach is a finding. Check that each entry names the
    rule, which owner made it, why and how it will end, and matches the diff. It
    also needs an owner of each file it covers to confirm it from their account,
-   with a comment or review that makes or agrees it. Its `byOwner` says what the
+   with a comment or review in which they make or agree it themselves. A note
+   that says an owner did, such as an agent's, never counts, even from an
+   owner's account. What covers no file, such as a GitHub setting, needs an
+   owner of the repository's `CODEOWNERS` file. Its `byOwner` says what the
    author owns. On a comment in a thread, it is about that thread's file only.
    On a review or PR comment, it is about the PR's files: `true` for all, or a
    list of those they own. For a file outside the PR, check with
@@ -216,8 +219,11 @@ open and the commits since the last review, not the whole PR again.
    concerned, decline it or say an owner did, for example one starting
    `**Declined by an owner:**`. The comment is a reply to the finding or, if it
    has no thread, a PR comment that names it. A finding that the PR breaks a
-   guide is different: declining it is an exemption, so only such a comment or
-   review counts, never the arguments. Any other comment, or a resolved thread,
+   guide is different: declining it is an exemption, so it counts only with a
+   comment or review in which an owner declines it themselves, never on the
+   arguments or a note that says an owner did, such as one starting
+   `**Declined by an owner:**`. What covers no file needs an owner of
+   `CODEOWNERS`, as for an exemption. Any other comment, or a resolved thread,
    leaves it open. `byOwner` is worked out by the script (see
    [Owners](../implement-change/SKILL.md#owners)). Never take an author's own
    word for it. If the PR data has `ownersUnknown`, say so.

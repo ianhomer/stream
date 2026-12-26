@@ -90,8 +90,9 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
      is the user, once you have checked, or the author of a comment with
      `byOwner` true or listing the file. Silence, "ok" to something else or your
      own disagreement is not a decline. If in doubt, ask. A finding that the PR
-     breaks a guide counts as declined only once an owner's comment or review on
-     the PR says so. Until then it is waiting.
+     breaks a guide counts as declined only once an owner declines it themselves
+     in a comment or review on the PR. Your own note doesn't count. Until then
+     it is waiting.
    - **Waiting on an owner:** someone who isn't an owner, the user included,
      doesn't want the change. Leave it open.
    - **Clear:** you may act on it, as step 4 says, and the fix is specific and
