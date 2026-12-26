@@ -202,6 +202,9 @@ open and the commits since the last review, not the whole PR again.
 - Only report issues in the PR's own changes. Mention existing problems
   separately and briefly.
 - Cite findings as `file:line`.
+- Write any command for the user to run as
+  [Commands for the user](../implement-change/SKILL.md#commands-for-the-user)
+  says.
 - Return the full review as your result as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
