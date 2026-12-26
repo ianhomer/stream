@@ -77,9 +77,9 @@ class ReviewTest(unittest.TestCase):
 
     def test_puts_each_finding_in_its_place(self):
         findings = [
-            {"path": "a.md", "line": 3, "body": "**MUST** inline"},
-            {"path": "a.md", "body": "**SHOULD** on the file"},
-            {"body": "**COULD** on the PR"},
+            {"path": "a.md", "line": 3, "body": "**⚠️ BLOCK** inline"},
+            {"path": "a.md", "body": "**RECOMMEND** on the file"},
+            {"body": "**TINY** on the PR"},
         ]
         text = review(findings=findings, open=4)
         code, _, calls = act("review", "1", SHA, text=text)
@@ -102,7 +102,7 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(posted[3][1]["description"], "4 findings remaining")
 
     def test_refuses_before_posting_anything(self):
-        finding = {"body": "**COULD** text"}
+        finding = {"body": "**TINY** text"}
         for name, text in {
             "an approval": review(event="APPROVE"),
             "no body": review(body=" "),
@@ -131,7 +131,7 @@ class ReviewTest(unittest.TestCase):
                 self.assertEqual((code, calls), (1, []))
 
     def test_a_failure_part_way_sets_no_status(self):
-        text = review(findings=[{"body": "**COULD** text"}], open=1)
+        text = review(findings=[{"body": "**TINY** text"}], open=1)
         results = [
             json.dumps({"html_url": URL}),
             run.CommandError(["gh"], 1, "HTTP 422"),

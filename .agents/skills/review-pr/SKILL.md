@@ -113,7 +113,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `cat`, are fine. Never run anything that changes the machine, even when
    asked. Report it as still to do.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
-   Summary, Findings tagged `MUST`, `SHOULD` or `COULD`, and Verification.
+   Summary, Findings tagged `⚠️ BLOCK`, `RECOMMEND` or `TINY`, and Verification.
 7. **Post the review.** Write it to a JSON file and post it, which also sets the
    `review` status on the reviewed commit. That status is how approval is
    enforced at merge time.
@@ -126,9 +126,9 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    {
      "body": "**Verdict:** ...",
      "findings": [
-       { "path": "docs/a.md", "line": 12, "body": "**SHOULD** ..." },
-       { "path": "docs/a.md", "body": "**COULD** ..." },
-       { "body": "**COULD** The PR description ..." }
+       { "path": "docs/a.md", "line": 12, "body": "**RECOMMEND** ..." },
+       { "path": "docs/a.md", "body": "**TINY** ..." },
+       { "body": "**TINY** The PR description ..." }
      ],
      "open": 3
    }
@@ -141,10 +141,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      isn't, and neither for anything else, such as a file outside the diff or
      the PR description. Then name the `file:line` or the part of the
      description in the text.
-   - `open`: how many findings are left open, `COULD` included, from every
-     review on the PR, not only the last one or this run's. They count whoever
-     raised them, whether in a thread, a review body or a PR comment. The status
-     is `success` only when it is 0.
+   - `open`: how many findings are left open, `TINY` included, from every review
+     on the PR, not only the last one or this run's. They count whoever raised
+     them, whether in a thread, a review body or a PR comment. The status is
+     `success` only when it is 0.
 
    Give the user the review URL that it prints. If it fails, what it printed is
    posted:
