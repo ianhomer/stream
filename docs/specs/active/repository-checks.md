@@ -20,6 +20,8 @@ tell by eye what is missing.
 - A deeper check, run only when asked for, reports whether the guardrails,
   specs, decisions and implementation agree, and whether each gap between them
   is explicit. It reports the five most serious misalignments.
+- When asked what next, it recommends the five changes most worth making, and
+  why.
 - Guardrails and voice are judged by the repository's own guides. Testing and
   GitHub settings are judged by the standard that comes with the check, except
   where the repository records a rule of its own in place of one in the
