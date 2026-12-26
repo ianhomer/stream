@@ -188,8 +188,9 @@ def show(path, repo, pr, limit, follow):
     lines, offset = read_lines(path)
     events = matching(lines, repo, pr)[-limit:]
     if not events and not follow:
-        hint = "" if enabled() else f". Set {SWITCH}=true to log them"
-        print(f"No steps logged in {path}{hint}")
+        # The agent's environment decides, which may not be this one
+        print(f"No steps logged in {path}")
+        print(f"Steps are only logged where the agent has {SWITCH}=true")
     while True:
         for event in events:
             print(format_event(event), flush=True)

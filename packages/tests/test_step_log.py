@@ -64,9 +64,8 @@ class StepLogTest(unittest.TestCase):
         self.output.assert_not_called()
 
     def test_says_how_to_turn_logging_on(self):
-        self.patch(os.environ, {"STREAM_DEBUG": "false"})
         _, out, _ = self.run_main("show")
-        self.assertIn("Set STREAM_DEBUG=true", out)
+        self.assertIn("where the agent has STREAM_DEBUG=true", out)
 
     def test_logs_a_step_that_names_no_skill(self):
         code, _, err = self.run_main("log", "--step", "push")
