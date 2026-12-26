@@ -122,6 +122,10 @@ has, is for each repository's owner to decide.
 - An agent MUST NOT go beyond what the user has approved, whether in setting
   guardrails, the scope of the repository or a change to it. The skills, agents
   and scripts here MUST hold to the same bounds.
+- Asking for a change approves committing and pushing it and opening its pull
+  request. The repository's rules decide what merges. Where they require no
+  checks, approval to merge is implied, which `/check` MUST report as a gap,
+  recommending required checks.
 - Within those bounds, they MUST encourage flow efficiency, security,
   codification and automation, so that the user's attention goes to decisions,
   with little noise.
