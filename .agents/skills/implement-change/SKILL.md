@@ -227,7 +227,9 @@ are pushing.
    through your session, which may rewrite SSH to HTTPS.
 
 4. When they say they have pushed, run `git fetch origin` and check that
-   `origin/<branch>` has `<sha>`. Then carry on from step 8.
+   `origin/<branch>` has `<sha>`. A push by URL sets no upstream, so run
+   `git -C <worktree> branch --set-upstream-to=origin/<branch>`. Then carry on
+   from where you left off. In this skill, that is step 8.
 
 ## PR description
 

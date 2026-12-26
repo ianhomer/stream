@@ -91,7 +91,9 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
    addressed, then `git push`. If the push is rejected, merge the remote branch
    and push again. Never force-push. If it is refused for lack of permission,
    follow
-   [When you can't push](../implement-change/SKILL.md#when-you-cant-push).
+   [When you can't push](../implement-change/SKILL.md#when-you-cant-push). Once
+   the user's push has landed, turn auto-merge back on if you turned it off, and
+   carry on from step 8 of this skill.
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
