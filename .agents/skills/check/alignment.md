@@ -31,9 +31,14 @@ with the implementation and with each other. Look for:
 - **Stale:** a record that describes what is no longer there.
 
 A gap is explicit, and not a misalignment, where the repository says that it
-exists, such as in an exemption, an exclusion, a record's consequences or a
-spec's open questions. A source that doesn't bind can make a gap explicit. A gap
-that is described wrongly is still a misalignment.
+exists. A gap that is described wrongly is still a misalignment.
+
+- **From a guardrail:** only an exclusion it lists, or an exemption that the
+  [Rules](SKILL.md#rules) accept, makes a gap explicit. List an exemption as
+  they say.
+- **Between specs, decisions and implementation:** any statement of it will do,
+  such as a record's consequences or a spec's open questions, even in a source
+  that doesn't bind.
 
 Confirm each misalignment by reading both sides. A search that finds nothing
 isn't enough to say that something is missing.
@@ -51,5 +56,6 @@ For each, give:
 - which side looks wrong, and the fix: change the implementation, change the
   record, or make the gap explicit. The user decides.
 
-Each is a `FIX`. If you found more than five, say how many more, without listing
-them. If you found none, report `OK`. Say what you didn't compare.
+Each is a `FIX`, or a `TIP` if it is only about a SHOULD or SHOULD NOT. If you
+found more than five, say how many more, without
+listing them. If you found none, report `OK`. Say what you didn't compare.
