@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -161,6 +162,20 @@ class RemoveTest(unittest.TestCase):
             prefix=pr_setup.PREFIX, suffix=pr_setup.SUFFIX, dir=self.root
         )
         return Path(made)
+
+    def test_removes_only_old_leftovers(self):
+        old, new = self.make(), self.make()
+        lookalike = self.root / "pr-setup-review"
+        lookalike.mkdir()
+        (lookalike / ".git").write_text("gitdir: elsewhere")
+        past = time.time() - pr_setup.STALE_AFTER - 60
+        for directory in (old, lookalike):
+            os.utime(directory, (past, past))
+        with mock.patch("sys.stderr"):
+            pr_setup.remove_stale(self.root)
+        self.assertEqual(
+            [d.exists() for d in (old, new, lookalike)], [False, True, True]
+        )
 
     def test_removes_what_setup_made(self):
         made = self.make()

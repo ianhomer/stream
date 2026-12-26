@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 from stream import pr_data, run
@@ -25,6 +26,9 @@ SUFFIX = "-review"
 
 # The worktree in each of those directories, beside the diff
 WORKTREE = "wt-review"
+
+# Seconds before a review directory counts as left behind
+STALE_AFTER = 24 * 60 * 60
 
 # Seconds for the lint script, which only compiles files
 CHECK_LIMIT = 120
@@ -199,6 +203,17 @@ def remove(directory):
         shutil.rmtree(directory)
 
 
+def remove_stale(root):
+    """Remove what interrupted reviews left behind."""
+    for directory in root.glob(f"{PREFIX}*{SUFFIX}"):
+        try:
+            if time.time() - directory.stat().st_mtime > STALE_AFTER:
+                remove(directory)
+        except (run.CommandError, OSError, ValueError) as error:
+            # A leftover is no reason to stop this review
+            print(f"Not removed: {directory}: {error}", file=sys.stderr)
+
+
 def setup(number):
     data = pr_data.fetch(number, only_new=True)
     if data["state"] != "OPEN":
@@ -217,6 +232,7 @@ def setup(number):
     )
     root = review_root()
     root.mkdir(parents=True, exist_ok=True)
+    remove_stale(root)
     prefix = f"{PREFIX}{number}-"
     directory = Path(tempfile.mkdtemp(prefix=prefix, suffix=SUFFIX, dir=root))
     try:
