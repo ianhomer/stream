@@ -179,10 +179,11 @@ it on again when the change is done.
    and fix a failure before step 9. If it hasn't finished, report it as not run.
    Don't wait for it.
 
-9. **Turn on [auto-merge](#auto-merge)** and **start a review** of a new PR,
-   with the `review-pr` skill, passing only the PR number, only once you think
-   the change is done. Each review costs tokens, so don't start one on work you
-   expect to change. It is done when:
+9. **Turn on [auto-merge](#auto-merge)** and **start a review**, with the
+   `review-pr` skill, passing only the PR number, only once you think the change
+   is done. Review a new PR, and again after each follow-up, as a review covers
+   only the commits it saw. Each review costs tokens, so don't start one on work
+   you expect to change. It is done when:
    - everything asked for on this PR is in it, with no further commits planned,
      including for requests that arrived while you were working
    - verification has run and nothing it found is left to fix
@@ -191,6 +192,10 @@ it on again when the change is done.
    Don't ask whether it's done. If it isn't, start the review when it is. Skip
    the review if the user asked not to have one.
 
+   If a review of an earlier push is still running, wait for its result before
+   you start this one, and leave auto-merge off until then. Otherwise the new
+   review could pass without the earlier one's findings.
+
 10. **Report** the PR URL, the worktree path, what changed, what was verified
     and what wasn't, without waiting for the review to finish. Say that the
     review has started, or that the PR still needs one (`review-pr`) before it
@@ -198,13 +203,13 @@ it on again when the change is done.
     and never set the `review` commit status yourself. Don't wait for, watch or
     poll CI checks, as they are enforced at merge time. The one exception is
     step 8's look at a check you couldn't run.
-11. **Address the reviews you start.** When the result of the review you started
-    in step 9, on a PR you opened in step 8, arrives, pass it on. If it has
-    findings, run the `address-findings` skill with the PR number and the
-    review's URL, without being asked, and say that it is unattended. It fixes
-    the clear ones among the findings your reviews raised that are still open,
-    and asks the user about any that need a decision. Do the same for each
-    re-review that follows from it, up to the
+11. **Address the reviews you start.** When the result of a review you started
+    in step 9 arrives, pass it on. If it has findings, and you opened the PR,
+    now or earlier, or were asked to address it, run the `address-findings`
+    skill with the PR number and the review's URL, without being asked, and say
+    that it is unattended. It fixes the clear ones among the findings your
+    reviews raised that are still open, and asks the user about any that need a
+    decision. Do the same for each re-review that follows from it, up to the
     [limit on rounds](../address-findings/SKILL.md#limit-on-rounds). Leave a
     review that the user or anyone else started until the user asks. Skip this
     if the user asked you not to.
