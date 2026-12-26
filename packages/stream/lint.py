@@ -1,6 +1,7 @@
 """The one way to lint this repository. It never runs what it checks."""
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -97,8 +98,31 @@ def pinned_node(version, home):
     return None
 
 
+def pinned_version(root, name):
+    """The version of a lint tool that its manifest pins, or None."""
+    if name == "prettier":
+        manifest = json.loads((root / "test/package.json").read_text())
+        return manifest["devDependencies"].get(name)
+    lines = (root / "test/requirements.txt").read_text().splitlines()
+    pins = dict(line.split("==", 1) for line in lines if "==" in line)
+    return pins.get(name)
+
+
+def on_path(root, name):
+    """The tool on PATH, if it is the pinned version, or None."""
+    found = shutil.which(name)
+    if not found:
+        return None
+    try:
+        printed = run.output([found, "--version"]).split()
+    except run.CommandError:
+        return None
+    return Path(found) if pinned_version(root, name) in printed else None
+
+
 def find_tool(root, tool):
-    """The tool that make setup installed, or None."""
+    """The tool that make setup installed, else one of the same version on
+    PATH, or None."""
     if os.access(root / tool, os.X_OK):
         return root / tool
     # A new worktree has no packages, so use those of the main checkout
@@ -107,7 +131,7 @@ def find_tool(root, tool):
         cwd=root,
     )
     found = Path(common).parent / tool
-    return found if os.access(found, os.X_OK) else None
+    return found if os.access(found, os.X_OK) else on_path(root, tool.name)
 
 
 def check_prettier(root, files, fix):

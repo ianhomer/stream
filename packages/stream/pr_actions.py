@@ -30,11 +30,6 @@ REOPEN = """mutation($id:ID!){
 # Seconds to wait while GitHub works out whether a PR can be merged
 MERGEABLE_WAITS = (2, 4)
 
-# Looking for finished checks: the seconds between looks, and how many more
-# looks to take. All within the two minutes that an agent's command may get
-CHECK_WAIT = 10
-CHECK_LOOKS = 9
-
 
 class Refused(Exception):
     """What was asked for isn't something to send to GitHub."""
@@ -105,56 +100,19 @@ def auto_merge(number, on):
     return f"auto-merge is {'on' if on else 'off'}"
 
 
-def check_results(number):
-    """The head commit, and the name and result of each check on it."""
+def checks(number):
+    """A line for each check on the head commit, with its result."""
     found = json.loads(
         run.repeatable(
-            ["gh", "pr", "view", str(number)]
-            + ["--json", "headRefOid,statusCheckRollup"]
+            ["gh", "pr", "view", str(number), "--json", "statusCheckRollup"]
         )
-    )
-    results = []
-    for check in found["statusCheckRollup"]:
+    )["statusCheckRollup"]
+    lines = []
+    for check in found:
         # A check run has no conclusion until it completes
         result = check.get("state") or check.get("conclusion") or "not finished"
         name = check.get("context") or check.get("name")
-        results.append((name, result.lower()))
-    return found.get("headRefOid"), results
-
-
-def unfinished(results, names):
-    """Whether CI has yet to start or finish, or to list one of the named
-    checks. The review status isn't CI."""
-    # A list, as two checks can have the same name
-    found = [(name, result) for name, result in results if name != "review"]
-    waiting = ("not finished", "pending", "expected")
-    if not found or not set(names) <= {name for name, _ in found}:
-        return True
-    return any(result in waiting for _, result in found)
-
-
-def checks(number, names=None, commit=None):
-    """A line for each check on the head commit, with its result.
-
-    Waits for them if names is a list, which may be empty, and until commit is
-    the head, as GitHub can be slow to see a push.
-    """
-    # By the clock too, as each look can itself be slow
-    deadline = time.monotonic() + CHECK_WAIT * CHECK_LOOKS
-    head, results = check_results(number)
-    for _ in range(0 if names is None else CHECK_LOOKS):
-        stale = commit and head != commit
-        done = not stale and not unfinished(results, names)
-        if done or time.monotonic() >= deadline:
-            break
-        time.sleep(CHECK_WAIT)
-        head, results = check_results(number)
-    # Results of another commit would say nothing about this one
-    if commit and head != commit:
-        return f"GitHub doesn't have {commit} as the head yet"
-    lines = [f"{result}: {name}" for name, result in results]
-    listed = {name for name, _ in results}
-    lines += [f"not listed: {n}" for n in names or [] if n not in listed]
+        lines.append(f"{result.lower()}: {name}")
     return "\n".join(lines) or "no checks have started"
 
 
@@ -320,16 +278,7 @@ def parse(argv):
     command.add_argument("--file", type=Path)
     command = add("auto-merge", "turn auto-merge on or off", "pr")
     command.add_argument("switch", choices=("on", "off"))
-    command = add("checks", "print the result of each check", "pr")
-    command.add_argument(
-        "--wait",
-        nargs="*",
-        metavar="check",
-        help="first give them, and any named, time to finish",
-    )
-    command.add_argument(
-        "--commit", type=commit_id, help="the pushed commit to see results of"
-    )
+    add("checks", "print the result of each check", "pr")
     add("underway", "mark a commit as under review", "commit")
     command = add("result", "set the status a review ends with", "commit")
     command.add_argument("--open", type=int, required=True)
@@ -363,7 +312,7 @@ def act(args):
     elif command == "auto-merge":
         yield auto_merge(args.pr, args.switch == "on")
     elif command == "checks":
-        yield checks(args.pr, args.wait, args.commit)
+        yield checks(args.pr)
     elif command == "underway":
         yield underway(args.commit)
     elif command == "result":

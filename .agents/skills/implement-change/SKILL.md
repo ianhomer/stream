@@ -156,7 +156,17 @@ it on again when the change is done.
      directory, install from them with a frozen lockfile and without install
      scripts, and run it from there. If `<default>` doesn't pin it that way, the
      check can't run.
-   - If a check can't run, say which and why.
+   - Before you give up on a tool, look for a copy of the pinned version that is
+     already on the machine.
+   - If a check can't run, say which and why, and what the user has to do so
+     that it runs next time.
+
+   CI is the gate, not where a fault should be found: aim for it never to fail.
+   So verify before every push, a follow-up's or a fix's included, and don't
+   wait on CI in place of it. If CI fails all the same, fix the failure and also
+   what let it through, such as the guide, the setup or the check, so that it is
+   caught before the next push.
+
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
    agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and
@@ -174,15 +184,6 @@ it on again when the change is done.
    unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
    update its description with `pr.py edit <pr> --file <file>` when it no longer
    matches.
-
-   If a check couldn't run, CI's result is the only one there is, so get it
-   after every push, a follow-up's included. Turn [auto-merge](#auto-merge) off
-   if it is on, then run `pr.py checks <pr> --commit <sha> --wait <name>...`,
-   with the full id of the pushed commit and the names of the CI checks that
-   cover what couldn't run. A check passes only on `success`: treat any other
-   result, or no result, as not run. Fix a failure before step 9. While one is
-   unfinished or not listed, run that again, up to three times. If it still is,
-   or there is no CI for it, report it as not run and leave auto-merge off.
 
 9. **Turn on [auto-merge](#auto-merge)** and **start a review**, with the
    `review-pr` skill, passing only the PR number, only once you think the change
@@ -206,8 +207,7 @@ it on again when the change is done.
     review has started, or that the PR still needs one (`review-pr`) before it
     can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
     and never set the `review` commit status yourself. Don't wait for, watch or
-    poll CI checks, as they are enforced at merge time. The one exception is
-    step 8's wait for a check you couldn't run.
+    poll CI checks, as they are enforced at merge time.
 11. **Address the reviews you start.** When the result of a review you started
     in step 9 arrives, pass it on. If it has findings, and you opened the PR,
     now or earlier, or were asked to address it, run the `address-findings`

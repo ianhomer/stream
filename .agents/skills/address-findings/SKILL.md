@@ -89,25 +89,20 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
      awareness"), or it is already fixed. Reply and, if nothing is left to do,
      resolve.
 6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
-   findings don't cover. Run the safe checks that apply (the repository's lint
-   and tests as `TESTING.md` or `AGENTS.md` describes, and `git grep` for
-   leftovers). Don't run anything that changes the machine unless the user asks.
+   findings don't cover. Before you commit, run every check that CI runs on
+   those files, as step 5 of
+   [implement-change](../implement-change/SKILL.md#steps) says, and `git grep`
+   for leftovers. Don't run anything that changes the machine unless the user
+   asks.
 7. **Commit and push** if anything changed: one commit (or one per finding if
    they are unrelated) with a conventional message that names the findings
    addressed, then `git push`. If the push is rejected, merge the remote branch
    and push again. Never force-push. If it is refused for lack of permission,
    follow
    [When you can't push](../implement-change/SKILL.md#when-you-cant-push). Once
-   the user's push has landed, carry on as below, taking out any note of what
-   was missing when you update the PR.
-
-   If a check couldn't run, get CI's result for the pushed commit before you
-   reply or ask for a re-review, as step 8 of
-   [implement-change](../implement-change/SKILL.md#steps) says, which turns
-   auto-merge off meanwhile.
-
-   Turn auto-merge back on if you or that step turned it off, unless a check is
-   failed or not run. Ask for the re-review in step 10 either way.
+   the user's push has landed, update the PR as below, taking out any note of
+   what was missing, turn auto-merge back on if you turned it off, and go on to
+   step 8 of this skill.
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change

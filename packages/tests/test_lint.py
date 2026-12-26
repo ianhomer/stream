@@ -115,6 +115,30 @@ class PrettierTest(unittest.TestCase):
         run.assert_not_called()
 
 
+class OnPathTest(unittest.TestCase):
+    def find(self, name, printed):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "test").mkdir()
+            (root / "test/package.json").write_text(
+                '{"devDependencies": {"prettier": "1.2.3"}}'
+            )
+            (root / "test/requirements.txt").write_text("ruff==4.5.6\n")
+            with (
+                mock.patch.object(lint.shutil, "which", return_value=name),
+                mock.patch.object(lint.run, "output", return_value=printed),
+            ):
+                return lint.on_path(root, name)
+
+    def test_takes_the_pinned_version(self):
+        self.assertEqual(self.find("prettier", "1.2.3"), Path("prettier"))
+        self.assertEqual(self.find("ruff", "ruff 4.5.6"), Path("ruff"))
+
+    def test_takes_no_other_version(self):
+        self.assertIsNone(self.find("prettier", "1.2.4"))
+        self.assertIsNone(self.find("ruff", "ruff 4.5.60"))
+
+
 class OnlyChangedTest(unittest.TestCase):
     def test_keeps_the_changed_files(self):
         found = lint.only_changed(["a", "b"], ["b", "removed"])
