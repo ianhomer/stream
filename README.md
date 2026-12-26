@@ -6,7 +6,8 @@ Use them in any of your repositories.
 
 ## Getting started
 
-You'll need Claude Code, Python 3.15, `git` and `gh`, signed in to GitHub.
+You'll need macOS or Linux, Claude Code, Python 3.15, `git` and `gh`, signed in
+to GitHub.
 
 1. Clone and install:
 
@@ -17,12 +18,14 @@ You'll need Claude Code, Python 3.15, `git` and `gh`, signed in to GitHub.
    ```
 
 2. Start a new Claude Code session in a repository of yours.
-3. Ask `/check`. It reports what is missing, and changes nothing.
+3. Ask `/check`. It runs your tests and lint, reports what is missing, and
+   changes no files.
 4. Ask for a small change, such as "fix the typo in the README".
 
 Asking for a change lets the agent commit, push, open a pull request, review it
-and turn on auto-merge. **Where your repository requires no checks, the pull
-request may merge at once.** `/check stream` shows what to require.
+and turn on auto-merge. **Unless your repository requires the `review` status
+check, the pull request may merge before it is reviewed.** `/check stream` shows
+what to require.
 
 ## What you can ask
 
