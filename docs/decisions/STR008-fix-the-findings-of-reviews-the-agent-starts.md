@@ -13,11 +13,11 @@ tags: [review, autonomy, security, untrusted-input]
 
 ## Context
 
-[STR004](STR004-fix-only-the-first-reviews-findings-unasked.md) fixed only the
-first review's findings unasked, so that reviews and fixes didn't loop. Stopping
-there is too soon, as later findings are often just as clear. Whether a change
-merges is controlled by the checks and approval on its pull request, but an
-agent and a reviewer that disagree could go round forever.
+[STR004](superseded/STR004-fix-only-the-first-reviews-findings-unasked.md) fixed
+only the first review's findings unasked, so that reviews and fixes didn't loop.
+Stopping there is too soon, as later findings are often just as clear. Whether a
+change merges is controlled by the checks and approval on its pull request, but
+an agent and a reviewer that disagree could go round forever.
 
 Others can still comment on a PR, and nobody has seen those comments before
 something acts on them.

@@ -16,10 +16,10 @@ tags: [review, security, untrusted-input]
 ## Context
 
 A review runs with the user's credentials, on a branch that nobody has reviewed
-yet. Under [STR001](STR001-review-with-the-checks-on-main.md) it ran the lint
-script of the default branch on the PR's files. That script differs between
-repositories, so nothing made sure that it loaded none of the PR's code or
-config.
+yet. Under [STR001](superseded/STR001-review-with-the-checks-on-main.md) it ran
+the lint script of the default branch on the PR's files. That script differs
+between repositories, so nothing made sure that it loaded none of the PR's code
+or config.
 
 ## Decision
 
