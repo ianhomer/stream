@@ -62,7 +62,8 @@ needs a checkout, so if that is what they asked for, say so and run nothing.
   failure. List it as an exemption, with a link to the record and how it will
   end, until it is fixed or the rule is changed. If the record doesn't say how
   it will end, the point is still a failure: say what the record lacks. A record
-  covers only what it names.
+  covers only what it names. [Owners](../implement-change/owners.md) says who
+  can make one.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or [stream.md](stream.md), such as not requiring
   signed commits. The record must say which of those rules it replaces, and what
@@ -100,7 +101,7 @@ raises the point again.
 
 - To fix a point, change whatever makes the check raise it: the code or docs it
   found fault with, `GUARDRAILS.md`, or this skill's own checks.
-- To accept a point, an [owner](../implement-change/SKILL.md#owners) makes an
+- To accept a point, an [owner](../implement-change/owners.md) makes an
   exemption from the rule in this repository. Record it in a decision record
   there, which says who made it, why, and how it will end: what it covers is
   fixed later, or the rule is changed. If they didn't say which, ask. Mark the

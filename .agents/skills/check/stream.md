@@ -29,8 +29,9 @@ send anything but `GET` requests to the API. The user makes the fixes.
    using the line the script prints under it, and give the settings URL it
    prints. A `TIP` is a recommendation, not a failure: pass it on as one. The
    script doesn't know about decision records, so apply any
-   [exemption or rule of the repository's own](SKILL.md#rules) to what it
-   prints. If it could not check, give the error and don't guess the result.
+   [exemption or rule of the repository's own](SKILL.md#rules) to what it prints
+   ([who can make one](../implement-change/owners.md)). If it could not check,
+   give the error and don't guess the result.
 
 ## What is checked
 

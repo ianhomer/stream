@@ -249,31 +249,6 @@ says, before the steps below.
 
 Tell the user, and give both PRs.
 
-## Owners
-
-An exemption, an accepted decision and a declined finding each need an **owner**
-of each file concerned: whoever `CODEOWNERS` on the default branch names for it,
-or a repository admin where it names no one. Different owners can each agree
-their part. What covers no file, such as a GitHub setting, needs an owner of the
-repository's `CODEOWNERS` file. `byOwner` in the PR data doesn't say who that
-is, as it is about the PR's files. Run `owners.py` below on the path of the
-`CODEOWNERS` file, or `.github/CODEOWNERS` where there is none, and compare the
-author's login. A user need not be an owner, and doesn't need to be one to work
-on their own branch.
-
-Before you take the user's word for one of these, list the owners, staying in
-the repo:
-
-```bash
-python3 <skill-dir>/../review-pr/owners.py <path>...
-```
-
-It also prints who `gh` is signed in as. If that is `unknown` or an app, ask the
-user for their GitHub login. If they don't own any of the files concerned, or it
-can't tell who the owners are, don't record the exemption, acceptance or
-decline. If they own only some, record what they agreed, and that it doesn't
-count yet. Either way, say who can.
-
 ## Commands for the user
 
 In a command you ask the user to run, write a path in their home directory with
@@ -357,7 +332,7 @@ anything that wouldn't change what they do. Use a todo (`- [ ]`) only for a step
 they must do themselves, such as cleaning up an existing machine, and say when
 and why. Put a command in a `bash` block.
 
-If an [owner](#owners) makes an exemption from one of the repository's guides,
+If an [owner](owners.md) makes an exemption from one of the repository's guides,
 such as a guardrail or its voice, the Handover MUST start with it, marked ⚠️
 **EXEMPTIONS** so that the reviewer can't miss it. Only an owner can make one.
 It isn't an end state, so it says how it will end: what it covers is fixed
