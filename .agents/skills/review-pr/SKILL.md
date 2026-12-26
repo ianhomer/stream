@@ -114,6 +114,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    asked. Report it as still to do.
 6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `⚠️ BLOCK`, `RECOMMEND` or `TINY`, and Verification.
+   Verification never says that tests or lint weren't run or are left to CI, as
+   that is understood.
 7. **Post the review.** Write it to a JSON file and post it, which also sets the
    `review` status on the reviewed commit. That status is how approval is
    enforced at merge time.

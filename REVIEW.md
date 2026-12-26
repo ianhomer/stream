@@ -80,5 +80,5 @@ make lint  # syntax and formatting
   - **RECOMMEND** Important quality, portability or edge-case concern.
   - **TINY** Optional polish. It still blocks the merge until it is fixed or a
     user explicitly declines it.
-- **Verification:** what was read and checked, and what wasn't. Tests are left
-  to CI.
+- **Verification:** what was read and checked, and what wasn't. Don't note that
+  tests and lint weren't run, as they are always left to CI.
