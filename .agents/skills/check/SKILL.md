@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed), stream (GitHub is set up for these skills) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "check alignment", "setup stream", "set up this repository", "check the repo setup", "check the branch rules", "check status", "what's in flight" or "what needs my attention". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|stream|alignment|status] [owner/repo]"
+description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed), stream (GitHub is set up for these skills) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check stream", "check alignment", "setup stream", "set up this repository", "check the repo setup", "check the branch rules", "check status", "what's in flight", "what needs my attention", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|stream|alignment|status|what next] [owner/repo]"
 ---
 
 # Check
@@ -34,9 +34,13 @@ branch rules" name the `stream` aspect: run only that one.
 only when asked for, by following [status.md](status.md), and report as it says
 instead of as [Report](#report) does.
 
+`what next` isn't an aspect either: it recommends changes. Run it only when
+asked for, by following [what-next.md](what-next.md), and report as it says.
+
 Only `stream` and `status` can check a repository that isn't checked out here.
 If the user names one as `owner/repo`, run `status` for it if they asked for
-that, and otherwise `stream`, saying the other aspects were skipped.
+that, and otherwise `stream`, saying the other aspects were skipped. `what next`
+needs a checkout, so if that is what they asked for, say so and run nothing.
 
 ## Rules
 
@@ -69,12 +73,13 @@ what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
 you didn't check and why. Never report `OK` for something you didn't check.
 
 Give every point an ID, so that the user can refer to it: `GR1`, `GR2` for
-guardrails, `TS1` for testing, `ST1` for stream, `VO1` for voice and `AL1` for
-alignment. This covers each `FIX`, `TIP`, question for the user and thing not
-checked. Number them in order within each aspect. Keep a point's ID for the rest
-of the conversation, including when you run the check again, and don't reuse the
-ID of one that is gone. Where a point is about a guardrail rule, write the
-rule's ID beside it, as in `GR2 (rule G1)`, so that the two aren't confused.
+guardrails, `TS1` for testing, `ST1` for stream, `VO1` for voice, `AL1` for
+alignment and `NX1` for what next. This covers each `FIX`, `TIP`, question for
+the user and thing not checked. Number them in order within each aspect. Keep a
+point's ID for the rest of the conversation, including when you run the check
+again, and don't reuse the ID of one that is gone. Where a point is about a
+guardrail rule, write the rule's ID beside it, as in `GR2 (rule G1)`, so that
+the two aren't confused.
 
 ## Remediation
 

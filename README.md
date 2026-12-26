@@ -6,8 +6,9 @@ reviewed against the repository's own review guide, and the findings are
 addressed before it merges. The `/check` skill reports whether a repository
 meets its guardrails, has testing set up well and has the GitHub settings these
 skills need. `/check alignment` looks deeper, and reports where the guardrails,
-specs, decisions and implementation disagree. `/check status` shows the open
-PRs, their reviews and findings, and what is needed from you.
+specs, decisions and implementation disagree. `/check what next` recommends the
+five changes most worth making. `/check status` shows the open PRs, their
+reviews and findings, and what is needed from you.
 
 ## Install
 
