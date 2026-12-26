@@ -1,0 +1,89 @@
+---
+name: stream
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check).
+---
+
+# Stream
+
+Each of the other skills does one thing, then stops. This one says what comes
+next. Do each step by running the skill it names, without being asked. The user
+can ask you to stop after any step, or to leave one out.
+
+Asking for a change is permission to commit, push, open the PR and turn on
+[auto-merge](#auto-merge) without asking again.
+
+In this skill, `pr.py` is `python3 <skill-dir>/../review-pr/pr.py`, where
+`<skill-dir>` is this skill's base directory. Run it from the PR's worktree, and
+give it the PR's number.
+
+## Steps
+
+1. **Make the change** with the `implement-change` skill. If the user asked for
+   findings to be addressed, start at step 3.
+2. **When the change is done**, turn on [auto-merge](#auto-merge) and **start a
+   review** with the `review-pr` skill, passing only the PR number. Review a new
+   PR, and again after each follow-up, as a review covers only the commits it
+   saw. Each review costs tokens, so don't start one on work you expect to
+   change. It is done when:
+   - everything asked for on this PR is in it, with no further commits planned,
+     including for requests that arrived while you were working
+   - verification has run and nothing it found is left to fix
+   - you aren't waiting on an answer from the user that could change it
+
+   Don't ask whether it's done. If it isn't, do this step when it is. Skip the
+   review if the user asked not to have one. If a push was refused, skip this
+   step until the user has pushed.
+
+   If a review of an earlier push is still running, wait for its result before
+   you start this one. Otherwise the new review could pass without the earlier
+   one's findings.
+
+3. **Address the findings** with the `address-findings` skill.
+   - When the result of a review you started arrives, pass it on. If it has
+     findings, and you opened the PR, now or earlier, or were asked to address
+     it, run the skill with the PR number and the review's URL, and say that it
+     is unattended. Skip this if the user asked you not to.
+   - Leave a review that the user or anyone else started until the user asks.
+4. **Request a re-review** with the `review-pr` skill if step 3 replied to a
+   finding or pushed a commit, once every open finding is fixed, declined by an
+   [owner](../implement-change/owners.md) or needs no change, even if only the
+   PR description changed. Pass the PR number and any findings an owner
+   declined. Skip this if a finding is still waiting or not done, the fix isn't
+   pushed, or the user asked not to have one. Then do step 3 again with its
+   result, up to the [limit on rounds](#limit-on-rounds).
+
+If a PR merged without your last commits, the new PR for them gets its own
+auto-merge and review, as in step 2.
+
+## Auto-merge
+
+Turn on auto-merge for each PR you open. The repository's rules decide what a PR
+needs before it merges. Where they need nothing, it may merge at once, and that
+is fine.
+
+Skip it if the user asked you not to, or the PR's base is not the default
+branch.
+
+Run `pr.py auto-merge <pr> on`. If it fails, leave the PR for the user to merge
+and tell them why. Never merge it another way.
+
+Don't turn it off to wait for further changes, unless the user asks you to hold
+the merge. A PR that the rules let through ships, and what misses the merge goes
+in a new PR.
+
+## Limit on rounds
+
+A round is one run of `address-findings` and the re-review that follows it.
+After three rounds on a PR, don't start another. If findings are still open,
+tell the user what they are, what each round tried, and where you and the review
+disagree, with a recommendation. Go on only once the user says to, or settles
+it, which allows three more.
+
+## Report
+
+Don't wait for a review before reporting. Say whether it has started and whether
+auto-merge is on, and that the PR can merge before its review passes unless the
+repository requires the `review` status. Don't say that a review holds the merge
+back unless you know that it does. Don't merge the PR yourself, and never set
+the `review` commit status yourself. Don't wait for, watch or poll CI checks, as
+they are enforced at merge time.

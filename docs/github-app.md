@@ -217,9 +217,9 @@ commits, they should show as **Verified**. Ask it to run
   never one. The app's own reviews and findings still count, so a re-review
   covers only what is new, and the findings can be addressed. To decline a
   finding or make an exemption, comment on the PR yourself.
-- **Merging.** Once you have approved a PR, the agent can merge it. The
-  `implement-change` skill turns on auto-merge, so your approval merges the PR
-  once its required checks pass.
+- **Merging.** Once you have approved a PR, the agent can merge it. The `stream`
+  skill turns on auto-merge, so your approval merges the PR once its required
+  checks pass.
 
 ## Undo
 

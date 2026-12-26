@@ -19,9 +19,9 @@ safeguards.
 
 ## Decision
 
-`implement-change` turns on auto-merge for the PRs it opens against the default
-branch, without checking the repository's rules first. Skills never approve a PR
-or bypass the owner's checks, as
+`stream` turns on auto-merge for the PRs it opens against the default branch,
+without checking the repository's rules first. Skills never approve a PR or
+bypass the owner's checks, as
 [G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
 says. `review-pr` sets a `review` status, which an owner can require.
 

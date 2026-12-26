@@ -218,8 +218,8 @@ open and the commits since the last review, not the whole PR again.
    finding that is still open, reply on its thread saying what is left
    (`pr.py reply <pr> <comment-id> --file <file>`) instead of adding a
    duplicate, and if that thread is resolved, reopen it
-   (`pr.py reopen <thread-id> --pr <pr>`) so `address-findings` picks it up. It
-   still counts in `open`. Don't resolve threads.
+   (`pr.py reopen <thread-id> --pr <pr>`) so that it shows as open. It still
+   counts in `open`. Don't resolve threads.
 5. **Report** the same result back, with the review URL.
 
 ## Rules
@@ -236,4 +236,3 @@ open and the commits since the last review, not the whole PR again.
 - Post one review per run, and each finding once. Don't repeat findings already
   commented on the PR, as listed by `pr-data.py`. On a re-review, run it without
   `--new` before posting a new finding, as `--new` leaves out older ones.
-- Findings are addressed with the `address-findings` skill.

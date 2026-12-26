@@ -126,8 +126,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    After a push, check that the PR didn't merge without it, as
    [When the PR merged first](../implement-change/SKILL.md#when-the-pr-merged-first)
    says. If it did, open the new PR, then do steps 8 and 9 on the merged one,
-   naming the new PR in each reply. Skip the rest of this step and step 10, as
-   the new PR gets its own review.
+   naming the new PR in each reply. Skip the rest of this step.
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
@@ -172,30 +171,11 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    Don't resolve threads started by someone else's finding that you only partly
    addressed, and never resolve to make the list look finished.
 
-10. **Request a re-review** with the `review-pr` skill if this run replied to a
-    finding or pushed a commit, once every open finding is fixed, declined by an
-    owner or needs no change, even if only the PR description changed. Pass the
-    PR number and any findings an owner declined. Skip this if a finding is
-    still waiting or not done, the fix isn't pushed, or the user asked not to.
-    When its result arrives with findings, run this skill again with the PR
-    number and the re-review's URL, and say that it is unattended, unless the
-    user asked you not to. Stop at the [limit on rounds](#limit-on-rounds).
-11. **Report** in the conversation: whether the base was merged, which files
+10. **Report** in the conversation: whether the base was merged, which files
     conflicted and how each was resolved, what was fixed (with commit), what was
-    replied to, what was resolved, and what is open and why, with the questions
-    for the user. Say that the re-review has started, or, after a push, that the
-    PR still needs one (`review-pr`). Either way, say that the PR can merge
-    before the re-review passes unless the repository requires the `review`
-    status. Pass on its result when it arrives. Don't wait for it before
-    reporting.
-
-## Limit on rounds
-
-A round is one run of this skill and the re-review that follows it. After three
-rounds on a PR, don't start another. If findings are still open, tell the user
-what they are, what each round tried, and where you and the review disagree,
-with a recommendation. Go on only once the user says to, or settles it, which
-allows three more.
+    replied to, what was resolved, what an owner declined, and what is open and
+    why, with the questions for the user. After a push, say that the new commits
+    haven't been reviewed.
 
 ## Rules
 
@@ -203,8 +183,8 @@ allows three more.
   briefly instead.
 - Don't approve, request changes, merge or dismiss reviews.
 - Never set the `review` commit status. Only `review-pr` does. New commits don't
-  have it, so a push needs a re-review (step 10). Only a repository that
-  requires the status holds the merge until then.
+  have it, and only a repository that requires the status holds the merge until
+  they are reviewed.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.
