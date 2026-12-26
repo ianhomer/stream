@@ -17,6 +17,11 @@ have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
 `python3 <skill-dir>/../review-pr/pr.py`, where `<skill-dir>` is this skill's
 base directory. Run it from the repo, and give it the PR's number, not a URL.
 
+Log the `triage`, `verify`, `commit` and `push` steps as
+[Log your steps](../implement-change/SKILL.md#log-your-steps) says, with
+`--skill address-findings` and `--pr <number>`. From this skill, the script is
+`<skill-dir>/../implement-change/steps.py`.
+
 ## Steps
 
 1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR

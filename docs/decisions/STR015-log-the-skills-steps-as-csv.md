@@ -1,0 +1,56 @@
+---
+id: STR015
+status: accepted
+date: 2026-12-26
+scope:
+  - packages/stream/step_log.py
+  - .agents/skills/
+tags: [harness, logging, sandbox]
+---
+
+# Log the skills' steps to a CSV file
+
+## Context
+
+We want to follow how far the skills have got, and later to check that they took
+their steps in order, as the [step log spec](../specs/active/step-log.md) says.
+Several agents and scripts can run at once, and the log must not depend on one
+harness.
+
+## Decision
+
+Everything logs to one file, `steps.csv`, in the folder that `STREAM_LOG_DIR`
+names, by default `~/.local/state/stream`. Each line is one event, with no
+header:
+
+```text
+time,repo,branch,pr,skill,step,status,note
+```
+
+[`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
+line it opens the file to append, takes an exclusive `flock`, takes the time,
+writes the line with one `write` and closes the file. Commas and control
+characters in values are replaced, so nothing is quoted. New columns go on the
+end. A step is a name, not a number, which shifts when a skill is edited.
+
+Scripts log what they change, with no `skill`. An agent logs a step itself, with
+`steps.py`, only where no script runs.
+
+## Consequences
+
+- Two sessions on the same pull request show as one timeline.
+- It is a record, not proof.
+- An agent runs one more command for each step that no script does.
+- A sandbox needs to write to the folder, and a sandboxed agent may use a
+  different folder from your own shell.
+- The lock is only reliable on a local disk.
+- The file grows until you delete it.
+
+## Rejected alternatives
+
+- JSON lines: harder to read by eye, for fields that we don't need.
+- Reading a harness's transcripts: works for one harness only, and infers steps
+  from commands.
+- A session column: repository, branch and pull request are enough to group
+  lines.
+- Relying on append mode alone: nothing guarantees that lines don't mix.

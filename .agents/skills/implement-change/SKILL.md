@@ -21,6 +21,21 @@ have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
 base directory. Run it from the PR's worktree, and give it the PR's number, not
 a URL.
 
+## Log your steps
+
+Where no script does a step, log it once it is done, or has failed, so that
+`steps.py show` can follow the work:
+
+```bash
+python3 <skill-dir>/steps.py log --skill <skill> --step <step> --status done
+```
+
+Run it from the change's worktree. Add `--pr <number>` once there is a PR, and
+give `--status failed` for a step that failed. `<skill>` is this one's name. The
+steps here are `branch` (step 3), `verify` (step 5), `commit` (step 6) and
+`push` (step 7). The scripts log their own, so don't log those. If it fails,
+carry on.
+
 ## One change, one PR
 
 Each PR does one well bounded thing, so we can review, merge and revert it on
