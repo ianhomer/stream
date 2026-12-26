@@ -42,7 +42,7 @@ Make each change in its own worktree, so that we can work on several at once.
 The main checkout may be in use, by the user, by other sessions or as live
 configuration. Never switch its branch, edit files in it or commit there. The
 only changes to make there are bringing `<default>` up to date (step 2) and
-running the repository's setup for a missing tool (step 5).
+running setup that installs a missing tool inside it (step 5).
 
 - Worktrees live in `~/.worktrees/<repo>/<type>-<short-name>`.
 - Read, edit, verify and commit with paths inside the worktree. Use
@@ -141,10 +141,15 @@ it on again when the change is done.
    files that only reads or builds inside the worktree. CI is no substitute, as
    you don't wait for it. A check that installs, deploys, changes the machine or
    needs CI's secrets is one that can't run.
-   - If a check's tool is missing, run the setup step that `TESTING.md` or
-     `AGENTS.md` gives for it in the main checkout, so that it stays installed
-     for later sessions, then run the check again. Only do this when the main
-     checkout is on `<default>`, up to date and with no uncommitted changes, so
+   - If a check's tool is missing, run the setup step for it in the main
+     checkout, so that it stays installed for later sessions, then run the check
+     again. Take the step from the main checkout's copy of `TESTING.md` or
+     `AGENTS.md`. Only run one that installs inside the main checkout from a
+     committed lockfile or pin, and never one that changes the rest of the
+     machine, such as installing a toolchain. Only do this when the main
+     checkout has no uncommitted changes and
+     `git -C <main-checkout> rev-parse HEAD` matches
+     `git -C <main-checkout> rev-parse origin/<default>` after the fetch, so
      that you run only setup that has been merged.
    - If you can't run setup there, or the tool is still missing, say why. Then
      copy the manifest and lockfile that pin it on `<default>` to a temporary
