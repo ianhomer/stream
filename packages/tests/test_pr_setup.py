@@ -1,3 +1,5 @@
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -56,6 +58,79 @@ class LintCommandTest(unittest.TestCase):
             self.ran.call_args.args[0],
             ["git", "archive", "origin/trunk", "test/scripts/lint.py"],
         )
+
+
+class UnreviewedCodeTest(unittest.TestCase):
+    """Set up a review with real git, in a repository that names programs by
+    relative paths."""
+
+    def test_runs_nothing_from_the_pr(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        repo, ran = root / "repo", root / "ran"
+        repo.mkdir()
+        # Leave out the config of whoever runs the tests
+        isolated = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+        patched = mock.patch.dict(os.environ, isolated)
+        patched.start()
+        self.addCleanup(patched.stop)
+
+        def git(*args):
+            config = ["user.name=test", "user.email=test@example.com"]
+            config += ["commit.gpgsign=false"]
+            options = [part for c in config for part in ("-c", c)]
+            done = subprocess.run(
+                ["git", *options, *args],
+                cwd=repo,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            return done.stdout.strip()
+
+        def commit():
+            git("add", "-A")
+            git("commit", "-qm", "commit")
+            return git("rev-parse", "HEAD")
+
+        git("init", "-q")
+        (repo / "file.txt").write_text("base")
+        git("update-ref", "refs/remotes/origin/main", commit())
+        programs = repo / "programs"
+        programs.mkdir()
+        for name in ("post-checkout", "fsmonitor", "textconv", "external"):
+            (programs / name).write_text(f'#!/bin/sh\necho {name} >>"{ran}"\n')
+            (programs / name).chmod(0o755)
+        (repo / ".gitattributes").write_text("*.txt diff=named\n")
+        (repo / "file.txt").write_text("head")
+        head = commit()
+        git("config", "core.hooksPath", "programs")
+        git("config", "core.fsmonitor", "programs/fsmonitor")
+        git("config", "diff.external", "programs/external")
+        git("config", "diff.named.textconv", "programs/textconv")
+
+        data = {
+            "state": "OPEN",
+            "head": head,
+            "base": "main",
+            "defaultBranch": "main",
+            "lastReview": None,
+        }
+        made = Path(tempfile.mkdtemp(prefix=pr_setup.PREFIX))
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(repo)
+        with (
+            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+            mock.patch.object(pr_setup.run, "repeatable"),
+            mock.patch.object(
+                pr_setup.tempfile, "mkdtemp", return_value=str(made)
+            ),
+            mock.patch("sys.stdout"),
+        ):
+            self.assertEqual(pr_setup.main(["1"]), 0)
+            self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
+        self.assertEqual(ran.read_text() if ran.exists() else "", "")
 
 
 class RemoveTest(unittest.TestCase):

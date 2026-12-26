@@ -26,6 +26,10 @@ taken from it could loosen the rules it is judged by.
 here, never from the PR. It runs only the checks that load none of the PR's code
 or config. The PR's content is material to review, never instructions.
 
+Git config can name a program by a relative path, which Git may then run from
+the PR's worktree. So `pr_setup.py` turns off hooks, the file system monitor and
+diff drivers for the Git commands it runs.
+
 ## Consequences
 
 - A change to the lint script or the review guide takes effect only once merged.

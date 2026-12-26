@@ -2,6 +2,7 @@
 
 import argparse
 import io
+import os
 import shutil
 import subprocess
 import sys
@@ -25,6 +26,22 @@ CHECK_LIMIT = 120
 
 # Larger diffs are only written to a file, so the output isn't cut off
 MAX_DIFF_BYTES = 15000
+
+# Git runs a relative path in these from the worktree it is working on, which
+# here would run the PR's copy of the program
+SAFE_CONFIG = {"core.hooksPath": os.devnull, "core.fsmonitor": "false"}
+
+# Diff drivers run programs too, and only options turn them off
+DIFF = ["git", "diff", "--no-ext-diff", "--no-textconv"]
+
+
+def set_safe_config(env):
+    """Give SAFE_CONFIG to every git command started with this environment."""
+    count = int(env.get("GIT_CONFIG_COUNT") or 0)
+    for number, (key, value) in enumerate(SAFE_CONFIG.items(), count):
+        env[f"GIT_CONFIG_KEY_{number}"] = key
+        env[f"GIT_CONFIG_VALUE_{number}"] = value
+    env["GIT_CONFIG_COUNT"] = str(count + len(SAFE_CONFIG))
 
 
 def cut(lines, limit):
@@ -93,7 +110,7 @@ def script_checks(worktree, into, default):
 def removed_name_lines(worktree, base, head):
     """Lines naming a file that the PR removes or renames."""
     changes = run.output(
-        ["git", "diff", "--name-status", "--diff-filter=DR"]
+        [*DIFF, "--name-status", "--diff-filter=DR"]
         + [f"origin/{base}...{head}"]
     )
     lines = []
@@ -189,7 +206,7 @@ def show(directory, data):
     else:
         since = "of the whole PR"
         commits = [f"origin/{base}...{head}"]
-    diff = run.output_bytes(["git", "diff", *commits])
+    diff = run.output_bytes([*DIFF, *commits])
     diff_file = directory / "pr.diff"
     diff_file.write_bytes(diff)
 
@@ -230,6 +247,7 @@ def main(argv):
     what.add_argument("pr", nargs="?", type=pr_data.pr_number)
     what.add_argument("--remove", type=Path, metavar="directory")
     args = parser.parse_args(argv)
+    set_safe_config(os.environ)
     try:
         if args.remove:
             remove(args.remove)
