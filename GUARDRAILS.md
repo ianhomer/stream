@@ -126,8 +126,6 @@ has, is for each repository's owner to decide.
   codification and automation, so that the user's attention goes to decisions,
   with little noise.
 
----
-
 ## G4. Tests are isolated
 
 A test here is an automated test, such as those that `make test` runs. Checks
