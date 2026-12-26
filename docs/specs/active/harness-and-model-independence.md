@@ -1,0 +1,54 @@
+---
+id: harness-and-model-independence
+status: active
+date: 2026-12-26
+tags: [agents, harness, models, install, portability, worktrees, sandbox]
+---
+
+# Use any harness and any model
+
+## Need
+
+A developer chooses their own agent harness and models, and may change them. The
+skills and their install assume Claude Code, and the reviewer agent names a
+model, so another choice means changing this repository.
+
+A harness also decides where an agent may write, such as with a sandbox. Skills
+that name a folder of their own fail there, and can leave work half done, such
+as a branch with no worktree.
+
+[Reusable skills](reusable-skills.md) and [safe agents](safe-agents.md) also ask
+things of a harness.
+
+## Requirements
+
+- You can install and use the skills and agents with any harness that can run
+  shell commands, read and edit files, and follow a skill's instructions.
+- Claude Code comes first.
+- You can use them with any model, and choose which one does each job.
+- The reviewer may have a default model, to keep its token use down, which you
+  can override.
+- Changing harness or model needs no change to this repository.
+- The safety rules hold whatever the harness and model.
+- A harness with no subagents can still review, in the session, under the same
+  safety rules.
+- A harness can choose where the skills put worktrees, without knowing anything
+  else about them.
+- With no choice of folder made, the skills still work.
+- The skills use the chosen folder at the first attempt.
+- A folder that can't be used stops the work before anything is created, and
+  says why. No other folder is used instead.
+
+## Out of scope
+
+- Harnesses that can't do what the first requirement names.
+- Working the same, or as well, with every model.
+- Choosing a harness or model for you.
+- Moving worktrees that already exist, and setting up a sandbox.
+
+## Success
+
+You use the skills with a harness and model of your choice, without changing
+them. A harness is known to work once a change and its review have run end to
+end in it. In a sandbox that allows the folder you chose, they get their
+worktrees there, with no failed attempt and nothing left behind.
