@@ -10,9 +10,10 @@ import sys
 
 from stream import run
 
-DESCRIPTION = """Print who owns each path, and who gh is signed in as. Only
-reads. Exits 0, or 2 if it can't tell, when nobody is to be treated as an
-owner."""
+DESCRIPTION = """Print who owns each path, and who gh is signed in as. With
+--by, say instead whether those logins between them own every file concerned.
+Only reads. Exits 0, 1 if they don't, or 2 if it can't tell, when nobody is to
+be treated as an owner."""
 
 # Where GitHub looks, in order. It uses the first that is there
 LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
@@ -25,7 +26,9 @@ def lines_of(path, *options):
 
 
 def codeowners(default):
-    """The text of the default branch's CODEOWNERS, or None if it has none."""
+    """Where the default branch's CODEOWNERS is and its text, or where one
+    would go and None.
+    """
     for location in LOCATIONS:
         try:
             found = lines_of(
@@ -37,8 +40,8 @@ def codeowners(default):
             if "HTTP 404" not in str(error):
                 raise
             continue
-        return "\n".join(found)
-    return None
+        return location, "\n".join(found)
+    return LOCATIONS[0], None
 
 
 def rules(text):
@@ -83,7 +86,8 @@ class Owners:
     """The owners of a repository's files. Asks GitHub for each thing once."""
 
     def __init__(self, default):
-        self.text = codeowners(default) or ""
+        self.location, text = codeowners(default)
+        self.text = text or ""
         self.found = {}
 
     def members(self, name):
@@ -133,15 +137,79 @@ class Owners:
             return False
         return True if len(found) == len(paths) else found
 
+    def missing(self, logins, paths):
+        """The paths that none of the logins owns."""
+        return [
+            path
+            for path in paths
+            if not any(self.owns(login, [path]) for login in logins)
+        ]
+
+
+def pr_files(number):
+    """The files a PR changes, with the old name of each one it renames."""
+    return lines_of(
+        f"repos/{{owner}}/{{repo}}/pulls/{number}/files",
+        "--paginate",
+        "-q",
+        ".[] | .filename, (.previous_filename // empty)",
+    )
+
+
+def concerned(owners, paths, number=None, no_file=False):
+    """The files that an approval needs an owner of."""
+    found = list(paths)
+    if number is not None:
+        found += pr_files(number)
+    if no_file:
+        # What covers no file needs an owner of CODEOWNERS
+        found.append(owners.location)
+    return list(dict.fromkeys(found))
+
+
+def verdict(owners, logins, paths):
+    """Whether the logins count for the paths, and lines that say why."""
+    if not paths:
+        return False, ["doesn't count: no file to own"]
+    missing = owners.missing(logins, paths)
+    if not missing:
+        return True, ["counts"]
+    lines = ["doesn't count, as none of them owns:"]
+    for path in missing:
+        found = ", ".join(sorted(owners.of(path))) or "nobody"
+        lines.append(f"{path}: owned by {found}")
+    return False, lines
+
 
 def main(argv):
     parser = argparse.ArgumentParser(prog="owners.py", description=DESCRIPTION)
-    parser.add_argument("paths", nargs="+", metavar="path")
+    parser.add_argument("paths", nargs="*", metavar="path")
+    parser.add_argument(
+        "--by",
+        action="append",
+        metavar="login",
+        help="who said it; repeat for each",
+    )
+    parser.add_argument(
+        "--pr", type=int, metavar="number", help="add the PR's files"
+    )
+    parser.add_argument(
+        "--no-file",
+        action="store_true",
+        help="it covers something that isn't a file",
+    )
     args = parser.parse_args(argv)
+    if not (args.paths or args.pr is not None or args.no_file):
+        parser.error("give a path, --pr or --no-file")
     try:
         default = lines_of("repos/{owner}/{repo}", "-q", ".default_branch")
         owners = Owners(default[0])
-        for path in args.paths:
+        paths = concerned(owners, args.paths, args.pr, args.no_file)
+        if args.by:
+            counts, lines = verdict(owners, args.by, paths)
+            print("\n".join(lines))
+            return 0 if counts else 1
+        for path in paths:
             logins = ", ".join(sorted(owners.of(path))) or "nobody"
             print(f"{path}: {logins}")
     except run.CommandError as error:

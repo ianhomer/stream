@@ -35,7 +35,7 @@ exists. A gap that is described wrongly is still a misalignment.
 
 - **From a guardrail:** only an exclusion it lists, or an exemption that the
   [Rules](SKILL.md#rules) accept, makes a gap explicit. List an exemption as
-  they say.
+  they say. [Owners](../implement-change/owners.md) says who can make one.
 - **Between specs, decisions and implementation:** any statement of it will do,
   such as a record's consequences or a spec's open questions, even in a source
   that doesn't bind.

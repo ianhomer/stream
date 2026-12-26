@@ -1,4 +1,6 @@
+import io
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
 
 from stream import owners, run
@@ -8,15 +10,21 @@ def missing(path):
     return run.CommandError(["gh"], 1, f"{path}: Not Found (HTTP 404)")
 
 
-def repository(codeowners=None, admins=("Boss",), teams=()):
+def repository(codeowners=None, admins=("Boss",), teams=(), files=()):
     """A stand-in for GitHub's API."""
 
     def answer(command, **options):
         path = command[-1]
+        if command[-2] == ".default_branch":
+            return "main"
+        if command[1:3] == ["api", "user"]:
+            return "boss"
         if "/contents/" in path:
             if codeowners is None or "/.github/CODEOWNERS" not in path:
                 raise missing(path)
             return codeowners
+        if "/pulls/" in path:
+            return "\n".join(files)
         if "permission=admin" in path:
             return "\n".join(admins)
         return "\n".join(dict(teams)[path])
@@ -85,6 +93,56 @@ class OwnersTest(unittest.TestCase):
         with mock.patch.object(owners.run, "output", side_effect=error):
             with self.assertRaises(run.CommandError):
                 owners.Owners("main")
+
+
+class VerdictTest(unittest.TestCase):
+    CODEOWNERS = "* @boss\na @ann\nb @bob"
+
+    def run_main(self, *argv, **repo):
+        out = io.StringIO()
+        with repository(self.CODEOWNERS, **repo), redirect_stdout(out):
+            code = owners.main(list(argv))
+        return code, out.getvalue()
+
+    def test_counts_for_paths(self):
+        cases = [
+            (["ann"], ["a"], 0),
+            (["Ann"], ["a"], 0),
+            (["eve"], ["a"], 1),
+            # Owners can each agree their part
+            (["ann", "bob"], ["a", "b"], 0),
+            (["ann"], ["a", "b"], 1),
+        ]
+        for logins, paths, expected in cases:
+            with self.subTest(logins=logins, paths=paths):
+                by = [arg for login in logins for arg in ("--by", login)]
+                self.assertEqual(self.run_main(*by, *paths)[0], expected)
+
+    def test_names_what_is_missing(self):
+        code, out = self.run_main("--by", "ann", "a", "b")
+        self.assertEqual(code, 1)
+        self.assertIn("b: owned by bob", out)
+        self.assertNotIn("a: owned by", out)
+
+    def test_no_file_needs_an_owner_of_codeowners(self):
+        self.assertEqual(self.run_main("--by", "ann", "--no-file")[0], 1)
+        self.assertEqual(self.run_main("--by", "boss", "--no-file")[0], 0)
+
+    def test_takes_the_files_of_a_pr(self):
+        files = ("a", "b")
+        by = ["--by", "ann", "--pr", "1"]
+        self.assertEqual(self.run_main(*by, files=files)[0], 1)
+        by += ["--by", "bob"]
+        self.assertEqual(self.run_main(*by, files=files)[0], 0)
+
+    def test_a_pr_with_no_files_counts_for_nobody(self):
+        self.assertEqual(self.run_main("--by", "boss", "--pr", "1")[0], 1)
+
+    def test_cannot_tell(self):
+        error = run.CommandError(["gh"], 1, "HTTP 403")
+        with mock.patch.object(owners.run, "output", side_effect=error):
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(owners.main(["--by", "ann", "a"]), 2)
 
 
 if __name__ == "__main__":
