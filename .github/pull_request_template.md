@@ -15,4 +15,5 @@ there's nothing to say.
 - Then what's worth knowing: choices to check, manual testing you recommend,
   what wasn't verified and risks.
 - Use a todo (`- [ ]`) only for a step the reader must do. Say when, and why.
+  The PR can't merge until each is ticked, and only the reader ticks them.
 -->
