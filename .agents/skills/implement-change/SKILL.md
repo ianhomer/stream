@@ -175,9 +175,11 @@ it on again when the change is done.
    update its description with `pr.py edit <pr> --file <file>` when it no longer
    matches.
 
-   If a check couldn't run, look once at its result now (`pr.py checks <pr>`)
-   and fix a failure before step 9. If it hasn't finished, report it as not run.
-   Don't wait for it.
+   If a check couldn't run, CI's result is the only one there is, so get it
+   after every push, a follow-up's included: `pr.py checks <pr> --wait`. Fix a
+   failure before step 9. If it hasn't finished, run that again, up to three
+   times. If it still hasn't, or there is no CI for it, report it as not run and
+   leave [auto-merge](#auto-merge) off.
 
 9. **Turn on [auto-merge](#auto-merge)** and **start a review** of a new PR,
    with the `review-pr` skill, passing only the PR number, only once you think
@@ -197,7 +199,7 @@ it on again when the change is done.
     can be merged. Say whether auto-merge is on. Don't merge the PR yourself,
     and never set the `review` commit status yourself. Don't wait for, watch or
     poll CI checks, as they are enforced at merge time. The one exception is
-    step 8's look at a check you couldn't run.
+    step 8's wait for a check you couldn't run.
 11. **Address the reviews you start.** When the result of the review you started
     in step 9, on a PR you opened in step 8, arrives, pass it on. If it has
     findings, run the `address-findings` skill with the PR number and the

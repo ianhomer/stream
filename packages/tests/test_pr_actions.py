@@ -211,6 +211,18 @@ class ActionsTest(unittest.TestCase):
         self.assertEqual(len(calls), 2)
         self.assertIn("CONFLICTING", text)
 
+    def test_waits_for_checks_to_finish(self):
+        def found(*checks):
+            return json.dumps({"statusCheckRollup": list(checks)})
+
+        review = {"context": "review", "state": "SUCCESS"}
+        running = {"name": "lint", "conclusion": ""}
+        done = {"name": "lint", "conclusion": "FAILURE"}
+        results = [found(review), found(running), found(done)]
+        with mock.patch.object(pr_actions.time, "sleep"):
+            _, text, _ = act("checks", "1", "--wait", results=results)
+        self.assertIn("failure: lint", text)
+
     def test_lists_checks(self):
         found = {
             "statusCheckRollup": [

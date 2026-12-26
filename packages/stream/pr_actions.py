@@ -30,6 +30,11 @@ REOPEN = """mutation($id:ID!){
 # Seconds to wait while GitHub works out whether a PR can be merged
 MERGEABLE_WAITS = (2, 4)
 
+# Looking for finished checks: the seconds between looks, and how many more
+# looks to take. All within the two minutes that an agent's command may get
+CHECK_WAIT = 10
+CHECK_LOOKS = 9
+
 
 class Refused(Exception):
     """What was asked for isn't something to send to GitHub."""
@@ -100,19 +105,38 @@ def auto_merge(number, on):
     return f"auto-merge is {'on' if on else 'off'}"
 
 
-def checks(number):
-    """A line for each check on the head commit, with its result."""
+def check_results(number):
+    """The name and result of each check on the head commit."""
     found = json.loads(
         run.repeatable(
             ["gh", "pr", "view", str(number), "--json", "statusCheckRollup"]
         )
     )["statusCheckRollup"]
-    lines = []
+    results = []
     for check in found:
         # A check run has no conclusion until it completes
         result = check.get("state") or check.get("conclusion") or "not finished"
         name = check.get("context") or check.get("name")
-        lines.append(f"{result.lower()}: {name}")
+        results.append((name, result.lower()))
+    return results
+
+
+def unfinished(results):
+    """Whether CI has yet to start or finish. The review status isn't CI."""
+    found = [result for name, result in results if name != "review"]
+    waiting = ("not finished", "pending", "expected")
+    return not found or any(result in waiting for result in found)
+
+
+def checks(number, wait=False):
+    """A line for each check on the head commit, with its result."""
+    results = check_results(number)
+    for _ in range(CHECK_LOOKS if wait else 0):
+        if not unfinished(results):
+            break
+        time.sleep(CHECK_WAIT)
+        results = check_results(number)
+    lines = [f"{result}: {name}" for name, result in results]
     return "\n".join(lines) or "no checks have started"
 
 
@@ -278,7 +302,10 @@ def parse(argv):
     command.add_argument("--file", type=Path)
     command = add("auto-merge", "turn auto-merge on or off", "pr")
     command.add_argument("switch", choices=("on", "off"))
-    add("checks", "print the result of each check", "pr")
+    command = add("checks", "print the result of each check", "pr")
+    command.add_argument(
+        "--wait", action="store_true", help="first give them time to finish"
+    )
     add("underway", "mark a commit as under review", "commit")
     command = add("result", "set the status a review ends with", "commit")
     command.add_argument("--open", type=int, required=True)
@@ -312,7 +339,7 @@ def act(args):
     elif command == "auto-merge":
         yield auto_merge(args.pr, args.switch == "on")
     elif command == "checks":
-        yield checks(args.pr)
+        yield checks(args.pr, args.wait)
     elif command == "underway":
         yield underway(args.commit)
     elif command == "result":
