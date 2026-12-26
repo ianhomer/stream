@@ -54,6 +54,9 @@ def check(command, arguments):
         raise Refused(f"not a command this runs: {command}")
     # Those after -- too, as it can be the pattern that grep's -e takes
     for argument in arguments:
+        # A pattern attached to grep's -e is nothing else
+        if command == "grep" and argument.startswith("-e"):
+            continue
         name = argument.split("=")[0]
         # Git takes the start of a long option for all of it. --text is its own
         forbidden = (
