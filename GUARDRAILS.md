@@ -126,9 +126,9 @@ has, is for each repository's owner to decide.
   request. The repository's rules decide what merges. Where they require no
   checks, approval to merge is implied, which `/check` MUST report as a gap,
   recommending required checks.
-- Within those bounds, they SHOULD encourage flow efficiency, security,
-  codification and automation, so that the user's attention goes to decisions,
-  with little noise.
+- Within those bounds, the skills, agents and scripts here SHOULD encourage flow
+  efficiency, security, codification and automation, so that the user's
+  attention goes to decisions, with little noise.
 
 ## G4. Tests are isolated
 
