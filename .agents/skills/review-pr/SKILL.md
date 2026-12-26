@@ -66,8 +66,10 @@ They have time limits, and can't approve or merge a PR.
    ```
 
    `<default>` is `defaultBranch` in the PR data. If the default branch has no
-   copy of a guide, go by the PR's and say so. A change that the PR makes to a
-   rule is under review like any other.
+   copy of a guide, the PR's copy may add to what you check, never relax it, so
+   still do step 4's general check where there is no `REVIEW.md`. Say that the
+   guide is the PR's own. A change that the PR makes to a rule is under review
+   like any other.
 3. **Read the change.** The diff is in the output, or in the file it names if it
    is too big to print.
 4. **Review against every section** of `REVIEW.md`. If the repository has none,
@@ -169,8 +171,8 @@ open and the commits since the last review, not the whole PR again.
    to check isn't in the output, run `pr-data.py <pr>`, without `--new`, to get
    it.
 
-2. **Check those findings and the new commits.** Steps 4, 5 and 6 still apply to
-   the new commits, including never running anything that changes the machine.
+2. **Check those findings and the new commits.** Steps 2, 4, 5 and 6 still apply
+   to the new commits, including never running anything that changes the machine.
    Check each finding against the code in the worktree, not just the reply or
    the resolved state of its thread. Then review the diff for new issues,
    including anything it breaks that was fixed earlier. Read other files only as
