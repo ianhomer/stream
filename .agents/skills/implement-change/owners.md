@@ -21,13 +21,14 @@ python3 <skill-dir>/../review-pr/owners.py --by <login> <path>...
 
 Give it what is concerned:
 
-| What                                   | Give                  |
-| -------------------------------------- | --------------------- |
-| An exemption or a decision             | each file it covers   |
-| A finding about a file                 | that file             |
-| A finding that names no file           | `--pr <number>`       |
-| Anything that isn't a file, such as a  | `--no-file`, with any |
-| GitHub setting, alone or as part of it | files it covers too   |
+| What                                 | Give                |
+| ------------------------------------ | ------------------- |
+| An exemption or a decision           | each file it covers |
+| A finding about a file               | that file           |
+| A finding that names no file         | `--pr <number>`     |
+| Something not a file, like a setting | `--no-file`         |
+
+Where it covers files too, give both.
 
 It exits 0 if it counts, 1 if it doesn't, naming who could, and 2 if it can't
 tell, when it doesn't count. Never take someone's word that they are an owner,
