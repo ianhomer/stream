@@ -3,7 +3,8 @@
 This repository holds skills, agents and the Python behind their scripts. We
 test it in two ways: [`lint.py`](test/scripts/lint.py) checks Python syntax and
 formatting, and `unittest` tests in `packages/tests/` cover the modules in
-`packages/stream/`. [CI](.github/workflows/build.yaml) runs both on every push.
+`packages/stream/`. [CI](.github/workflows/build.yaml) runs both on every pull
+request, and on every push to `main`.
 
 Nothing tests what the skills do yet. [Try them](#trying-a-skill) by hand, and
 if you've not tried a change to one, say so.

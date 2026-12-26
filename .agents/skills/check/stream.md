@@ -59,6 +59,9 @@ These repository settings are also recommended:
 - Disable merge commits, so that each PR lands without one.
 - Default the squash commit message to the pull request title, so that history
   reads as the PRs do.
+- Require branches to be up to date before merging, so that two PRs can't break
+  the default branch together. A PR that falls behind then waits until someone
+  updates its branch, and has it reviewed again.
 
 ## Recommended: the agent acts as a GitHub App
 

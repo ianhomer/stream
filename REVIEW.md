@@ -63,7 +63,7 @@ other. If `main` has no copy yet, use the change's.
 ## Checks that CI runs
 
 A review MUST NOT run these, as they run the PR's code. CI runs them on every
-push, and they have to pass before a merge.
+pull request, and they have to pass before a merge.
 
 ```bash
 make test  # unit tests

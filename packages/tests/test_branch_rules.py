@@ -11,11 +11,14 @@ ALL = [
     },
     {
         "type": "required_status_checks",
-        "parameters": {"required_status_checks": [
-            {"context": "review"},
-            {"context": "lint"},
-            {"context": "test"},
-        ]},
+        "parameters": {
+            "required_status_checks": [
+                {"context": "review"},
+                {"context": "lint"},
+                {"context": "test"},
+            ],
+            "strict_required_status_checks_policy": True,
+        },
     },
     {"type": "required_signatures"},
 ]
@@ -34,7 +37,7 @@ class ReportTest(unittest.TestCase):
     def test_all_pass(self):
         lines, code = branch_rules.report("o/r", "main", "url", ALL, RECOMMENDED)
         self.assertEqual(code, 0)
-        self.assertEqual(sum(line.startswith("OK") for line in lines), 10)
+        self.assertEqual(sum(line.startswith("OK") for line in lines), 11)
 
     def test_reports_a_missing_lint_check_on_its_own(self):
         contexts = [{"context": "review"}, {"context": "test"}]
@@ -65,6 +68,21 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(sum(line.startswith("FIX") for line in lines), 6)
         self.assertIn("url/settings/rules", lines)
+
+    def test_up_to_date_branches_are_only_recommended(self):
+        parameters = {
+            **ALL[1]["parameters"],
+            "strict_required_status_checks_policy": False,
+        }
+        rules = [ALL[0], {**ALL[1], "parameters": parameters}, ALL[2]]
+        lines, code = branch_rules.report(
+            "o/r", "main", "url", rules, RECOMMENDED
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(
+            [line for line in lines if line.startswith("TIP")],
+            ["TIP  Requires checks to pass with the latest base"],
+        )
 
     def test_settings_are_only_recommended(self):
         settings = {

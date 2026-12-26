@@ -1,6 +1,11 @@
 name: build
 
-on: [push, workflow_dispatch]
+on:
+  # Tests each PR merged with its base, including PRs from forks
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
