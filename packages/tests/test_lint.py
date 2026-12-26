@@ -1,5 +1,6 @@
 import contextlib
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -84,6 +85,34 @@ class PinnedNodeTest(unittest.TestCase):
 
     def test_takes_no_other_version(self):
         self.assertIsNone(self.find("v3.0.0", ["v3.0.0"]))
+
+
+class PrettierTest(unittest.TestCase):
+    def check(self, node):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / ".node-version").write_text("2.0.0\n")
+            with (
+                mock.patch.object(
+                    lint, "find_tool", return_value=Path("prettier")
+                ),
+                mock.patch.object(lint, "pinned_node", return_value=node),
+                mock.patch.object(lint.subprocess, "run") as run,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                run.return_value.returncode = 0
+                return lint.check_prettier(root, ["notes.md"], False), run
+
+    def test_puts_the_pinned_node_first(self):
+        passed, run = self.check(Path("/pinned/bin"))
+        self.assertTrue(passed)
+        path = run.call_args.kwargs["env"]["PATH"]
+        self.assertEqual(path.split(os.pathsep)[0], str(Path("/pinned/bin")))
+
+    def test_does_not_run_without_the_pinned_node(self):
+        passed, run = self.check(None)
+        self.assertFalse(passed)
+        run.assert_not_called()
 
 
 class OnlyChangedTest(unittest.TestCase):
