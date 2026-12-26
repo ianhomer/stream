@@ -138,10 +138,13 @@ def checks(number, names=None, commit=None):
     Waits for them if names is a list, which may be empty, and until commit is
     the head, as GitHub can be slow to see a push.
     """
+    # By the clock too, as each look can itself be slow
+    deadline = time.monotonic() + CHECK_WAIT * CHECK_LOOKS
     head, results = check_results(number)
     for _ in range(0 if names is None else CHECK_LOOKS):
         stale = commit and head != commit
-        if not stale and not unfinished(results, names):
+        done = not stale and not unfinished(results, names)
+        if done or time.monotonic() >= deadline:
             break
         time.sleep(CHECK_WAIT)
         head, results = check_results(number)
