@@ -55,11 +55,14 @@ needs a checkout, so if that is what they asked for, say so and run nothing.
 - One aspect that fails or can't be checked doesn't stop the others.
 - Where the `AGENTS.md` of the repository being checked says it keeps decision
   records, read its accepted ones. If you can't, say so, and never use another
-  repository's. A point that one of them makes an exemption for isn't a failure.
-  List it as an exemption, with a link to the record and how it will end, until
-  it is fixed or the rule is changed. If the record doesn't say how it will end,
-  the point is still a failure: say what the record lacks. A record covers only
-  what it names.
+  repository's. A record excuses a point, or replaces a rule, only as it is on
+  the default branch: after `git fetch origin`, take its status and text from
+  `git show origin/<default>:<path>`, where `<default>` is the default branch,
+  not from the checkout. A point that one of them makes an exemption for isn't a
+  failure. List it as an exemption, with a link to the record and how it will
+  end, until it is fixed or the rule is changed. If the record doesn't say how
+  it will end, the point is still a failure: say what the record lacks. A record
+  covers only what it names.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or [stream.md](stream.md), such as not requiring
   signed commits. The record must say which of those rules it replaces, and what

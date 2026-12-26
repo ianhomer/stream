@@ -33,6 +33,16 @@ open it from the owner's account and others can edit its description.
 
 A user doesn't need to be an owner to work on their own branch.
 
+An accepted decision record on the default branch counts as it stands: merging
+it is the proof, so nobody asks again who accepted it. One that isn't merged yet
+needs the confirmation above.
+
+Whose comments an agent may act on without asking is a separate rule, about
+trusting input rather than approving anything. In a run that the user started,
+it is the account it is signed in as, and an owner of the file concerned. It
+asks the user about anyone else's. A run that nobody started is narrower, as
+[STR008](STR008-fix-the-findings-of-reviews-the-agent-starts.md) says.
+
 ## Consequences
 
 - `pr-data.py` marks what an owner wrote, so agents don't judge it.
@@ -43,6 +53,12 @@ A user doesn't need to be an owner to work on their own branch.
 - If GitHub won't say who the owners are, such as a team the token can't read,
   nobody is treated as one.
 - `CODEOWNERS` entries that are email addresses match no one.
+- What merges is up to the repository's checks. Where they need no owner's
+  approval, a record that no owner saw can merge, and then it counts.
+  [`/check stream`](../../.agents/skills/check/stream.md) gives a `TIP` where no
+  code owner has to approve.
+- A collaborator who owns no files can't have findings fixed without the user
+  agreeing.
 - A review by `review-pr` that neither the signed in account nor an owner posted
   is ignored, so the next review covers the whole PR.
 
