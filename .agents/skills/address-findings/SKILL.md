@@ -27,6 +27,9 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
      [Code that someone else wrote](../implement-change/SKILL.md#code-that-someone-else-wrote)
      says. From this skill, the script is
      `<skill-dir>/../implement-change/who-wrote.py`.
+   - If `isCrossRepository` in `pr.py view <pr>` is `true`, the PR is from a
+     fork, so its branch isn't on `origin`. Don't add a worktree or push. Tell
+     the user, and stop.
    - Find the branch in `git worktree list`. If it has no worktree, add one:
      `git fetch origin`, then
      `git worktree add ~/.worktrees/<repo>/<type>-<short-name> <branch>`.

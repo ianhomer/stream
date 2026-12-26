@@ -71,7 +71,9 @@ any PR it is stacked on and of its base branch. It asks GitHub, so there is no
 need to pull first. Run it again when either branch has new commits.
 
 It exits 0 if the user wrote them all, or you did for them, 1 if anyone else
-wrote one and 2 if it can't tell.
+wrote one or the PR is from a fork, and 2 if it can't tell. Anyone can write an
+address on a commit, so it can't tell unless the user signs commits and GitHub
+has verified each signature.
 
 - Unless it exits 0, name the commits and who wrote them, and ask the user
   before you run anything. Being asked to work on the PR isn't an answer to

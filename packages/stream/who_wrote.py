@@ -13,14 +13,15 @@ from stream.status import printable
 
 DESCRIPTION = """Say whether the user wrote every commit of a PR, of the PRs it
 is stacked on and of its base branch, leaving out what is on the default branch.
-Only reads. Exits 0 if so, 1 if anyone else wrote one, 2 if it can't tell."""
+Only reads. Exits 0 if so, 1 if anyone else wrote one or the PR is from a fork,
+2 if it can't tell, such as when a commit has no verified signature."""
 
 QUERY = """
 query($owner:String!,$repo:String!,$pr:Int!){
   repository(owner:$owner,name:$repo){
     defaultBranchRef{ name target{oid} }
     pullRequest(number:$pr){
-      state headRefOid baseRefName baseRef{ target{oid} }
+      state isCrossRepository headRefOid baseRefName baseRef{ target{oid} }
     }
   }
 }"""
@@ -47,7 +48,9 @@ def git_config(*args):
 
 
 def fetch_refs(number):
-    """The commits to look at, by what they are, and the default branch's."""
+    """The commits to look at, by what they are, the default branch's, and
+    whether the PR is from a fork.
+    """
     response = run.repeatable(
         ["gh", "api", "graphql", "-F", "owner={owner}", "-F", "repo={repo}"]
         + ["-F", f"pr={number}", "-f", f"query={QUERY}"]
@@ -63,7 +66,7 @@ def fetch_refs(number):
         if not pr["baseRef"]:
             raise CantTell(f"the base branch, {base}, is gone")
         tips[f"base branch {base}"] = pr["baseRef"]["target"]["oid"]
-    return tips, default["target"]["oid"]
+    return tips, default["target"]["oid"], pr["isCrossRepository"]
 
 
 def fetch_commits(default, tip):
@@ -80,47 +83,56 @@ def fetch_commits(default, tip):
     return list(commits.values())
 
 
-def why_not_the_users(commit, email, signs):
-    """Why a commit can't be taken as the user's, or None if it can.
-
-    Anyone can write the user's address on a commit. A signature shows who the
-    committer is and not the author, so both have to be the user.
-    """
+def why_not_the_users(commit, email):
+    """Why a commit is someone else's, or None if it has the user's address."""
     for role in ("author", "committer"):
         found = commit[role] or ""
         if found.lower() != email.lower():
             return f"{role} is {printable(found) or 'unknown'}"
-    if signs and not commit["verified"]:
+    return None
+
+
+def why_unproven(commit, signs):
+    """Why the user's address on a commit doesn't show they wrote it, or None.
+
+    Anyone can write the user's address on a commit. Only a signature that
+    GitHub has verified shows who the committer is.
+    """
+    if not signs:
+        return "has the user's address, but the user doesn't sign commits"
+    if not commit["verified"]:
         return "has the user's address, but no verified signature"
     return None
 
 
 def check(number):
-    """The lines to print, and whether the user wrote every commit."""
+    """The lines to print, and the exit code."""
     email = git_config("user.email")
     if not email:
         raise CantTell("git has no user.email to compare with")
     signs = git_config("--type=bool", "commit.gpgsign") == "true"
-    tips, default = fetch_refs(number)
-    lines, all_users = [], True
+    tips, default, fork = fetch_refs(number)
+    lines, others, unproven = [], fork, False
+    if fork:
+        lines.append(f"ASK  PR {number} is from a fork")
     for name, tip in tips.items():
         commits = fetch_commits(default, tip)
         lines.append(f"{name} at {tip}: {len(commits)} commits to check")
         for commit in commits:
-            why = why_not_the_users(commit, email, signs)
+            other = why_not_the_users(commit, email)
+            why = other or why_unproven(commit, signs)
             if why:
-                all_users = False
+                others = others or bool(other)
+                unproven = True
                 lines.append(f"ASK  {commit['sha'][:7]} {why}")
-    if not signs:
-        lines.append(
-            "Signatures were not checked, as the user doesn't sign commits"
-        )
-    lines.append(
-        "The user wrote every commit"
-        if all_users
-        else "Ask the user before running any of this"
-    )
-    return lines, all_users
+    if others:
+        lines.append("Ask the user before running any of this")
+        return lines, 1
+    if unproven:
+        lines.append("Can't tell, so ask the user before running any of this")
+        return lines, 2
+    lines.append("The user wrote every commit")
+    return lines, 0
 
 
 def main(argv):
@@ -130,9 +142,9 @@ def main(argv):
     parser.add_argument("pr", type=pr_data.pr_number)
     args = parser.parse_args(argv)
     try:
-        lines, all_users = check(args.pr)
+        lines, code = check(args.pr)
     except (run.CommandError, CantTell) as error:
         print(f"Can't tell, so ask the user: {error}", file=sys.stderr)
         return 2
     print("\n".join(lines))
-    return 0 if all_users else 1
+    return code
