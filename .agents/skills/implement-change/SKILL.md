@@ -216,14 +216,17 @@ are pushing.
       them to, as they push with their own access, and a changed workflow can
       run as soon as it arrives. Don't give a command or show the diff for this,
       as their check must not rely on you.
-   3. Push that commit:
+   3. Push:
 
       ```bash
-      git -c url.git@<host>:.insteadOf=https://<host>/ push origin <sha>:refs/heads/<branch>
+      git -c url.git@<host>:.insteadOf=https://<host>/ push
       ```
 
-   `<sha>` is the commit to push. `<pushed>` is `origin/<branch>`, or the base,
-   such as `origin/<default>`, if the branch isn't on the remote yet.
+      If the branch isn't on the remote yet, add `-u origin HEAD`.
+
+   `<sha>` is the commit to push, the worktree's `HEAD`, so don't commit there
+   until they have pushed. `<pushed>` is `origin/<branch>`, or the base, such as
+   `origin/<default>`, if the branch isn't on the remote yet.
 
    `insteadOf` only rewrites a URL that starts exactly as it says. Copy the
    start of `git config --get remote.origin.url`, up to the path, into its
@@ -234,9 +237,8 @@ are pushing.
    through your session, which may rewrite SSH to HTTPS.
 
 4. When they say they have pushed, run `git fetch origin` and check that
-   `origin/<branch>` has `<sha>`. Pushing a commit by its SHA sets no upstream,
-   so run `git -C <worktree> branch --set-upstream-to=origin/<branch>`. Then
-   carry on from where you left off. In this skill, that is step 8.
+   `origin/<branch>` has `<sha>`. Then carry on from where you left off. In this
+   skill, that is step 8.
 
 ## PR description
 
