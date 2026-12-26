@@ -1,5 +1,6 @@
 import contextlib
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -57,6 +58,61 @@ class RuffTest(unittest.TestCase):
     def test_fails_when_ruff_is_missing(self):
         passed, _ = self.check(["script"], None)
         self.assertFalse(passed)
+
+
+class PinnedNodeTest(unittest.TestCase):
+    def find(self, on_path, installed=()):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            for version in installed:
+                node = home / ".nvm/versions/node" / version / "bin/node"
+                node.parent.mkdir(parents=True)
+                node.touch(mode=0o755)
+            path = "/usr/bin/node" if on_path else None
+            with (
+                mock.patch.object(lint.shutil, "which", return_value=path),
+                mock.patch.object(lint.run, "output", return_value=on_path),
+            ):
+                found = lint.pinned_node("2.0.0", home)
+            return found and found.as_posix().removeprefix(home.as_posix())
+
+    def test_uses_the_node_on_path_of_that_version(self):
+        self.assertEqual(self.find("v2.0.0"), "/usr/bin")
+
+    def test_takes_that_version_from_nvm(self):
+        found = self.find("v3.0.0", ["v2.0.0", "v3.0.0"])
+        self.assertEqual(found, "/.nvm/versions/node/v2.0.0/bin")
+
+    def test_takes_no_other_version(self):
+        self.assertIsNone(self.find("v3.0.0", ["v3.0.0"]))
+
+
+class PrettierTest(unittest.TestCase):
+    def check(self, node):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / ".node-version").write_text("2.0.0\n")
+            with (
+                mock.patch.object(
+                    lint, "find_tool", return_value=Path("prettier")
+                ),
+                mock.patch.object(lint, "pinned_node", return_value=node),
+                mock.patch.object(lint.subprocess, "run") as run,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                run.return_value.returncode = 0
+                return lint.check_prettier(root, ["notes.md"], False), run
+
+    def test_puts_the_pinned_node_first(self):
+        passed, run = self.check(Path("/pinned/bin"))
+        self.assertTrue(passed)
+        path = run.call_args.kwargs["env"]["PATH"]
+        self.assertEqual(path.split(os.pathsep)[0], str(Path("/pinned/bin")))
+
+    def test_does_not_run_without_the_pinned_node(self):
+        passed, run = self.check(None)
+        self.assertFalse(passed)
+        run.assert_not_called()
 
 
 class OnlyChangedTest(unittest.TestCase):
