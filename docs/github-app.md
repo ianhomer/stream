@@ -124,7 +124,8 @@ You need `git`, `gh`, `openssl` and Python 3.15 installed.
    ```
 
 The app's tokens last one hour, and the script makes new ones as they are
-needed.
+needed. The script gives one to `git` for `https://github.com` only. Keep the
+helper on that URL, as above, and don't set it as `credential.helper`.
 
 A clone with an `https://github.com/` URL pushes as the app. A clone that uses
 SSH pushes as you, which is fine: the app still opens the PR, so your approval

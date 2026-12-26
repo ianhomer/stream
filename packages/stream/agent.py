@@ -24,7 +24,8 @@ USAGE = """usage: agent.py <command>
 
   env               print shell code that puts the app's gh first on PATH
   gh [arguments]    run gh as the app
-  credential get    the app's login, as a git credential helper
+  credential get    the app's login, as a git credential helper,
+                    only for https://github.com
   token             print an installation token
 
 See docs/github-app.md for the setup."""
@@ -164,6 +165,22 @@ def write_shim(directory, script):
     return shim
 
 
+def asks_for_github(lines):
+    """Whether what git asks a credential for is https://github.com.
+
+    git writes key=value lines, up to a blank line. It asks for any host the
+    helper is configured for, so the token is for github.com over HTTPS only.
+    """
+    asked = {}
+    for line in lines:
+        line = line.rstrip("\n")
+        if not line:
+            break
+        key, _, value = line.partition("=")
+        asked[key] = value
+    return (asked.get("protocol"), asked.get("host")) == ("https", "github.com")
+
+
 def main(argv, script):
     directory = config_dir()
     try:
@@ -171,7 +188,7 @@ def main(argv, script):
             run_gh(argv[1:], directory)
         elif argv[:1] == ["credential"]:
             # git also asks to store and erase, which there is no need for
-            if argv[1:] == ["get"]:
+            if argv[1:] == ["get"] and asks_for_github(sys.stdin):
                 print("username=x-access-token")
                 print(f"password={token(directory)}")
         elif argv == ["env"]:

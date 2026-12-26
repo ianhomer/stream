@@ -17,6 +17,12 @@ ACTS_AS_APP = "gh acts as a GitHub App, not as you"
 NO_LOGIN = "gh keeps no login of yours"
 GIT_SIGN_IN = "git signs in as the app, or pushes over SSH as you"
 
+UNSCOPED_KEY = "credential.helper"
+SCOPE_HELPER = (
+    "Remove stream-agent from credential.helper, and set it on "
+    "credential.https://github.com.helper, as step 3 of the guide."
+)
+
 LOGOUT = "Run: gh auth logout --hostname github.com"
 
 
@@ -62,8 +68,27 @@ def is_ssh(url):
     return ":" in url.split("/")[0]
 
 
+def credential_helpers():
+    """The helpers git has for github.com, as (key, value), in order."""
+    try:
+        # Each as key, newline, value and a null, in the order git reads them
+        found = run.output(
+            ["git", "config", "--null", "--get-regexp"]
+            + [r"^credential\.(https://github\.com\.)?helper$"]
+        )
+    except run.CommandError:
+        return []
+    entries = [e.partition("\n") for e in found.split("\0") if e]
+    return [(key, value) for key, _, value in entries]
+
+
 def git_signs_in_as_app():
     title = GIT_SIGN_IN
+    helpers = credential_helpers()
+    # git would ask an unscoped helper for every host, even when pushing to
+    # origin over SSH
+    if any("stream-agent" in v for k, v in helpers if k == UNSCOPED_KEY):
+        return TIP, title, SCOPE_HELPER
     try:
         url = run.output(["git", "remote", "get-url", "--push", "origin"])
     except run.CommandError as error:
@@ -73,15 +98,7 @@ def git_signs_in_as_app():
         return OK, title, None
     if not url.startswith("https://github.com/"):
         return TIP, title, "Set origin to an SSH or https://github.com/ URL."
-    try:
-        # Each as key, newline, value and a null, in the order git reads them
-        found = run.output(
-            ["git", "config", "--null", "--get-regexp"]
-            + [r"^credential\.(https://github\.com\.)?helper$"]
-        )
-    except run.CommandError:
-        found = ""
-    helpers = [e.partition("\n")[2] for e in found.split("\0") if e]
+    helpers = [value for _, value in helpers]
     # An empty value drops the helpers before it, and git then asks each of
     # the rest in turn, so the app's has to be first
     if "" in helpers:
