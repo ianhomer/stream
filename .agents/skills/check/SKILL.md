@@ -54,12 +54,12 @@ needs a checkout, so if that is what they asked for, say so and run nothing.
 - Never run anything that changes the machine, such as an install.
 - One aspect that fails or can't be checked doesn't stop the others.
 - Where the `AGENTS.md` of the repository being checked says it keeps decision
-  records, read its accepted ones from the default branch
-  (`git show origin/<default>:<path>`), as one there counts as it stands. One
-  that isn't merged changes nothing yet. If you can't read them, say so, and
-  never use another repository's. A point that one of them makes an exemption
-  for isn't a failure. List it as an exemption, with a link to the record and
-  how it will end, until it is fixed or the rule is changed. If the record
+  records, read its accepted ones. If you can't, say so, and never use another
+  repository's. A point that one of them makes an exemption for isn't a failure,
+  once the record is on the default branch: see that it is with
+  `git show origin/<default>:<path>`, where `<default>` is the default branch,
+  after `git fetch origin`. List it as an exemption, with a link to the record
+  and how it will end, until it is fixed or the rule is changed. If the record
   doesn't say how it will end, the point is still a failure: say what the record
   lacks. A record covers only what it names.
   [Owners](../implement-change/owners.md) says who can make one.

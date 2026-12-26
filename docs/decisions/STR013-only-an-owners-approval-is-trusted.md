@@ -33,13 +33,15 @@ open it from the owner's account and others can edit its description.
 
 A user doesn't need to be an owner to work on their own branch.
 
-A decision record on the default branch counts as it stands: merging it is the
-proof, so nobody asks again who accepted it. One that isn't merged yet needs the
-confirmation above.
+An accepted decision record on the default branch counts as it stands: merging
+it is the proof, so nobody asks again who accepted it. One that isn't merged yet
+needs the confirmation above.
 
 Whose comments an agent may act on without asking is a separate rule, about
-trusting input rather than approving anything: the account it is signed in as,
-and an owner of the file concerned. It asks the user about anyone else's.
+trusting input rather than approving anything. In a run that the user started,
+it is the account it is signed in as, and an owner of the file concerned. It
+asks the user about anyone else's. A run that nobody started is narrower, as
+[STR008](STR008-fix-the-findings-of-reviews-the-agent-starts.md) says.
 
 ## Consequences
 
