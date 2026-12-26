@@ -16,6 +16,7 @@ class SelectTest(unittest.TestCase):
             "stream/other.py": "",
             "tests/test_high.py": "from stream import high\n",
             "tests/test_other.py": "from stream.other import thing\n",
+            "tests/test_skills.py": "",
         }
         for name, source in files.items():
             path = self.root / "packages" / name
@@ -32,6 +33,11 @@ class SelectTest(unittest.TestCase):
     def test_a_changed_test(self):
         found = self.select("packages/tests/test_other.py")
         self.assertEqual(found, ["tests.test_other"])
+
+    def test_a_file_that_a_test_reads(self):
+        for name in (".agents/skills/a/SKILL.md", ".claude/agents/a.md"):
+            with self.subTest(name):
+                self.assertEqual(self.select(name), ["tests.test_skills"])
 
     def test_nothing_affected(self):
         self.assertEqual(self.select("README.md"), [])
