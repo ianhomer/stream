@@ -43,8 +43,8 @@ The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
 
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
-step yourself, delete the `stream` link in `~/.claude/skills/`. `./install.py`
-adds it back.
+step yourself, delete the `stream` link in `~/.claude/skills/` (or under
+`$CLAUDE_CONFIG_DIR`). `./install.py` adds it back.
 
 ## Why it works this way
 

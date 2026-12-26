@@ -49,8 +49,8 @@ give it the PR's number.
    [owner](../implement-change/owners.md) or needs no change, even if only the
    PR description changed. Pass the PR number and any findings an owner
    declined. Skip this if a finding is still waiting or not done, the fix isn't
-   pushed, or the user asked not to have one. Then do step 3 again with its
-   result, up to the [limit on rounds](#limit-on-rounds).
+   pushed, the PR merged without it, or the user asked not to have one. Then do
+   step 3 again with its result, up to the [limit on rounds](#limit-on-rounds).
 
 If a PR merged without your last commits, the new PR for them gets its own
 auto-merge and review, as in step 2.
