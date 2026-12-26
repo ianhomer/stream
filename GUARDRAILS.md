@@ -12,7 +12,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 
 - This file MUST only be changed in a pull request that does nothing else, and
   whose title says that it changes the guardrails. The one exception is an
-  update that G1 asks for, to its manifest table or its list of exclusions,
+  update that G4 asks for, to its manifest table or its list of exclusions,
   which goes in the change that causes it.
 - A user MAY make an exemption from a guardrail. An agent MUST NOT make one for
   them.
@@ -27,7 +27,63 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 
 ---
 
-## G1. Dependencies are pinned and listed in one place
+## G1. Stay within the intent
+
+**Purpose:** a flow for making safe changes that the user governs.
+
+**Scope:** skills, agents and scripts for agentic development, to use in your
+own repositories. They help make a change on its own branch and pull request,
+review it, address the findings, check how a repository is set up, and let an
+agent act on GitHub as an app. They are parts to use or cherry-pick, and aim not
+to tie you to one agent harness. What may merge, and how much autonomy an agent
+has, is for each repository's owner to decide.
+
+- A change MUST NOT take this repository beyond that purpose and scope.
+- An agent MUST NOT go beyond what the user has approved, whether in setting
+  guardrails, the scope of the repository or a change to it. The skills, agents
+  and scripts here MUST hold to the same bounds.
+- Asking for a change approves committing and pushing it and opening its pull
+  request. The repository's rules decide what merges. Where they require no
+  checks, approval to merge is implied, which `/check` MUST report as a gap,
+  recommending required checks.
+- Within those bounds, the skills, agents and scripts here SHOULD encourage flow
+  efficiency, security, codification and automation, so that the user makes
+  decisions with low cognitive noise.
+
+## G2. A person or the owner's safeguards decide what merges
+
+The skills, agents and scripts here run in other people's repositories. The
+owner of each repository is responsible for its checks: manual approval, or
+their own safeguards around autonomy.
+
+- They MUST NOT approve a PR.
+- They MUST NOT attempt to run fully autonomously.
+- They MUST NOT bypass the owner's checks, or weaken or change them unless the
+  user asks, and then only in a pull request.
+
+They MAY set the `review` status, which is not an approval.
+
+A skill here MAY turn on auto-merge for a PR. That is within scope and safe, as
+the repository's owner is required to put appropriate checks in place. Where the
+owner requires none, the PR may merge at once. This repository gives
+[guidance](docs/github-app.md) on how to set up approval, but it is not its
+responsibility to enforce it.
+
+## G3. Tests are isolated
+
+A test here is an automated test, such as those that `make test` runs. Checks
+that a user asks to run by hand are not tests. Tests run on every pull request,
+and on our own machines with our own credentials, so they have to give the same
+result wherever they run.
+
+- A test MUST NOT call an external service, such as GitHub, a package registry
+  or a model. It uses a stand-in instead.
+- A test MUST NOT use the personal or system Git config of the machine it runs
+  on. It sets what it needs itself.
+- These cover whatever a test starts, such as a command or a child process.
+- A CI job MAY download the dependencies that G4 pins, to set itself up.
+
+## G4. Dependencies are pinned and listed in one place
 
 A **dependency** is anything fetched from outside this repository to be
 installed or run: packages, plugins, toolchains, installer scripts, downloaded
@@ -87,59 +143,3 @@ not excluded.
 We expect these tools to be on a machine already, and they are the only ones
 that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
 `gh`, `make` and `openssl`.
-
-## G2. A person or the owner's safeguards decide what merges
-
-The skills, agents and scripts here run in other people's repositories. The
-owner of each repository is responsible for its checks: manual approval, or
-their own safeguards around autonomy.
-
-- They MUST NOT approve a PR.
-- They MUST NOT attempt to run fully autonomously.
-- They MUST NOT bypass the owner's checks, or weaken or change them unless the
-  user asks, and then only in a pull request.
-
-They MAY set the `review` status, which is not an approval.
-
-A skill here MAY turn on auto-merge for a PR. That is within scope and safe, as
-the repository's owner is required to put appropriate checks in place. Where the
-owner requires none, the PR may merge at once. This repository gives
-[guidance](docs/github-app.md) on how to set up approval, but it is not its
-responsibility to enforce it.
-
-## G3. Stay within the intent
-
-**Purpose:** a flow for making safe changes that the user governs.
-
-**Scope:** skills, agents and scripts for agentic development, to use in your
-own repositories. They help make a change on its own branch and pull request,
-review it, address the findings, check how a repository is set up, and let an
-agent act on GitHub as an app. They are parts to use or cherry-pick, and aim not
-to tie you to one agent harness. What may merge, and how much autonomy an agent
-has, is for each repository's owner to decide.
-
-- A change MUST NOT take this repository beyond that purpose and scope.
-- An agent MUST NOT go beyond what the user has approved, whether in setting
-  guardrails, the scope of the repository or a change to it. The skills, agents
-  and scripts here MUST hold to the same bounds.
-- Asking for a change approves committing and pushing it and opening its pull
-  request. The repository's rules decide what merges. Where they require no
-  checks, approval to merge is implied, which `/check` MUST report as a gap,
-  recommending required checks.
-- Within those bounds, the skills, agents and scripts here SHOULD encourage flow
-  efficiency, security, codification and automation, so that the user makes
-  decisions with low cognitive noise.
-
-## G4. Tests are isolated
-
-A test here is an automated test, such as those that `make test` runs. Checks
-that a user asks to run by hand are not tests. Tests run on every pull request,
-and on our own machines with our own credentials, so they have to give the same
-result wherever they run.
-
-- A test MUST NOT call an external service, such as GitHub, a package registry
-  or a model. It uses a stand-in instead.
-- A test MUST NOT use the personal or system Git config of the machine it runs
-  on. It sets what it needs itself.
-- These cover whatever a test starts, such as a command or a child process.
-- A CI job MAY download the dependencies that G1 pins, to set itself up.
