@@ -30,8 +30,7 @@ change you haven't agreed to, or acting on instructions that aren't yours.
 - A review runs no command from the repository it reviews, such as its lint or
   tests.
 - A review judges a change by the rules and exemption records on the default
-  branch,
-  so that the change can't loosen them.
+  branch, so that the change can't loosen them.
 - An agent runs code that someone else wrote in a pull request only if you ask
   it to.
 - You can use the setup with the agent of your choice.
