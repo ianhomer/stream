@@ -10,6 +10,14 @@ DESCRIPTION = """Check the active rulesets on the default branch of the
 repository, by default that of the current directory. Changes nothing. Exits 0
 if all checks pass, 1 if something needs fixing, 2 if it can't check."""
 
+# Rules that hold back a merge by being there
+BLOCKING = (
+    "code_quality",
+    "code_scanning",
+    "required_deployments",
+    "workflows",
+)
+
 
 def has_type(rules, kind):
     return any(r["type"] == kind for r in rules)
@@ -46,7 +54,7 @@ def holds_back_merges(rules):
     for rule in rules:
         parameters = rule.get("parameters", {})
         if (
-            rule["type"] in ("workflows", "code_scanning")
+            rule["type"] in BLOCKING
             or parameters.get("required_status_checks")
             or parameters.get("required_approving_review_count")
         ):

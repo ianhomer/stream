@@ -80,6 +80,9 @@ class ReportTest(unittest.TestCase):
             {"type": "required_status_checks", "parameters": checks},
             {"type": "pull_request", "parameters": approval},
             {"type": "workflows"},
+            {"type": "code_quality"},
+            {"type": "code_scanning"},
+            {"type": "required_deployments"},
         ):
             with self.subTest(rule=rule["type"]):
                 self.assertTrue(branch_rules.holds_back_merges([rule]))
