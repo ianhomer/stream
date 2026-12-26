@@ -99,13 +99,15 @@ class UnreviewedCodeTest(unittest.TestCase):
         git("update-ref", "refs/remotes/origin/main", commit())
         programs = repo / "programs"
         programs.mkdir()
-        for name in ("post-checkout", "fsmonitor", "textconv", "external"):
+        for name in ("post-checkout", "fsmonitor", "textconv", "external", "config-hook"):
             (programs / name).write_text(f'#!/bin/sh\necho {name} >>"{ran}"\n')
             (programs / name).chmod(0o755)
         (repo / ".gitattributes").write_text("*.txt diff=named\n")
         (repo / "file.txt").write_text("head")
         head = commit()
         git("config", "core.hooksPath", "programs")
+        git("config", "hook.named.command", "programs/config-hook")
+        git("config", "hook.named.event", "post-checkout")
         git("config", "core.fsmonitor", "programs/fsmonitor")
         git("config", "diff.external", "programs/external")
         git("config", "diff.named.textconv", "programs/textconv")

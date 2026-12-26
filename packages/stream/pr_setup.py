@@ -35,13 +35,33 @@ SAFE_CONFIG = {"core.hooksPath": os.devnull, "core.fsmonitor": "false"}
 DIFF = ["git", "diff", "--no-ext-diff", "--no-textconv"]
 
 
+def config_hooks():
+    """The names of the hooks that Git config defines. core.hooksPath doesn't
+    turn these off."""
+    try:
+        keys = run.output(
+            ["git", "config", "--name-only", "--get-regexp"]
+            + [r"^hook\..*\.command$"]
+        ).splitlines()
+    except run.CommandError as error:
+        # git config exits with 1 when nothing matches
+        if error.code != 1:
+            raise
+        return []
+    names = {k.removeprefix("hook.").removesuffix(".command") for k in keys}
+    return sorted(names)
+
+
 def set_safe_config(env):
     """Give SAFE_CONFIG to every git command started with this environment."""
+    config = dict(SAFE_CONFIG)
+    for name in config_hooks():
+        config[f"hook.{name}.enabled"] = "false"
     count = int(env.get("GIT_CONFIG_COUNT") or 0)
-    for number, (key, value) in enumerate(SAFE_CONFIG.items(), count):
+    for number, (key, value) in enumerate(config.items(), count):
         env[f"GIT_CONFIG_KEY_{number}"] = key
         env[f"GIT_CONFIG_VALUE_{number}"] = value
-    env["GIT_CONFIG_COUNT"] = str(count + len(SAFE_CONFIG))
+    env["GIT_CONFIG_COUNT"] = str(count + len(config))
 
 
 def cut(lines, limit):
@@ -247,8 +267,8 @@ def main(argv):
     what.add_argument("pr", nargs="?", type=pr_data.pr_number)
     what.add_argument("--remove", type=Path, metavar="directory")
     args = parser.parse_args(argv)
-    set_safe_config(os.environ)
     try:
+        set_safe_config(os.environ)
         if args.remove:
             remove(args.remove)
         else:
