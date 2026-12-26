@@ -53,7 +53,7 @@ A new session builds what was agreed, without being told it again.
 - How does agreeing a spec first fit with
   [change workflow](../active/change-workflow.md), where asking for a change is
   enough to get a pull request?
-- [G3](../../../GUARDRAILS.md#g3-stay-within-the-intent) doesn't mention specs.
+- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention specs.
   Does the intent need to widen before this is built?
 - Which statuses does a spec need besides `want` and `active`, such as `met` or
   `retired`?
