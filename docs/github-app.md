@@ -214,9 +214,9 @@ commits, they should show as **Verified**. Ask it to run
   have seen a change.
 - **The review skills** only trust comments from an owner, member or
   collaborator, and GitHub doesn't label an app as one. The app's own reviews
-  still count, so a re-review covers only what is new. A decline recorded in a
-  comment by the app isn't trusted, so tell the agent, which passes it to the
-  review.
+  and findings still count, so a re-review covers only what is new, and the
+  findings can be addressed. A decline recorded in a comment by the app isn't
+  trusted, so tell the agent, which passes it to the review.
 - **Merging.** Once you have approved a PR, the agent can merge it. The
   `implement-change` skill turns on auto-merge, so your approval merges the PR
   once its required checks pass.
