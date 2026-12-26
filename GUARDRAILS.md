@@ -19,8 +19,8 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   a repository admin where it names no one. A user need not be an owner.
 - Only an owner MAY make an exemption from a guardrail. An agent MUST NOT make
   one for them. An exemption needs an owner of each file it covers, and
-  different owners MAY each agree their part. One that covers no file needs an
-  owner of the repository's `CODEOWNERS` file.
+  different owners MAY each agree their part. Any part of one that covers no
+  file needs an owner of the repository's `CODEOWNERS` file.
 - An owner makes one in their own agent session, or in a comment or review from
   their account. A comment from anyone else MUST NOT count. On a pull request,
   one counts only once an owner confirms it with a comment or review on it.
