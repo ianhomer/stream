@@ -103,6 +103,12 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
    what was missing, turn auto-merge back on if you turned it off, and go on to
    step 8 of this skill.
 
+   After a push, check that the PR didn't merge without it, as
+   [When the PR merged first](../implement-change/SKILL.md#when-the-pr-merged-first)
+   says. If it did, open the new PR, then do steps 8 and 9 on the merged one,
+   naming the new PR in each reply. Skip the rest of this step and step 10, as
+   the new PR gets its own review.
+
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
    only what the fixes made out of date, with `pr.py edit <pr> --file <file>`,
