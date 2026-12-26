@@ -9,13 +9,12 @@ REVIEWED = "2026-01-02T00:00:00Z"
 NEW = "2026-01-03T00:00:00Z"
 
 
-def review(number, body, association="OWNER", ours=False):
+def review(number, body, author="boss", ours=False):
     return {
         "databaseId": number,
         "submittedAt": REVIEWED,
         "viewerDidAuthor": ours,
-        "authorAssociation": association,
-        "author": {"login": "someone"},
+        "author": {"login": author},
         "commit": {"oid": f"commit{number}", "committedDate": REVIEWED},
         "body": body,
     }
@@ -25,7 +24,6 @@ def thread(name, resolved, created):
     comment = {
         "databaseId": 1,
         "createdAt": created,
-        "authorAssociation": "OWNER",
         "author": None,
         "pullRequestReview": None,
         "body": "text",
@@ -48,11 +46,23 @@ def pull_request(reviews=(), threads=()):
         "baseRefName": "main",
         "title": "title",
         "body": "body",
-        "files": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+        "author": {"login": "boss"},
+        "files": {
+            "pageInfo": {"hasNextPage": False},
+            "nodes": [{"path": "file"}],
+        },
         "reviews": {"nodes": list(reviews)},
         "reviewThreads": {"nodes": list(threads)},
         "comments": {"nodes": []},
     }
+
+
+def owns(login, paths):
+    return login == "boss"
+
+
+def summarise(pr, only_new=False):
+    return pr_data.summarise(pr, only_new, owns)
 
 
 class SummariseTest(unittest.TestCase):
@@ -65,7 +75,7 @@ class SummariseTest(unittest.TestCase):
                 thread("replied", True, NEW),
             ],
         )
-        found = pr_data.summarise(pr, only_new=True)
+        found = summarise(pr, only_new=True)
         ids = [t["id"] for t in found["threads"]]
         self.assertEqual(ids, ["open", "replied"])
         self.assertEqual(found["lastReview"]["commit"], "commit1")
@@ -73,23 +83,31 @@ class SummariseTest(unittest.TestCase):
 
     def test_finds_a_review_that_starts_with_exemptions(self):
         body = "**Exemptions:** one\n\n**Verdict:** Approve"
-        found = pr_data.summarise(pull_request([review(1, body)]))
+        found = summarise(pull_request([review(1, body)]))
         self.assertEqual(found["lastReview"]["id"], 1)
 
     def test_new_leaves_out_a_draft_review(self):
         draft = {**review(2, "a draft"), "submittedAt": None}
         pr = pull_request([review(1, "**Verdict:** Approve"), draft])
-        self.assertEqual(pr_data.summarise(pr, only_new=True)["reviews"], [])
+        self.assertEqual(summarise(pr, only_new=True)["reviews"], [])
 
     def test_ignores_a_review_from_an_outsider(self):
-        pr = pull_request([review(1, "**Verdict:** Approve", "NONE")])
-        self.assertIsNone(pr_data.summarise(pr, only_new=True)["lastReview"])
+        pr = pull_request([review(1, "**Verdict:** Approve", "other")])
+        self.assertIsNone(summarise(pr, only_new=True)["lastReview"])
 
     def test_counts_a_review_by_the_signed_in_app(self):
         body = "**Verdict:** Approve"
-        pr = pull_request([review(1, body, "CONTRIBUTOR", ours=True)])
-        found = pr_data.summarise(pr, only_new=True)
+        pr = pull_request([review(1, body, "app", ours=True)])
+        found = summarise(pr, only_new=True)
         self.assertEqual(found["lastReview"]["commit"], "commit1")
+
+    def test_marks_what_an_owner_wrote(self):
+        theirs = review(2, "a comment", "other")
+        found = summarise(pull_request([review(1, "mine"), theirs]))
+        self.assertEqual(
+            [r["byOwner"] for r in found["reviews"]], [True, False]
+        )
+        self.assertTrue(found["authorByOwner"])
 
 
 def connected(pr):
@@ -136,10 +154,29 @@ class FetchTest(unittest.TestCase):
             "pullRequest": connected(pull_request()),
         }
         response = json.dumps({"data": {"repository": repository}})
-        with mock.patch.object(pr_data.run, "output", return_value=response):
+        with (
+            mock.patch.object(pr_data.run, "output", return_value=response),
+            mock.patch.object(pr_data.owners, "Owners"),
+        ):
             found = pr_data.fetch(1)
         self.assertEqual(found["defaultBranch"], "trunk")
         self.assertEqual(found["state"], "OPEN")
+
+
+class OwnersUnknownTest(unittest.TestCase):
+    def test_trusts_nobody_when_it_cant_tell(self):
+        repository = {
+            "defaultBranchRef": {"name": "main"},
+            "pullRequest": connected(pull_request()),
+        }
+        error = pr_data.run.CommandError(["gh"], 1, "HTTP 403")
+        with (
+            mock.patch.object(pr_data, "fetch_all", return_value=repository),
+            mock.patch.object(pr_data.owners, "Owners", side_effect=error),
+        ):
+            found = pr_data.fetch(1)
+        self.assertEqual(found["ownersUnknown"], "HTTP 403")
+        self.assertFalse(found["authorByOwner"])
 
 
 if __name__ == "__main__":

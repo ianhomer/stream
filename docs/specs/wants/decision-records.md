@@ -17,7 +17,7 @@ records stop being true, and an agent follows them just as faithfully.
 
 - A choice that later changes need to know about is recorded in the pull request
   that makes it.
-- Only a person accepts a decision.
+- Only an owner accepts a decision.
 - A change is made with the decisions that cover it, and a review says where it
   goes against one.
 - A change is judged by the decisions on the default branch, so that it can't
@@ -49,8 +49,8 @@ is not led wrong by an out of date one.
 # TODOs
 
 - What makes a choice worth recording?
-- How does a person accept a decision? Should an agent's record stay `proposed`
-  until a person says otherwise, as a PR
+- How does an owner accept a decision? Should an agent's record stay `proposed`
+  until an owner says otherwise, as a PR
   [may merge at once](../../decisions/STR006-the-owners-rules-decide-what-merges.md)?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention
   decisions. Does the intent need to widen before this is built?

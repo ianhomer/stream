@@ -97,14 +97,14 @@ raises the point again.
 
 - To fix a point, change whatever makes the check raise it: the code or docs it
   found fault with, `GUARDRAILS.md`, or this skill's own checks.
-- To accept a point, the user makes an exemption from the rule in this
-  repository. Record it in a decision record there, which says who made it, why,
-  and how it will end: what it covers is fixed later, or the rule is changed. If
-  the user didn't say which, ask. Mark the record accepted, as the user made it.
-  If `AGENTS.md` doesn't say where decision records are, add that in the same
-  PR. Don't loosen the guardrail itself, unless the user explicitly asks to
-  change it.
-- Where the user never means to follow a rule in `testing.md` or `stream.md` in
+- To accept a point, an [owner](../implement-change/SKILL.md#owners) makes an
+  exemption from the rule in this repository. Record it in a decision record
+  there, which says who made it, why, and how it will end: what it covers is
+  fixed later, or the rule is changed. If they didn't say which, ask. Mark the
+  record accepted, as an owner made it. If `AGENTS.md` doesn't say where
+  decision records are, add that in the same PR. Don't loosen the guardrail
+  itself, unless an owner explicitly asks to change it.
+- Where an owner never means to follow a rule in `testing.md` or `stream.md` in
   this repository, record that in an accepted decision record there: which rule
   it replaces, what the repository does instead, who chose it and why. As for an
   exemption, `AGENTS.md` must say where decision records are. This also ends an

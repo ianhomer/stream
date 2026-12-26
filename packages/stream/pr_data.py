@@ -8,21 +8,23 @@ import json
 import re
 import sys
 
-from stream import run
+from stream import owners, run
 
 DESCRIPTION = """Print what an agent needs to know about a PR, as compact JSON.
 With --new, if the PR has a review from review-pr, print only what a re-review
 needs: unresolved threads, threads from or commented on since that review, and
-later review bodies. PR comments are all printed."""
+later review bodies. PR comments are all printed. byOwner says whether the author
+owns the thread's file or, for anything else, the PR's files: true for all,
+false for none, or the list of those they own."""
 
-THREAD_COMMENT = """databaseId createdAt authorAssociation author{login}
+THREAD_COMMENT = """databaseId createdAt author{login}
   pullRequestReview{databaseId} body"""
 
 # What to ask for of each list, and whether to start from its end
 LISTS = {
     "files": ("path", False),
     "reviews": (
-        """databaseId submittedAt viewerDidAuthor authorAssociation
+        """databaseId submittedAt viewerDidAuthor
         author{login} commit{oid committedDate} body""",
         True,
     ),
@@ -32,7 +34,7 @@ LISTS = {
           nodes{{ {THREAD_COMMENT} }} }}""",
         False,
     ),
-    "comments": ("createdAt authorAssociation author{login} body", True),
+    "comments": ("createdAt author{login} body", True),
 }
 
 # A hundred of each, so far more than any PR that can be reviewed
@@ -56,7 +58,7 @@ query($owner:String!,$repo:String!,$pr:Int!){{
   repository(owner:$owner,name:$repo){{
     defaultBranchRef{{name}}
     pullRequest(number:$pr){{
-      state headRefOid headRefName baseRefName title body
+      state headRefOid headRefName baseRefName title body author{{login}}
       {" ".join(page_of(name) for name in LISTS)}
     }}
   }}
@@ -69,7 +71,6 @@ query($id:ID!,$cursor:String!){{
       nodes{{ {THREAD_COMMENT} }} }} }} }}
 }}"""
 
-TRUSTED = ("OWNER", "MEMBER", "COLLABORATOR")
 OUR_REVIEW = re.compile(r"\*\*(Verdict|Re-review|Exemptions)")
 
 
@@ -135,11 +136,15 @@ query($owner:String!,$repo:String!,$pr:Int!,$cursor:String!){{
     return repository
 
 
-def entry(node):
+def author_of(node):
+    return (node["author"] or {}).get("login")
+
+
+def entry(node, owns, paths):
     return {
         "createdAt": node["createdAt"],
-        "author_association": node["authorAssociation"],
-        "author": (node["author"] or {}).get("login"),
+        "author": author_of(node),
+        "byOwner": owns(author_of(node), paths),
         "body": node["body"],
     }
 
@@ -148,24 +153,30 @@ def commit_of(review):
     return review["commit"] or {}
 
 
-def last_review(pr):
+def owns_none(login, paths):
+    return False
+
+
+def last_review(pr, owns=owns_none):
     """The latest review from review-pr, or None.
 
-    GitHub labels a GitHub App a contributor, so a review by whoever is signed
-    in counts whatever its label.
+    It counts if whoever is signed in posted it, such as a GitHub App, or an
+    owner of every file in the PR.
     """
+    paths = [f["path"] for f in pr["files"]["nodes"]]
     found = [
         r
         for r in pr["reviews"]["nodes"]
-        if (r["viewerDidAuthor"] or r["authorAssociation"] in TRUSTED)
-        and OUR_REVIEW.match(r["body"])
+        if OUR_REVIEW.match(r["body"])
+        and (r["viewerDidAuthor"] or owns(author_of(r), paths) is True)
     ]
     return found[-1] if found else None
 
 
-def summarise(pr, only_new=False):
+def summarise(pr, only_new=False, owns=owns_none):
     """The pullRequest of the response, cut down to what an agent needs."""
-    last = last_review(pr)
+    last = last_review(pr, owns)
+    paths = [f["path"] for f in pr["files"]["nodes"]]
     new = only_new and last is not None
     # The reviewed commit, not the post time, so that nothing said while that
     # run was in progress is missed
@@ -207,13 +218,14 @@ def summarise(pr, only_new=False):
         "base": pr["baseRefName"],
         "title": pr["title"],
         "body": pr["body"],
-        "files": [f["path"] for f in pr["files"]["nodes"]],
+        "authorByOwner": owns(author_of(pr), paths),
+        "files": paths,
         "lastReview": previous,
         "reviews": [
             {
                 "submittedAt": r["submittedAt"],
-                "author_association": r["authorAssociation"],
-                "author": (r["author"] or {}).get("login"),
+                "author": author_of(r),
+                "byOwner": owns(author_of(r), paths),
                 "commit": commit_of(r).get("oid"),
                 "body": r["body"],
             }
@@ -233,24 +245,29 @@ def summarise(pr, only_new=False):
                     )
                 },
                 "comments": [
-                    {"id": c["databaseId"], **entry(c)}
+                    {"id": c["databaseId"], **entry(c, owns, [t["path"]])}
                     for c in t["comments"]["nodes"]
                 ],
             }
             for t in pr["reviewThreads"]["nodes"]
             if thread_wanted(t)
         ],
-        "comments": [entry(c) for c in pr["comments"]["nodes"]],
+        "comments": [entry(c, owns, paths) for c in pr["comments"]["nodes"]],
     }
 
 
 def fetch(number, only_new=False):
     """Ask GitHub about a PR of the current directory's repository."""
     repository = fetch_all(number)
-    return {
-        "defaultBranch": repository["defaultBranchRef"]["name"],
-        **summarise(repository["pullRequest"], only_new),
-    }
+    default = repository["defaultBranchRef"]["name"]
+    pr = repository["pullRequest"]
+    try:
+        found = summarise(pr, only_new, owners.Owners(default).share)
+    except run.CommandError as error:
+        # Better to trust nobody than to stop the review
+        found = summarise(pr, only_new)
+        found["ownersUnknown"] = str(error)
+    return {"defaultBranch": default, **found}
 
 
 def dumps(data):

@@ -26,10 +26,10 @@ tell by eye what is missing.
   GitHub settings are judged by the standard that comes with the check, except
   where the repository records a rule of its own in place of one in the
   standard. That rule applies to that repository alone.
-- The owner or a user can make an exemption from any of these, a guardrail
-  included, apart from needing no check or approval to merge, below. An
-  exemption isn't an end state: it says whether what it covers will be fixed
-  later, or the rule will be changed.
+- Only an owner can make an exemption from any of these, a guardrail included,
+  apart from needing no check or approval to merge, below. An exemption isn't an
+  end state: it says whether what it covers will be fixed later, or the rule
+  will be changed.
 - An exemption MUST be recorded: in the pull request if it is for that change
   alone, or in a decision record if it is long standing or wide ranging.
 - An exemption recorded in a pull request is prominent in its description,

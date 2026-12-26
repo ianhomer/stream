@@ -7,7 +7,7 @@
 subheadings. Don't describe the diff or what CI checks. Delete the section if
 there's nothing to say.
 
-- Start with ⚠️ **EXEMPTIONS**, only if a user chose not to follow a guide, such as
+- Start with ⚠️ **EXEMPTIONS**, only if an owner chose not to follow a guide, such as
   a guardrail or the voice. An agent must not make one. Say which rule, where,
   who made it, why, how it will end, and that it is for this change alone or
   link its decision record.

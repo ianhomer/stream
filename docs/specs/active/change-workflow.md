@@ -29,13 +29,15 @@ every step by hand.
   no review. Whether the review must pass before merging is left to the owner's
   rules.
 - A review counts only for the commits it covered.
-- Findings are fixed, declined by a user or left open, and none is lost.
+- Findings are fixed, declined by an owner or left open, and none is lost.
 - A re-review covers only what is new or still open.
 - Rounds of fixes and re-reviews are limited, and then you are asked how to go
   on.
 - You can see the work in flight, and what needs you.
 - A decision that needs a person is asked, not guessed.
 - What merges is decided by the repository's owner.
+- Only an owner can decline a finding, make an exemption or accept a decision.
+  Working on your own branch doesn't need one.
 - A pull request that the owner's rules let through may merge, even while
   further changes to it are being made. Those merge later, so merging before
   them is not a fault.
