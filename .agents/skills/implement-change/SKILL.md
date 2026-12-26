@@ -254,14 +254,16 @@ The description is a handover. Write for someone who hasn't seen the
 conversation and can read the diff. Start with the point, and use plain words
 and short sentences.
 
-It has two sections, with no subheadings:
+It has two parts:
 
 - **Why:** the problem or request, and what should be true once it is merged.
-  The review judges the diff against this.
+  The review judges the diff against this. It opens the description, with no
+  heading.
 - **Handover:** only what the reader needs to act on or decide, such as a choice
   you made that they didn't ask for, manual testing you recommend and what it
-  should show, what wasn't verified, and risks. Write it as short paragraphs.
-  Leave the section out if there's nothing to say.
+  should show, what wasn't verified, and risks. It goes under a `## Handover`
+  heading, as short paragraphs with no subheadings. Leave the section out if
+  there's nothing to say.
 
 Each thing you add costs the reader attention, so leave out general advice and
 anything that wouldn't change what they do. Use a todo (`- [ ]`) only for a step
@@ -279,8 +281,6 @@ accepted, as the user made it. If `AGENTS.md` doesn't say, ask the user where to
 record it, and add that to `AGENTS.md` in this PR.
 
 ```markdown
-## Why
-
 The problem or request, and what should be true once this is merged.
 
 ## Handover

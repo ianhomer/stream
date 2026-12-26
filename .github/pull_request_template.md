@@ -1,6 +1,5 @@
-## Why
-
-<!-- The problem, and what should be true once this is merged. -->
+<!-- Why: the problem, and what should be true once this is merged. No heading.
+-->
 
 ## Handover
 
