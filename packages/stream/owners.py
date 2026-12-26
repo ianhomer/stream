@@ -65,7 +65,7 @@ def matches(pattern, path):
     )
     if pattern.endswith("/"):
         end = "/.*"
-    elif body.endswith("/*"):
+    elif pattern == "/*" or body.endswith("/*"):
         # Only what is directly in the directory
         end = ""
     else:

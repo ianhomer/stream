@@ -40,6 +40,8 @@ class MatchesTest(unittest.TestCase):
             ("/*.py", "a/b.py", False),
             ("docs/", "a/docs/b.md", True),
             ("/docs/", "a/docs/b.md", False),
+            ("/*", "a.py", True),
+            ("/*", "a/b.py", False),
             ("docs/*", "docs/a.md", True),
             ("docs/*", "docs/a/b.md", False),
             ("a/b", "a/b/c", True),
