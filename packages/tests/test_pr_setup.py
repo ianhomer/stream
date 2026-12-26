@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -72,6 +73,7 @@ class UnreviewedCodeTest(unittest.TestCase):
         repo.mkdir()
         # Leave out the config of whoever runs the tests
         isolated = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+        isolated["HOME"] = str(root)
         patched = mock.patch.dict(os.environ, isolated)
         patched.start()
         self.addCleanup(patched.stop)
@@ -119,27 +121,66 @@ class UnreviewedCodeTest(unittest.TestCase):
             "defaultBranch": "main",
             "lastReview": None,
         }
-        made = Path(tempfile.mkdtemp(prefix=pr_setup.PREFIX))
         self.addCleanup(os.chdir, os.getcwd())
         os.chdir(repo)
         with (
             mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
             mock.patch.object(pr_setup.run, "repeatable"),
-            mock.patch.object(
-                pr_setup.tempfile, "mkdtemp", return_value=str(made)
-            ),
             mock.patch("sys.stdout"),
         ):
             self.assertEqual(pr_setup.main(["1"]), 0)
+            [made] = (root / ".worktrees" / "repo").iterdir()
+            self.assertRegex(made.name, r"^pr-1-.+-review$")
+            self.assertTrue((made / "wt-review" / "file.txt").exists())
             self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
+            self.assertFalse(made.exists())
         self.assertEqual(ran.read_text() if ran.exists() else "", "")
 
 
+class ReviewRootTest(unittest.TestCase):
+    def test_is_named_after_the_main_checkout(self):
+        listed = "worktree /src/repo\nHEAD abc\n\nworktree /other/linked"
+        with mock.patch.object(pr_setup.run, "output", return_value=listed):
+            self.assertEqual(
+                pr_setup.review_root(), Path.home() / ".worktrees" / "repo"
+            )
+
+
 class RemoveTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        patched = mock.patch.object(
+            pr_setup, "review_root", return_value=self.root
+        )
+        patched.start()
+        self.addCleanup(patched.stop)
+
+    def make(self):
+        made = tempfile.mkdtemp(
+            prefix=pr_setup.PREFIX, suffix=pr_setup.SUFFIX, dir=self.root
+        )
+        return Path(made)
+
+    def test_removes_only_old_leftovers(self):
+        old, new = self.make(), self.make()
+        lookalike = self.root / "pr-setup-review"
+        lookalike.mkdir()
+        (lookalike / ".git").write_text("gitdir: elsewhere")
+        past = time.time() - pr_setup.STALE_AFTER - 60
+        for directory in (old, lookalike):
+            os.utime(directory, (past, past))
+        with mock.patch("sys.stderr"):
+            pr_setup.remove_stale(self.root)
+        self.assertEqual(
+            [d.exists() for d in (old, new, lookalike)], [False, True, True]
+        )
+
     def test_removes_what_setup_made(self):
-        made = Path(tempfile.mkdtemp(prefix=pr_setup.PREFIX))
+        made = self.make()
         (made / "pr.diff").write_text("diff")
-        (made / "wt").mkdir()
+        (made / pr_setup.WORKTREE).mkdir()
         with mock.patch.object(pr_setup.run, "output") as output:
             self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
         self.assertEqual(output.call_args.args[0][:3], ["git", "worktree", "remove"])
@@ -153,7 +194,7 @@ class RemoveTest(unittest.TestCase):
             "defaultBranch": "main",
             "lastReview": None,
         }
-        made = Path(tempfile.mkdtemp(prefix=pr_setup.PREFIX))
+        made = self.make()
         failure = pr_setup.run.CommandError(["git"], 1, "failed")
         with (
             mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
@@ -169,15 +210,16 @@ class RemoveTest(unittest.TestCase):
         self.assertFalse(made.exists())
 
     def test_leaves_any_other_directory(self):
-        with tempfile.TemporaryDirectory() as temp:
-            inside = Path(temp) / f"{pr_setup.PREFIX}x"
-            inside.mkdir()
-            for other in (Path(temp), inside):
-                with self.subTest(other), mock.patch("sys.stderr"):
-                    self.assertEqual(
-                        pr_setup.main(["--remove", str(other)]), 1
-                    )
-                    self.assertTrue(other.exists())
+        implementation = self.root / "docs-code-review"
+        nested = implementation / "pr-1-x-review"
+        nested.mkdir(parents=True)
+        lookalike = self.root / "pr-setup-review"
+        lookalike.mkdir()
+        (lookalike / ".git").write_text("gitdir: elsewhere")
+        for other in (self.root, implementation, nested, lookalike):
+            with self.subTest(other), mock.patch("sys.stderr"):
+                self.assertEqual(pr_setup.main(["--remove", str(other)]), 1)
+                self.assertTrue(other.exists())
 
 
 if __name__ == "__main__":

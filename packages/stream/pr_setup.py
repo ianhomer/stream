@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 from stream import pr_data, run
@@ -19,7 +20,15 @@ the PR isn't open. With --remove, take away what an earlier run made, given the
 directory that it printed."""
 
 # What the directories that this makes are called
-PREFIX = "stream-review-"
+# No implementation worktree starts with pr-, so these can't be mistaken
+PREFIX = "pr-"
+SUFFIX = "-review"
+
+# The worktree in each of those directories, beside the diff
+WORKTREE = "wt-review"
+
+# Seconds before a review directory counts as left behind
+STALE_AFTER = 24 * 60 * 60
 
 # Seconds for the lint script, which only compiles files
 CHECK_LIMIT = 120
@@ -166,13 +175,25 @@ def is_ancestor(commit, head):
     return True
 
 
+def review_root():
+    """Where review directories go: beside the implementation's worktrees."""
+    listed = run.output(["git", "worktree", "list", "--porcelain"])
+    # The first one listed is the main checkout
+    main_checkout = Path(listed.splitlines()[0].removeprefix("worktree "))
+    return Path.home() / ".worktrees" / main_checkout.name
+
+
 def remove(directory):
     """Remove a directory that setup made, and its worktree."""
     directory = directory.resolve()
-    made_here = Path(tempfile.gettempdir()).resolve()
-    if directory.parent != made_here or not directory.name.startswith(PREFIX):
+    made_here = review_root().resolve()
+    name = directory.name
+    ours = name.startswith(PREFIX) and name.endswith(SUFFIX)
+    # A branch's name can look like ours, but only a worktree has .git in it
+    worktree_itself = (directory / ".git").exists()
+    if directory.parent != made_here or not ours or worktree_itself:
         raise ValueError(f"not made by this script: {directory}")
-    worktree = directory / "wt"
+    worktree = directory / WORKTREE
     if worktree.exists():
         run.output(
             ["git", "worktree", "remove", "--force", str(worktree)],
@@ -180,6 +201,17 @@ def remove(directory):
         )
     if directory.exists():
         shutil.rmtree(directory)
+
+
+def remove_stale(root):
+    """Remove what interrupted reviews left behind."""
+    for directory in root.glob(f"{PREFIX}*{SUFFIX}"):
+        try:
+            if time.time() - directory.stat().st_mtime > STALE_AFTER:
+                remove(directory)
+        except (run.CommandError, OSError, ValueError) as error:
+            # A leftover is no reason to stop this review
+            print(f"Not removed: {directory}: {error}", file=sys.stderr)
 
 
 def setup(number):
@@ -198,7 +230,11 @@ def setup(number):
         ["git", "fetch", "-q", "origin", base, default, f"pull/{number}/head"],
         limit=run.TRANSFER_LIMIT,
     )
-    directory = Path(tempfile.mkdtemp(prefix=PREFIX))
+    root = review_root()
+    root.mkdir(parents=True, exist_ok=True)
+    remove_stale(root)
+    prefix = f"{PREFIX}{number}-"
+    directory = Path(tempfile.mkdtemp(prefix=prefix, suffix=SUFFIX, dir=root))
     try:
         show(directory, data)
     except BaseException:
@@ -212,7 +248,7 @@ def show(directory, data):
     head, base = data["head"], data["base"]
     default = data["defaultBranch"]
     last = (data["lastReview"] or {}).get("commit")
-    worktree = directory / "wt"
+    worktree = directory / WORKTREE
     run.output(
         ["git", "worktree", "add", "-q", "--detach", str(worktree), head],
         limit=run.TRANSFER_LIMIT,

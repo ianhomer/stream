@@ -50,6 +50,8 @@ only change to make there is bringing `<default>` up to date (step 2).
 - `git worktree list` shows where each branch is checked out. A branch can only
   be checked out once, so reuse its worktree if it has one. If the main checkout
   has it, ask the user to switch that to `<default>` first.
+- Leave the worktrees in `pr-*-review` directories there. `review-pr` makes and
+  removes them.
 - Once a PR is merged or closed, remove its worktree with
   `git worktree remove <dir>`. Don't add `--force`: if it refuses, there is
   uncommitted work, so leave it and tell the user.
