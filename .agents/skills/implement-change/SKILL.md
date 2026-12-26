@@ -207,9 +207,9 @@ it on again when the change is done.
     in step 9 arrives, pass it on. If it has findings, and you opened the PR,
     now or earlier, or were asked to address it, run the `address-findings`
     skill with the PR number and the review's URL, without being asked, and say
-    that it is unattended. It fixes the clear ones among the findings your reviews raised that are still open,
-    and asks the user about any that need a decision. Do the same for each
-    re-review that follows from it, up to the
+    that it is unattended. It fixes the clear ones among the findings your
+    reviews raised that are still open, and asks the user about any that need a
+    decision. Do the same for each re-review that follows from it, up to the
     [limit on rounds](../address-findings/SKILL.md#limit-on-rounds). Leave a
     review that the user or anyone else started until the user asks. Skip this
     if the user asked you not to.
