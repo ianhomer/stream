@@ -119,6 +119,26 @@ class ReportTest(unittest.TestCase):
         lines = report(config=config("osxkeychain", "", OURS))
         self.assertEqual(titles(lines, "TIP"), [])
 
+    def test_an_unscoped_helper_of_ours(self):
+        unscoped = f"credential.helper\n{OURS}\0"
+        for changed in (
+            {"config": unscoped},
+            {"config": unscoped + HELPERS},
+            {"config": unscoped, "remote": "git@github.com:o/r.git"},
+        ):
+            with self.subTest(changed):
+                lines = report(**changed)
+                self.assertEqual(
+                    titles(lines, "TIP"),
+                    ["git signs in as the app, or pushes over SSH as you"],
+                )
+                self.assertIn(f"     {app_setup.SCOPE_HELPER}", lines)
+
+    def test_another_unscoped_helper_is_fine(self):
+        other = "credential.helper\nosxkeychain\0"
+        lines = report(config=other + HELPERS)
+        self.assertEqual(titles(lines, "TIP"), [])
+
     def test_a_stored_login_that_fails(self):
         lines = report(status=failure("X Failed to log in to github.com"))
         self.assertEqual(titles(lines, "TIP"), ["gh keeps no login of yours"])

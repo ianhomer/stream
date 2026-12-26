@@ -44,7 +44,8 @@ class AgentTest(unittest.TestCase):
         self.addCleanup(patcher.stop)
         return patcher.start()
 
-    def main(self, *argv):
+    def main(self, *argv, stdin=""):
+        self.patch(agent.sys, "stdin", new=io.StringIO(stdin))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             with contextlib.redirect_stderr(io.StringIO()):
@@ -109,11 +110,31 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(self.main("token"), (0, "ghs_a\n"))
 
     def test_gives_git_the_token(self):
+        asked = "capability[]=authtype\nprotocol=https\nhost=github.com\n\n"
         self.assertEqual(
-            self.main("credential", "get"),
+            self.main("credential", "get", stdin=asked),
             (0, "username=x-access-token\npassword=ghs_a\n"),
         )
-        self.assertEqual(self.main("credential", "store"), (0, ""))
+        self.assertEqual(
+            self.main("credential", "store", stdin=asked), (0, "")
+        )
+
+    def test_gives_no_token_for_anywhere_else(self):
+        for asked in (
+            "",
+            "host=github.com\n",
+            "protocol=https\n",
+            "protocol=http\nhost=github.com\n",
+            "protocol=https\nhost=example.com\n",
+            "protocol=https\nhost=github.com.example.com\n",
+            "protocol=https\nhost=gist.github.com\n",
+            "protocol=https\n\nhost=github.com\n",
+        ):
+            with self.subTest(asked):
+                self.assertEqual(
+                    self.main("credential", "get", stdin=asked), (0, "")
+                )
+        self.post.assert_not_called()
 
     def test_runs_the_real_gh_with_the_token(self):
         agent.write_shim(self.directory, Path("/clone/agent.py"))
