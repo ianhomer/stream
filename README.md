@@ -72,9 +72,9 @@ folder inside one that your agent, editor or other tools trust.
 
 ## Follow the steps
 
-Set `STREAM_DEBUG` to `true`, in the environment that your agent runs in, and
-the skills log the steps they take to `steps.csv`, in `~/.local/state/stream/`.
-Nothing is logged otherwise. To watch them:
+Set `STREAM_LOG_LEVEL` to `debug`, in the environment that your agent runs in,
+and the skills log the steps they take to `steps.csv`, in
+`~/.local/state/stream/`. Nothing is logged otherwise. To watch them:
 
 ```bash
 python3 ~/.claude/skills/implement-change/steps.py show --follow

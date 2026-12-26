@@ -12,10 +12,10 @@ from pathlib import Path
 from stream import run
 
 DESCRIPTION = """Log a step that a skill took, or show the log. Steps are only
-logged when STREAM_DEBUG is true. The log is steps.csv, in the folder that
+logged when STREAM_LOG_LEVEL is debug. The log is steps.csv, in the folder that
 STREAM_LOG_DIR names, or in ~/.local/state/stream if that is unset or empty."""
 
-SWITCH = "STREAM_DEBUG"
+LEVEL = "STREAM_LOG_LEVEL"
 
 VARIABLE = "STREAM_LOG_DIR"
 NAME = "steps.csv"
@@ -46,7 +46,7 @@ FOLLOW_WAIT = 1
 
 
 def enabled():
-    return os.environ.get(SWITCH, "").lower() == "true"
+    return os.environ.get(LEVEL, "").lower() == "debug"
 
 
 def log_file():
@@ -190,7 +190,7 @@ def show(path, repo, pr, limit, follow):
     if not events and not follow:
         # The agent's environment decides, which may not be this one
         print(f"No steps logged in {path}")
-        print(f"Steps are only logged where the agent has {SWITCH}=true")
+        print(f"Steps are only logged where the agent has {LEVEL}=debug")
     while True:
         for event in events:
             print(format_event(event), flush=True)

@@ -19,8 +19,8 @@ harness.
 
 ## Decision
 
-Nothing is logged unless `STREAM_DEBUG` is `true`. It is off by default, so that
-no file is written unless someone wants to follow the steps.
+Nothing is logged unless `STREAM_LOG_LEVEL` is `debug`. It is off by default, so
+that no file is written unless someone wants to follow the steps.
 
 Everything logs to one file, `steps.csv`, in the folder that `STREAM_LOG_DIR`
 names, by default `~/.local/state/stream`. Each line is one event, with no

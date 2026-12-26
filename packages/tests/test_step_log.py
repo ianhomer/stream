@@ -18,7 +18,7 @@ class StepLogTest(unittest.TestCase):
         self.path = self.folder / "steps.csv"
         self.patch(
             os.environ,
-            {"STREAM_LOG_DIR": str(self.folder), "STREAM_DEBUG": "true"},
+            {"STREAM_LOG_DIR": str(self.folder), "STREAM_LOG_LEVEL": "debug"},
         )
         self.output = mock.patch.object(
             step_log.run, "output", side_effect=self.git
@@ -53,19 +53,19 @@ class StepLogTest(unittest.TestCase):
             ["app", "feat/a", "3", "implement", "push", "done", ""],
         )
 
-    def test_logs_nothing_unless_debug_is_true(self):
-        for value in (None, "", "false", "1"):
+    def test_logs_nothing_unless_the_level_is_debug(self):
+        for value in (None, "", "info", "true"):
             with self.subTest(value=value), mock.patch.dict(os.environ):
-                os.environ.pop("STREAM_DEBUG")
+                os.environ.pop("STREAM_LOG_LEVEL")
                 if value is not None:
-                    os.environ["STREAM_DEBUG"] = value
+                    os.environ["STREAM_LOG_LEVEL"] = value
                 self.assertIsNone(step_log.record("push", "done"))
                 self.assertFalse(self.folder.exists())
         self.output.assert_not_called()
 
     def test_says_how_to_turn_logging_on(self):
         _, out, _ = self.run_main("show")
-        self.assertIn("where the agent has STREAM_DEBUG=true", out)
+        self.assertIn("where the agent has STREAM_LOG_LEVEL=debug", out)
 
     def test_logs_a_step_that_names_no_skill(self):
         code, _, err = self.run_main("log", "--step", "push")
