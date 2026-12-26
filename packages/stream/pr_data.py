@@ -15,7 +15,8 @@ With --new, if the PR has a review from review-pr, print only what a re-review
 needs: unresolved threads, threads from or commented on since that review, and
 later review bodies. PR comments are all printed."""
 
-THREAD_COMMENT = """databaseId createdAt authorAssociation author{login}
+THREAD_COMMENT = """databaseId createdAt viewerDidAuthor authorAssociation
+  author{login}
   pullRequestReview{databaseId} body"""
 
 # What to ask for of each list, and whether to start from its end
@@ -32,7 +33,10 @@ LISTS = {
           nodes{{ {THREAD_COMMENT} }} }}""",
         False,
     ),
-    "comments": ("createdAt authorAssociation author{login} body", True),
+    "comments": (
+        "createdAt viewerDidAuthor authorAssociation author{login} body",
+        True,
+    ),
 }
 
 # A hundred of each, so far more than any PR that can be reviewed
@@ -138,6 +142,7 @@ query($owner:String!,$repo:String!,$pr:Int!,$cursor:String!){{
 def entry(node):
     return {
         "createdAt": node["createdAt"],
+        "viewerDidAuthor": node["viewerDidAuthor"],
         "author_association": node["authorAssociation"],
         "author": (node["author"] or {}).get("login"),
         "body": node["body"],
@@ -212,6 +217,7 @@ def summarise(pr, only_new=False):
         "reviews": [
             {
                 "submittedAt": r["submittedAt"],
+                "viewerDidAuthor": r["viewerDidAuthor"],
                 "author_association": r["authorAssociation"],
                 "author": (r["author"] or {}).get("login"),
                 "commit": commit_of(r).get("oid"),
