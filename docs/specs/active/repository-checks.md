@@ -26,8 +26,8 @@ tell by eye what is missing.
   be fixed later, or the rule will be changed.
 - An exemption MUST be recorded: in the pull request if it is for that change
   alone, or in a decision record if it is long standing or wide ranging.
-- An exemption recorded in a pull request has a prominent section of its own, so
-  that the reviewer can't miss it.
+- An exemption recorded in a pull request is prominent in its description,
+  marked **EXEMPTIONS**, so that the reviewer can't miss it.
 - Checking changes nothing.
 - One aspect that can't be checked doesn't stop the others.
 - A failure is told apart from a recommendation, and nothing unchecked is
