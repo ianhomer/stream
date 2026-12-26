@@ -144,6 +144,21 @@ class ReportTest(unittest.TestCase):
         lines = report(status=failure("X Failed to log in to github.com"))
         self.assertEqual(titles(lines, "TIP"), ["gh keeps no login of yours"])
 
+    def test_a_login_from_a_variable_is_not_stored(self):
+        app = "  ✓ Logged in to github.com account a[bot] (GH_TOKEN)"
+        bad = "  X Failed to log in to github.com using token (GITHUB_TOKEN)"
+        for status in (app, failure(bad)):
+            with self.subTest(status):
+                self.assertEqual(titles(report(status=status), "TIP"), [])
+
+    def test_a_stored_login_beside_one_from_a_variable(self):
+        status = (
+            "  ✓ Logged in to github.com account a[bot] (GH_TOKEN)\n"
+            "  ✓ Logged in to github.com account you (keyring)"
+        )
+        lines = report(status=status)
+        self.assertEqual(titles(lines, "TIP"), ["gh keeps no login of yours"])
+
     def test_codeowners_must_cover_every_file(self):
         for text in ("", "docs/* @you", "* @app[bot]", "* @you\n/docs/"):
             with self.subTest(text):
