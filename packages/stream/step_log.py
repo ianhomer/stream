@@ -11,9 +11,11 @@ from pathlib import Path
 
 from stream import run
 
-DESCRIPTION = """Log a step that a skill took, or show the log. It is steps.csv,
-in the folder that STREAM_LOG_DIR names, or in ~/.local/state/stream if that is
-unset or empty."""
+DESCRIPTION = """Log a step that a skill took, or show the log. Steps are only
+logged when STREAM_LOG_LEVEL is debug. The log is steps.csv, in the folder that
+STREAM_LOG_DIR names, or in ~/.local/state/stream if that is unset or empty."""
+
+LEVEL = "STREAM_LOG_LEVEL"
 
 VARIABLE = "STREAM_LOG_DIR"
 NAME = "steps.csv"
@@ -41,6 +43,10 @@ LOCK_WAIT = 0.01
 
 # Seconds between looks for new lines
 FOLLOW_WAIT = 1
+
+
+def enabled():
+    return os.environ.get(LEVEL, "").lower() == "debug"
 
 
 def log_file():
@@ -115,6 +121,8 @@ def found(look):
 def record(step, status, pr=None, skill="", note="", branch=None):
     """Log a step. It never raises, as failing to log must not fail the step.
     Why it couldn't, or None. A branch of None means the current one."""
+    if not enabled():
+        return None
     try:
         path = log_file()
         # Before git, so that nothing runs where there's nowhere to log
@@ -180,7 +188,9 @@ def show(path, repo, pr, limit, follow):
     lines, offset = read_lines(path)
     events = matching(lines, repo, pr)[-limit:]
     if not events and not follow:
+        # The agent's environment decides, which may not be this one
         print(f"No steps logged in {path}")
+        print(f"Steps are only logged where the agent has {LEVEL}=debug")
     while True:
         for event in events:
             print(format_event(event), flush=True)

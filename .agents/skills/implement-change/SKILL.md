@@ -34,7 +34,8 @@ Run it from the change's worktree. Add `--pr <number>` once there is a PR, and
 give `--status failed` for a step that failed. `<skill>` is this one's name. The
 steps here are `branch` (step 3), `verify` (step 5), `commit` (step 6) and
 `push` (step 7). The scripts log their own, so don't log those. If it fails,
-carry on.
+carry on. Nothing is written unless `STREAM_LOG_LEVEL` is `debug`, which the
+script checks.
 
 ## One change, one PR
 
