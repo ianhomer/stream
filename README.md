@@ -18,8 +18,8 @@ to GitHub.
    ```
 
 2. Start a new Claude Code session in a repository of yours.
-3. Ask `/check`. It runs your tests and lint, reports what is missing, and
-   changes no files.
+3. Ask `/check`. It reports what is missing, runs none of your code and changes
+   no files.
 4. Ask for a small change, such as "fix the typo in the README".
 
 Asking for a change lets the agent commit, push, open a pull request, review it
