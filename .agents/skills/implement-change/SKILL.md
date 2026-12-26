@@ -96,8 +96,9 @@ branch.
 Run `pr.py auto-merge <pr> on`. If it fails, leave the PR for the user to merge
 and tell them why. Never merge it another way.
 
-Don't turn it off to wait for further changes. A PR that the rules let through
-ships, and what misses the merge goes in a new PR.
+Don't turn it off to wait for further changes, unless the user asks you to hold
+the merge. A PR that the rules let through ships, and what misses the merge goes
+in a new PR.
 
 ## Steps
 
