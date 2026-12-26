@@ -201,7 +201,9 @@ def parse_review(text):
     if not isinstance(body, str) or not body.strip():
         raise Refused("a review needs a body")
     if not pr_data.OUR_REVIEW.match(body):
-        raise Refused("the body has to start with **Verdict, **Re-review or **Exemptions")
+        raise Refused(
+            "the body has to start with **Verdict, **Re-review or **Exemptions"
+        )
     if not isinstance(findings, list):
         raise Refused("findings is a list")
     for finding in findings:
@@ -282,7 +284,9 @@ def parse(argv):
     command.add_argument("--open", type=int, required=True)
     command.add_argument("--url", required=True, help="of the review")
     add("review", "post a review and set the status", "pr", "commit", "file")
-    command = add("comment", "comment on a PR, or on a file in it", "pr", "file")
+    command = add(
+        "comment", "comment on a PR, or on a file in it", "pr", "file"
+    )
     command.add_argument("--path", help="the file in the PR to comment on")
     command.add_argument("--commit", type=commit_id)
     command = add("reply", "reply to a review comment", "pr")

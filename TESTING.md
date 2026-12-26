@@ -15,8 +15,8 @@ You only need to do this once. Run commands from the root of the checkout.
 
 1. Install the Python in [`.python-version`](.python-version), the Node.js in
    [`.node-version`](.node-version) and `pnpm`. **Changes your machine**
-2. Install Prettier, in the main checkout. A worktree uses the main checkout's
-   copy.\
+2. Install Prettier and ruff, in the main checkout. A worktree uses the main
+   checkout's copy.\
    `make setup`\
    runs in: 1s once downloaded
 
@@ -84,9 +84,11 @@ session using the checkout.
 
 ### Lint problems
 
-- **`prettier not found`:** run `make setup` in the main checkout.
+- **`prettier not found` or `ruff not found`:** run `make setup` in the main
+  checkout.
 - **`node: not found`:** lint falls back to the newest Node.js that `nvm` has.
   If there is none, install the version in `.node-version`.
+- **Python formatting fails:** `make lint-fix` runs `ruff format`.
 - **Markdown formatting fails:** Prettier wraps Markdown, so don't wrap by hand.
 
 ### Tests

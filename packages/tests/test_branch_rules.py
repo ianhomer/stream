@@ -35,7 +35,9 @@ RECOMMENDED = {
 
 class ReportTest(unittest.TestCase):
     def test_all_pass(self):
-        lines, code = branch_rules.report("o/r", "main", "url", ALL, RECOMMENDED)
+        lines, code = branch_rules.report(
+            "o/r", "main", "url", ALL, RECOMMENDED
+        )
         self.assertEqual(code, 0)
         self.assertEqual(sum(line.startswith("OK") for line in lines), 11)
 
@@ -43,7 +45,9 @@ class ReportTest(unittest.TestCase):
         contexts = [{"context": "review"}, {"context": "test"}]
         checks = {"required_status_checks": contexts}
         rules = [ALL[0], {**ALL[1], "parameters": checks}, ALL[2]]
-        lines, code = branch_rules.report("o/r", "main", "url", rules, RECOMMENDED)
+        lines, code = branch_rules.report(
+            "o/r", "main", "url", rules, RECOMMENDED
+        )
         self.assertEqual(code, 1)
         self.assertEqual(
             [line for line in lines if line.startswith("FIX")],
@@ -110,9 +114,7 @@ class FetchTest(unittest.TestCase):
         }
         # What gh prints for the repository, its rules and its settings
         outputs = [json.dumps(info), "", json.dumps(RECOMMENDED)]
-        with mock.patch.object(
-            branch_rules.run, "output", side_effect=outputs
-        ):
+        with mock.patch.object(branch_rules.run, "output", side_effect=outputs):
             self.assertEqual(branch_rules.fetch()[-1], RECOMMENDED)
 
 

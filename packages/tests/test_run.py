@@ -29,8 +29,11 @@ class OutputTest(unittest.TestCase):
 
     def test_fails_with_the_message_and_code(self):
         with self.assertRaisesRegex(run.CommandError, "^broken$") as caught:
-            run.output(python("import sys; print('broken', file=sys.stderr);"
-                              "sys.exit(3)"))
+            run.output(
+                python(
+                    "import sys; print('broken', file=sys.stderr);sys.exit(3)"
+                )
+            )
         self.assertEqual(caught.exception.code, 3)
 
     def test_a_missing_command(self):

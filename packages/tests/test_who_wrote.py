@@ -25,8 +25,15 @@ def page(commits, total=None):
     return "\n".join(json.dumps(line) for line in lines)
 
 
-def who(pages, base="main", base_exists=True, email=USER, signs="true",
-        state="OPEN", fork=False):
+def who(
+    pages,
+    base="main",
+    base_exists=True,
+    email=USER,
+    signs="true",
+    state="OPEN",
+    fork=False,
+):
     """The exit code and output, given what GitHub lists for each commit."""
     pr = {
         "state": state,
@@ -131,7 +138,8 @@ class WhoWroteTest(unittest.TestCase):
             "nothing is listed": ({"head": ""}, {}),
             "GitHub fails": ({"head": error}, {}),
             "the base is gone": (
-                ours, {"base": "stacked", "base_exists": False}
+                ours,
+                {"base": "stacked", "base_exists": False},
             ),
             "no user.email": (ours, {"email": None}),
             "not open": (ours, {"state": "MERGED"}),

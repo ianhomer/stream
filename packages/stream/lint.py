@@ -12,10 +12,11 @@ from stream import changed, run
 
 DESCRIPTION = """Lint the files of the checkout it is run in. With no checks
 named, runs all. syntax: compile the Python files. format: Prettier, for every
-file type it knows."""
+file type it knows, and ruff format for Python."""
 
 CHECKS = ("syntax", "format")
 PRETTIER = Path("test/node_modules/.bin/prettier")
+RUFF = Path("test/.venv/bin/ruff")
 PYTHON_SHEBANG = re.compile(rb"#!.*\bpython3?\b")
 # A change to how files are linted can affect any of them
 LINT_CONFIG = (
@@ -25,8 +26,10 @@ LINT_CONFIG = (
     "packages/stream/changed.py",
     "packages/stream/lint.py",
     "packages/stream/run.py",
+    "ruff.toml",
     "test/package.json",
     "test/pnpm-lock.yaml",
+    "test/requirements.txt",
     "test/scripts/lint.py",
 )
 
@@ -84,20 +87,21 @@ def newest_node(home):
     return max(found)[1] if found else None
 
 
-def find_prettier(root):
-    if os.access(root / PRETTIER, os.X_OK):
-        return root / PRETTIER
+def find_tool(root, tool):
+    """The tool that make setup installed, or None."""
+    if os.access(root / tool, os.X_OK):
+        return root / tool
     # A new worktree has no packages, so use those of the main checkout
     common = run.output(
         ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
         cwd=root,
     )
-    prettier = Path(common).parent / PRETTIER
-    return prettier if os.access(prettier, os.X_OK) else None
+    found = Path(common).parent / tool
+    return found if os.access(found, os.X_OK) else None
 
 
-def check_format(root, files, fix):
-    prettier = find_prettier(root)
+def check_prettier(root, files, fix):
+    prettier = find_tool(root, PRETTIER)
     if prettier is None:
         print("prettier not found. Run: make setup", flush=True)
         return False
@@ -114,6 +118,30 @@ def check_format(root, files, fix):
     )
     print("Ran Prettier", flush=True)
     return done.returncode == 0
+
+
+def check_ruff(root, files, fix):
+    scripts = [n for n in files if is_python(root / n)]
+    if not scripts:
+        return True
+    ruff = find_tool(root, RUFF)
+    if ruff is None:
+        print("ruff not found. Run: make setup", flush=True)
+        return False
+    done = subprocess.run(
+        [str(ruff), "format", "--no-cache"]
+        + ([] if fix else ["--diff"])
+        + ["--", *scripts],
+        cwd=root,
+    )
+    print("Ran ruff format", flush=True)
+    return done.returncode == 0
+
+
+def check_format(root, files, fix):
+    # Both run, so that one report has every problem
+    passed = check_prettier(root, files, fix)
+    return check_ruff(root, files, fix) and passed
 
 
 def main(argv):

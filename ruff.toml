@@ -1,0 +1,2 @@
+# The width that Prettier wraps to
+line-length = 80

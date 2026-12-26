@@ -168,8 +168,7 @@ def report(name, rules, local):
             "agent's session."
         )
         found = [
-            (SKIP, title, why)
-            for title in (ACTS_AS_APP, NO_LOGIN, GIT_SIGN_IN)
+            (SKIP, title, why) for title in (ACTS_AS_APP, NO_LOGIN, GIT_SIGN_IN)
         ] + found
     lines = [f"Recommended setup: the agent acts as a GitHub App ({GUIDE})"]
     for status, title, detail in found:

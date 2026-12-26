@@ -32,8 +32,14 @@ query($owner:String!,$repo:String!){
 # A review that has been pending for longer has most likely stopped
 STALE = timedelta(hours=1)
 
-FAILED = ("FAILURE", "ERROR", "TIMED_OUT", "CANCELLED", "STARTUP_FAILURE",
-          "ACTION_REQUIRED")
+FAILED = (
+    "FAILURE",
+    "ERROR",
+    "TIMED_OUT",
+    "CANCELLED",
+    "STARTUP_FAILURE",
+    "ACTION_REQUIRED",
+)
 PASSED = ("SUCCESS", "NEUTRAL", "SKIPPED")
 
 
@@ -200,7 +206,9 @@ def report(name, pulls, now):
 def fetch(repo=None):
     """The repository's name and its open PRs."""
     view = ["gh", "repo", "view"] + ([repo] if repo else [])
-    name = run.repeatable(view + ["--json", "nameWithOwner", "-q", ".nameWithOwner"])
+    name = run.repeatable(
+        view + ["--json", "nameWithOwner", "-q", ".nameWithOwner"]
+    )
     owner, short = name.split("/")
     found = run.repeatable(
         ["gh", "api", "graphql", "-f", f"query={QUERY}"]

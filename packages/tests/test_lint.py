@@ -3,6 +3,7 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from stream import lint
 
@@ -21,6 +22,41 @@ class SyntaxTest(unittest.TestCase):
     def test_does_not_run_what_it_checks(self):
         source = "#!/usr/bin/env python3\nraise SystemExit(1)\n"
         self.assertTrue(self.check(source))
+
+
+class RuffTest(unittest.TestCase):
+    def check(self, files, found, fix=False):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "script").write_text("#!/usr/bin/env python3\n")
+            (root / "notes.md").write_text("# Notes\n")
+            with (
+                mock.patch.object(lint, "find_tool", return_value=found),
+                mock.patch.object(lint.subprocess, "run") as run,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                run.return_value.returncode = 0
+                return lint.check_ruff(root, files, fix), run
+
+    def test_formats_only_python(self):
+        passed, run = self.check(["script", "notes.md"], Path("ruff"))
+        self.assertTrue(passed)
+        command = run.call_args.args[0]
+        self.assertEqual(command[-2:], ["--", "script"])
+        self.assertIn("--diff", command)
+
+    def test_writes_when_fixing(self):
+        _, run = self.check(["script"], Path("ruff"), fix=True)
+        self.assertNotIn("--diff", run.call_args.args[0])
+
+    def test_does_not_run_without_python_files(self):
+        passed, run = self.check(["notes.md"], None)
+        self.assertTrue(passed)
+        run.assert_not_called()
+
+    def test_fails_when_ruff_is_missing(self):
+        passed, _ = self.check(["script"], None)
+        self.assertFalse(passed)
 
 
 class OnlyChangedTest(unittest.TestCase):
