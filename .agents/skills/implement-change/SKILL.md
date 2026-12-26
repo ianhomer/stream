@@ -205,7 +205,15 @@ are pushing.
 2. Open the PR if anything was pushed, and say in its description what is
    missing. Leave [auto-merge](#auto-merge) off, turning it off if it is on, and
    don't start a review.
-3. Say why the push was refused, and give the user these steps, filled in.
+3. Set the branch's upstream, so that a plain `git push` works, whether or not
+   the branch is on the remote yet:
+
+   ```bash
+   git -C <worktree> config branch.<branch>.remote origin
+   git -C <worktree> config branch.<branch>.merge refs/heads/<branch>
+   ```
+
+4. Say why the push was refused, and give the user these steps, filled in.
    1. Change to the worktree:
 
       ```bash
@@ -222,8 +230,6 @@ are pushing.
       git -c url.git@<host>:.insteadOf=https://<host>/ push
       ```
 
-      If the branch isn't on the remote yet, add `-u origin HEAD`.
-
    `<sha>` is the commit to push, the worktree's `HEAD`, so don't commit there
    until they have pushed. `<pushed>` is `origin/<branch>`, or the base, such as
    `origin/<default>`, if the branch isn't on the remote yet.
@@ -236,7 +242,7 @@ are pushing.
    in as you were just refused. Tell them to run it in their own terminal, not
    through your session, which may rewrite SSH to HTTPS.
 
-4. When they say they have pushed, run `git fetch origin` and check that
+5. When they say they have pushed, run `git fetch origin` and check that
    `origin/<branch>` has `<sha>`. Then carry on from where you left off. In this
    skill, that is step 8.
 
