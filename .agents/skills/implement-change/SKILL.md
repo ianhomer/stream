@@ -205,19 +205,26 @@ are pushing.
 2. Open the PR if anything was pushed, and say in its description what is
    missing. Leave [auto-merge](#auto-merge) off, turning it off if it is on, and
    don't start a review.
-3. Give the user these commands, filled in, and say why the push was refused.
-   - First, to inspect the diff. Ask them to read it, as they push with their
-     own access, and a changed workflow can run as soon as it arrives.
+3. Say why the push was refused, and give the user these steps, filled in, each
+   with its own command.
+   1. Change to the worktree:
 
-     ```bash
-     git -C <worktree> log -p --first-parent <pushed>..<sha>
-     ```
+      ```bash
+      cd <worktree>
+      ```
 
-   - Then, to push exactly what they read:
+   2. Inspect the diff. Ask them to read it, as they push with their own access,
+      and a changed workflow can run as soon as it arrives.
 
-     ```bash
-     git -C <worktree> push git@<host>:<owner>/<repo>.git <sha>:refs/heads/<branch>
-     ```
+      ```bash
+      git log -p --first-parent <pushed>..<sha>
+      ```
+
+   3. Push exactly what they read:
+
+      ```bash
+      git push git@<host>:<owner>/<repo>.git <sha>:refs/heads/<branch>
+      ```
 
    `<sha>` is the commit to push. `<pushed>` is `origin/<branch>`, or the base,
    such as `origin/<default>`, if the branch isn't on the remote yet.
