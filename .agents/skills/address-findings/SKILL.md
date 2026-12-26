@@ -162,9 +162,10 @@ base directory. Run it from the repo, and give it the PR's number, not a URL.
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, and what is open and why, with the questions
     for the user. Say that the re-review has started, or, after a push, that the
-    PR still needs one (`review-pr`), and that the PR can merge before it passes
-    unless the repository requires the `review` status. Pass on its result when
-    it arrives. Don't wait for it before reporting.
+    PR still needs one (`review-pr`). Either way, say that the PR can merge
+    before the re-review passes unless the repository requires the `review`
+    status. Pass on its result when it arrives. Don't wait for it before
+    reporting.
 
 ## Limit on rounds
 
