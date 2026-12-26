@@ -10,7 +10,7 @@ class GitConfigTest(unittest.TestCase):
             done = subprocess.run(
                 ["git", "config", "--list"],
                 cwd=temp,
-                env=dict(os.environ, GIT_CEILING_DIRECTORIES=temp),
+                env=dict(os.environ, GIT_CEILING_DIRECTORIES=os.path.dirname(temp)),
                 check=True,
                 capture_output=True,
                 text=True,
