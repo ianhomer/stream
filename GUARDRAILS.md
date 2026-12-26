@@ -14,12 +14,12 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   whose title says that it changes the guardrails. The one exception is an
   update that G4 asks for, to its manifest table or its list of exclusions,
   which goes in the change that causes it.
-- A **user** is whoever an agent is working for. An **owner** is whoever the
-  repository's `CODEOWNERS`, on the default branch, names for the files
-  concerned, or a repository admin where it names no one. A user need not be an
-  owner.
+- A **user** is whoever an agent is working for. An **owner of a file** is
+  whoever the repository's `CODEOWNERS`, on the default branch, names for it, or
+  a repository admin where it names no one. A user need not be an owner.
 - Only an owner MAY make an exemption from a guardrail. An agent MUST NOT make
-  one for them.
+  one for them. An exemption needs an owner of each file it covers, and
+  different owners MAY each agree their part.
 - An owner makes one in their own agent session, or in a comment or review from
   their account. A comment from anyone else MUST NOT count. On a pull request,
   one counts only once an owner's account shows it: by opening the pull request,
