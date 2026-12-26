@@ -33,6 +33,10 @@ defines, the file system monitor and diff drivers for the Git commands it runs.
 ## Consequences
 
 - A change to the lint script or the review guide takes effect only once merged.
+- Filter drivers are still on, so that Git LFS works. If your Git config sets
+  `filter.<name>.smudge` or `process` to a relative path, adding the worktree
+  can run the PR's copy of it. We mean to close this gap, but it isn't a
+  priority.
 - The review tooling itself runs from the installed clone, not the default
   branch on `origin`. If this repository's main checkout is on a PR's branch, a
   review runs that PR's unreviewed code.
