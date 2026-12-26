@@ -34,6 +34,10 @@ fallback.
 - Worktrees made before the variable changes stay where they are, and
   `git worktree list` still finds them. Review folders left behind there are not
   cleared away.
+- Review worktrees, which hold unreviewed PR code, go in the chosen folder too.
+  What [STR010](STR010-a-review-runs-no-repository-commands.md) warns about
+  `~/.worktrees` applies to it: a tool told to trust it also trusts the PR. The
+  script doesn't check this.
 - The sandbox also has to allow writes to the main checkout's `.git`, which the
   script doesn't check.
 

@@ -66,6 +66,10 @@ another folder, such as one that your agent's sandbox can write to, set
 runs in. Worktrees then go in `$STREAM_WORKTREES_DIR/<repo>/`. In Claude Code,
 you can set it under `env` in `settings.json`.
 
+A sandbox also has to allow writes to the main checkout's `.git`, which adding a
+worktree changes. Reviews check out unreviewed PR code here, so don't choose a
+folder inside one that your agent, editor or other tools trust.
+
 ## Require your approval
 
 A local agent that uses your GitHub login can act as you. To have merging need
