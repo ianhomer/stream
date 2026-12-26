@@ -53,9 +53,9 @@ def recommend_rules(rules, url):
         "     Recommended: tick 'Require branches to be up to date before "
         "merging'",
         f"     in {url}/settings/rules",
-        "     A PR that falls behind then waits until its branch is updated, "
-        "which",
-        "     auto-merge doesn't do.",
+        "     A PR that falls behind then waits until someone updates its "
+        "branch, which",
+        "     auto-merge doesn't do, and has it reviewed again.",
     ]
 
 
