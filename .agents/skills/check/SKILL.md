@@ -64,6 +64,9 @@ needs a checkout, so if that is what they asked for, say so and run nothing.
   that doesn't say what it replaces is an exemption, not a rule. The rules of
   `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so they are
   changed in those files, not in a record.
+- No record changes one point: a default branch that needs no check or approval
+  to merge is always a `FIX`, as a change can then merge with nothing to hold it
+  back.
 
 ## Report
 

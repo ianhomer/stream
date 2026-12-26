@@ -33,6 +33,8 @@ tell by eye what is missing.
   alone, or in a decision record if it is long standing or wide ranging.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
+- A default branch that needs no check or approval to merge is always reported
+  as a failure, whatever the repository records.
 - Checking changes nothing.
 - One aspect that can't be checked doesn't stop the others.
 - A failure is told apart from a recommendation, and nothing unchecked is

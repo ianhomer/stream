@@ -38,6 +38,7 @@ The default branch needs active rulesets that, together:
 
 | Rule                                   | Why                                           |
 | -------------------------------------- | --------------------------------------------- |
+| Require a check or an approval         | Something holds a merge back                  |
 | Require a pull request before merging  | Nothing reaches the branch unreviewed         |
 | Dismiss stale approvals on new commits | An approval covers only what was seen         |
 | Require the `review` status check      | `review-pr` sets it when no findings are open |
@@ -48,6 +49,8 @@ The default branch needs active rulesets that, together:
 The repository needs CI jobs named `lint` and `test` before those checks are
 required. Without its job a check never reports, and every merge is blocked. Say
 so when reporting it.
+
+No decision record changes the first, as [the rules](SKILL.md#rules) say.
 
 Classic branch protection doesn't count, as the standard is a ruleset.
 

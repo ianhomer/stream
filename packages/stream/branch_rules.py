@@ -41,6 +41,19 @@ def tests_latest_base(rules):
     )
 
 
+def holds_back_merges(rules):
+    """Whether a PR needs any check or approval before it can merge."""
+    for rule in rules:
+        parameters = rule.get("parameters", {})
+        if (
+            rule["type"] in ("workflows", "code_scanning")
+            or parameters.get("required_status_checks")
+            or parameters.get("required_approving_review_count")
+        ):
+            return True
+    return False
+
+
 def recommend_rules(rules, url):
     """Lines on rules that are recommended, but don't fail the check."""
     title = "Requires checks to pass with the latest base"
@@ -62,6 +75,12 @@ def recommend_rules(rules, url):
 def check(rules):
     """A (passed, title, how to fix) tuple for each check."""
     return [
+        (
+            holds_back_merges(rules),
+            "Requires a check or an approval to merge",
+            "Without one, a PR can merge as soon as it is opened. Require the "
+            "checks below.",
+        ),
         (
             has_type(rules, "pull_request"),
             "Requires a pull request before merging",
