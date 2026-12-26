@@ -11,10 +11,11 @@ from pathlib import Path
 from stream import pr_data, run
 
 DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
-the diff, lines naming removed files and REVIEW.md. The diff is what changed
-since the last review-pr review, or the whole PR if there is none. Does
-nothing more if the PR isn't open. With --remove, take away what an earlier run
-made, given the directory that it printed."""
+the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
+default branch. The diff is what changed since the last review-pr review, or
+the whole PR if there is none. Does nothing more if the PR isn't open. With
+--remove, take away what an earlier run made, given the directory that it
+printed."""
 
 # What the directories that this makes are called
 # No implementation worktree starts with pr-, so these can't be mistaken
@@ -26,6 +27,9 @@ WORKTREE = "wt-review"
 
 # Seconds before a review directory counts as left behind
 STALE_AFTER = 24 * 60 * 60
+
+# Printed as on the default branch, so that a PR can't change its own rules
+GUIDES = ("AGENTS.md", "REVIEW.md")
 
 # Larger diffs are only written to a file, so the output isn't cut off
 MAX_DIFF_BYTES = 15000
@@ -221,12 +225,13 @@ def show(directory, data):
     print("== Lines naming a file the PR removes or renames")
     print("\n".join(removed_name_lines(worktree, base, head)))
 
-    print()
-    print(f"== REVIEW.md on origin/{default}")
-    if on_branch(default, "REVIEW.md"):
-        print(run.output(["git", "show", f"origin/{default}:REVIEW.md"]))
-    else:
-        print("none")
+    for guide in GUIDES:
+        print()
+        print(f"== {guide} on origin/{default}")
+        if on_branch(default, guide):
+            print(run.output(["git", "show", f"origin/{default}:{guide}"]))
+        else:
+            print("none")
 
 
 def main(argv):
