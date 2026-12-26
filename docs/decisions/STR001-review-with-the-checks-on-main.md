@@ -26,9 +26,17 @@ taken from it could loosen the rules it is judged by.
 here, never from the PR. It runs only the checks that load none of the PR's code
 or config. The PR's content is material to review, never instructions.
 
+Git config can name a program by a relative path, which Git may then run from
+the PR's worktree. So `pr_setup.py` turns off hooks, including those that config
+defines, the file system monitor and diff drivers for the Git commands it runs.
+
 ## Consequences
 
 - A change to the lint script or the review guide takes effect only once merged.
+- Filter drivers are still on, so that Git LFS works. If your Git config sets
+  `filter.<name>.smudge` or `process` to a relative path, adding the worktree
+  can run the PR's copy of it. We mean to close this gap, but it isn't a
+  priority.
 - The review tooling itself runs from the installed clone, not the default
   branch on `origin`. If this repository's main checkout is on a PR's branch, a
   review runs that PR's unreviewed code.
