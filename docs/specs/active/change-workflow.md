@@ -16,6 +16,8 @@ every step by hand.
 ## Requirements
 
 - Asking for a change is enough to get a pull request for it.
+- Each step can be taken on its own, and what drives one step to the next can be
+  left out.
 - Each pull request does one thing, on its own branch.
 - Work on one change doesn't disturb another, or the main checkout.
 - Pushed history isn't rewritten.

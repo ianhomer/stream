@@ -95,9 +95,8 @@ the two aren't confused.
 ## Remediation
 
 When the user asks for a point to be fixed, or says it is fine as it is, always
-open a PR that records that in the source of truth, with the `implement-change`
-skill. A decision that is only in the conversation is lost, and the next check
-raises the point again.
+open a PR that records that in the source of truth. A decision that is only in
+the conversation is lost, and the next check raises the point again.
 
 - To fix a point, change whatever makes the check raise it: the code or docs it
   found fault with, `GUARDRAILS.md`, or this skill's own checks.

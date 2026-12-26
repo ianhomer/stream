@@ -31,5 +31,4 @@ against the effort. Give each an ID, `NX1` onwards, and keep it as
 - what has to be agreed first, such as a spec or a decision
 
 If fewer than five are worth making, list only those. Say what you didn't look
-at. These are recommendations, not failures, so don't report `OK` or `FIX`. When
-the user asks for one, make it with the `implement-change` skill.
+at. These are recommendations, not failures, so don't report `OK` or `FIX`.

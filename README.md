@@ -22,10 +22,10 @@ to GitHub.
    no files.
 4. Ask for a small change, such as "fix the typo in the README".
 
-Asking for a change lets the agent commit, push, open a pull request, review it
-and turn on auto-merge. **Unless your repository requires the `review` status
-check, the pull request may merge before it is reviewed.** `/check stream` shows
-what to require.
+With the `stream` skill, asking for a change lets the agent commit, push, open a
+pull request, review it and turn on auto-merge. **Unless your repository
+requires the `review` status check, the pull request may merge before it is
+reviewed.** `/check stream` shows what to require.
 
 ## What you can ask
 
@@ -41,6 +41,10 @@ what to require.
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
+
+Each step is a skill of its own, and `stream` runs them in turn. To ask for each
+step yourself, delete the `stream` link in `~/.claude/skills/` (or under
+`$CLAUDE_CONFIG_DIR`). `./install.py` adds it back.
 
 ## Why it works this way
 

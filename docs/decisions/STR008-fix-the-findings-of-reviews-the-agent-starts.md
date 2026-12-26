@@ -5,6 +5,7 @@ date: 2026-12-25
 scope:
   - .agents/skills/implement-change/**
   - .agents/skills/address-findings/**
+  - .agents/skills/stream/**
 supersedes: STR004
 tags: [review, autonomy, security, untrusted-input]
 ---

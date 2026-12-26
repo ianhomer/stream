@@ -8,8 +8,8 @@ description: Make a change to this repository on a new branch and open a pull re
 Every change goes through its own branch, worktree and pull request. This helps
 us ship small changes often, and get feedback on each one quickly. Follow the
 repository's `AGENTS.md` and `REVIEW.md`, and read its `TESTING.md` before
-verifying, where it has them. Asking for a change is permission to commit, push,
-open the PR and turn on [auto-merge](#auto-merge) without asking again.
+verifying, where it has them. Asking for a change is permission to commit, push
+and open the PR without asking again.
 
 In this skill, `<main-checkout>` is the first path that `git worktree list`
 prints, and `<repo>` is its directory name. `<default>` is the repository's
@@ -77,8 +77,8 @@ running setup that installs a missing tool inside it (step 5).
 - `git worktree list` shows where each branch is checked out. A branch can only
   be checked out once, so reuse its worktree if it has one. If the main checkout
   has it, ask the user to switch that to `<default>` first.
-- Leave the worktrees in `pr-*-review` directories there. `review-pr` makes and
-  removes them.
+- Leave the worktrees in `pr-*-review` directories there. They belong to
+  reviews, which remove them.
 - Once a PR is merged or closed, remove its worktree with
   `git worktree remove <dir>`. Don't add `--force`: if it refuses, there is
   uncommitted work, so leave it and tell the user.
@@ -111,22 +111,6 @@ has verified each signature.
   `git show origin/<branch>:<path>` if the branch has no worktree. Edit only in
   a worktree that already exists. Don't add one of the branch, or from it, and
   don't pull, merge, run checks, commit or push. Report the checks as not run.
-
-## Auto-merge
-
-Turn on auto-merge for each PR you open, when the change is done, as step 9
-describes. The repository's rules decide what a PR needs before it merges. Where
-they need nothing, it may merge at once, and that is fine.
-
-Skip it if the user asked you not to, or the PR's base is not the default
-branch.
-
-Run `pr.py auto-merge <pr> on`. If it fails, leave the PR for the user to merge
-and tell them why. Never merge it another way.
-
-Don't turn it off to wait for further changes, unless the user asks you to hold
-the merge. A PR that the rules let through ships, and what misses the merge goes
-in a new PR.
 
 ## Steps
 
@@ -219,41 +203,10 @@ in a new PR.
    update its description with `pr.py edit <pr> --file <file>` when it no longer
    matches.
 
-9. **Turn on [auto-merge](#auto-merge)** and **start a review**, with the
-   `review-pr` skill, passing only the PR number, only once you think the change
-   is done. Review a new PR, and again after each follow-up, as a review covers
-   only the commits it saw. Each review costs tokens, so don't start one on work
-   you expect to change. It is done when:
-   - everything asked for on this PR is in it, with no further commits planned,
-     including for requests that arrived while you were working
-   - verification has run and nothing it found is left to fix
-   - you aren't waiting on an answer from the user that could change it
-
-   Don't ask whether it's done. If it isn't, start the review when it is. Skip
-   the review if the user asked not to have one.
-
-   If a review of an earlier push is still running, wait for its result before
-   you start this one. Otherwise the new review could pass without the earlier
-   one's findings.
-
-10. **Report** the PR URL, the worktree path, what changed, what was verified
-    and what wasn't, without waiting for the review to finish. Say that the
-    review has started, or that the PR still needs one (`review-pr`). Say
-    whether auto-merge is on, and that the PR can merge before its review passes
-    unless the repository requires the `review` status. Don't say that a review
-    holds the merge back unless you know that it does. Don't merge the PR
-    yourself, and never set the `review` commit status yourself. Don't wait for,
-    watch or poll CI checks, as they are enforced at merge time.
-11. **Address the reviews you start.** When the result of a review you started
-    in step 9 arrives, pass it on. If it has findings, and you opened the PR,
-    now or earlier, or were asked to address it, run the `address-findings`
-    skill with the PR number and the review's URL, without being asked, and say
-    that it is unattended. It fixes the clear ones among the findings your
-    reviews raised that are still open, and asks the user about any that need a
-    decision. Do the same for each re-review that follows from it, up to the
-    [limit on rounds](../address-findings/SKILL.md#limit-on-rounds). Leave a
-    review that the user or anyone else started until the user asks. Skip this
-    if the user asked you not to.
+9. **Report** the PR URL, the worktree path, what changed, what was verified and
+   what wasn't. Reviewing and merging the PR aren't part of this skill, so don't
+   claim either. Don't wait for, watch or poll CI checks, as they are enforced
+   at merge time.
 
 ## When the PR merged first
 
@@ -292,7 +245,7 @@ are pushing.
 1. Push what you can. Put the refused changes in their own commit, after the
    others, without rewriting any that are already pushed.
 2. Open the PR if anything was pushed, and say in its description what is
-   missing. Don't turn on [auto-merge](#auto-merge) or start a review.
+   missing.
 3. Set the branch's upstream, so that a plain `git push` works, whether or not
    the branch is on the remote yet:
 
