@@ -268,10 +268,6 @@ anything that wouldn't change what they do. Use a todo (`- [ ]`) only for a step
 they must do themselves, such as cleaning up an existing machine, and say when
 and why. Put a command in a `bash` block.
 
-A repository may block the merge until every todo is ticked. For a step to do
-after merging, say so, and the reader ticks it to accept it. Only the reader
-ticks a todo. Never tick one, and keep their ticks when you edit a description.
-
 If the user makes an exemption from one of the repository's guides, such as a
 guardrail or its voice, the Handover MUST start with it, marked **EXEMPTIONS**
 so that the reviewer can't miss it. Only the user can make one. It isn't an end
