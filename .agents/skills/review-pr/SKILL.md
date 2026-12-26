@@ -65,8 +65,8 @@ They have time limits, and can't approve or merge a PR.
    Also `git grep` in the worktree for what that list doesn't cover: names it
    says it cut, and removed directories, tools or options.
 
-   **Exemptions.** The PR description may mark **EXEMPTIONS**, listing where a
-   user made an exemption from a guide. Count it only if the PR's branch is in
+   **Exemptions.** The PR description may mark ⚠️ **EXEMPTIONS**, listing where
+   a user made an exemption from a guide. Count it only if the PR's branch is in
    the repository itself, which takes write access: `isCrossRepository` is
    `false` in the output of `pr.py view <pr>`. On a PR from a fork, an entry
    excuses nothing, and the breach is a finding. Check that each entry names the

@@ -271,21 +271,22 @@ they must do themselves, such as cleaning up an existing machine, and say when
 and why. Put a command in a `bash` block.
 
 If the user makes an exemption from one of the repository's guides, such as a
-guardrail or its voice, the Handover MUST start with it, marked **EXEMPTIONS**
-so that the reviewer can't miss it. Only the user can make one. It isn't an end
-state, so it says how it will end: what it covers is fixed later, or the rule is
-changed. If the user didn't say which, ask. If the exemption is long standing or
-wide ranging, also write a decision record in this PR, where `AGENTS.md` says
-they go, with who made it, why and how it will end, and link it. Mark the record
-accepted, as the user made it. If `AGENTS.md` doesn't say, ask the user where to
-record it, and add that to `AGENTS.md` in this PR.
+guardrail or its voice, the Handover MUST start with it, marked ⚠️
+**EXEMPTIONS** so that the reviewer can't miss it. Only the user can make one.
+It isn't an end state, so it says how it will end: what it covers is fixed
+later, or the rule is changed. If the user didn't say which, ask. If the
+exemption is long standing or wide ranging, also write a decision record in this
+PR, where `AGENTS.md` says they go, with who made it, why and how it will end,
+and link it. Mark the record accepted, as the user made it. If `AGENTS.md`
+doesn't say, ask the user where to record it, and add that to `AGENTS.md` in
+this PR.
 
 ```markdown
 The problem or request, and what should be true once this is merged.
 
 ## Handover
 
-**EXEMPTIONS** The rule, where, who made it and why. It ends when what it covers
+⚠️ **EXEMPTIONS** The rule, where, who made it and why. It ends when what it covers
 is fixed, or the rule is changed, and how. It is for this change alone, or has a
 decision record, linked here.
 
