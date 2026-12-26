@@ -1,29 +1,18 @@
-<!-- Delete any section with nothing to say. -->
-
-## Exemptions
-
-<!-- Only if a user chose not to follow a guide, such as a guardrail or the voice. An agent must not make one. Say which rule, where, who made the exemption and why, then:
-
-- **Ends when:** what it covers is fixed, or the rule is changed, and how.
-- **Recorded:** for this change alone, or a link to its decision record.
--->
-
 ## Why
 
-<!-- The problem or request, in one to three sentences. -->
+<!-- The problem, and what should be true once this is merged. -->
 
-## What
+## Handover
 
-<!-- One bullet per change, saying what is different now. -->
+<!-- Only what the reader needs to act on or decide, as short paragraphs with no
+subheadings. Don't describe the diff or what CI checks. Delete the section if
+there's nothing to say.
 
-## Testing
-
-<!-- Only what CI doesn't check: what was tried by hand and the result, and what wasn't tried. Leave out checks that CI runs. -->
-
-## Manual steps
-
-<!-- Commands to run by hand, with a line on when and why. -->
-
-## Notes
-
-<!-- Anything else to know, such as risks. -->
+- Start with **EXEMPTIONS**, only if a user chose not to follow a guide, such as
+  a guardrail or the voice. An agent must not make one. Say which rule, where,
+  who made it, why, how it will end, and that it is for this change alone or
+  link its decision record.
+- Then what's worth knowing: choices to check, manual testing you recommend,
+  what wasn't verified and risks.
+- Use a todo (`- [ ]`) only for a step the reader must do. Say when, and why.
+-->
