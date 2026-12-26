@@ -7,7 +7,10 @@ description: Address review findings on a pull request. Makes clear and obvious 
 
 Work through the open review comments on a PR, for example those posted by the
 `review-pr` skill. Follow the repository's `AGENTS.md` and `REVIEW.md`, and read
-its `TESTING.md` before verifying a change, where it has them.
+its `TESTING.md` before verifying a change, where it has them. Write any command
+for the user to run as
+[Commands for the user](../implement-change/SKILL.md#commands-for-the-user)
+says.
 
 For anything on GitHub, use the scripts of the `review-pr` skill, not `gh`. They
 have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
