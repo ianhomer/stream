@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-from stream import pr_data, run
+from stream import pr_data, run, step_log
 
 DESCRIPTION = """Act on a PR of the current directory's repository. Text comes
 from a file, as quotes in it can break a shell argument."""
@@ -26,6 +26,20 @@ RESOLVE = """mutation($id:ID!){
   resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}"""
 REOPEN = """mutation($id:ID!){
   unresolveReviewThread(input:{threadId:$id}){thread{isResolved}}}"""
+
+# The commands that change something, and the step that each logs
+STEPS = {
+    "create": "open-pr",
+    "edit": "edit-pr",
+    "auto-merge": "auto-merge",
+    "underway": "review-start",
+    "result": "review-result",
+    "review": "review-post",
+    "comment": "comment",
+    "reply": "reply",
+    "resolve": "resolve",
+    "reopen": "reopen",
+}
 
 # Seconds to wait while GitHub works out whether a PR can be merged
 MERGEABLE_WAITS = (2, 4)
@@ -274,6 +288,11 @@ def parse(argv):
                 command.add_argument("commit", type=commit_id)
             elif argument == "thread":
                 command.add_argument("thread", type=thread_id)
+            elif argument == "of-pr":
+                # Only for the step log, as these name no PR otherwise
+                command.add_argument(
+                    "--pr", type=pr_data.pr_number, help="for the step log"
+                )
             elif argument == "file":
                 command.add_argument("--file", type=Path, required=True)
         return command
@@ -293,8 +312,10 @@ def parse(argv):
     command = add("auto-merge", "turn auto-merge on or off", "pr")
     command.add_argument("switch", choices=("on", "off"))
     add("checks", "print the result of each check", "pr")
-    add("underway", "mark a commit as under review", "commit")
-    command = add("result", "set the status a review ends with", "commit")
+    add("underway", "mark a commit as under review", "commit", "of-pr")
+    command = add(
+        "result", "set the status a review ends with", "commit", "of-pr"
+    )
     command.add_argument("--open", type=int, required=True)
     command.add_argument("--url", required=True, help="of the review")
     add("review", "post a review and set the status", "pr", "commit", "file")
@@ -306,8 +327,8 @@ def parse(argv):
     command = add("reply", "reply to a review comment", "pr")
     command.add_argument("comment", type=pr_data.pr_number)
     command.add_argument("--file", type=Path, required=True)
-    add("resolve", "resolve a thread", "thread")
-    add("reopen", "reopen a resolved thread", "thread")
+    add("resolve", "resolve a thread", "thread", "of-pr")
+    add("reopen", "reopen a resolved thread", "thread", "of-pr")
     return parser.parse_args(argv)
 
 
@@ -344,12 +365,37 @@ def act(args):
         yield set_resolved(args.thread, command == "resolve")
 
 
+def log_step(args, status, last):
+    """Log what a command did. last is the last line it printed."""
+    if args.command not in STEPS:
+        return
+    number = getattr(args, "pr", None)
+    note = ""
+    if args.command == "auto-merge":
+        note = args.switch
+    elif args.command == "underway":
+        note = args.commit[:7]
+    elif args.command == "result":
+        note = f"{args.commit[:7]} open={args.open}"
+    elif args.command == "review":
+        # The line that says what the status is
+        note = last if last.startswith("review status") else ""
+    elif args.command == "create" and status == "done":
+        found = re.search(r"/pull/(\d+)", last)
+        number = int(found[1]) if found else None
+    # Only a new PR is sure to be of the branch checked out here
+    branch = None if args.command == "create" else ""
+    step_log.record(STEPS[args.command], status, number, "", note, branch)
+
+
 def main(argv):
     args = parse(argv)
+    last = ""
     try:
         # As it goes, so that what was posted before a failure is known
         for line in act(args):
             print(line, flush=True)
+            last = line
     except (run.CommandError, Refused, OSError, ValueError) as error:
         print(error, file=sys.stderr)
         if isinstance(error, run.CommandError) and run.unsure(error):
@@ -357,5 +403,7 @@ def main(argv):
                 "It may have gone through, so look before trying again.",
                 file=sys.stderr,
             )
+        log_step(args, "failed", last)
         return 1
+    log_step(args, "done", last)
     return 0

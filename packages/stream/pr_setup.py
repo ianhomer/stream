@@ -8,7 +8,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from stream import pr_data, run, worktrees
+from stream import pr_data, run, step_log, worktrees
 
 DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
 the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
@@ -226,6 +226,12 @@ def show(directory, data):
             print("none")
 
 
+def log_setup(number, status):
+    """Log a setup. Removing one isn't a step of its own."""
+    if number is not None:
+        step_log.record("review-setup", status, number, branch="")
+
+
 def main(argv):
     parser = argparse.ArgumentParser(
         prog="pr-setup.py", description=DESCRIPTION
@@ -242,5 +248,7 @@ def main(argv):
             setup(args.pr)
     except (run.CommandError, pr_data.TooMuch, ValueError) as error:
         print(error, file=sys.stderr)
+        log_setup(args.pr, "failed")
         return 1
+    log_setup(args.pr, "done")
     return 0

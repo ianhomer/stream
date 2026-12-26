@@ -8,7 +8,7 @@ import argparse
 import json
 import sys
 
-from stream import pr_data, run
+from stream import pr_data, run, step_log
 from stream.status import printable
 
 DESCRIPTION = """Say whether the user wrote every commit of a PR, of the PRs it
@@ -145,6 +145,9 @@ def main(argv):
         lines, code = check(args.pr)
     except (run.CommandError, CantTell) as error:
         print(f"Can't tell, so ask the user: {error}", file=sys.stderr)
+        step_log.record("who-wrote", "failed", args.pr, branch="")
         return 2
     print("\n".join(lines))
+    note = f"exit={code}"
+    step_log.record("who-wrote", "done", args.pr, note=note, branch="")
     return code

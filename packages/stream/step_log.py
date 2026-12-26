@@ -1,0 +1,243 @@
+"""The log of the steps that the skills take, and a way to read it."""
+
+import argparse
+import datetime
+import fcntl
+import os
+import stat
+import sys
+import time
+from pathlib import Path
+
+from stream import run
+
+DESCRIPTION = """Log a step that a skill took, or show the log. It is steps.csv,
+in the folder that STREAM_LOG_DIR names, or in ~/.local/state/stream if that is
+unset or empty."""
+
+VARIABLE = "STREAM_LOG_DIR"
+NAME = "steps.csv"
+
+# New columns go on the end, so that old logs still read
+COLUMNS = (
+    "time",
+    "repo",
+    "branch",
+    "pr",
+    "skill",
+    "step",
+    "status",
+    "note",
+)
+
+STATUSES = ("start", "done", "failed")
+
+# Longer values are cut, to keep each line short
+MAX_VALUE = 200
+
+# How many times, and how far apart, to try for the lock
+LOCK_TRIES = 200
+LOCK_WAIT = 0.01
+
+# Seconds between looks for new lines
+FOLLOW_WAIT = 1
+
+
+def log_file():
+    value = os.environ.get(VARIABLE)
+    folder = Path(value) if value else Path.home() / ".local/state/stream"
+    if not folder.is_absolute():
+        raise ValueError(f"{VARIABLE} is not an absolute path: {value}")
+    return folder / NAME
+
+
+def clean(value):
+    """A value that stays in its column and can't control a terminal."""
+    text = "".join(c if c.isprintable() and c != "," else " " for c in value)
+    return text[:MAX_VALUE]
+
+
+def open_log(path, flags):
+    """A file descriptor for the log. A sandboxed agent can write to the
+    folder, so don't follow a link from it or wait on a pipe."""
+    fd = os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+    if not stat.S_ISREG(os.fstat(fd).st_mode):
+        os.close(fd)
+        raise OSError(f"not a file: {path}")
+    return fd
+
+
+def lock(fd):
+    for _ in range(LOCK_TRIES - 1):
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
+        except BlockingIOError:
+            time.sleep(LOCK_WAIT)
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def now():
+    utc = datetime.datetime.now(datetime.timezone.utc)
+    return utc.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def append(path, values):
+    """Add a line. The time is taken under the lock, so lines are in order."""
+    fd = open_log(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT)
+    try:
+        lock(fd)
+        line = ",".join([now(), *(clean(value) for value in values)])
+        os.write(fd, f"{line}\n".encode("utf-8", "replace"))
+    finally:
+        # Closing it lets go of the lock
+        os.close(fd)
+
+
+def repository():
+    """The name of the main checkout, which its worktrees share."""
+    listed = run.output(["git", "worktree", "list", "--porcelain"])
+    return Path(listed.splitlines()[0].removeprefix("worktree ")).name
+
+
+def current_branch():
+    return run.output(["git", "branch", "--show-current"])
+
+
+def found(look):
+    """What look finds, or nothing where it can't, as outside a repository."""
+    try:
+        return look()
+    except (run.CommandError, OSError, IndexError):
+        return ""
+
+
+def record(step, status, pr=None, skill="", note="", branch=None):
+    """Log a step. It never raises, as failing to log must not fail the step.
+    Why it couldn't, or None. A branch of None means the current one."""
+    try:
+        path = log_file()
+        # Before git, so that nothing runs where there's nowhere to log
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        repo = found(repository)
+        if branch is None:
+            branch = found(current_branch)
+        number = "" if pr is None else str(pr)
+        append(path, [repo, branch, number, skill, step, status, note])
+    except (OSError, ValueError) as error:
+        return f"not logged: {error}"
+    return None
+
+
+def read_lines(path, offset=0):
+    """The whole lines after offset, and where they end."""
+    try:
+        fd = open_log(path, os.O_RDONLY)
+    except FileNotFoundError:
+        return [], 0
+    with os.fdopen(fd, "rb") as log:
+        # A shorter file is a new one
+        if os.fstat(fd).st_size < offset:
+            offset = 0
+        log.seek(offset)
+        data = log.read()
+    end = data.rfind(b"\n") + 1
+    text = data[:end].decode("utf-8", "replace")
+    return text.split("\n")[:-1], offset + end
+
+
+def parse_line(line):
+    # An agent can write what it likes to the file, so clean it again
+    values = [clean(value) for value in line.split(",")]
+    values += [""] * len(COLUMNS)
+    return dict(zip(COLUMNS, values))
+
+
+def matching(lines, repo=None, pr=None):
+    events = [parse_line(line) for line in lines]
+    return [
+        event
+        for event in events
+        if (repo is None or event["repo"] == repo)
+        and (pr is None or event["pr"] == str(pr))
+    ]
+
+
+def format_event(event):
+    where = event["repo"]
+    if event["pr"]:
+        where += f" #{event['pr']}"
+    if event["branch"]:
+        where += f" {event['branch']}"
+    what = f"{event['step']} {event['status']}"
+    if event["skill"]:
+        what = f"{event['skill']}: {what}"
+    note = f" ({event['note']})" if event["note"] else ""
+    return f"{event['time']}  {where}  {what}{note}"
+
+
+def show(path, repo, pr, limit, follow):
+    lines, offset = read_lines(path)
+    events = matching(lines, repo, pr)[-limit:]
+    if not events and not follow:
+        print(f"No steps logged in {path}")
+    while True:
+        for event in events:
+            print(format_event(event), flush=True)
+        if not follow:
+            return
+        time.sleep(FOLLOW_WAIT)
+        lines, offset = read_lines(path, offset)
+        events = matching(lines, repo, pr)
+
+
+def positive(text):
+    number = int(text)
+    if number < 1:
+        raise argparse.ArgumentTypeError("not a number from 1")
+    return number
+
+
+def name(text):
+    """A stable name, such as open-pr."""
+    if not text or not all(c.isalnum() or c == "-" for c in text):
+        raise argparse.ArgumentTypeError("letters, numbers and hyphens only")
+    return text
+
+
+def parse(argv):
+    parser = argparse.ArgumentParser(prog="steps.py", description=DESCRIPTION)
+    commands = parser.add_subparsers(dest="command", required=True)
+    log = commands.add_parser("log", help="add a step to the log")
+    log.add_argument("--step", type=name, required=True)
+    log.add_argument("--status", choices=STATUSES, default="done")
+    log.add_argument("--skill", type=name)
+    log.add_argument("--pr", type=positive)
+    log.add_argument("--note", default="")
+    read = commands.add_parser("show", help="print the log, oldest first")
+    read.add_argument("--repo", help="the name of its main checkout")
+    read.add_argument("--pr", type=positive)
+    read.add_argument("--limit", type=positive, default=50)
+    read.add_argument(
+        "--follow", action="store_true", help="and then each new step"
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv):
+    args = parse(argv)
+    if args.command == "log":
+        problem = record(
+            args.step, args.status, args.pr, args.skill or "", args.note
+        )
+        if problem:
+            print(problem, file=sys.stderr)
+        return 0
+    try:
+        show(log_file(), args.repo, args.pr, args.limit, args.follow)
+    except KeyboardInterrupt:
+        return 0
+    except (OSError, ValueError) as error:
+        print(error, file=sys.stderr)
+        return 1
+    return 0

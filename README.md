@@ -70,6 +70,21 @@ A sandbox also has to allow writes to the main checkout's `.git`, which adding a
 worktree changes. Reviews check out unreviewed PR code here, so don't choose a
 folder inside one that your agent, editor or other tools trust.
 
+## Follow the steps
+
+The skills log the steps they take to `steps.csv`, in `~/.local/state/stream/`.
+To watch them:
+
+```bash
+python3 ~/.claude/skills/implement-change/steps.py show --follow
+```
+
+`--repo <name>` and `--pr <number>` narrow it down. To log to another folder,
+set `STREAM_LOG_DIR` to its absolute path, as for
+[worktrees](#where-worktrees-go). A sandbox has to allow writes to the folder.
+An agent can leave out a line or write a false one, so don't take the log as
+proof.
+
 ## Require your approval
 
 A local agent that uses your GitHub login can act as you. To have merging need

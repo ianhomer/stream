@@ -55,7 +55,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    review, so that `/check status` can tell:
 
    ```bash
-   python3 <skill-dir>/pr.py underway <reviewed-sha>
+   python3 <skill-dir>/pr.py underway <reviewed-sha> --pr <pr>
    ```
 
    If `lastReview` in the PR data isn't `null`, the PR already has a review from
@@ -163,7 +163,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      `pr.py comment <pr> --file <file>`, adding
      `--path <file> --commit <reviewed-sha>` for one about a file in the diff,
      and then set the status with
-     `pr.py result <reviewed-sha> --open <n> --url <review-url>`.
+     `pr.py result <reviewed-sha> --open <n> --url <review-url> --pr <pr>`.
 
 8. **Leave other commits alone.** Never set the status of a commit you didn't
    review. If the head has moved since step 1, still use the reviewed commit and
@@ -218,8 +218,8 @@ open and the commits since the last review, not the whole PR again.
    finding that is still open, reply on its thread saying what is left
    (`pr.py reply <pr> <comment-id> --file <file>`) instead of adding a
    duplicate, and if that thread is resolved, reopen it
-   (`pr.py reopen <thread-id>`) so `address-findings` picks it up. It still
-   counts in `open`. Don't resolve threads.
+   (`pr.py reopen <thread-id> --pr <pr>`) so `address-findings` picks it up. It
+   still counts in `open`. Don't resolve threads.
 5. **Report** the same result back, with the review URL.
 
 ## Rules
