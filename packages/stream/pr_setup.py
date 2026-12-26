@@ -1,12 +1,9 @@
 """Everything review-pr needs to start a review, in one step."""
 
 import argparse
-import io
 import os
 import shutil
-import subprocess
 import sys
-import tarfile
 import tempfile
 import time
 from pathlib import Path
@@ -14,10 +11,10 @@ from pathlib import Path
 from stream import pr_data, run
 
 DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
-the diff, mechanical checks and REVIEW.md. The diff is what changed since the
-last review-pr review, or the whole PR if there is none. Does nothing more if
-the PR isn't open. With --remove, take away what an earlier run made, given the
-directory that it printed."""
+the diff, lines naming removed files and REVIEW.md. The diff is what changed
+since the last review-pr review, or the whole PR if there is none. Does
+nothing more if the PR isn't open. With --remove, take away what an earlier run
+made, given the directory that it printed."""
 
 # What the directories that this makes are called
 # No implementation worktree starts with pr-, so these can't be mistaken
@@ -29,9 +26,6 @@ WORKTREE = "wt-review"
 
 # Seconds before a review directory counts as left behind
 STALE_AFTER = 24 * 60 * 60
-
-# Seconds for the lint script, which only compiles files
-CHECK_LIMIT = 120
 
 # Larger diffs are only written to a file, so the output isn't cut off
 MAX_DIFF_BYTES = 15000
@@ -73,67 +67,12 @@ def set_safe_config(env):
     env["GIT_CONFIG_COUNT"] = str(count + len(config))
 
 
-def cut(lines, limit):
-    """At most limit lines, keeping the last, which holds the result."""
-    if len(lines) <= limit:
-        return lines
-    more = len(lines) - limit - 1
-    note = [f"... {more} more lines cut"] if more else []
-    return lines[:limit] + note + lines[-1:]
-
-
 def on_branch(branch, path):
     try:
         run.output(["git", "cat-file", "-e", f"origin/{branch}:{path}"])
     except run.CommandError:
         return False
     return True
-
-
-def lint_command(into, default):
-    """The command for the lint script as on the default branch, or None.
-
-    Never the PR's copy, as this runs outside review. Only the checks that run
-    none of the PR's code or config.
-    """
-    if on_branch(default, "test/scripts/lint.py"):
-        paths = ["test/scripts/lint.py"]
-        if on_branch(default, "packages"):
-            paths.append("packages")
-        archive = run.output_bytes(
-            ["git", "archive", f"origin/{default}", *paths]
-        )
-        with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
-            tar.extractall(into)
-        script = into / "test" / "scripts" / "lint.py"
-        return [sys.executable, "-I", str(script), "syntax"]
-    if on_branch(default, "test/scripts/lint.sh"):
-        script = into / "lint.sh"
-        script.write_bytes(
-            run.output_bytes(
-                ["git", "show", f"origin/{default}:test/scripts/lint.sh"]
-            )
-        )
-        return ["bash", str(script), "shell"]
-    return None
-
-
-def script_checks(worktree, into, default):
-    """The output of the lint script on the worktree."""
-    command = lint_command(into, default)
-    if command is None:
-        return [f"Not run: origin/{default} has no lint script in test/scripts"]
-    try:
-        done = subprocess.run(
-            command,
-            cwd=worktree,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            timeout=CHECK_LIMIT,
-        )
-    except subprocess.TimeoutExpired:
-        return [f"Not finished: stopped after {CHECK_LIMIT}s"]
-    return cut(done.stdout.decode("utf-8", "replace").splitlines(), 40)
 
 
 def removed_name_lines(worktree, base, head):
@@ -277,11 +216,6 @@ def show(directory, data):
     else:
         count = diff.count(b"\n")
         print(f"Too big to print ({count} lines). Read the file.")
-
-    print()
-    print("== Script checks")
-    with tempfile.TemporaryDirectory() as lint_dir:
-        print("\n".join(script_checks(worktree, Path(lint_dir), default)))
 
     print()
     print("== Lines naming a file the PR removes or renames")
