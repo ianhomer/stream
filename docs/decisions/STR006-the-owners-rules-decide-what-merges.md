@@ -28,6 +28,9 @@ says. `review-pr` sets a `review` status, which an owner can require.
 
 - The repository's owner is responsible for the checks that hold a merge back.
 - Where nothing is required, a PR may merge at once.
+- An approved PR whose checks pass ships, even while further changes to it are
+  being made, such as fixes for findings. A change that misses the merge goes in
+  a new PR. So `address-findings` leaves auto-merge on while it fixes findings.
 - Where stale approvals aren't dismissed, commits pushed after an approval can
   merge without anyone seeing them.
 - Where an approval is required but the `review` status isn't, a PR can merge

@@ -36,6 +36,9 @@ every step by hand.
 - You can see the work in flight, and what needs you.
 - A decision that needs a person is asked, not guessed.
 - What merges is decided by the repository's owner.
+- A pull request that the owner's rules let through may merge, even while
+  further changes to it are being made. Those merge later, so merging before
+  them is not a fault.
 
 ## Out of scope
 
