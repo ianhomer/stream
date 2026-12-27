@@ -8,7 +8,7 @@ scope:
 tags: [check, guardrails, exemption]
 ---
 
-# Check may fetch and fix points until that moves out of it
+# Check may fetch and fix points for now
 
 ## Context
 
