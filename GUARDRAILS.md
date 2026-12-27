@@ -23,9 +23,16 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   different owners MAY each agree their part. Any part of one that covers no
   file needs an owner of the repository's `CODEOWNERS` file.
 - An owner makes one in their own agent session, or in a comment or review from
-  their account. A comment from anyone else MUST NOT count. On a pull request,
-  one counts only once an owner confirms it with a comment or review on it.
-  Opening the pull request, or an agent's note, MUST NOT be enough.
+  their account. A comment from anyone else MUST NOT count.
+- On a pull request, an owner approves one that its description records by
+  approving the pull request. That approves each one recorded at the time. One
+  added or changed later needs a new approval, or an owner's comment or review.
+  Opening the pull request, or an agent's note, MUST NOT count as making or
+  approving one.
+- Where the reviewer installed with `install.py --confirm-on-pr`, which asks an
+  owner to confirm on the pull request, one counts only once an owner does so
+  with a comment or review on it. Otherwise a review MAY pass one before it is
+  approved, without proof of who made it.
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
 - An exemption MUST be recorded: in a prominent section of the pull request's
