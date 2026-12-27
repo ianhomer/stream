@@ -12,8 +12,8 @@ Each of the other skills does one thing, then stops. This one says what comes
 next. Do each step by running the skill it names, without being asked. The user
 can ask you to stop after any step, or to leave one out.
 
-Asking for a change is permission to commit, push, open the PR and turn on
-[auto-merge](#auto-merge) without asking again.
+Asking for a change is permission to commit, push and open the PR with
+[auto-merge](#auto-merge) on, without asking again.
 
 In this skill, `pr.py` is `python3 <skill-dir>/../common/pr.py`, where
 `<skill-dir>` is this skill's base directory. Run it from the PR's worktree, and
@@ -21,14 +21,15 @@ give it the PR's number.
 
 ## Steps
 
-1. **Make the change** with the `implement-change` skill. A fix for a point from
-   a check, or accepting one, follows [Remediation](../common/remediation.md).
-   If the user asked for findings to be addressed, start at step 3.
-2. **When the change is done**, turn on [auto-merge](#auto-merge) and **start a
-   review** with the `review-pr` skill, passing only the PR number. Review a new
-   PR, and again after each follow-up, as a review covers only the commits it
-   saw. Each review costs tokens, so don't start one on work you expect to
-   change. It is done when:
+1. **Make the change** with the `implement-change` skill, telling it to open the
+   PR with [auto-merge](#auto-merge) on where that applies. A fix for a point
+   from a check, or accepting one, follows
+   [Remediation](../common/remediation.md). If the user asked for findings to be
+   addressed, start at step 3.
+2. **When the change is done**, **start a review** with the `review-pr` skill,
+   passing only the PR number. Review a new PR, and again after each follow-up,
+   as a review covers only the commits it saw. Each review costs tokens, so
+   don't start one on work you expect to change. It is done when:
    - everything asked for on this PR is in it, with no further commits planned,
      including for requests that arrived while you were working
    - verification has run and nothing it found is left to fix
@@ -46,8 +47,9 @@ give it the PR's number.
    - When the result of a review you started arrives, pass it on. If it has
      findings, and you opened the PR, now or earlier, or were asked to address
      it, run the skill with the PR number and the URL of each review you started
-     on it, and say that it is unattended. Skip this if the user asked you not
-     to.
+     on it, and say that it is unattended. Unless the user asked you not to turn
+     on auto-merge, say too that any new PR it opens gets
+     [auto-merge](#auto-merge). Skip this if the user asked you not to.
    - The skill runs in a subagent. Wait for its report, and don't change the
      PR's worktree until then. Ask the user the questions it reports, then run
      it again with the same arguments, their answers and who gave them.
@@ -63,7 +65,7 @@ give it the PR's number.
    again with its result, up to the [limit on rounds](#limit-on-rounds).
 
 If a PR merged without your last commits, the new PR for them gets its own
-auto-merge and review, as in step 2.
+[auto-merge](#auto-merge) as it is opened, and its own review.
 
 ## Continue a PR
 
@@ -92,16 +94,15 @@ it.
    | Has open findings not yet dealt with | Step 3                                       |
    | Has what an owner settled to record  | Step 3 or 1, passing what they settled       |
    | Has no review of its latest commit   | Step 2                                       |
-   | Passed its review                    | Turn on auto-merge if it is off              |
+   | Passed its review                    | Step 5                                       |
    | Has findings all dealt with          | Step 4                                       |
 
    What an owner settled goes to step 3 where a finding is about it. The rest,
    such as a decision they accepted that no finding raised, goes to step 1, as a
    follow-up, before any re-review.
 
-   Turn on auto-merge, in step 2 or from this table, only for a PR that you
-   opened and weren't asked to hold. Otherwise leave it, and report if it is
-   off.
+   Never turn on auto-merge from here, whoever opened the PR. If it is off,
+   report that.
 
    Run step 3 unattended from here, passing the URL of every review on the PR
    that the account you are signed in as posted with `review-pr`, from this
@@ -119,15 +120,18 @@ it.
 
 ## Auto-merge
 
-Turn on auto-merge for each PR you open. The repository's rules decide what a PR
-needs before it merges. Where they need nothing, it may merge at once, and that
-is fine.
+Auto-merge is a safeguarded setting. It is turned on only for a PR that you are
+opening, as you open it, with `pr.py create --auto-merge`. The repository's
+rules decide what a PR needs before it merges. Where they need nothing, it may
+merge at once, and that is fine.
 
-Skip it if the user asked you not to, or the PR's base is not the default
-branch.
+Leave `--auto-merge` out if the user asked you to, the PR's base is not the
+default branch, or the PR is missing work, such as after a refused push.
 
-Run `pr.py auto-merge <pr> on`. If it fails, leave the PR for the user to merge
-and tell them why. Never merge it another way.
+Never turn it on at any other time or in any other way, such as with `gh`: not
+on a PR that was already open, even one that you opened, and not after it failed
+or was turned off. Only a person can then turn it on, so tell the user that it
+is off and why. Never merge a PR another way.
 
 Don't turn it off to wait for further changes, unless the user asks you to hold
 the merge. A PR that the rules let through ships, and what misses the merge goes

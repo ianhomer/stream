@@ -157,14 +157,14 @@ class StepLogTest(unittest.TestCase):
     def test_pr_actions_log_a_failure(self):
         error = pr_actions.Refused("no")
         with (
-            mock.patch.object(pr_actions, "auto_merge", side_effect=error),
+            mock.patch.object(pr_actions, "auto_merge_off", side_effect=error),
             contextlib.redirect_stderr(io.StringIO()),
         ):
-            pr_actions.main(["auto-merge", "7", "on"])
+            pr_actions.main(["auto-merge", "7", "off"])
         (event,) = self.events()
         self.assertEqual(
             (event["step"], event["status"], event["pr"], event["note"]),
-            ("auto-merge", "failed", "7", "on"),
+            ("auto-merge", "failed", "7", "off"),
         )
 
 

@@ -102,9 +102,11 @@ its own.
      says.
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title, and a description. If the change needs an
-   unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
-   update its description with `pr.py edit <pr> --file <file>` when it no longer
-   matches. Write it as [PR description](../common/pr-description.md) says.
+   unmerged PR, add `--base <that-branch>`. Add `--auto-merge` only if you were
+   asked to turn on auto-merge, and never turn it on for a PR that is already
+   open. If the branch already has a PR, update its description with
+   `pr.py edit <pr> --file <file>` when it no longer matches. Write it as
+   [PR description](../common/pr-description.md) says.
 
 9. **Report** the PR URL, the worktree path, what changed, what was verified and
    what wasn't. Reviewing and merging the PR aren't part of this skill, so don't
