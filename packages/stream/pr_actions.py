@@ -240,7 +240,12 @@ def check_fields(value, name, needed, optional=()):
     allowed = (*needed, *optional)
     fields = f"{', '.join(allowed[:-1])} and {allowed[-1]}"
     if not isinstance(value, dict):
-        raise Refused(f"{name} isn't an object with {fields}")
+        shape = fields
+        if optional:
+            shape = (
+                f"{', '.join(needed)}, and optionally {' and '.join(optional)}"
+            )
+        raise Refused(f"{name} isn't an object with {shape}")
     missing = [key for key in needed if key not in value]
     if missing:
         raise Refused(f"{name} is missing {', '.join(missing)}")

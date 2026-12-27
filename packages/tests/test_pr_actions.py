@@ -152,7 +152,10 @@ class ReviewTest(unittest.TestCase):
             ('{"body": "b", "findings": []}', "the review is missing open"),
             (review(event="APPROVE"), "the review has unknown fields: event"),
             (review(findings=None), "findings isn't a list"),
-            (review(findings=["a"]), "a finding isn't an object with body"),
+            (
+                review(findings=["a"]),
+                "a finding isn't an object with body, and optionally path and line",
+            ),
             (review(findings=[{}]), "a finding is missing body"),
             (
                 review(findings=[{**finding, "side": "LEFT"}]),

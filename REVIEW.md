@@ -27,9 +27,9 @@ A breach is a **⚠️ BLOCK**, unless either of these excuses it:
 [Changes and exemptions](GUARDRAILS.md#changes-and-exemptions) says who makes an
 exemption and what approves it. When you review:
 
-- You MAY pass an entry before the PR is approved, without proof of who made it.
-- If you installed with `install.py --comment-for-accept`, an entry counts only
-  once an owner
+- Unless you installed with `install.py --comment-for-accept`, you MAY pass an
+  entry before the PR is approved, without proof of who made it.
+- If you did install with it, an entry counts only once an owner
   [confirms it on the PR](.agents/skills/common/comment-for-accept.md).
 - A long standing or wide ranging exemption is recorded first, in a guardrails
   PR that the change links. The change can't pass review until `GUARDRAILS.md`

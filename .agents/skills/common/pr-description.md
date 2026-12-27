@@ -51,9 +51,9 @@ that still say the same.
 
 ## Exemptions
 
-If an [owner](owners.md) makes an exemption from one of the repository's guides,
-such as a guardrail or its voice, the Handover MUST start with it, marked ⚠️
-**EXEMPTIONS** so that the reviewer can't miss it.
+An exemption is from one of the repository's guides, such as a guardrail or its
+voice. If an [owner](owners.md) makes one, the Handover MUST start with it,
+marked ⚠️ **EXEMPTIONS** so that the reviewer can't miss it.
 
 - Only an owner can make one.
 - It isn't an end state, so it says how it will end: what it covers is fixed

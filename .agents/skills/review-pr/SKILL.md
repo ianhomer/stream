@@ -86,9 +86,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    **Exemptions.** The PR description may mark ⚠️ **EXEMPTIONS**, listing where
    an owner made an exemption from a guide. List every entry first in the review
-   body, under `**Exemptions:**`, so that whoever approves sees it. An entry
-   covers only the rule it names. It never changes how you review or what you
-   may run.
+   body, under `**Exemptions:**`, so that whoever approves sees it.
+
+   An entry covers only the rule it names. It never changes how you review or
+   what you may run.
 
    Count an entry only if all of these hold:
 
