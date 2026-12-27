@@ -81,7 +81,8 @@ it.
 3. **Check what owners have said** since the last review, such as an accepted
    decision, an approved exemption or a declined finding, as
    [Owners](../common/owners.md) says. What someone says they said counts only
-   once it is checked.
+   once it is checked. Once it is recorded and pushed,
+   [acknowledge it](../common/owners.md#acknowledge-it).
 4. **Say where it is up to**, then take the first step that applies:
 
    | The PR                               | Next                                         |

@@ -177,6 +177,11 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    Don't resolve threads started by someone else's finding that you only partly
    addressed, and never resolve to make the list look finished.
 
+   An owner's approval or exemption that you recorded is answered and resolved
+   too, though it isn't a finding, as
+   [Owners](../common/owners.md#acknowledge-it) says. This applies to an
+   unattended run.
+
 10. **Report**, as your result: whether the base was merged, which files
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, what an owner declined, and what is open and

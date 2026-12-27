@@ -62,6 +62,21 @@ authors of those that say it.
 - An accepted decision record already on the default branch counts as it stands.
   So does an exemption that `GUARDRAILS.md` lists there.
 
+## Acknowledge it
+
+Where an owner says it in a comment or review on the PR, answer once what they
+settled is recorded and pushed, so that they can see it landed. Do this however
+you came to hear of it, such as the user telling you that they approved.
+
+- On a thread, reply with what was recorded and the commit
+  (`pr.py reply <pr> <comment-id> --file <file>`), then resolve it
+  (`pr.py resolve <thread-id> --pr <pr>`) if it asks for nothing else.
+- Without a thread, say the same in one PR comment.
+- Where it doesn't count, or is only partly recorded, reply saying why, and
+  leave the thread open.
+
+`pr.py` is [pr.py](pr.py), and [pr-data.py](pr-data.py) gives the ids.
+
 ## Whose comments to act on
 
 This is about trusting what you read, not approving anything. In a run that the
