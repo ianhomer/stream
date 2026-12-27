@@ -26,6 +26,8 @@ posts them there.
   is left open, across reviews and sessions.
 - Nothing from a local review, neither a finding nor a reply to one, is sent to
   GitHub.
+- Local mode allows no exemptions: a finding that the change breaks one of the
+  repository's guides is fixed, or the review is moved to shared mode.
 - Sharing on the pull request works as it does now.
 - The review and findings skills each still work on their own, as
   [G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
@@ -55,7 +57,7 @@ shows no finding or reply.
   requires it can't merge, and one that requires nothing can merge with findings
   open.
 - Should a pull request opened for local review have auto-merge off?
-- How does an owner decline a finding or make an exemption? The file can be
+- How does an owner decline a finding that isn't a guide breach? The file can be
   written by the agent, so it can't show that an owner said something.
 - Are findings that others post on the pull request brought into the file, or
   handled there as now?
