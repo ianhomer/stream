@@ -14,7 +14,8 @@ if you've not tried a change to one, say so.
 
 You only need to do this once. Run commands from the root of the checkout.
 
-1. Install the Python in [`.python-version`](.python-version).
+1. Install the Python in [`.python-version`](.python-version). CI also tests on
+   the oldest we support, in [`.python-version-min`](.python-version-min).
    **Changes your machine**
 2. Install rumdl and ruff, in the main checkout. A worktree uses the main
    checkout's copy. **Changes your machine**\
@@ -50,7 +51,12 @@ For quicker feedback, run the ones that match your change.
    which only reads\
    `python3 .agents/skills/stream/branch-rules.py`\
    runs in: 1s
-5. Only what your branch changes, compared with `origin/main`. If your base is
+5. On the oldest Python, where you have it, for a change to Python. Run both
+   with that version's `python3`.\
+   `python3 test/scripts/lint.py syntax`\
+   `python3 test/scripts/unit-tests.py`\
+   runs in: 16s
+6. Only what your branch changes, compared with `origin/main`. If your base is
    another branch, add `BASE=origin/<branch>`.\
    `make lint-changed` or `make test-changed`\
    runs in: 1s

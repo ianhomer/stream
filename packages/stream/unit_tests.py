@@ -16,6 +16,7 @@ read a changed file."""
 # A change to one of these can affect every test
 EVERYTHING = (
     ".python-version",
+    ".python-version-min",
     "Makefile",
     "packages/stream/__init__.py",
     "packages/tests/__init__.py",

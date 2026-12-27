@@ -23,6 +23,7 @@ PYTHON_SHEBANG = re.compile(rb"#!.*\bpython3?\b")
 # A change to how files are linted can affect any of them
 LINT_CONFIG = (
     ".python-version",
+    ".python-version-min",
     ".rumdl.toml",
     "packages/stream/changed.py",
     "packages/stream/lint.py",

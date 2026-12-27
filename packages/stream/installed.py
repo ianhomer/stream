@@ -55,7 +55,7 @@ def tools(repo):
         else ("FIX", f"{name} isn't on PATH: install it")
         for name in COMMANDS
     ]
-    wanted = (repo / ".python-version").read_text().strip()
+    wanted = (repo / ".python-version-min").read_text().strip()
     # Any patch release will do, so only compare and print major and minor
     needed = tuple(map(int, wanted.split(".")[:2]))
     about = "python3 is {}.{}, needs {}.{} or later".format(

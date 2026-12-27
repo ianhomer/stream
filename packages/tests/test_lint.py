@@ -122,7 +122,7 @@ class OnlyChangedTest(unittest.TestCase):
         self.assertEqual(found, ["b"])
 
     def test_all_when_the_config_changes(self):
-        for name in (".rumdl.toml", ".python-version"):
+        for name in (".rumdl.toml", ".python-version-min"):
             found = lint.only_changed(["a", "b"], [name])
             self.assertEqual(found, ["a", "b"])
 

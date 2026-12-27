@@ -19,7 +19,7 @@ class InstalledTest(unittest.TestCase):
         for name in ("one", "stream"):
             (self.repo / ".agents/skills" / name).mkdir(parents=True)
         (self.config / "skills").mkdir(parents=True)
-        (self.repo / ".python-version").write_text("3.0.0\n")
+        (self.repo / ".python-version-min").write_text("3.0.0\n")
         patcher = mock.patch.object(installed, "clone", return_value=[])
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -75,11 +75,11 @@ class InstalledTest(unittest.TestCase):
         self.assertIn(f"{gone} links to nothing", self.results("FIX")[0])
 
     def test_an_old_python_needs_fixing(self):
-        (self.repo / ".python-version").write_text("99.0\n")
+        (self.repo / ".python-version-min").write_text("99.0\n")
         self.assertTrue([x for x in self.results("FIX") if "python3" in x])
 
     def test_python_patch_release_is_not_printed(self):
-        (self.repo / ".python-version").write_text("3.0.9\n")
+        (self.repo / ".python-version-min").write_text("3.0.9\n")
         found = [x for x in self.results("OK") if "python3" in x]
         self.assertTrue(found[0].endswith("needs 3.0 or later"))
 

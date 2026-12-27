@@ -114,7 +114,7 @@ as a workflow could use it to approve.
 
 ## 3. Set up the app's sign-in
 
-You need `git`, `gh`, `openssl` and Python 3.15 installed.
+You need `git`, `gh`, `openssl` and Python 3.11 or later installed.
 
 1. Log `gh` out, so that the agent can't use your login to approve:
 
