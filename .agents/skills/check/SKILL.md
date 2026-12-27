@@ -131,6 +131,8 @@ rule's ID beside it, as in `CG2 (rule G1)`, so that the two aren't confused.
 This is for every check, including those that report as their own page says.
 List the top five of each check run, or the number the user asks for, or all if
 they ask for all. If there are fewer, list only those, and don't pad the list.
+Where a check's page lists in parts, as [open](open.md) does, this and what
+follows apply to each part.
 
 - **Order:** as the check's page says. Where it doesn't, `FIX` before `TIP`,
   then by [priority](#priority), `P1` first.

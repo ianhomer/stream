@@ -50,8 +50,9 @@ reviewed.** `/check stream` shows what to require.
 | `/check alignment`                | Where guardrails, specs, decisions and code disagree |
 | `/check stream`                   | Gaps in the install and GitHub settings for stream   |
 
-Each check lists its top five and says how many more there are. Ask for another
-number, or for all.
+Each check lists its top five and says how many more there are. `/check open`
+lists five pull requests and five items of local work. Ask for another number,
+or for all.
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.

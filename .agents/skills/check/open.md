@@ -30,15 +30,19 @@ This looks through the machine, so it finds work that other sessions left.
    and changes not yet in a PR. Don't go looking through the machine for more.
 
 4. **Report**, without acting on any of it, giving each item an ID, `CU1`
-   onwards. [Report](SKILL.md#report) says how many to list and how to keep the
-   IDs. List in this order:
+   onwards. List the open PRs apart from the local work, each with its own
+   [top five](SKILL.md#how-many), so that neither hides the other.
+   [Report](SKILL.md#report) says how to keep the IDs.
+
+   First the local work, which is every item but the open PRs, in this order:
    - What could be lost first: uncommitted changes, commits that aren't pushed
      and stashes.
    - Then commits with no PR, or that a PR merged or closed without.
    - Then what is needed from the user.
-   - Then each open PR, with its link, review, open findings and anything
-     blocking it. Say which reviews are underway and which are due.
    - Then work in progress.
+
+   Then the open PRs, each with its link, review, open findings and anything
+   blocking it. Say which reviews are underway and which are due.
 
    Then say what you can do next, and offer to do it. Always give this: it
    doesn't count towards the five.
