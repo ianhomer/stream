@@ -321,10 +321,12 @@ later, or the rule is changed. If they didn't say which, ask. If the exemption
 is long standing or wide ranging, record it for good too. One from a guardrail
 is listed in `GUARDRAILS.md`, under that guardrail, with who made it, why and
 how it will end, in a PR that does nothing else, and never in a decision record.
-One from another guide goes in a decision record in this PR, where `AGENTS.md`
-says they go, with the same, and linked. Mark a record accepted, as an owner
-made it. If `AGENTS.md` doesn't say where records are, ask the user, and add
-that to `AGENTS.md` in this PR.
+Open that guardrails PR and link it in the entry. It merges first: the change
+that needs it can't pass review until `GUARDRAILS.md` on the default branch
+lists the exemption. One from another guide goes in a decision record in this
+PR, where `AGENTS.md` says they go, with the same, and linked. Mark a record
+accepted, as an owner made it. If `AGENTS.md` doesn't say where records are, ask
+the user, and add that to `AGENTS.md` in this PR.
 
 ```markdown
 The problem or request, and what should be true once this is merged.
@@ -333,7 +335,7 @@ The problem or request, and what should be true once this is merged.
 
 ⚠️ **EXEMPTIONS** The rule, where, which owner made it and why. It ends when what it covers
 is fixed, or the rule is changed, and how. It is for this change alone, or is
-recorded for good, linked here.
+recorded for good, linked here: for a guardrail, in a PR that merges first.
 
 What to check or try, what wasn't verified and what could go wrong.
 

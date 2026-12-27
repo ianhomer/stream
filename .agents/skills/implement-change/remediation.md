@@ -13,11 +13,12 @@ the conversation is lost, and the next check raises the point again.
   this repository. Record who made it, why, and how it will end: what it covers
   is fixed later, or the rule is changed. If they didn't say which, ask. One
   from a guardrail is listed in `GUARDRAILS.md`, under that guardrail, in a PR
-  that does nothing else, and never in a decision record. One from another guide
-  goes in a decision record, marked accepted, as an owner made it. If
-  `AGENTS.md` doesn't say where decision records are, add that in the same PR.
-  Don't loosen the guardrail itself, unless an owner explicitly asks to change
-  it.
+  that does nothing else, and never in a decision record. Where a change needs
+  it, that PR merges first, as [PR description](SKILL.md#pr-description) says.
+  One from another guide goes in a decision record, marked accepted, as an owner
+  made it. If `AGENTS.md` doesn't say where decision records are, add that in
+  the same PR. Don't loosen the guardrail itself, unless an owner explicitly
+  asks to change it.
 - Where an owner never means to follow a rule in `testing.md` or the healthcheck
   in this repository, record that in an accepted decision record there: which
   rule it replaces, what the repository does instead, who chose it and why. As

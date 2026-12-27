@@ -37,6 +37,9 @@ tell by eye what is missing.
   alone. If it is long standing or wide ranging, one from a guardrail is in
   `GUARDRAILS.md`, under that guardrail, and one from another guide in a
   decision record.
+- A long standing or wide ranging exemption from a guardrail MUST be on the
+  default branch before the change that needs it can pass review. That change
+  links the pull request that records it.
 - An exemption recorded in a pull request counts only once an owner confirms it
   there. One recorded for good on the default branch counts as it stands.
 - An exemption recorded in a pull request is prominent in its description,

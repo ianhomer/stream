@@ -163,7 +163,11 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      guides, also record it in the PR description, as
      [PR description](../implement-change/SKILL.md#pr-description) says for an
      exemption. If they didn't say how it will end, ask, and don't post the
-     `**Declined by an owner:**` reply or resolve the finding until they do.
+     `**Declined by an owner:**` reply or resolve the finding until they do. A
+     long standing or wide ranging exemption from a guardrail is recorded by a
+     guardrails PR that merges first, as that section says. Until
+     `GUARDRAILS.md` on the default branch lists it, don't post that reply: the
+     finding is waiting on that PR, so say so and leave it open.
    - Waiting on the user or an owner: say what is being asked, and of whom.
      Don't claim it is fixed.
    - Not done: say why.
