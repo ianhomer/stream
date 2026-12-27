@@ -8,9 +8,10 @@ agent: change-implementer
 # Implement Change
 
 This runs in a subagent that can't see the conversation or ask the user
-questions. All it has from the conversation is the skill's arguments. You can't
-ask or tell the user. Where a step, or a page it links to, says to, put it in
-the report (step 9).
+questions. All it has from the conversation is the skill's arguments.
+
+You can't ask or tell the user. Where a step, or a page it links to, says to,
+put it in the report (step 9).
 
 Leave what depends on the answer undone, and carry on with the rest.
 
@@ -53,9 +54,11 @@ its own.
 
 - Give every independent change its own branch and PR. Do so even when it
   arrives in the same conversation or message as another, or while another PR is
-  open. Only tiny changes, each a line or two that needs no thought to review,
-  such as a typo or a broken link, may share one. Never bundle others because
-  they came from one request or check.
+  open.
+
+  Only tiny changes, each a line or two that needs no thought to review, such as
+  a typo or a broken link, may share one. Never bundle others because they came
+  from one request or check.
 - A change is a follow-up, not independent, when it fixes, adjusts or completes
   what an open PR does. Add it to that PR.
 - If the user says to combine changes, or to split them differently, do that.

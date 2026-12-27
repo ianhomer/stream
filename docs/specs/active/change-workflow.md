@@ -9,8 +9,8 @@ tags: [pull-request, review, skills, developer-experience]
 
 ## Need
 
-A developer working with agents, often on several changes at once, needs each
-one to be quick to review, safe to merge and easy to revert. They can't drive
+A developer working with agents often has several changes at once. Each one
+needs to be quick to review, safe to merge and easy to revert. They can't drive
 every step by hand.
 
 ## Requirements
@@ -54,8 +54,8 @@ every step by hand.
 - Rounds of fixes and re-reviews are limited, and then you are asked how to go
   on.
 - You can see the work in flight, and what needs you.
-- You can ask where a pull request is up to and have it carried on, such as
-  after an owner accepts a decision or makes an exemption.
+- You can ask where a pull request is up to and have it carried on. An example
+  is after an owner accepts a decision or makes an exemption.
 - You can see every decision that is waiting on an owner: the top five and how
   many more, or all if you ask.
 - You can see what was started and not finished, in your checkout as well as on

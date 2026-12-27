@@ -6,8 +6,10 @@ List small things in the repository that could be fixed.
 
 1. **Find candidates** in the code, tests, docs and messages. Look for typos,
    stale references, broken links, docs that disagree with the code and missing
-   small tests. Use the points from any check already run in this conversation.
-   Don't run the other checks just for this.
+   small tests.
+
+   Use the points from any check already run in this conversation. Don't run the
+   other checks just for this.
 2. **Keep only small ones:** each is fixed in a few lines, with nothing to agree
    first.
 3. **Leave out work in flight** and what has been ruled out, as

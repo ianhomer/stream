@@ -86,8 +86,10 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    Anyone may be able to comment, so check who wrote each finding and reply.
    [Whose comments to act on](../common/owners.md#whose-comments-to-act-on) says
    which to act on. List any other for the user, with who wrote it, and ask
-   before you act on it. Don't ask if the user already named that finding, or
-   that person's findings.
+   before you act on it.
+
+   Don't ask if the user already asked you to act on that finding, or on that
+   person's findings.
 
    When the arguments say the run is unattended, fix only findings that the
    reviews whose URLs they give raised and that are still open. The caller gives
@@ -139,12 +141,16 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    addressed. Then `git push`.
 
    If the push is rejected, merge the remote branch and push again. Never
-   force-push. If it is refused for lack of permission, follow
+   force-push.
+
+   If it is refused for lack of permission, follow
    [When you can't push](../common/pushing.md#when-you-cant-push). Once the
    user's push has landed, update the PR as below and take out any note of what
-   was missing. Then go on to step 8 of this skill. Where no page asks the user
-   to push, none will land, so go on to step 8 now. Reply on each finding whose
-   fix isn't pushed that it isn't, and why, and leave its thread open.
+   was missing. Then go on to step 8 of this skill.
+
+   Where no page asks the user to push, none will land, so go on to step 8 now.
+   Reply on each finding whose fix isn't pushed that it isn't, and why, and
+   leave its thread open.
 
    After a push, check that the PR didn't merge without it, as
    [When the PR merged first](../common/pushing.md#when-the-pr-merged-first)
@@ -153,9 +159,10 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` (`pr.py view <pr>`) and change only what the
-   fixes made out of date, with `pr.py edit <pr> --file <file>`. Keep to the
-   [PR description](../common/pr-description.md) format, its list of guardrails,
-   specs and decisions included. If the description isn't
+   fixes made out of date, with `pr.py edit <pr> --file <file>`.
+
+   Keep to the [PR description](../common/pr-description.md) format, its list of
+   guardrails, specs and decisions included. If the description isn't
    [yours to change](../common/pr-description.md#whose-you-may-change), leave
    it, and put what is out of date, and what it should say, in your report.
 
@@ -174,16 +181,16 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      - For a finding with no thread, put it in a PR comment that names the
        finding.
      - If the finding is that the PR breaks one of the repository's guides, also
-       record it in the PR description, as
+       record it in the PR description. Do so as
        [PR description](../common/pr-description.md) says for an exemption.
      - If they didn't say how it will end, ask, and don't post the
        `**Declined by an owner:**` reply or resolve the finding until they do.
      - A long standing or wide ranging exemption from a guardrail is recorded by
        a guardrails PR that merges first, as that section says. Until
-       `GUARDRAILS.md` on the default branch lists it, don't post that reply:
-       the finding is waiting on that PR, so say so and leave it open.
+       `GUARDRAILS.md` on the default branch lists it, don't post that reply.
+       The finding is waiting on that PR, so say so and leave it open.
      - Where the description isn't yours to change, give the user the entry to
-       add, don't post that reply until it is there, and leave the finding open.
+       add. Don't post that reply until it is there, and leave the finding open.
    - Waiting on the user or an owner: say what is being asked, and of whom.
      Don't claim it is fixed.
    - Not done: say why.

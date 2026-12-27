@@ -1,13 +1,18 @@
 # Code that someone else wrote
 
-Run [who-wrote.py](who-wrote.py) from the common folder, staying in the repo,
-before you run anything on a branch that already exists, add a worktree of it,
-pull, merge, commit or push. It can hold commits that nobody you work for has
-seen.
+On a branch that already exists, run [who-wrote.py](who-wrote.py) first, before
+you do any of these:
 
-Its lint, tests or build run with the user's credentials. So can hooks kept in
-the repository. `<skill-dir>` is the base directory of the skill you are
-running:
+- run its lint, tests or build
+- add a worktree of it, or from it
+- pull, merge, commit or push
+
+The branch can hold commits that nobody you work for has seen. Its lint, tests
+or build run with the user's credentials, and so can hooks kept in the
+repository.
+
+Run it from the common folder, staying in the repo. `<skill-dir>` is the base
+directory of the skill you are running:
 
 ```bash
 python3 <skill-dir>/../common/who-wrote.py <pr>

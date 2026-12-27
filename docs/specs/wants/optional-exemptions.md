@@ -45,8 +45,9 @@ several skills.
 ## Success
 
 Installed as usual, nothing changes. With exemptions off, a breach stays open
-until it is fixed or the guide is changed. You're never asked to exempt it. A
-change to the exemption process is made in one place.
+until it is fixed or the guide is changed. You're never asked to exempt it.
+
+A change to the exemption process is made in one place.
 
 # TODOs
 

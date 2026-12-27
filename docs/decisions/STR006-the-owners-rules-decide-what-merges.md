@@ -27,9 +27,11 @@ says. `review-pr` sets a `review` status, which an owner can require.
 
 Restricting auto-merge to the point of creation is a safeguard: it is turned on
 only as a PR is opened, by `pr.py create --auto-merge`. No command turns it on
-for a PR that is already open. So it is never turned on for one that someone
-else opened, nor later for one of ours. Where it wasn't turned on then, or has
-been turned off, only a person can turn it on.
+for a PR that is already open.
+
+So it is never turned on for one that someone else opened, nor later for one of
+ours. Where it wasn't turned on then, or has been turned off, only a person can
+turn it on.
 
 Auto-merge squashes where the repository allows that, so that each PR lands as
 one commit. Elsewhere it uses the default that GitHub gives: the method last

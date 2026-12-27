@@ -13,9 +13,11 @@ there's nothing to say.
   - who made it and why
   - how it will end
   - that it is for this change alone, or where it is recorded for good
-- A long standing exemption is recorded for good: one from a guardrail in
-  GUARDRAILS.md, in a PR that merges first, and any other in a decision record.
-  Link it. GUARDRAILS.md, under "Changes and exemptions", says what approves one.
+- A long standing exemption is recorded for good, and linked:
+  - one from a guardrail goes in GUARDRAILS.md, in a PR that merges first
+  - any other goes in a decision record
+- GUARDRAILS.md, under "Changes and exemptions", says what approves an
+  exemption.
 - Then a line for each guardrail, spec or decision record that changes, with a
   summary of up to 70 characters, such as:
   - [ ] ⚠️ **GUARDRAIL** summary

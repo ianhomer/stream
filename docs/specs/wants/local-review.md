@@ -11,8 +11,9 @@ tags: [review, findings, pull-request, local]
 
 Sharing a review's findings on the pull request suits many changes. A repository
 or team may already have a review process. A developer may then want findings
-fixed without conflicting with it, or adding to what others read. Keeping
-findings local is an alternative to sharing them, not a replacement.
+fixed without conflicting with it, or adding to what others read.
+
+Keeping findings local is an alternative to sharing them, not a replacement.
 
 ## Requirements
 

@@ -12,5 +12,7 @@ skill you are running, and `<skill>` is its name. Add `--pr <number>` once there
 is a PR, and give `--status failed` for a step that failed.
 
 The skill says which steps to log. The scripts log their own, so don't log
-those. If it fails, carry on. The script drops the step if `STREAM_LOG_LEVEL` is
-`warn` or `error`.
+those.
+
+If it fails, carry on. The script drops the step if `STREAM_LOG_LEVEL` is `warn`
+or `error`.

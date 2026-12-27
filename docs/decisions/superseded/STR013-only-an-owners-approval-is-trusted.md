@@ -27,10 +27,14 @@ Different owners can each agree their part. What covers no file needs an owner
 of the `CODEOWNERS` file.
 
 An owner says so in their own agent session, or in a comment or review from
-their account. On a pull request, these count only once an owner confirms them
-there with a comment or review: an exemption, accepted decision or declined
-guide breach. Opening the pull request, or an agent's note, isn't enough. An
-agent may open it from the owner's account, and others can edit its description.
+their account.
+
+On a pull request, an exemption, accepted decision or declined guide breach
+needs more. It counts only once an owner confirms it there with a comment or
+review.
+
+Opening the pull request, or an agent's note, isn't enough. An agent may open it
+from the owner's account, and others can edit its description.
 
 A user doesn't need to be an owner to work on their own branch.
 

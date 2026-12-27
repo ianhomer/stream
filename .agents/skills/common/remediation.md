@@ -3,8 +3,8 @@
 How a point from `check` is fixed or accepted. It only reports, so this is a
 change of its own, made after the report.
 
-When the user wants a point fixed, or says it is fine as it is, always open a PR
-that records that in the source of truth. A decision that is only in the
+When the user wants a point fixed, or says it is fine as it is, always open a
+PR. It records that in the source of truth. A decision that is only in the
 conversation is lost, and the next check raises the point again.
 
 - To fix a point, change whatever makes the check raise it: the code or docs it

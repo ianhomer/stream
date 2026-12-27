@@ -256,8 +256,9 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   - run on your self-hosted runners
 - **Your agent's account.** Your agent's provider account may be connected to
   GitHub. If the agent signs in to it as you, the provider's connectors or cloud
-  sessions can act there as you. Disconnect GitHub from it, or sign the agent in
-  with another account.
+  sessions can act there as you.
+
+  Disconnect GitHub from it, or sign the agent in with another account.
 - **Signed commits.** They show as yours. Approval, not the signature, says you
   have seen a change.
 - **The review skills** only trust an

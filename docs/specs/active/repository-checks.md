@@ -43,7 +43,7 @@ tell by eye what is missing.
   will be changed.
 - An exemption MUST be recorded: in the pull request if it is for that change
   alone. A long standing or wide ranging one from a guardrail goes under it in
-  `GUARDRAILS.md`. Other guides' go in a decision record.
+  `GUARDRAILS.md`. One from another guide goes in a decision record.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
   default branch before the change that needs it can pass review. That change
   links the pull request that records it.
@@ -57,8 +57,8 @@ tell by eye what is missing.
   exemption.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
-- Where GitHub settings are checked, needing no check or approval to merge the
-  default branch always fails, whatever is recorded.
+- Where GitHub settings are checked, a default branch that needs no check or
+  approval to merge always fails, whatever is recorded.
 - Checking changes nothing.
 - Checking runs no command from the repository it checks, such as its lint or
   tests.

@@ -24,7 +24,9 @@ selective checks where they cover the change. They don't wait on CI.
 
 CI is the gate that holds a fault back, not where we expect to find one. When CI
 catches a fault that was missed, we fix it and improve local verification. We
-never do so by weakening a check. We aim for CI never to fail.
+never do so by weakening a check.
+
+We aim for CI never to fail.
 
 ## Consequences
 

@@ -12,7 +12,7 @@ not its guardrails ask for it.
 2. **Search all tracked files** (`git ls-files`, `git grep`) for:
    - **secrets:** keys, tokens, passwords and other credentials, in files and in
      Git history
-   - **vulnerabilities:** such as:
+   - **vulnerabilities:**
      - injection into a shell, query, path or page
      - missing or weak authentication or authorisation
      - unsafe deserialisation

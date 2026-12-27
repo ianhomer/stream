@@ -113,7 +113,7 @@ another folder, set `STREAM_WORKTREES_DIR` to its absolute path where your agent
 runs. Worktrees then go in `$STREAM_WORKTREES_DIR/<repo>/`.
 
 You might choose a folder that your agent's sandbox can write to. In Claude
-Code, you can set it under `env` in `settings.json`.
+Code, you can set `STREAM_WORKTREES_DIR` under `env` in `settings.json`.
 
 A sandbox also has to allow writes to the main checkout's `.git`, which adding a
 worktree changes. Reviews check out unreviewed PR code here, so don't choose a

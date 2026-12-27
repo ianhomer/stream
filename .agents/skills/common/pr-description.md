@@ -30,10 +30,13 @@ It has two parts:
   subheadings. Leave the section out if there's nothing to say.
 
 Each thing you add costs the reader attention, so leave out general advice and
-anything that wouldn't change what they do. Outside the
-[checklist below](#guardrails-specs-and-decisions), use a todo (`- [ ]`) only
-for a step they must do themselves, such as cleaning up an existing machine, and
-say when and why. Put a command in a `bash` block.
+anything that wouldn't change what they do.
+
+Outside the [checklist below](#guardrails-specs-and-decisions), use a todo
+(`- [ ]`) only for a step they must do themselves. An example is cleaning up an
+existing machine. Say when and why.
+
+Put a command in a `bash` block.
 
 ## Guardrails, specs and decisions
 

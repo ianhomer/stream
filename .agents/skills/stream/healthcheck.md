@@ -54,9 +54,11 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 
 3. **Report** as `check`'s [Report](../check/SKILL.md#report) says. Give a line
    for each part, the install first, starting with `OK`, `FIX` or `NOT CHECKED`,
-   among the lines for the aspects. Then list every check that passed, a line
-   each. Then list every [optional setting](#optional-settings), a line each, as
-   on, off or not checked.
+   among the lines for the aspects.
+
+   Then list every check that passed, a line each. Then list every
+   [optional setting](#optional-settings), a line each, as on, off or not
+   checked.
 
    Each `FIX`, `TIP` and thing not checked is a point, with the IDs,
    [priorities](../check/SKILL.md#priority) and
@@ -84,15 +86,18 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 
 They are the user's choice, so `ON` and `OFF` are neither a pass nor a failure.
 Give them no ID or priority, and always list them all, whatever the
-[top five](../check/SKILL.md#how-many) leaves out. A `SKIP` is not checked, so
-it is a point, unless a `FIX` already covers what is wrong, as one does for
-stream mode. List that setting as not checked, but give it no point of its own.
+[top five](../check/SKILL.md#how-many) leaves out.
+
+A `SKIP` is not checked, so it is a point, unless a `FIX` already covers what is
+wrong, as one does for stream mode. List that setting as not checked, but give
+it no point of its own.
 
 The protect workflows line also says whether the app can change workflow files,
 with the setting on or off. It goes by the permissions of the app that `gh` is
-signed in as. Always pass that on, or that it couldn't be checked, which is a
-point. A `TIP` says that protection is on but the app's permissions still allow
-the change.
+signed in as.
+
+Always pass that on, or that it couldn't be checked, which is a point. A `TIP`
+says that protection is on but the app's permissions still allow the change.
 
 ## What is checked
 
@@ -113,10 +118,12 @@ required. Without its job a check never reports, and every merge is blocked. Say
 so when reporting it.
 
 No decision record changes the first. A default branch that needs no check or
-approval to merge is always a `FIX`, as a change can then merge with nothing to
-hold it back. A required status check, approval, workflow, deployment, code scan
-or code quality rule meets it. An approval that only some files need, from code
-owners or named reviewers, doesn't.
+approval to merge is always a `FIX`. A change can then merge with nothing to
+hold it back.
+
+A required status check, approval, workflow, deployment, code scan or code
+quality rule meets it. An approval that only some files need, from code owners
+or named reviewers, doesn't.
 
 Classic branch protection doesn't count, as the standard is a ruleset.
 
@@ -154,9 +161,14 @@ The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they are reported as
 `SKIP`.
 
-`branch-rules.py` can't see the app's permissions, the bypass list, whether
-Actions can approve PRs or whether an Actions secret holds a personal access
-token of the user's. Report every `SKIP` as not checked.
+`branch-rules.py` can't see:
+
+- the app's permissions
+- the bypass list
+- whether Actions can approve PRs
+- whether an Actions secret holds a personal access token of the user's
+
+Report every `SKIP` as not checked.
 
 With protection on, its line to check by hand includes the app's Workflows
 permission. Where the [protect workflows line](#optional-settings) says whether

@@ -24,8 +24,10 @@ open and the commits since the last review, not the whole PR again.
 
    Then review the diff for new issues, including anything it breaks that was
    fixed earlier. Read other files only as far as the findings and the diff
-   need. If the output says the diff is of the whole PR, review all of it. The
-   last reviewed commit is unavailable or the branch was rebased.
+   need.
+
+   If the output says the diff is of the whole PR, review all of it. That is
+   because the last reviewed commit is unavailable or the branch was rebased.
 3. **Always post a new review** on the reviewed commit, as in `SKILL.md` step 7,
    even when nothing is left. `SKILL.md` step 8 still applies. List any
    exemptions again, as `SKILL.md` step 4 says, after the opening line.
@@ -36,9 +38,11 @@ open and the commits since the last review, not the whole PR again.
 
    The number left is the total across all reviews. Follow with the Verdict, the
    status of each finding checked in this run (fixed, declined by an owner or
-   still open) and Verification. List every finding left open, including those
-   raised in this run, each with its `file:line` and a line on what it is. The
-   next re-review works from this list.
+   still open) and Verification.
+
+   List every finding left open, including those raised in this run, each with
+   its `file:line` and a line on what it is. The next re-review works from this
+   list.
 
    A finding is declined by an owner when either of these holds:
    - the arguments say an owner declined it

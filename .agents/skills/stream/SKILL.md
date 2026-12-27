@@ -66,10 +66,12 @@ with the same arguments, saying that the push landed.
 3. **Address the findings** with the `address-findings` skill.
    - When the result of a review you started arrives, pass it on. Run the skill
      if it has findings and you opened the PR, now or earlier, or were asked to
-     address it. Pass the PR number and the URL of each review you started on
-     it, and say that it is unattended. Unless the user asked you not to turn on
-     auto-merge, say too that any new PR it opens gets
-     [auto-merge](#auto-merge). Skip this if the user asked you not to.
+     address it.
+
+     Pass the PR number and the URL of each review you started on it, and say
+     that it is unattended. Unless the user asked you not to turn on auto-merge,
+     say too that any new PR it opens gets [auto-merge](#auto-merge). Skip this
+     if the user asked you not to.
    - The skill runs in a subagent. Wait for its report, and don't change the
      PR's worktree until then. Ask the user the questions it reports, then run
      it again with the same arguments, their answers and who gave them.
@@ -109,15 +111,17 @@ repository requires no approval, one can merge before the user has seen it.
 1. **Find them** by running the `check` skill with `mini`, `next`, `optimise` or
    `safety`, taking the most serious points of `safety` first.
 
-   With no check named, run a plain `check`, with nothing named. Ask for all of
-   its points, not only the [top five](../check/SKILL.md#how-many). Pool the
-   points that have a [priority](../check/SKILL.md#priority), which are those
-   that suggest a change, from all of them.
+   With no check named, run a plain `check`. Ask for all of its points, not only
+   the [top five](../check/SKILL.md#how-many). Pool the points that have a
+   [priority](../check/SKILL.md#priority), which are those that suggest a
+   change, from every check it runs.
 
    Take every `P1` before any `P2`, and every `P2` before any `P3`, whichever
-   check raised it, and within a priority in the order that the report lists
-   them. The number is for all the checks together, not for each. Points that
-   ask for the same change count once.
+   check raised it. Within a priority, keep the order that the report lists them
+   in.
+
+   The number is for all the checks together, not for each. Points that ask for
+   the same change count once.
 
 2. **Keep only those that need no decision.** A change qualifies where the
    repository's guardrails, accepted decisions and agreed specs already allow
@@ -136,8 +140,10 @@ repository requires no approval, one can merge before the user has seen it.
    Never widen what qualifies to reach the number. Say if you end up short.
 
    A pull request can be read, and merge, before anyone has acted on what it
-   shows. A `safety` change is one picked from `safety`. With no check named, it
-   is also one that fixes a vulnerability, security risk, unsafe practice or
+   shows.
+
+   A `safety` change is one picked from `safety`. With no check named, it is
+   also one that fixes a vulnerability, security risk, unsafe practice or
    exposed secret, whichever check raised it. For a `safety` change, these don't
    qualify either:
 
@@ -208,10 +214,13 @@ it.
    Never turn on auto-merge from here, whoever opened the PR. If it is off,
    report that.
 
-   Run step 3 unattended from here. Pass the URL of every review on the PR that
-   the account you are signed in as posted with `review-pr`, from this session
-   or not. In `pr-data.py`'s `reviews`, each has `viewerDidAuthor` `true` and
-   the summary that `review-pr` writes, and its URL is the PR's with
+   Run step 3 unattended from here.
+
+   Pass the URL of every review on the PR that the account you are signed in as
+   posted with `review-pr`, from this session or not.
+
+   In `pr-data.py`'s `reviews`, each has `viewerDidAuthor` `true` and the
+   summary that `review-pr` writes, and its URL is the PR's with
    `#pullrequestreview-<id>`. Step 3 lists other comments, and you ask about
    them.
 
@@ -238,8 +247,10 @@ Leave `--auto-merge` out if:
 
 Never turn it on any other way, such as with `gh`. That includes a PR that was
 already open, even one that you opened, and one where it failed or was turned
-off. Only a person can then turn it on. Tell the user that it is off and why, or
-that it may be on where `pr.py` says so.
+off.
+
+Only a person can then turn it on. Tell the user that it is off and why, or that
+it may be on where `pr.py` says so.
 
 Never merge a PR another way.
 
@@ -259,9 +270,11 @@ Go on only once the user says to, or settles it, which allows three more.
 ## Report
 
 Don't wait for a review before reporting. Say whether it has started and whether
-auto-merge is on. Say that the PR can merge before its review passes unless the
-repository requires the `review` status. Don't say that a review holds the merge
-back unless you know that it does.
+auto-merge is on.
+
+Say that the PR can merge before its review passes unless the repository
+requires the `review` status. Don't say that a review holds the merge back
+unless you know that it does.
 
 Don't merge the PR yourself, and never set the `review` commit status yourself.
 Don't wait for, watch or poll CI checks, as they are enforced at merge time.

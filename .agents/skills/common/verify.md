@@ -26,6 +26,7 @@ CI's secrets is one that can't run.
   setup that has been merged.
 - If you can't run setup there, or the tool is still missing, say why. Then copy
   the manifest and lockfile that pin it on `<default>` to a temporary directory.
+
   Install from them with a frozen lockfile and without install scripts, and run
   it from there. If `<default>` doesn't pin it that way, the check can't run.
 - Before you give up on a tool, look for a copy of the pinned version that is

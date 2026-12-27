@@ -21,9 +21,10 @@ checkout, and an exemption record from a base branch that wasn't merged.
 A review takes every rule it judges by, exemption records included, from the
 default branch on `origin`. [`pr_setup.py`](../../packages/stream/pr_setup.py)
 prints `AGENTS.md` and `REVIEW.md` from there, and the review reads the other
-guides and records from there. Where the default branch has no copy of a guide,
-the PR's copy may add to what is checked, never relax it. The review says that
-it is the PR's own.
+guides and records from there.
+
+Where the default branch has no copy of a guide, the PR's copy may add to what
+is checked, never relax it. The review says that it is the PR's own.
 
 ## Consequences
 

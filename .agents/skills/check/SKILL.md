@@ -39,8 +39,9 @@ can reach the clone where the skill isn't installed.
 
 Where it isn't one of your skills, don't read its page. For `check stream`, say
 that it isn't available as the stream skill isn't installed. Leave it out of a
-plain check without comment. Where it is, read the page, and don't run the
-stream skill.
+plain check without comment.
+
+Where it is, read the page, and don't run the stream skill.
 
 ## Reports
 
@@ -85,9 +86,10 @@ needs a checkout and run nothing.
   as last fetched.
 - A point that an accepted record makes an exemption for isn't a failure. List
   it as an exemption, with a link to the record and how it will end, until it is
-  fixed or the rule is changed. If the record doesn't say how it will end, the
-  point is still a failure: say what the record lacks. A record covers only what
-  it names.
+  fixed or the rule is changed.
+
+  If the record doesn't say how it will end, the point is still a failure: say
+  what the record lacks. A record covers only what it names.
 - An exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
   record. Read it there on the default branch, and treat it the same way.
 
@@ -99,10 +101,11 @@ needs a checkout and run nothing.
   the repository does instead.
 
   Judge the repository by its own rule, and say so with a link to the record. It
-  isn't an exemption, so it needs no end. A record that doesn't say what it
-  replaces is an exemption, not a rule. The rules of `GUARDRAILS.md` and
-  `VOICE.md` are already the repository's own, so they are changed in those
-  files, not in a record.
+  isn't an exemption, so it needs no end.
+
+  A record that doesn't say what it replaces is an exemption, not a rule. The
+  rules of `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so
+  they are changed in those files, not in a record.
 
 ## Report
 
@@ -131,9 +134,10 @@ for the check and a number, such as `CG1`:
 | decisions  | `CD1` |          |       |
 
 This covers each `FIX`, `TIP`, question for the user, thing not checked and item
-listed. Number them in order within each check. Keep a point's ID for the rest
-of the conversation, including when you run the check again. Don't reuse the ID
-of one that is gone.
+listed. Number them in order within each check.
+
+Keep a point's ID for the rest of the conversation, including when you run the
+check again. Don't reuse the ID of one that is gone.
 
 Where a point is about a guardrail rule, write the rule's ID beside it, as in
 `CG2 (rule G1)`, so that the two aren't confused.
