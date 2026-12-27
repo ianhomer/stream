@@ -1,9 +1,17 @@
 ---
 name: address-findings
-description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar.
+description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), the review's URL and "unattended" where they apply, and anything the user or an owner has said about the findings, such as an answer or a decline, and who said it.
+context: fork
+agent: findings-fixer
 ---
 
 # Address Findings
+
+This runs in a subagent that can't see the conversation or ask the user
+questions. All it has from the conversation is the skill's arguments, so what
+the user and owners have said is only what they pass on. Where a step below, or
+one that it links to, says to ask or tell the user, put it in the report (step
+10), leave what depends on the answer undone, and carry on with the rest.
 
 Work through the open review comments on a PR, for example those posted by the
 `review-pr` skill. Follow the repository's `AGENTS.md` and `REVIEW.md`, and read
@@ -24,9 +32,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
 ## Steps
 
-1. **Pick the PR.** Use the number or URL the user gave. If none, use the PR
-   from this conversation or for the current branch (`pr.py view`). If it isn't
-   clear which, ask.
+1. **Pick the PR.** Use the number or URL in the arguments. If none, use the PR
+   for the current branch (`pr.py view`). If it isn't clear which, ask.
 2. **Use the PR's worktree.** Get the branch, `headRefName`, with
    `pr.py view <pr>`, and follow
    [Worktrees](../implement-change/SKILL.md#worktrees).
@@ -171,7 +178,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    Don't resolve threads started by someone else's finding that you only partly
    addressed, and never resolve to make the list look finished.
 
-10. **Report** in the conversation: whether the base was merged, which files
+10. **Report**, as your result: whether the base was merged, which files
     conflicted and how each was resolved, what was fixed (with commit), what was
     replied to, what was resolved, what an owner declined, and what is open and
     why, with the questions for the user. After a push, say that the new commits

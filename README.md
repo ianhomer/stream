@@ -57,8 +57,9 @@ step yourself, delete the `stream` link in `~/.claude/skills/` (or under
 
 ## Install
 
-`./install.py` links the skills and the `pr-reviewer` agent into `~/.claude` (or
-`$CLAUDE_CONFIG_DIR`). Run it from a clone on `main`, not from a worktree.
+`./install.py` links the skills and the `pr-reviewer` and `findings-fixer`
+agents into `~/.claude` (or `$CLAUDE_CONFIG_DIR`). Run it from a clone on
+`main`, not from a worktree.
 
 It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
