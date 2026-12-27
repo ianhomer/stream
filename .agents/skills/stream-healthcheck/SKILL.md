@@ -1,12 +1,18 @@
 ---
 name: stream-healthcheck
-description: Check that a repository is set up for these skills, such as its branch rules, merge settings and GitHub App sign-in, and report what needs fixing. Use when the user says "stream healthcheck", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for the repository's guardrails, testing, voice, work in flight or what next (check), or installing the skills.
+description: Check that stream is installed and configured OK - its skills and agents, the tools they need, and the repository's GitHub configuration, such as branch rules, merge settings and GitHub App sign-in - and report what needs fixing. Use when the user says "stream healthcheck", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for the repository's guardrails, testing, voice, work in flight or what next (check), or for installing the skills.
 ---
 
 # Stream healthcheck
 
-Check the repository's GitHub configuration against our standard one, and report
-what needs fixing.
+Check that stream is installed and configured OK, and report what needs fixing:
+
+1. **Install:** the skills and agents are linked into your Claude Code config,
+   and this machine has what they need.
+2. **GitHub:** the repository is configured as our standard says.
+
+Run both, unless the user asks for only one. One that can't be checked doesn't
+stop the other.
 
 Follow the [rules](../check/SKILL.md#rules) of `check`, such as how an exemption
 or a rule of the repository's own counts
@@ -25,7 +31,18 @@ send anything but `GET` requests to the API. The user makes the fixes.
 
 ## Steps
 
-1. **Run the checks** from the repository being set up, with
+1. **Check the install** with [installed.py](installed.py) in this skill's base
+   directory (`<skill-dir>`):
+
+   ```bash
+   python3 <skill-dir>/installed.py
+   ```
+
+   It exits 0 if nothing needs fixing and 1 if something does. Where
+   `install.py` needs running, say to run it from the main checkout of the
+   clone.
+
+2. **Check GitHub** from the repository being set up, with
    [branch-rules.py](branch-rules.py) in this skill's base directory
    (`<skill-dir>`):
 
@@ -39,13 +56,14 @@ send anything but `GET` requests to the API. The user makes the fixes.
    It exits 0 if everything passes, 1 if something needs fixing and 2 if it
    could not check.
 
-2. **Report**, starting with `OK`, `FIX` or `NOT CHECKED`. Then give every check
-   with its result. For each `FIX`, say what to change, using the line the
-   script prints under it, and give the settings URL it prints. A `TIP` is a
-   recommendation, not a failure: pass it on as one. Never report `OK` for
-   something you didn't check. The script doesn't know about decision records,
-   so apply any exemption or rule of the repository's own to what it prints. If
-   it could not check, give the error and don't guess the result.
+3. **Report**, the install first, each part starting with `OK`, `FIX` or
+   `NOT CHECKED`. Then give every check with its result. For each `FIX`, say
+   what to change, using what the script prints, and give any settings URL it
+   prints. A `TIP` is a recommendation, not a failure: pass it on as one. Never
+   report `OK` for something you didn't check. The script doesn't know about
+   decision records, so apply any exemption or rule of the repository's own to
+   what it prints. If it could not check, give the error and don't guess the
+   result.
 
    Give every point an ID, `ST1` onwards, so that the user can refer to it. Keep
    a point's ID for the rest of the conversation, and don't reuse the ID of one
