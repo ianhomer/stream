@@ -11,11 +11,15 @@ from pathlib import Path
 
 from stream import run
 
-DESCRIPTION = """Log a step that a skill took, or show the log. Steps are only
-logged when STREAM_LOG_LEVEL is debug. The log is steps.csv, in the folder that
-STREAM_LOG_DIR names, or in ~/.local/state/stream if that is unset or empty."""
+DESCRIPTION = """Log a step that a skill took, or show the log. A step is
+logged if its level is STREAM_LOG_LEVEL or above: debug, info (the default), warn
+or error. The log is steps.csv, in the folder that STREAM_LOG_DIR names, or in
+~/.local/state/stream if that is unset or empty."""
 
 LEVEL = "STREAM_LOG_LEVEL"
+# Lowest first
+LEVELS = ("debug", "info", "warn", "error")
+DEFAULT_LEVEL = "info"
 
 VARIABLE = "STREAM_LOG_DIR"
 NAME = "steps.csv"
@@ -30,6 +34,7 @@ COLUMNS = (
     "step",
     "status",
     "note",
+    "level",
 )
 
 STATUSES = ("start", "done", "failed")
@@ -45,8 +50,14 @@ LOCK_WAIT = 0.01
 FOLLOW_WAIT = 1
 
 
-def enabled():
-    return os.environ.get(LEVEL, "").lower() == "debug"
+def threshold():
+    """The lowest level that is logged."""
+    value = os.environ.get(LEVEL, "").lower()
+    return value if value in LEVELS else DEFAULT_LEVEL
+
+
+def enabled(level):
+    return LEVELS.index(level) >= LEVELS.index(threshold())
 
 
 def log_file():
@@ -118,10 +129,10 @@ def found(look):
         return ""
 
 
-def record(step, status, pr=None, skill="", note="", branch=None):
+def record(step, status, pr=None, skill="", note="", branch=None, *, level):
     """Log a step. It never raises, as failing to log must not fail the step.
     Why it couldn't, or None. A branch of None means the current one."""
-    if not enabled():
+    if not enabled(level):
         return None
     try:
         path = log_file()
@@ -131,7 +142,8 @@ def record(step, status, pr=None, skill="", note="", branch=None):
         if branch is None:
             branch = found(current_branch)
         number = "" if pr is None else str(pr)
-        append(path, [repo, branch, number, skill, step, status, note])
+        values = [repo, branch, number, skill, step, status, note, level]
+        append(path, values)
     except (OSError, ValueError) as error:
         return f"not logged: {error}"
     return None
@@ -181,7 +193,9 @@ def format_event(event):
     if event["skill"]:
         what = f"{event['skill']}: {what}"
     note = f" ({event['note']})" if event["note"] else ""
-    return f"{event['time']}  {where}  {what}{note}"
+    # Lines logged before there were levels have none, and were all info
+    level = event["level"] or DEFAULT_LEVEL
+    return f"{event['time']}  {level}  {where}  {what}{note}"
 
 
 def show(path, repo, pr, limit, follow):
@@ -190,7 +204,7 @@ def show(path, repo, pr, limit, follow):
     if not events and not follow:
         # The agent's environment decides, which may not be this one
         print(f"No steps logged in {path}")
-        print(f"Steps are only logged where the agent has {LEVEL}=debug")
+        print(f"Info steps aren't logged where {LEVEL} is warn or error")
     while True:
         for event in events:
             print(format_event(event), flush=True)
@@ -221,6 +235,7 @@ def parse(argv):
     log = commands.add_parser("log", help="add a step to the log")
     log.add_argument("--step", type=name, required=True)
     log.add_argument("--status", choices=STATUSES, default="done")
+    log.add_argument("--level", choices=LEVELS, default=DEFAULT_LEVEL)
     log.add_argument("--skill", type=name)
     log.add_argument("--pr", type=positive)
     log.add_argument("--note", default="")
@@ -238,7 +253,12 @@ def main(argv):
     args = parse(argv)
     if args.command == "log":
         problem = record(
-            args.step, args.status, args.pr, args.skill or "", args.note
+            args.step,
+            args.status,
+            args.pr,
+            args.skill or "",
+            args.note,
+            level=args.level,
         )
         if problem:
             print(problem, file=sys.stderr)

@@ -279,7 +279,7 @@ def show(directory, data, underway=None):
 def log_setup(number, status):
     """Log a setup. Removing one isn't a step of its own."""
     if number is not None:
-        step_log.record("review-setup", status, number, branch="")
+        step_log.record("review-setup", status, number, branch="", level="info")
 
 
 def main(argv):

@@ -435,11 +435,14 @@ def log_step(args, status, last):
         number = int(found[1]) if found else None
     # Only a new PR is sure to be of the branch checked out here
     branch = None if args.command == "create" else ""
-    step_log.record(STEPS[args.command], status, number, "", note, branch)
+    step = STEPS[args.command]
+    step_log.record(step, status, number, "", note, branch, level="info")
     merging = getattr(args, "merging", None)
     if merging is not None:
         merged = "done" if merging else "failed"
-        step_log.record("auto-merge", merged, number, "", "on", branch)
+        step_log.record(
+            "auto-merge", merged, number, "", "on", branch, level="info"
+        )
 
 
 def main(argv):

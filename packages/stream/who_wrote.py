@@ -145,9 +145,11 @@ def main(argv):
         lines, code = check(args.pr)
     except (run.CommandError, CantTell) as error:
         print(f"Can't tell, so ask the user: {error}", file=sys.stderr)
-        step_log.record("who-wrote", "failed", args.pr, branch="")
+        step_log.record("who-wrote", "failed", args.pr, branch="", level="info")
         return 2
     print("\n".join(lines))
     note = f"exit={code}"
-    step_log.record("who-wrote", "done", args.pr, note=note, branch="")
+    step_log.record(
+        "who-wrote", "done", args.pr, note=note, branch="", level="info"
+    )
     return code

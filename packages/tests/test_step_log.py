@@ -45,27 +45,63 @@ class StepLogTest(unittest.TestCase):
         return code, out.getvalue(), err.getvalue()
 
     def test_records_a_line(self):
-        self.assertIsNone(step_log.record("push", "done", 3, "implement"))
+        problem = step_log.record("push", "done", 3, "implement", level="info")
+        self.assertIsNone(problem)
         (event,) = self.events()
         self.assertRegex(event["time"], r"^\d{4}-.*T.*\.\d{3}Z$")
         self.assertEqual(
             [event[c] for c in step_log.COLUMNS[1:]],
-            ["app", "feat/a", "3", "implement", "push", "done", ""],
+            ["app", "feat/a", "3", "implement", "push", "done", "", "info"],
         )
 
-    def test_logs_nothing_unless_the_level_is_debug(self):
-        for value in (None, "", "info", "true"):
-            with self.subTest(value=value), mock.patch.dict(os.environ):
-                os.environ.pop("STREAM_LOG_LEVEL")
-                if value is not None:
-                    os.environ["STREAM_LOG_LEVEL"] = value
-                self.assertIsNone(step_log.record("push", "done"))
-                self.assertFalse(self.folder.exists())
+    def logged(self, setting):
+        """The levels that are logged when STREAM_LOG_LEVEL is setting."""
+        with mock.patch.dict(os.environ):
+            os.environ.pop("STREAM_LOG_LEVEL")
+            if setting is not None:
+                os.environ["STREAM_LOG_LEVEL"] = setting
+            self.path.unlink(missing_ok=True)
+            for level in step_log.LEVELS:
+                step_log.record("push", "done", level=level)
+        return [event["level"] for event in self.events()]
+
+    def test_logs_the_level_set_and_above(self):
+        for setting, levels in (
+            ("debug", ["debug", "info", "warn", "error"]),
+            ("info", ["info", "warn", "error"]),
+            ("WARN", ["warn", "error"]),
+            ("error", ["error"]),
+        ):
+            with self.subTest(setting):
+                self.assertEqual(self.logged(setting), levels)
+
+    def test_logs_info_and_above_unless_set_to_a_level(self):
+        for setting in (None, "", "true"):
+            with self.subTest(setting=setting):
+                self.assertEqual(
+                    self.logged(setting), ["info", "warn", "error"]
+                )
+
+    def test_runs_no_git_for_a_level_that_is_not_logged(self):
+        with mock.patch.dict(os.environ, {"STREAM_LOG_LEVEL": "error"}):
+            self.assertIsNone(step_log.record("push", "done", level="info"))
+        self.assertFalse(self.folder.exists())
         self.output.assert_not_called()
 
-    def test_says_how_to_turn_logging_on(self):
+    def test_says_why_nothing_may_be_logged(self):
         _, out, _ = self.run_main("show")
-        self.assertIn("where the agent has STREAM_LOG_LEVEL=debug", out)
+        self.assertIn("where STREAM_LOG_LEVEL is warn or error", out)
+
+    def test_logs_at_the_level_given_or_info(self):
+        self.run_main("log", "--step", "push")
+        self.run_main("log", "--step", "push", "--level", "warn")
+        self.assertEqual([e["level"] for e in self.events()], ["info", "warn"])
+
+    def test_shows_a_line_without_a_level_as_info(self):
+        self.folder.mkdir()
+        self.path.write_text("t,app,,,,push,done,\n")
+        _, out, _ = self.run_main("show")
+        self.assertEqual(out, "t  info  app  push done\n")
 
     def test_logs_a_step_that_names_no_skill(self):
         code, _, err = self.run_main("log", "--step", "push")
@@ -73,7 +109,9 @@ class StepLogTest(unittest.TestCase):
         self.assertEqual(self.events()[0]["skill"], "")
 
     def test_values_stay_in_their_column_and_line(self):
-        step_log.record("push", "done", note="a,b\nc\x1b[2J", branch="")
+        step_log.record(
+            "push", "done", note="a,b\nc\x1b[2J", branch="", level="info"
+        )
         self.assertEqual(self.path.read_text().count("\n"), 1)
         self.assertEqual(self.events()[0]["note"], "a b c [2J")
 
@@ -104,16 +142,19 @@ class StepLogTest(unittest.TestCase):
         other = self.folder / "other"
         other.write_text("")
         self.path.symlink_to(other)
-        self.assertIn("not logged", step_log.record("push", "done"))
+        problem = step_log.record("push", "done", level="info")
+        self.assertIn("not logged", problem)
         self.assertEqual(other.read_text(), "")
 
     def test_shows_what_was_asked_for(self):
-        step_log.record("push", "done", 3, branch="")
-        step_log.record("commit", "failed", 4, "implement-change")
+        step_log.record("push", "done", 3, branch="", level="info")
+        step_log.record("commit", "failed", 4, "implement-change", level="info")
         code, out, _ = self.run_main("show", "--pr", "4")
         self.assertEqual(code, 0)
         self.assertNotIn("push", out)
-        self.assertIn("app #4 feat/a  implement-change: commit failed", out)
+        self.assertIn(
+            "info  app #4 feat/a  implement-change: commit failed", out
+        )
 
     def test_cleans_what_it_shows(self):
         self.folder.mkdir()

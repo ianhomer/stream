@@ -112,8 +112,19 @@ class SettingsTest(unittest.TestCase):
     def save(self, text):
         (self.app_config / "config.toml").write_text(text)
 
-    def test_all_off_by_default(self):
-        self.assertEqual(self.states(), ["OFF", "OFF", "OFF", "OFF"])
+    def test_only_the_step_log_is_on_by_default(self):
+        self.assertEqual(self.states(), ["OFF", "OFF", "OFF", "ON"])
+
+    def test_step_log_off_above_info(self):
+        os.environ["STREAM_LOG_LEVEL"] = "warn"
+        self.assertEqual(self.states()[3], "OFF")
+
+    def test_step_log_names_an_unrecognised_level(self):
+        os.environ["STREAM_LOG_LEVEL"] = "warning"
+        state, about = installed.step_logging()
+        self.assertEqual(state, "ON")
+        self.assertIn("level is info", about)
+        self.assertIn("STREAM_LOG_LEVEL=warning is not a level", about)
 
     def test_all_on(self):
         (self.config / "skills/stream").symlink_to(self.source)
