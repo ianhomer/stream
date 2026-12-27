@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work, decisions waiting on an owner, what to change next (next) and five small fixes (mini). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check unfinished", "is there any unfinished work", "check decisions", "check next", "what should we do next" or "check mini". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|alignment|status|unfinished|decisions|next|mini] [owner/repo]"
+description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work, decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check unfinished", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|alignment|status|unfinished|decisions|next|mini|optimise] [owner/repo]"
 ---
 
 # Check
@@ -45,6 +45,10 @@ for, by following [next.md](next.md), and report as it says.
 
 Nor is `mini`: it lists small fixes. Run it only when asked for, by following
 [mini.md](mini.md), and report as it says.
+
+Nor is `optimise`: it recommends ways to get the same result for less. Run it
+only when asked for, by following [optimise.md](optimise.md), and report as it
+says.
 
 Only `status` can check a repository that isn't checked out here. If the user
 names one as `owner/repo` and asks for anything else, say that it needs a
@@ -101,7 +105,7 @@ for the check and a number, such as `CG1`:
 | testing    | `CT1` | unfinished | `CU1` |
 | voice      | `CV1` | next       | `CN1` |
 | alignment  | `CA1` | mini       | `CM1` |
-| decisions  | `CD1` |            |       |
+| decisions  | `CD1` | optimise   | `CO1` |
 
 This covers each `FIX`, `TIP`, question for the user, thing not checked and item
 listed. Number them in order within each check. Keep a point's ID for the rest

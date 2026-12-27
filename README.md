@@ -44,6 +44,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/check decisions`     | Decisions that are waiting on an owner               |
 | `/check next`          | The five changes most worth making                   |
 | `/check mini`          | Five small things to fix                             |
+| `/check optimise`      | Ways to get the same result for less                 |
 | `/check alignment`     | Where guardrails, specs, decisions and code disagree |
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
