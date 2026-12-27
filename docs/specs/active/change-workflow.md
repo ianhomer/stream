@@ -36,6 +36,8 @@ every step by hand.
 - Rounds of fixes and re-reviews are limited, and then you are asked how to go
   on.
 - You can see the work in flight, and what needs you.
+- You can see what was started and not finished, in your checkout as well as on
+  GitHub.
 - A decision that needs a person is asked, not guessed.
 - What merges is decided by the repository's owner.
 - Only an owner can decline a finding, make an exemption or accept a decision.
