@@ -10,7 +10,14 @@ OWNERSHIP = re.compile(r"byOwner|CODEOWNERS")
 # What needs an owner
 APPROVAL = re.compile(r"(?i)\bdeclin|\bexempt")
 LINK = re.compile(r"\]\(([^)#]*owners\.md)[)#]")
-OWNERS = ROOT / ".agents" / "skills" / "implement-change" / "owners.md"
+OWNERS = ROOT / ".agents" / "skills" / "common" / "owners.md"
+# The skills that G7 says stand alone, and their agent definitions
+ALONE = {
+    "implement-change": None,
+    "review-pr": "pr-reviewer",
+    "address-findings": "findings-fixer",
+}
+TARGET = re.compile(r"\]\(([^)#\s]+)")
 
 
 def instructions():
@@ -52,6 +59,30 @@ class SkillsTest(unittest.TestCase):
             if OWNERS not in targets:
                 missing.append(str(path.relative_to(ROOT)))
         self.assertEqual(missing, [])
+
+    def test_change_review_and_findings_skills_stand_alone(self):
+        skills = ROOT / ".agents" / "skills"
+        common = skills / "common"
+        found = []
+        for skill in [*ALONE, "common"]:
+            files = [p for p in (skills / skill).rglob("*") if p.is_file()]
+            agent = ALONE.get(skill)
+            if agent:
+                files.append(ROOT / ".claude" / "agents" / f"{agent}.md")
+            others = [name for name in ALONE if name != skill]
+            found += lines_with(re.compile("|".join(others)), files)
+            # Every link stays in what you take when you take this skill
+            for path in files:
+                for to in TARGET.findall(path.read_text()):
+                    target = (path.parent / to).resolve()
+                    if "://" in to:
+                        continue
+                    kept = (skills / skill, common)
+                    if not any(target.is_relative_to(d) for d in kept):
+                        found.append(f"{path.relative_to(ROOT)}: {to}")
+                    elif not target.exists():
+                        found.append(f"{path.relative_to(ROOT)}: no {to}")
+        self.assertEqual(found, [])
 
 
 if __name__ == "__main__":

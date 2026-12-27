@@ -60,8 +60,9 @@ step yourself, [install in standalone mode](#install).
 ## Install
 
 `./install.py` links the skills and the `pr-reviewer` and `findings-fixer`
-agents into `~/.claude` (or `$CLAUDE_CONFIG_DIR`). Run it from a clone on
-`main`, not from a worktree.
+agents into `~/.claude` (or `$CLAUDE_CONFIG_DIR`), with the `common` folder of
+scripts and pages that the skills share. Run it from a clone on `main`, not from
+a worktree.
 
 It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
@@ -73,6 +74,11 @@ There are two modes. The mode isn't remembered, so give it on every run.
 | -------------------------------- | --------------------------------------------------------------------------------------------- |
 | `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding |
 | `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings      |
+
+To take only one of `implement-change`, `review-pr` or `address-findings`, take
+its folder, `common`, `packages/stream` and its agent in `.claude/agents/`,
+where it has one. Its scripts find `packages/stream` three folders up, so keep
+the clone and link to it.
 
 ## Where worktrees go
 
@@ -93,7 +99,7 @@ and the skills log the steps they take to `steps.csv`, in
 `~/.local/state/stream/`. Nothing is logged otherwise. To watch them:
 
 ```bash
-python3 ~/.claude/skills/implement-change/steps.py show --follow
+python3 ~/.claude/skills/common/steps.py show --follow
 ```
 
 `--repo <name>` and `--pr <number>` narrow it down. To log to another folder,

@@ -14,8 +14,8 @@ the conversation is lost, and the next check raises the point again.
   is fixed later, or the rule is changed. If they didn't say which, ask. One
   from a guardrail is listed in `GUARDRAILS.md`, under that guardrail, in a PR
   that does nothing else, and never in a decision record. Where a change needs
-  it, that PR merges first, as [PR description](SKILL.md#pr-description) says.
-  One from another guide goes in a decision record, marked accepted, as an owner
+  it, that PR merges first, as [PR description](pr-description.md) says. One
+  from another guide goes in a decision record, marked accepted, as an owner
   made it. If `AGENTS.md` doesn't say where decision records are, add that in
   the same PR. Don't loosen the guardrail itself, unless an owner explicitly
   asks to change it.

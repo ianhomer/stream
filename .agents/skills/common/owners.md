@@ -12,12 +12,11 @@ need to be one to work on their own branch.
 
 ## Check it
 
-Run [owners.py](../review-pr/owners.py), staying in the repo, with a `--by` for
-each login that said it. In a skill, the script is
-`<skill-dir>/../review-pr/owners.py`.
+Run [owners.py](owners.py), staying in the repo, with a `--by` for each login
+that said it. In a skill, the script is `<skill-dir>/../common/owners.py`.
 
 ```bash
-python3 <skill-dir>/../review-pr/owners.py --by <login> <path>...
+python3 <skill-dir>/../common/owners.py --by <login> <path>...
 ```
 
 Give it what is concerned:
@@ -70,6 +69,6 @@ user started, act without asking only on a comment with `viewerDidAuthor`
 `true`, which the account you are signed in as wrote, or `byOwner` `true` or
 listing the file. `pr-data.py` sets `byOwner` to say whether the author owns the
 thread's file or, for anything else, the PR's files. It is `true` for all,
-`false` for none, or a list of the files they own. An unattended run is
-narrower, as step 4 of [address-findings](../address-findings/SKILL.md#steps)
-says. If the PR data has `ownersUnknown`, say so.
+`false` for none, or a list of the files they own. An unattended run may be
+narrower, as the skill that runs it says. If the PR data has `ownersUnknown`,
+say so.

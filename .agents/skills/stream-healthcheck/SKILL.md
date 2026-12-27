@@ -16,12 +16,10 @@ stop the other.
 
 Follow the [rules](../check/SKILL.md#rules) of `check`, such as how an exemption
 or a rule of the repository's own counts
-([who can make one](../implement-change/owners.md)). Where the user asks for a
-point to be fixed, or accepted as it is, follow its
-[Remediation](../implement-change/remediation.md). Write any command for the
-user to run as
-[Commands for the user](../implement-change/SKILL.md#commands-for-the-user)
-says.
+([who can make one](../common/owners.md)). Where the user asks for a point to be
+fixed, or accepted as it is, follow its [Remediation](../common/remediation.md).
+Write any command for the user to run as
+[Commands for the user](../common/commands.md) says.
 
 ## Never change the configuration
 
