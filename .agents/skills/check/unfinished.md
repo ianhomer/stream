@@ -22,7 +22,8 @@ machine, so it finds work that other sessions left.
 
 3. **Add what only this conversation knows**, as [status](status.md#steps) says.
 
-4. **Report**, without acting on any of it:
+4. **Report**, without acting on any of it, giving each item an ID, `CU1`
+   onwards, as [Report](SKILL.md#report) says for points:
    - What could be lost first: uncommitted changes, commits that aren't pushed
      and stashes.
    - Then commits with no PR, or that a PR merged or closed without.

@@ -86,14 +86,21 @@ each aspect, list what needs fixing, with `file:line` or the settings URL and
 what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
 you didn't check and why. Never report `OK` for something you didn't check.
 
-Give every point an ID, so that the user can refer to it: `GR1`, `GR2` for
-guardrails, `TS1` for testing, `VO1` for voice, `AL1` for alignment, `NX1` for
-what next and `TN1` for tiny. This covers each `FIX`, `TIP`, question for the
-user and thing not checked. Number them in order within each aspect. Keep a
-point's ID for the rest of the conversation, including when you run the check
-again, and don't reuse the ID of one that is gone. Where a point is about a
-guardrail rule, write the rule's ID beside it, as in `GR2 (rule G1)`, so that
-the two aren't confused.
+Give every point an ID, so that the user can refer to it. It is `C`, the letters
+for the check and a number, such as `CG1`:
+
+| Check      | ID     | Check      | ID    |
+| ---------- | ------ | ---------- | ----- |
+| guardrails | `CG1`  | status     | `CS1` |
+| testing    | `CTE1` | unfinished | `CU1` |
+| voice      | `CV1`  | what next  | `CN1` |
+| alignment  | `CA1`  | tiny       | `CT1` |
+
+This covers each `FIX`, `TIP`, question for the user, thing not checked and item
+listed. Number them in order within each check. Keep a point's ID for the rest
+of the conversation, including when you run the check again, and don't reuse the
+ID of one that is gone. Where a point is about a guardrail rule, write the
+rule's ID beside it, as in `CG2 (rule G1)`, so that the two aren't confused.
 
 ## Remediation
 

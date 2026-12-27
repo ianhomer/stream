@@ -16,7 +16,7 @@ List three small things in the repository that could be fixed.
 
 ## Report
 
-List three, with IDs `TN1` onwards, kept as [Report](SKILL.md#report) says for
+List three, with IDs `CT1` onwards, kept as [Report](SKILL.md#report) says for
 points. For each, give the fault and its fix in a line or two, with `file:line`.
 
 If there are fewer than three, list only those. Don't pad the list. Say what you
