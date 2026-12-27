@@ -15,16 +15,18 @@ tell by eye what is missing.
 
 ## Requirements
 
-- One command reports on any repository, in whole or one aspect at a time. It
-  covers the guardrails, testing and voice.
+- One command reports on any repository. It reports only what is named, or, when
+  nothing is named, everything it can: all that these requirements ask of it,
+  and the work in flight, unfinished work and decisions waiting on an owner.
 - A separate command reports only on whether these skills are installed and
   configured, such as the repository's GitHub settings.
-- A deeper check, run only when asked for, reports whether the guardrails,
-  specs, decisions and implementation agree, and whether each gap between them
-  is explicit. It reports the five most serious misalignments.
-- A deeper check, run only when asked for, reports the security vulnerabilities,
-  security risks and unsafe practices in the repository, the most serious first.
-  It never shows the value of a secret.
+- It covers the guardrails, testing and voice.
+- It reports whether the guardrails, specs, decisions and implementation agree,
+  and whether each gap between them is explicit. It reports the five most
+  serious misalignments.
+- It reports the security vulnerabilities, security risks and unsafe practices
+  in the repository, the most serious first. It never shows the value of a
+  secret.
 - When asked what to do next, it recommends the five changes most worth making,
   and why.
 - When asked for something mini, it lists five small things to fix.
@@ -70,8 +72,8 @@ tell by eye what is missing.
 
 - Changing GitHub settings, which are the user's to change.
 - Reviewing a particular change.
-- Reporting the work in flight, which [change workflow](change-workflow.md)
-  covers.
+- What is reported of the work in flight, unfinished work and decisions, which
+  [change workflow](change-workflow.md) covers.
 
 ## Success
 
