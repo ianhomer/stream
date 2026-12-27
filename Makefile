@@ -5,9 +5,9 @@
 CHANGED = --changed $(if $(BASE),--base $(BASE))
 
 setup:
-	cd test && pnpm install --frozen-lockfile
 	python3 -m venv --clear test/.venv
 	test/.venv/bin/pip install --require-hashes --only-binary :all: -r test/requirements.txt
+	python3 test/scripts/install-rumdl.py
 
 test:
 	python3 test/scripts/unit-tests.py

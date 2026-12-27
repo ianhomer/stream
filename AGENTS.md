@@ -7,7 +7,7 @@ the [README](README.md#install) for how to install them.
 
 ## Repository Structure
 
-```
+```text
 stream/
 ├── .agents/skills/    # Skills, one directory each with a SKILL.md
 │   └── common/        # Scripts and pages that skills share, not a skill
