@@ -192,15 +192,3 @@ to work without the others.
   the Python package in `packages/stream`, which their scripts import.
   Cherry-picking one then takes its own folder, its agent definition if it has
   one, the common folder and `packages/stream`.
-
-### Exemptions
-
-These skills don't meet this guardrail yet. @ianhomer exempts what is listed, as
-separating them is left to a later change. A change that fixes one MUST remove
-it from this list.
-
-| Skill              | What it references                                  | How it ends                 |
-| ------------------ | --------------------------------------------------- | --------------------------- |
-| `implement-change` | `review-pr` and its scripts, and `address-findings` | Shared parts move, links go |
-| `review-pr`        | `implement-change`'s pages                          | Shared parts move, links go |
-| `address-findings` | `implement-change`'s pages and scripts, `review-pr` | Shared parts move, links go |

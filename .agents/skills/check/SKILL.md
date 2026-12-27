@@ -10,8 +10,7 @@ Check a repository and report what needs fixing. We report, and the user decides
 what to change.
 
 Write any command for the user to run as
-[Commands for the user](../implement-change/SKILL.md#commands-for-the-user)
-says.
+[Commands for the user](../common/commands.md) says.
 
 ## Aspects
 
@@ -75,7 +74,7 @@ checkout and run nothing.
   failure: say what the record lacks. A record covers only what it names. An
   exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
   record: read it there on the default branch, and treat it the same way.
-  [Owners](../implement-change/owners.md) says who can make one.
+  [Owners](../common/owners.md) says who can make one.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or the
   [healthcheck](../stream-healthcheck/SKILL.md#what-is-checked), such as not
@@ -114,4 +113,4 @@ rule's ID beside it, as in `CG2 (rule G1)`, so that the two aren't confused.
 
 Fixing or accepting a point isn't part of checking, which changes nothing. When
 the user asks for that after a report, it is a change like any other, made as
-[Remediation](../implement-change/remediation.md) says.
+[Remediation](../common/remediation.md) says.

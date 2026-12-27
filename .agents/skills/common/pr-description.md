@@ -1,0 +1,54 @@
+# PR description
+
+The description is a handover. Write for someone who hasn't seen the
+conversation and can read the diff. Start with the point, and use plain words
+and short sentences.
+
+It has two parts:
+
+- **Why:** the problem or request, and what should be true once it is merged.
+  The review judges the diff against this. It opens the description, with no
+  heading.
+- **Handover:** only what the reader needs to act on or decide, such as a choice
+  you made that they didn't ask for, manual testing you recommend and what it
+  should show, what wasn't verified, and risks. It goes under a `## Handover`
+  heading, as short paragraphs with no subheadings. Leave the section out if
+  there's nothing to say.
+
+Each thing you add costs the reader attention, so leave out general advice and
+anything that wouldn't change what they do. Use a todo (`- [ ]`) only for a step
+they must do themselves, such as cleaning up an existing machine, and say when
+and why. Put a command in a `bash` block.
+
+If an [owner](owners.md) makes an exemption from one of the repository's guides,
+such as a guardrail or its voice, the Handover MUST start with it, marked ⚠️
+**EXEMPTIONS** so that the reviewer can't miss it. Only an owner can make one.
+It isn't an end state, so it says how it will end: what it covers is fixed
+later, or the rule is changed. If they didn't say which, ask. If the exemption
+is long standing or wide ranging, record it for good too. One from a guardrail
+is listed in `GUARDRAILS.md`, under that guardrail, with who made it, why and
+how it will end, in a PR that does nothing else, and never in a decision record.
+Open that guardrails PR and link it in the entry. It merges first: the change
+that needs it can't pass review until `GUARDRAILS.md` on the default branch
+lists the exemption. One from another guide goes in a decision record in this
+PR, where `AGENTS.md` says they go, with the same, and linked. Mark a record
+accepted, as an owner made it. If `AGENTS.md` doesn't say where records are, ask
+the user, and add that to `AGENTS.md` in this PR.
+
+```markdown
+The problem or request, and what should be true once this is merged.
+
+## Handover
+
+⚠️ **EXEMPTIONS** The rule, where, which owner made it and why. It ends when what it covers
+is fixed, or the rule is changed, and how. It is for this change alone, or is
+recorded for good, linked here: for a guardrail, in a PR that merges first.
+
+What to check or try, what wasn't verified and what could go wrong.
+
+- [ ] A step the reader must do, when and why.
+```
+
+Don't paste the diff, list every file or claim a check that wasn't run. Leave
+out checks that CI runs, whether or not you ran them too, as CI reports them
+itself.

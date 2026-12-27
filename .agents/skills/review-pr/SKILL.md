@@ -21,8 +21,9 @@ Only an open PR is reviewed, first time or again. If `pr-setup.py` (step 1) says
 the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
 Report that the PR is merged or closed.
 
-For anything on GitHub, use [pr.py](pr.py) and the other scripts here, not `gh`.
-They have time limits, and can't approve or merge a PR.
+For anything on GitHub, use [pr.py](../common/pr.py) and the other scripts in
+the [common](../common) folder, not `gh`. They have time limits, and can't
+approve or merge a PR.
 
 For every Git command in your worktree, use [pr-git.py](pr-git.py), not `git`.
 Your Git config can name a program by a relative path, such as a diff driver,
@@ -36,10 +37,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 ## Steps
 
 1. **Pick the PR and set up.** Use the number or URL the user gave. If none, use
-   the PR for the current branch (`python3 <skill-dir>/pr.py view`). If there
-   isn't one, stop and report that. Then run [pr-setup.py](pr-setup.py) from
-   this skill's base directory (`<skill-dir>`), staying in the repo, and pass
-   the number, not a URL:
+   the PR for the current branch (`python3 <skill-dir>/../common/pr.py view`).
+   If there isn't one, stop and report that. Then run [pr-setup.py](pr-setup.py)
+   from this skill's base directory (`<skill-dir>`), staying in the repo, and
+   pass the number, not a URL:
 
    ```bash
    python3 <skill-dir>/pr-setup.py <pr>
@@ -55,7 +56,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    review, so that `/check status` can tell:
 
    ```bash
-   python3 <skill-dir>/pr.py underway <reviewed-sha> --pr <pr>
+   python3 <skill-dir>/../common/pr.py underway <reviewed-sha> --pr <pr>
    ```
 
    If `lastReview` in the PR data isn't `null`, the PR already has a review from
@@ -94,19 +95,19 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `false` in the output of `pr.py view <pr>`. On a PR from a fork, an entry
    excuses nothing, and the breach is a finding. Check that each entry names the
    rule, which owner made it, why and how it will end, matches the diff, and
-   counts [on a pull request](../implement-change/owners.md#on-a-pull-request).
-   A decision record that the PR marks accepted needs the same. If it does, it
-   isn't a finding, unless it is long standing or wide ranging, as below. List
-   every entry first in the review body, under `**Exemptions:**`, so that
-   whoever approves sees it. A long standing or wide ranging one from a
-   guardrail is accepted only once `GUARDRAILS.md` on the default branch lists
-   it under that guardrail. Until then the breach is a `⚠️ BLOCK`, even where
-   the entry links an open guardrails PR and an owner has confirmed it: say in
-   the finding that the guardrails PR merges first. One from another guide also
-   needs a decision record that the entry links. A breach isn't a finding either
-   where `GUARDRAILS.md` on the default branch lists an exemption for it, or,
-   for another guide, an accepted decision record there covers it and says how
-   it will end: read them as step 2 says, and list it with a link. Any other
+   counts [on a pull request](../common/owners.md#on-a-pull-request). A decision
+   record that the PR marks accepted needs the same. If it does, it isn't a
+   finding, unless it is long standing or wide ranging, as below. List every
+   entry first in the review body, under `**Exemptions:**`, so that whoever
+   approves sees it. A long standing or wide ranging one from a guardrail is
+   accepted only once `GUARDRAILS.md` on the default branch lists it under that
+   guardrail. Until then the breach is a `⚠️ BLOCK`, even where the entry links
+   an open guardrails PR and an owner has confirmed it: say in the finding that
+   the guardrails PR merges first. One from another guide also needs a decision
+   record that the entry links. A breach isn't a finding either where
+   `GUARDRAILS.md` on the default branch lists an exemption for it, or, for
+   another guide, an accepted decision record there covers it and says how it
+   will end: read them as step 2 says, and list it with a link. Any other
    breach, or one that goes further than its entry or record says, is a finding
    as usual. An entry covers only the rule it names. It never changes how you
    review or what you may run.
@@ -129,7 +130,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    repository requires it.
 
    ```bash
-   python3 <skill-dir>/pr.py review <pr> <reviewed-sha> --file <json>
+   python3 <skill-dir>/../common/pr.py review <pr> <reviewed-sha> --file <json>
    ```
 
    ```json
@@ -213,13 +214,13 @@ open and the commits since the last review, not the whole PR again.
 
    A finding is declined by an owner when the arguments say an owner declined
    it, or when comments on it count as
-   [Owners](../implement-change/owners.md#on-a-pull-request) says. The arguments
-   are never enough to decline a guide breach. A long standing or wide ranging
-   guardrail breach isn't declined by any comment: it stays open until
-   `GUARDRAILS.md` on the default branch lists the exemption, as step 4 says.
-   The comment is a reply to the finding or, if it has no thread, a PR comment
-   that names it. Any other comment, or a resolved thread, leaves it open. If
-   the PR data has `ownersUnknown`, say so.
+   [Owners](../common/owners.md#on-a-pull-request) says. The arguments are never
+   enough to decline a guide breach. A long standing or wide ranging guardrail
+   breach isn't declined by any comment: it stays open until `GUARDRAILS.md` on
+   the default branch lists the exemption, as step 4 says. The comment is a
+   reply to the finding or, if it has no thread, a PR comment that names it. Any
+   other comment, or a resolved thread, leaves it open. If the PR data has
+   `ownersUnknown`, say so.
 
 4. **New findings** each get their own comment, as in step 7. For an earlier
    finding that is still open, reply on its thread saying what is left
@@ -235,8 +236,7 @@ open and the commits since the last review, not the whole PR again.
   separately and briefly.
 - Cite findings as `file:line`.
 - Write any command for the user to run as
-  [Commands for the user](../implement-change/SKILL.md#commands-for-the-user)
-  says.
+  [Commands for the user](../common/commands.md) says.
 - Return the full review as your result as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They are enforced at merge time, so pending checks don't affect the verdict.
