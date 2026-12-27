@@ -11,44 +11,39 @@ from stream import pr_setup, worktrees
 
 
 class FilterCommandTest(unittest.TestCase):
-    def test_accepts_programs_found_outside_the_worktree(self):
+    def check(self, command):
+        found = f"filter.named.smudge\n{command}\0"
+        with mock.patch.object(pr_setup, "matching_config", return_value=found):
+            pr_setup.check_filters()
+
+    def test_accepts_git_lfs(self):
         for command in (
+            "git-lfs clean -- %f",
             "git-lfs smudge -- %f",
+            "git-lfs smudge --skip -- %f",
             "git-lfs filter-process",
-            '"git-crypt" smudge',
-            "/usr/local/bin/filter --key=/etc/key %f",
-            "~/bin/filter",
-            '"$HOME/my tools/filter" %f',
-            "sh /opt/filter.sh %f",
-            "python3 -u /opt/filter.py smudge",
-            "cat",
-            "jq .",
+            "git-lfs filter-process --skip",
+            "",
         ):
             with self.subTest(command):
-                self.assertFalse(pr_setup.may_be_relative(command))
+                self.check(command)
 
-    def test_refuses_what_may_be_in_the_worktree(self):
+    def test_refuses_everything_else(self):
         for command in (
             "./filter",
-            "tools/filter %f",
-            '"../filter"',
-            "cat|./filter",
-            "env A=1 tools/filter",
-            "/opt/filter --config=conf/filter",
-            "sh filter.sh",
-            "/usr/bin/python3 -m filter",
-            "env ruby filter.rb",
-            "sh -c 'filter.sh'",
-            ". filter",
-            "$PWD/filter",
-            "$(pwd)/filter",
-            "`pwd`/filter",
-            "'unclosed",
-            "npx prettier",
-            "/usr/bin/env make smudge",
+            "/usr/local/bin/filter %f",
+            "cat",
+            "git-lfs smudge -- %f; ./filter",
+            "perl -I /opt/lib filter.pl",
+            "python3 -mfilter",
+            'sh -c "/opt/wrap ./filter"',
+            "awk -f filter.awk",
+            "java -jar filter.jar",
+            "/opt/f a#b; ./x",
         ):
             with self.subTest(command):
-                self.assertTrue(pr_setup.may_be_relative(command))
+                with self.assertRaisesRegex(ValueError, "filter.named.smudge"):
+                    self.check(command)
 
 
 class UnreviewedCodeTest(unittest.TestCase):
@@ -71,6 +66,30 @@ class UnreviewedCodeTest(unittest.TestCase):
             self.assertTrue((made / "wt-review" / "file.txt").exists())
             self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
             self.assertFalse(made.exists())
+        self.assertEqual(ran.read_text() if ran.exists() else "", "")
+
+    def test_finds_git_lfs_in_no_relative_path_entry(self):
+        root, ran, git, data = self.make_review()
+        # A stand-in, so that it doesn't matter whether Git LFS is installed
+        installed = root / "bin"
+        installed.mkdir()
+        (installed / "git-lfs").write_text("#!/bin/sh\nexec cat\n")
+        (installed / "git-lfs").chmod(0o755)
+        git("config", "filter.lfs.smudge", "git-lfs smudge -- %f")
+        # Checked out after programs, so they are there for the filter to find
+        Path("z.lfs").write_text("z")
+        git("add", "z.lfs")
+        git("commit", "-qm", "commit")
+        data["head"] = git("rev-parse", "HEAD")
+        Path(".git/info/attributes").write_text("*.lfs filter=lfs\n")
+        entries = ["programs", str(installed), os.environ["PATH"]]
+        with (
+            mock.patch.dict(os.environ, {"PATH": os.pathsep.join(entries)}),
+            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+            mock.patch.object(pr_setup.run, "repeatable"),
+            mock.patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            self.assertEqual(pr_setup.main(["1"]), 0)
         self.assertEqual(ran.read_text() if ran.exists() else "", "")
 
     def test_doesnt_start_with_a_relative_filter(self):
@@ -135,6 +154,7 @@ class UnreviewedCodeTest(unittest.TestCase):
             "textconv",
             "external",
             "config-hook",
+            "git-lfs",
         ):
             (programs / name).write_text(f'#!/bin/sh\necho {name} >>"{ran}"\n')
             (programs / name).chmod(0o755)

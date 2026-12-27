@@ -39,9 +39,10 @@ The review runs its own Git commands in the worktree through
 [`pr-git.py`](../../packages/stream/pr_git.py), which does the same.
 
 Filter drivers stay on, so that Git LFS works. Instead `pr_setup.py` doesn't
-start a review if a `clean`, `smudge` or `process` command in Git config may
-name a program or script by a relative path, or runs one that does what the
-folder's files say, such as `npx` or `make`.
+start a review unless every `clean`, `smudge` and `process` command in Git
+config is one that `git lfs install` writes, or is empty. The Git commands of a
+review also run without the relative entries of `PATH`, so that `git-lfs` isn't
+found in the PR's worktree.
 
 ## Consequences
 
@@ -55,18 +56,16 @@ folder's files say, such as `npx` or `make`.
   there.
 - An interrupted review leaves its directory behind. The next review removes
   those more than a day old.
-- The check of filter commands errs towards refusing, so it can refuse a safe
-  one, such as `sed 's/a/b/'`. You then have to change your Git config to
-  review.
-- It reads the command, not what the program does. It knows the common
-  interpreters and task runners, so another program that loads code from the
-  folder it runs in isn't caught.
+- A review doesn't start with any other filter, such as `git-crypt`'s, even a
+  safe one. You then have to take it out of your Git config to review.
 - The review tooling itself runs from the installed clone, not the default
   branch on `origin`. If this repository's main checkout is on a PR's branch, a
   review runs that PR's unreviewed code.
 
 ## Rejected alternatives
 
+- Refuse only filter commands that name a relative path: programs take code from
+  the folder they run in in too many ways to list each.
 - Run the lint script of the default branch, as STR001 did: another repository's
   script can load the PR's code or config.
 - Run only the syntax check that comes with these skills: it is safe, but CI
