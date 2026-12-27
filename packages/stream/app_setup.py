@@ -271,10 +271,12 @@ def approval_is_yours(name, rules):
     except Unlisted as error:
         detail = (
             f"Can't tell who the owners are, as GitHub didn't list {error}. "
-            "Listing a team needs permission to read the organisation's "
-            "members."
+            "Check that the team exists. Listing it needs permission to read "
+            "the organisation's members."
         )
-        return SKIP, title, detail if required else f"{detail} {require}"
+        if required:
+            return SKIP, title, detail
+        return TIP, title, f"{detail} {require}"
     if nobody:
         return (
             TIP,

@@ -300,6 +300,7 @@ class ReportTest(unittest.TestCase):
 
     def test_a_team_that_cant_be_listed_still_asks_for_the_rule(self):
         lines = report(rules=[], contents="* @o/team", members=failure(APP))
+        self.assertIn("Requires a code owner's approval", titles(lines, "TIP"))
         self.assertIn("Require 1 approval and review", "\n".join(lines))
 
     def test_a_team_that_no_file_can_reach_is_not_asked_about(self):

@@ -158,9 +158,10 @@ it, and reports what's missing as a `TIP`:
 - The default branch requires a code owner's approval.
 - Every file has an `@user` or `@team` owner that isn't a bot, and every line of
   the owners file can be read.
-- A team counts only where GitHub lists a member of it. Where it can't list one,
-  this is a `SKIP`. Listing needs permission to read the organisation's members,
-  which the app in the guide doesn't ask for.
+- A team counts only where GitHub lists a member of it. Where the team can't be
+  listed, this is a `SKIP`, or a `TIP` where the approval isn't required.
+  Listing needs permission to read the organisation's members, which the app in
+  the guide doesn't ask for.
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they're reported as
