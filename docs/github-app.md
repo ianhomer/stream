@@ -64,12 +64,15 @@ This is off unless you turn it on. It takes both of these:
    refuses the app's pushes that change workflow files.
 2. From the main checkout of your clone of this repository, run
    `./install.py --protect-workflows`, adding `--mode standalone` if that is how
-   you installed. In `stream` mode, `/check stream` then asks you to check that
-   the app has no **Workflows** permission.
+   you installed.
 
 The setting is kept as `protect_workflows = true` in
 `~/.config/stream-agent/config.toml`, so later installs keep it. To turn it off,
 run `./install.py --no-protect-workflows` and grant the permission.
+
+In `stream` mode, `/check stream` says whether the app can change workflows,
+whether or not you protect them. It goes by the permissions that the app asks
+for, so it can be ahead of an installation that has yet to accept one.
 
 ### Add the permission to an existing app
 

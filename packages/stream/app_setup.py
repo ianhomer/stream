@@ -3,6 +3,7 @@
 Only reads. See docs/github-app.md.
 """
 
+import json
 from pathlib import Path
 
 from stream import agent, run
@@ -43,6 +44,26 @@ def acts_as_app():
             return OK, title, None
         return SKIP, title, str(error)
     return TIP, title, f"gh is signed in as {login}. See step 4 of the guide."
+
+
+def app_permissions():
+    """The permissions of the app that gh is signed in as, as the app asks for
+    them. Its installation lacks one that was added and not yet accepted.
+
+    Only reads, and uses gh's token, so it needs no private key.
+    """
+    # A query, which is the one way an app's token can ask who it is
+    login = run.repeatable(
+        ["gh", "api", "graphql", "-f", "query=query{viewer{login}}"]
+        + ["--jq", ".data.viewer.login"]
+    )
+    slug = login.removesuffix("[bot]")
+    if slug == login:
+        raise agent.AgentError(f"gh is signed in as {login}, not as an app")
+    found = run.repeatable(
+        ["gh", "api", f"apps/{slug}", "--jq", ".permissions"]
+    )
+    return json.loads(found)
 
 
 def only_from_environment(status):

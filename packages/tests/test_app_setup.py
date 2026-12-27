@@ -226,5 +226,22 @@ class ReportTest(unittest.TestCase):
         self.assertIn("no Administration or Workflows permission", by_hand)
 
 
+class PermissionsTest(unittest.TestCase):
+    def ask(self, *answers):
+        with mock.patch.object(
+            app_setup.run, "repeatable", side_effect=answers
+        ) as found:
+            return app_setup.app_permissions(), found
+
+    def test_reads_those_of_the_app_that_gh_is(self):
+        permissions, found = self.ask("my-app[bot]", '{"contents": "write"}')
+        self.assertEqual(permissions, {"contents": "write"})
+        self.assertIn("apps/my-app", found.call_args.args[0])
+
+    def test_none_for_a_login_that_is_not_an_app(self):
+        with self.assertRaisesRegex(agent.AgentError, "not as an app"):
+            self.ask("someone")
+
+
 if __name__ == "__main__":
     unittest.main()

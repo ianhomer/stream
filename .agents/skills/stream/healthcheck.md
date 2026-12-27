@@ -78,8 +78,13 @@ send anything but `GET` requests to the API. The user makes the fixes.
 They are your choice, so `ON` and `OFF` are neither a pass nor a failure: give
 them no ID or priority, and always list them all, whatever the
 [top five](../check/SKILL.md#how-many) leaves out. A `SKIP` is not checked, so
-it is a point. Pass on what a line says isn't checked, such as the app's
-permissions.
+it is a point.
+
+The protect workflows line also says whether the app can change workflow files,
+from the permissions of the app that `gh` is signed in as, whether the setting
+is on or off. Always pass that on, or that it couldn't be checked, which is a
+point. A `TIP` says that protection is on but the app's permissions still allow
+the change.
 
 ## What is checked
 
@@ -132,6 +137,6 @@ and reports what is missing as a `TIP`:
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they are reported as
-`SKIP`. The script can't see the app's permissions, the bypass list, whether
-Actions can approve PRs or whether an Actions secret holds a personal access
-token of yours. Report every `SKIP` as not checked.
+`SKIP`. `branch-rules.py` can't see the app's permissions, the bypass list,
+whether Actions can approve PRs or whether an Actions secret holds a personal
+access token of yours. Report every `SKIP` as not checked.

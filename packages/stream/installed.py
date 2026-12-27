@@ -6,7 +6,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from stream import agent, install, run, step_log
+from stream import agent, app_setup, install, run, step_log
 
 DESCRIPTION = """Check that the skills and agents of this clone are linked into
 Claude Code's user config, and that what they need is on this machine, and say
@@ -103,23 +103,54 @@ def stream_mode(repo, config):
     return "OFF", f"stream mode: {target} isn't there, as in standalone mode"
 
 
+def app_changes_workflows():
+    """Whether the app's permissions let it change workflow files, or None with
+    why that couldn't be found out."""
+    try:
+        found = app_setup.app_permissions()
+        # A push needs Contents, and one to a workflow needs Workflows too
+        return all(
+            found.get(name) == "write" for name in ("contents", "workflows")
+        ), None
+    except (agent.AgentError, run.CommandError, ValueError) as error:
+        return None, str(error)
+
+
 def workflow_protection(app_config):
-    """Whether your settings ask for workflows to be protected. GitHub is what
-    enforces it, through permissions that we can't see."""
+    """Whether your settings ask for workflows to be protected, and whether the
+    app's permissions let it change them, which is what enforces it."""
     try:
         on = agent.config(app_config).get("protect_workflows", False)
     except agent.AgentError as error:
-        return "SKIP", f"protect workflows: {error}"
-    path = agent.config_file(app_config)
-    if on:
-        return "ON", (
-            f"protect workflows: set in {path}. It holds only if the app lacks "
-            "the Workflows permission, which isn't checked"
+        on, state, setting = None, "SKIP", str(error)
+    else:
+        state = "ON" if on else "OFF"
+        path = agent.config_file(app_config)
+        setting = f"{'set' if on else 'not set'} in {path}"
+    can, why = app_changes_workflows()
+    if can is None:
+        allowed = f"Couldn't check whether the app can change workflows: {why}"
+    elif can:
+        allowed = (
+            "The app's permissions let it change workflow files, with Contents "
+            "and Workflows write, unless its installation has yet to accept one"
         )
-    return "OFF", (
-        f"protect workflows: not set in {path}. The app may still lack the "
-        "Workflows permission, which isn't checked"
-    )
+    else:
+        allowed = (
+            "The app can't change workflow files, as it lacks Contents or "
+            "Workflows write. That doesn't limit a push over SSH, which is as "
+            "you"
+        )
+    found = [(state, f"protect workflows: {setting}. {allowed}")]
+    if on and can:
+        found.append(
+            (
+                "TIP",
+                "workflows may not be protected, though you asked: remove the "
+                "app's Workflows permission, as docs/github-app.md says",
+            )
+        )
+    return found
 
 
 def step_logging():
@@ -133,7 +164,7 @@ def settings(repo, config, app_config):
     """Which optional settings are on. Neither on nor off is a fault."""
     return [
         stream_mode(repo, config),
-        workflow_protection(app_config),
+        *workflow_protection(app_config),
         step_logging(),
     ]
 

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from stream import agent, installed, run
+from stream import agent, app_setup, installed, run
 
 
 class InstalledTest(unittest.TestCase):
@@ -100,6 +100,10 @@ class SettingsTest(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         os.environ.pop("STREAM_LOG_LEVEL", None)
+        permissions = mock.patch.object(app_setup, "app_permissions")
+        self.permissions = permissions.start()
+        self.addCleanup(permissions.stop)
+        self.permissions.return_value = {"contents": "write"}
 
     def states(self):
         found = installed.settings(self.repo, self.config, self.app_config)
@@ -123,9 +127,41 @@ class SettingsTest(unittest.TestCase):
 
     def test_unreadable_settings_are_not_guessed(self):
         self.save('protect_workflows = "yes"\n')
-        state, about = installed.workflow_protection(self.app_config)
+        ((state, about),) = installed.workflow_protection(self.app_config)
         self.assertEqual(state, "SKIP")
         self.assertIn("isn't true or false", about)
+
+    def protection(self):
+        return installed.workflow_protection(self.app_config)
+
+    def test_off_and_the_app_can_change_workflows(self):
+        self.permissions.return_value = {
+            "contents": "write",
+            "workflows": "write",
+        }
+        ((state, about),) = self.protection()
+        self.assertEqual(state, "OFF")
+        self.assertIn("let it change workflow files", about)
+
+    def test_off_and_the_app_cannot_change_workflows(self):
+        ((state, about),) = self.protection()
+        self.assertEqual(state, "OFF")
+        self.assertIn("The app can't change workflow files", about)
+
+    def test_on_but_the_app_can_change_workflows(self):
+        self.save("protect_workflows = true\n")
+        self.permissions.return_value = {
+            "contents": "write",
+            "workflows": "write",
+        }
+        self.assertEqual([x for x, _ in self.protection()], ["ON", "TIP"])
+
+    def test_permissions_that_cannot_be_read_are_not_guessed(self):
+        self.permissions.side_effect = run.CommandError(["gh"], 1, "refused")
+        ((state, about),) = self.protection()
+        self.assertEqual(state, "OFF")
+        self.assertIn("Couldn't check", about)
+        self.assertIn("refused", about)
 
     def test_something_else_named_stream_is_not_guessed(self):
         (self.config / "skills/stream").mkdir()
