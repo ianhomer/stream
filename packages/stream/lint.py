@@ -1,4 +1,6 @@
-"""The one way to lint this repository. It never runs what it checks."""
+"""The one way to lint this repository. It doesn't run the files it checks, but
+Prettier loads its config, and any plugins that names, from the checkout, so
+only lint a checkout that you trust."""
 
 import argparse
 import json
@@ -151,7 +153,7 @@ def check_prettier(root, files, fix):
         return False
     done = subprocess.run(
         [str(prettier), "--ignore-unknown", "--write" if fix else "--check"]
-        + ["--log-level", "warn", *files],
+        + ["--log-level", "warn", "--", *files],
         cwd=root,
         env=env,
     )
