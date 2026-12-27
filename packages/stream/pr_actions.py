@@ -137,7 +137,8 @@ def auto_merge_new(url, base=None):
     except run.CommandError as error:
         return False, f"auto-merge could not be turned on: {error}\n{by_hand}"
     try:
-        run.repeatable(["gh", "pr", "merge", url, *options])
+        # Once only, as a second try would turn it on after the PR was created
+        run.output(["gh", "pr", "merge", url, *options])
     except run.CommandError as error:
         if run.unsure(error):
             check = "Check the PR, and don't try to turn it on again."

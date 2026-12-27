@@ -238,8 +238,10 @@ class ActionsTest(unittest.TestCase):
         ):
             with self.subTest(str(fault)):
                 results = ["main", URL, repo, fault]
-                code, printed, _ = act(*CREATE, text="b", results=results)
+                code, printed, calls = act(*CREATE, text="b", results=results)
                 self.assertEqual(code, 0)
+                # The merge call is the fourth, and isn't tried again
+                self.assertEqual(len(calls), 4)
                 self.assertIn("auto-merge may be on", printed)
                 self.assertIn("Check the PR", printed)
                 self.assertNotIn("could not be turned on", printed)
