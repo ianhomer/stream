@@ -332,7 +332,8 @@ The problem or request, and what should be true once this is merged.
 ## Handover
 
 ⚠️ **EXEMPTIONS** The rule, where, which owner made it and why. It ends when what it covers
-is fixed, or the rule is changed, and how. It is for this change alone, or where it is recorded for good.
+is fixed, or the rule is changed, and how. It is for this change alone, or is
+recorded for good, linked here.
 
 What to check or try, what wasn't verified and what could go wrong.
 

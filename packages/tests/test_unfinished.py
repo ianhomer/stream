@@ -184,6 +184,19 @@ class UnfinishedTest(unittest.TestCase):
         self.section("Branches")
         self.assertEqual(self.git("for-each-ref"), refs)
 
+    def test_a_partial_clone_fetches_nothing(self):
+        origin = self.root / "origin.git"
+        self.git("config", "uploadpack.allowFilter", "true", cwd=origin)
+        self.git("config", "remote.origin.promisor", "true")
+        self.git("config", "remote.origin.partialclonefilter", "blob:none")
+        self.branch("feat")
+        head = self.push_from_elsewhere("refs/pull/1/head")
+        self.pull("feat", head)
+        self.assertIn("can't tell", self.section("Branches")[0])
+        with mock.patch.dict(os.environ, GIT_NO_LAZY_FETCH="1"):
+            with self.assertRaises(run.CommandError):
+                self.git("cat-file", "-e", head)
+
     def test_commits_on_the_default_branch_are_unfinished(self):
         self.commit("local")
         self.assertEqual(

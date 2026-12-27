@@ -20,8 +20,8 @@ PR_FIELDS = "number,state,headRefName,headRefOid,isCrossRepository"
 
 def git(*args, cwd=None, limit=run.LIMIT):
     """Run git with no hook or file system monitor, as either could run code
-    from the checkout."""
-    env = dict(os.environ)
+    from the checkout, and fetch nothing that a partial clone lacks."""
+    env = dict(os.environ, GIT_NO_LAZY_FETCH="1")
     pr_setup.set_safe_config(env)
     return run.output(["git", *args], cwd=cwd, env=env, limit=limit)
 
