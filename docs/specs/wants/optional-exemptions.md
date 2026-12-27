@@ -16,8 +16,8 @@ find it across several skills.
 
 ## Requirements
 
-- How an exemption is made, confirmed, recorded and judged is kept in one place,
-  apart from the other ways of the skills.
+- How an exemption is made, confirmed, recorded and judged is kept in one place
+  of its own, not spread across the skills.
 - You choose at install whether exemptions are allowed, with a feature flag.
 - They are allowed by default, including in the default `stream` mode, and then
   work as they do now.
