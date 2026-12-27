@@ -34,7 +34,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | For a change           | A branch, a pull request and a review of it          |
 | "review PR 12"         | A review, against the repository's `REVIEW.md`       |
 | "address the findings" | Clear findings fixed, and questions about the rest   |
-| "check pr 12"          | Where the pull request is up to, then carried on     |
+| "continue pr 12"       | Where the pull request is up to, then carried on     |
 | `/check`               | Gaps in guardrails, testing and voice                |
 | `/stream-healthcheck`  | Gaps in GitHub settings for these skills             |
 | `/check status`        | Open pull requests, and what needs you               |

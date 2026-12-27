@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "check pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
 ---
 
 # Stream
@@ -61,9 +61,10 @@ give it the PR's number.
 If a PR merged without your last commits, the new PR for them gets its own
 auto-merge and review, as in step 2.
 
-## Check a PR
+## Continue a PR
 
-"check pr" finds where a PR is up to in these steps, and carries on from there.
+"continue pr" finds where a PR is up to in these steps, and carries on from
+there.
 
 1. **Pick the PR:** the number given, or else the one from this conversation or
    for the current branch (`pr.py view`). If it isn't clear, ask.
@@ -96,7 +97,7 @@ auto-merge and review, as in step 2.
    opened and weren't asked to hold. Otherwise leave it, and report if it is
    off.
 
-   Then carry on through the steps as for any other PR. Asking to check a PR
+   Then carry on through the steps as for any other PR. Asking to continue a PR
    asks for it to be addressed, within the [limit on rounds](#limit-on-rounds),
    which starts again.
 
