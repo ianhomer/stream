@@ -272,6 +272,41 @@ class ReportTest(unittest.TestCase):
                     titles(lines, "TIP"), ["Requires a code owner's approval"]
                 )
 
+    def test_a_team_with_a_member_owns_its_files(self):
+        lines = report(contents="* @o/team", members="ann")
+        self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
+
+    def test_an_empty_team_is_no_owner(self):
+        for text in ("* @o/team", "* @you\n/docs/ @o/team"):
+            with self.subTest(text):
+                lines = report(contents=text, members="")
+                self.assertEqual(
+                    titles(lines, "TIP"), ["Requires a code owner's approval"]
+                )
+                self.assertIn("nobody in @o/team.", "\n".join(lines))
+
+    def test_an_empty_team_beside_a_user_is_fine(self):
+        lines = report(contents="* @o/team @you", members="")
+        self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
+
+    def test_a_team_that_cant_be_listed_is_not_checked(self):
+        for text in ("* @o/team", "* @you @o/team", "* @you\n/docs/ @o/team"):
+            with self.subTest(text):
+                lines = report(contents=text, members=failure(APP))
+                title = "Requires a code owner's approval"
+                self.assertIn(title, titles(lines, "SKIP"))
+                self.assertNotIn(title, titles(lines, "OK"))
+                self.assertIn(f"@o/team: {APP}", "\n".join(lines))
+
+    def test_a_team_that_cant_be_listed_still_asks_for_the_rule(self):
+        lines = report(rules=[], contents="* @o/team", members=failure(APP))
+        self.assertIn("Requires a code owner's approval", titles(lines, "TIP"))
+        self.assertIn("Require 1 approval and review", "\n".join(lines))
+
+    def test_a_team_that_no_file_can_reach_is_not_asked_about(self):
+        lines = report(contents="/docs/ @o/team\n* @you", members=failure(APP))
+        self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
+
     def test_flags_each_line_that_owners_cant_read(self):
         lines = report(contents="* @you\n!a @you\n# [b]\n[c] @you")
         self.assertEqual(
