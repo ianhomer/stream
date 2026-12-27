@@ -1,7 +1,21 @@
-# Stream
+---
+name: stream-healthcheck
+description: Check that a repository is set up for these skills, such as its branch rules, merge settings and GitHub App sign-in, and report what needs fixing. Use when the user says "stream healthcheck", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for the repository's guardrails, testing, voice, work in flight or what next (check), or installing the skills.
+---
 
-Check the repository's configuration against our standard one, and report what
-needs fixing.
+# Stream healthcheck
+
+Check the repository's GitHub configuration against our standard one, and report
+what needs fixing.
+
+Follow the [rules](../check/SKILL.md#rules) of `check`, such as how an exemption
+or a rule of the repository's own counts
+([who can make one](../implement-change/owners.md)). Where the user asks for a
+point to be fixed, or accepted as it is, follow its
+[remediation](../check/SKILL.md#remediation). Write any command for the user to
+run as
+[Commands for the user](../implement-change/SKILL.md#commands-for-the-user)
+says.
 
 ## Never change the configuration
 
@@ -25,13 +39,17 @@ send anything but `GET` requests to the API. The user makes the fixes.
    It exits 0 if everything passes, 1 if something needs fixing and 2 if it
    could not check.
 
-2. **Report** every check with its result. For each `FIX`, say what to change,
-   using the line the script prints under it, and give the settings URL it
-   prints. A `TIP` is a recommendation, not a failure: pass it on as one. The
-   script doesn't know about decision records, so apply any
-   [exemption or rule of the repository's own](SKILL.md#rules) to what it prints
-   ([who can make one](../implement-change/owners.md)). If it could not check,
-   give the error and don't guess the result.
+2. **Report**, starting with `OK`, `FIX` or `NOT CHECKED`. Then give every check
+   with its result. For each `FIX`, say what to change, using the line the
+   script prints under it, and give the settings URL it prints. A `TIP` is a
+   recommendation, not a failure: pass it on as one. Never report `OK` for
+   something you didn't check. The script doesn't know about decision records,
+   so apply any exemption or rule of the repository's own to what it prints. If
+   it could not check, give the error and don't guess the result.
+
+   Give every point an ID, `ST1` onwards, so that the user can refer to it. Keep
+   a point's ID for the rest of the conversation, and don't reuse the ID of one
+   that is gone.
 
 ## What is checked
 
@@ -51,10 +69,11 @@ The repository needs CI jobs named `lint` and `test` before those checks are
 required. Without its job a check never reports, and every merge is blocked. Say
 so when reporting it.
 
-No decision record changes the first, as [the rules](SKILL.md#rules) say. A
-required status check, approval, workflow, deployment, code scan or code quality
-rule meets it. An approval that only some files need, from code owners or named
-reviewers, doesn't.
+No decision record changes the first: a default branch that needs no check or
+approval to merge is always a `FIX`, as a change can then merge with nothing to
+hold it back. A required status check, approval, workflow, deployment, code scan
+or code quality rule meets it. An approval that only some files need, from code
+owners or named reviewers, doesn't.
 
 Classic branch protection doesn't count, as the standard is a ruleset.
 

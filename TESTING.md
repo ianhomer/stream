@@ -47,7 +47,7 @@ For quicker feedback, run the ones that match your change.
    runs in: 1s
 4. `packages/stream/branch_rules.py` changed: check this repository's rules,
    which only reads\
-   `python3 .agents/skills/check/branch-rules.py`\
+   `python3 .agents/skills/stream-healthcheck/branch-rules.py`\
    runs in: 1s
 5. Only what your branch changes, compared with `origin/main`. If your base is
    another branch, add `BASE=origin/<branch>`.\

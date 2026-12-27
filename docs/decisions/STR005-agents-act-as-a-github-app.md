@@ -7,7 +7,7 @@ scope:
   - packages/stream/agent.py
   - packages/stream/app_setup.py
   - docs/github-app.md
-  - .agents/skills/check/**
+  - .agents/skills/stream-healthcheck/**
 tags: [github, approval, credentials, security]
 ---
 
@@ -23,8 +23,8 @@ opened.
 
 The agent's `gh` acts as a GitHub App, and the repository requires a code
 owner's approval. The app opens the PRs, so you can approve them.
-[The GitHub App guide](../github-app.md) has the setup, and `/check stream`
-reports what is missing as a recommendation.
+[The GitHub App guide](../github-app.md) has the setup, and
+`/stream-healthcheck` reports what is missing as a recommendation.
 
 ## Consequences
 

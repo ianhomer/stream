@@ -41,7 +41,7 @@ used by whoever is signed in, or the repository's own.
   merge without anyone seeing them.
 - Where an approval is required but the `review` status isn't, a PR can merge
   while its review is still running or has open findings.
-- `/check stream` recommends rules that make this safe.
+- `/stream-healthcheck` recommends rules that make this safe.
 - A repository that allows squash merging gets it, even where it prefers another
   method.
 

@@ -18,26 +18,27 @@ to GitHub.
    ```
 
 2. Start a new Claude Code session in a repository of yours.
-3. Ask `/check`. It reports what is missing, runs none of your code and changes
-   no files.
+3. Ask `/check` and `/stream-healthcheck`. They report what is missing, run none
+   of your code and change no files.
 4. Ask for a small change, such as "fix the typo in the README".
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a
 pull request, review it and turn on auto-merge. **Unless your repository
 requires the `review` status check, the pull request may merge before it is
-reviewed.** `/check stream` shows what to require.
+reviewed.** `/stream-healthcheck` shows what to require.
 
 ## What you can ask
 
-| Ask                    | You get                                                |
-| ---------------------- | ------------------------------------------------------ |
-| For a change           | A branch, a pull request and a review of it            |
-| "review PR 12"         | A review, against the repository's `REVIEW.md`         |
-| "address the findings" | Clear findings fixed, and questions about the rest     |
-| `/check`               | Gaps in guardrails, testing, voice and GitHub settings |
-| `/check status`        | Open pull requests, and what needs you                 |
-| `/check what next`     | The five changes most worth making                     |
-| `/check alignment`     | Where guardrails, specs, decisions and code disagree   |
+| Ask                    | You get                                              |
+| ---------------------- | ---------------------------------------------------- |
+| For a change           | A branch, a pull request and a review of it          |
+| "review PR 12"         | A review, against the repository's `REVIEW.md`       |
+| "address the findings" | Clear findings fixed, and questions about the rest   |
+| `/check`               | Gaps in guardrails, testing and voice                |
+| `/stream-healthcheck`  | Gaps in GitHub settings for these skills             |
+| `/check status`        | Open pull requests, and what needs you               |
+| `/check what next`     | The five changes most worth making                   |
+| `/check alignment`     | Where guardrails, specs, decisions and code disagree |
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
@@ -94,7 +95,7 @@ proof.
 
 A local agent that uses your GitHub login can act as you. To have merging need
 your approval, [set it up to act as a GitHub App](docs/github-app.md), then run
-`/check stream` from the agent's session.
+`/stream-healthcheck` from the agent's session.
 
 ## Testing
 

@@ -55,8 +55,8 @@ asks the user about anyone else's. A run that nobody started is narrower, as
 - `CODEOWNERS` entries that are email addresses match no one.
 - What merges is up to the repository's checks. Where they need no owner's
   approval, a record that no owner saw can merge, and then it counts.
-  [`/check stream`](../../.agents/skills/check/stream.md) gives a `TIP` where no
-  code owner has to approve.
+  [`/stream-healthcheck`](../../.agents/skills/stream-healthcheck/SKILL.md)
+  gives a `TIP` where no code owner has to approve.
 - A collaborator who owns no files can't have findings fixed without the user
   agreeing.
 - A review by `review-pr` that neither the signed in account nor an owner posted
