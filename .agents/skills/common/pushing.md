@@ -34,11 +34,11 @@ Tell the user, and give both PRs.
 
 ## When you can't push
 
-A push can be refused because you lack a permission, such as a GitHub App that
-may not change workflow files. The limit may be deliberate, so don't try another
-remote, login or token. The user pushes instead, once they have seen what they
-are pushing. Where workflow files were refused, mention that an owner can add
-the **Workflows** permission to the app, unless they protect workflows.
+A push can be refused because you lack a permission. The limit may be
+deliberate, so don't try another remote, login or token. The user pushes
+instead, once they have seen what they are pushing. First run
+`python3 <skill-dir>/../common/refused-push.py`, and follow any page that it
+prints too.
 
 1. Push what you can. Put the refused changes in their own commit, after the
    others, without rewriting any that are already pushed.
@@ -60,9 +60,8 @@ the **Workflows** permission to the app, unless they protect workflows.
       ```
 
    2. Inspect what `<sha>` adds to `<pushed>`, in the git tool they prefer. Ask
-      them to, as they push with their own access, and a changed workflow can
-      run as soon as it arrives. Don't give a command or show the diff for this,
-      as their check must not rely on you.
+      them to, as they push with their own access. Don't give a command or show
+      the diff for this, as their check must not rely on you.
    3. Push:
 
       ```bash
