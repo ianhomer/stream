@@ -26,8 +26,8 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   their account. A comment from anyone else MUST NOT count.
 - On a pull request, an owner approves one that its description records by
   approving the pull request. Where the install asks an owner to confirm on the
-  pull request, one counts only once an owner does so with a comment or review on
-  it, and opening the pull request, or an agent's note, MUST NOT be enough.
+  pull request, one counts only once an owner does so with a comment or review
+  on it, and opening the pull request, or an agent's note, MUST NOT be enough.
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
 - An exemption MUST be recorded: in a prominent section of the pull request's
