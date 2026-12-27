@@ -20,8 +20,9 @@ verifying, where it has them. Asking for a change is permission to commit, push
 and open the PR without asking again.
 
 In this skill, `<main-checkout>` is the first path that `git worktree list`
-prints, and `<repo>` is its directory name. `<default>` is the repository's
-default branch, often `main`. Get it with `pr.py default-branch`.
+prints. `<worktrees>` is what `python3 <skill-dir>/../common/worktrees.py`
+prints. `<default>` is the repository's default branch, often `main`. Get it
+with `pr.py default-branch`.
 
 For anything on GitHub, use the scripts in the [common](../common) folder, not
 `gh`. They have time limits, and can't approve or merge a PR. In this skill,
