@@ -113,13 +113,13 @@ class SettingsTest(unittest.TestCase):
         (self.app_config / "config.toml").write_text(text)
 
     def test_all_off_by_default(self):
-        self.assertEqual(self.states(), ["OFF", "OFF", "OFF"])
+        self.assertEqual(self.states(), ["OFF", "OFF", "OFF", "OFF"])
 
     def test_all_on(self):
         (self.config / "skills/stream").symlink_to(self.source)
-        self.save("protect_workflows = true\n")
+        self.save("protect_workflows = true\nconfirm_on_pr = true\n")
         os.environ["STREAM_LOG_LEVEL"] = "debug"
-        self.assertEqual(self.states(), ["ON", "ON", "ON"])
+        self.assertEqual(self.states(), ["ON", "ON", "ON", "ON"])
 
     def test_protection_turned_off(self):
         self.save("protect_workflows = false\n")

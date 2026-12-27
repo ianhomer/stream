@@ -23,6 +23,10 @@ PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
 enforces it."""
+CONFIRM_HELP = """Ask an owner to confirm an exemption, an accepted decision or
+a declined guide breach with a comment or review on the PR, or stop asking. Off
+unless you turn it on, and remembered until you turn it off. Without it,
+approving the PR is enough."""
 
 
 def in_worktree(repo):
@@ -73,31 +77,29 @@ def unlink(source, directory):
     return True
 
 
-# The line that sets it, up to its value
-PROTECT_LINE = re.compile(
-    r"""^([ \t]*(["']?)protect_workflows\2[ \t]*=[ \t]*)(?:true|false)""",
-    re.MULTILINE,
-)
-
-
-def with_protection(text, protect):
-    """The TOML text with the top-level protect_workflows set to protect, and
-    all else as it was. None if that can't be done.
+def with_setting(text, key, on):
+    """The TOML text with the top-level key set to on, and all else as it was.
+    None if that can't be done.
 
     The standard library can't write TOML, so this edits the text.
     """
     found = tomllib.loads(text)
-    value = "true" if protect else "false"
-    if "protect_workflows" not in found:
+    value = "true" if on else "false"
+    if key not in found:
         # First, as a key after a [table] would belong to the table
-        edits = [f"protect_workflows = {value}\n{text}"]
+        edits = [f"{key} = {value}\n{text}"]
     else:
+        # The line that sets it, up to its value
+        lines = re.finditer(
+            rf"""^([ \t]*(["']?){key}\2[ \t]*=[ \t]*)(?:true|false)""",
+            text,
+            re.MULTILINE,
+        )
         # A table or a string can hold a line like it, so try each
         edits = [
-            text[: line.end(1)] + value + text[line.end() :]
-            for line in PROTECT_LINE.finditer(text)
+            text[: line.end(1)] + value + text[line.end() :] for line in lines
         ]
-    expected = found | {"protect_workflows": protect}
+    expected = found | {key: on}
     for edit in edits:
         try:
             if tomllib.loads(edit) == expected:
@@ -107,16 +109,16 @@ def with_protection(text, protect):
     return None
 
 
-def save_protection(directory, protect):
-    """Set protect_workflows in the settings file, making it if need be."""
+def save_setting(directory, key, on):
+    """Set key in the settings file, making it if need be."""
     path = agent.config_file(directory)
     # As bytes, to keep its line endings
     text = path.read_bytes().decode() if path.exists() else ""
-    edited = with_protection(text, protect)
+    edited = with_setting(text, key, on)
     if edited is None:
-        value = "true" if protect else "false"
+        value = "true" if on else "false"
         raise agent.AgentError(
-            f"Can't change protect_workflows in {path}. Set it to {value} by hand."
+            f"Can't change {key} in {path}. Set it to {value} by hand."
         )
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     path.write_bytes(edited.encode())
@@ -127,7 +129,7 @@ def set_protection(directory, protect, guide):
     and say what there is to do on GitHub."""
     on = agent.config(directory).get("protect_workflows", False)
     if protect is not None and protect != on:
-        save_protection(directory, protect)
+        save_setting(directory, "protect_workflows", protect)
         on = protect
     if protect is False:
         print(
@@ -141,7 +143,22 @@ def set_protection(directory, protect, guide):
         )
 
 
-def install(repo, config, mode=CHAIN, app_config=None, protect=None):
+def set_confirmation(directory, confirm):
+    """Turn confirming on a PR on or off, or leave it where confirm is None,
+    and say which it is where it was given or is on."""
+    on = agent.config(directory).get("confirm_on_pr", False)
+    if confirm is not None and confirm != on:
+        save_setting(directory, "confirm_on_pr", confirm)
+        on = confirm
+    if on:
+        print("Confirming on a PR is on: an owner comments or reviews there.")
+    elif confirm is False:
+        print("Confirming on a PR is off: approving the PR is enough.")
+
+
+def install(
+    repo, config, mode=CHAIN, app_config=None, protect=None, confirm=None
+):
     """Install what mode has of repo into config. Returns the exit code."""
     # A worktree holds unmerged work, and its links break once it is removed
     if in_worktree(repo):
@@ -155,11 +172,9 @@ def install(repo, config, mode=CHAIN, app_config=None, protect=None):
         print(f"Not installed, nothing to install in: {repo}", file=sys.stderr)
         return 1
     try:
-        set_protection(
-            app_config or agent.config_dir(),
-            protect,
-            repo / "docs" / "github-app.md",
-        )
+        directory = app_config or agent.config_dir()
+        set_protection(directory, protect, repo / "docs" / "github-app.md")
+        set_confirmation(directory, confirm)
     except (agent.AgentError, OSError) as error:
         print(f"Not installed: {error}", file=sys.stderr)
         return 1
@@ -195,6 +210,11 @@ def main(argv, repo):
         action=argparse.BooleanOptionalAction,
         help=PROTECT_HELP,
     )
+    parser.add_argument(
+        "--confirm-on-pr",
+        action=argparse.BooleanOptionalAction,
+        help=CONFIRM_HELP,
+    )
     args = parser.parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
     return install(
@@ -202,4 +222,5 @@ def main(argv, repo):
         Path(config).absolute(),
         args.mode,
         protect=args.protect_workflows,
+        confirm=args.confirm_on_pr,
     )

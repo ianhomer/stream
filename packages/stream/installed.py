@@ -153,6 +153,17 @@ def workflow_protection(app_config):
     return found
 
 
+def confirmation(app_config):
+    """Whether your settings ask an owner to confirm on a PR."""
+    try:
+        on = agent.config(app_config).get("confirm_on_pr", False)
+    except agent.AgentError as error:
+        return "SKIP", f"confirm on PR: {error}"
+    path = agent.config_file(app_config)
+    state = "ON" if on else "OFF"
+    return state, f"confirm on PR: {'set' if on else 'not set'} in {path}"
+
+
 def step_logging():
     """Whether the skills' steps are logged, from this process's environment."""
     if step_log.enabled():
@@ -165,6 +176,7 @@ def settings(repo, config, app_config):
     return [
         stream_mode(repo, config),
         *workflow_protection(app_config),
+        confirmation(app_config),
         step_logging(),
     ]
 

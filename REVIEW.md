@@ -13,10 +13,12 @@ Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a
 **⚠️ BLOCK**, unless `GUARDRAILS.md` on `main` lists it as an exemption under
 the guardrail, or the exemption is for this change alone and the PR description
 has an entry marked ⚠️ **EXEMPTIONS** that names the owner who made one, why and
-how it will end, an owner confirms it with a comment or review on the PR, and
-the PR isn't from a fork. A long standing or wide ranging exemption is recorded
-first, in a guardrails PR that the change links: the change can't pass review
-until `GUARDRAILS.md` on `main` lists it. Judge a change by the copy on `main`
+how it will end, and the PR isn't from a fork. An owner's approval of the PR
+approves it, unless the reviewer's install asks an owner to
+[confirm on the PR](.agents/skills/common/owners.md#on-a-pull-request). A long
+standing or wide ranging exemption is recorded first, in a guardrails PR that
+the change links: the change can't pass review until `GUARDRAILS.md` on `main`
+lists it. Judge a change by the copy on `main`
 (`git show origin/main:GUARDRAILS.md`), not its own, so that it can't loosen the
 rules it is judged by. A change to the guardrails is under review like any
 other. If `main` has no copy yet, use the change's.
@@ -26,6 +28,10 @@ other. If `main` has no copy yet, use the change's.
 ## 1. Aligned with Intent
 
 - **Matches requirements:** the diff does what the PR description says.
+- **Rule changes:** the description lists each guardrail, spec and decision that
+  changes, as
+  [PR description](.agents/skills/common/pr-description.md#guardrails-specs-and-decisions)
+  says.
 - **Minimal scope:** no unrelated refactors, formatting churn or extras.
 - **Completeness:** a renamed or moved file is updated everywhere, including the
   install steps in the README.

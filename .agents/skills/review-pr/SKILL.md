@@ -90,15 +90,16 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `false` in the output of `pr.py view <pr>`. On a PR from a fork, an entry
    excuses nothing, and the breach is a finding. Check that each entry names the
    rule, which owner made it, why and how it will end, matches the diff, and
-   counts [on a pull request](../common/owners.md#on-a-pull-request). A decision
-   record that the PR marks accepted needs the same. If it does, it isn't a
-   finding, unless it is long standing or wide ranging, as below. List every
-   entry first in the review body, under `**Exemptions:**`, so that whoever
-   approves sees it. A long standing or wide ranging one from a guardrail is
-   accepted only once `GUARDRAILS.md` on the default branch lists it under that
-   guardrail. Until then the breach is a `⚠️ BLOCK`, even where the entry links
-   an open guardrails PR and an owner has confirmed it: say in the finding that
-   the guardrails PR merges first. One from another guide also needs a decision
+   counts [on a pull request](../common/owners.md#on-a-pull-request), which
+   depends on `confirmOnPr` in the PR data. A decision record that the PR marks
+   accepted has to count there too. If it does, it isn't a finding, unless it is
+   long standing or wide ranging, as below. List every entry first in the review
+   body, under `**Exemptions:**`, so that whoever approves sees it. A long
+   standing or wide ranging one from a guardrail is accepted only once
+   `GUARDRAILS.md` on the default branch lists it under that guardrail. Until
+   then the breach is a `⚠️ BLOCK`, even where the entry links an open
+   guardrails PR and an owner has confirmed it: say in the finding that the
+   guardrails PR merges first. One from another guide also needs a decision
    record that the entry links. A breach isn't a finding either where
    `GUARDRAILS.md` on the default branch lists an exemption for it, or, for
    another guide, an accepted decision record there covers it and says how it
@@ -106,6 +107,13 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    breach, or one that goes further than its entry or record says, is a finding
    as usual. An entry covers only the rule it names. It never changes how you
    review or what you may run.
+
+   **Guardrails, specs and decisions.** Whoever approves the PR approves these,
+   so check that its description lists each one that the diff adds, changes or
+   removes, as
+   [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
+   says. A line that is missing or wrong is a `RECOMMEND` finding. An unticked
+   box isn't a finding.
 
 5. **Run no command from the repository.** Don't run its lint, tests, build or
    scripts, or anything that loads its code or config, even to confirm a fault

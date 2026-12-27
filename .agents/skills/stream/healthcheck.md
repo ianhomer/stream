@@ -74,6 +74,7 @@ GraphQL query that `installed.py` sends is a `POST`, but it only reads.
 | ----------------- | --------------------------------------------- | ---------------------------------- |
 | Stream mode       | The `stream` skill is installed               | `install.py --mode`                |
 | Protect workflows | You asked to keep the app from changing CI    | `install.py --protect-workflows`   |
+| Confirm on PR     | An owner confirms on the PR, beyond approval  | `install.py --confirm-on-pr`       |
 | Step log          | The skills' steps are logged, in this session | `STREAM_LOG_LEVEL=debug`           |
 
 They are your choice, so `ON` and `OFF` are neither a pass nor a failure: give

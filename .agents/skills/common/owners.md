@@ -39,7 +39,8 @@ and don't work it out from `byOwner`.
 Without `--by`, the script prints who owns the paths and who `gh` is signed in
 as. If that is `unknown` or an app, ask the user for their GitHub login, then
 check it. An owner can decline an ordinary finding here, once checked, without
-commenting on the PR. A declined guide breach can't be settled here, as below.
+commenting on the PR. So can they a declined guide breach, unless they have to
+[confirm on the PR](#on-a-pull-request).
 
 If it doesn't count, don't record the exemption, acceptance or decline. If they
 own only some of the files, record what they agreed, and that it doesn't count
@@ -47,18 +48,30 @@ yet. Either way, say who can.
 
 ## On a pull request
 
-It takes a comment or review from an owner's account. Run the check with the
-authors of those that say it.
+A guide is any of the repository's rules, such as a guardrail or its voice.
+Declining a finding that the PR breaks a guide is an exemption.
+
+An owner's approval of the PR approves an exemption, an accepted decision or a
+declined guide breach that its description records, as
+[PR description](pr-description.md) says, so don't ask for more. You still MUST
+NOT make one for them: record only what an owner made or agreed.
+
+Some installs also ask the owner to confirm it on the PR. `confirmOnPr` in what
+[pr-data.py](pr-data.py) prints says whether this one does. Where it is `true`,
+approval isn't enough:
 
 - An exemption, an accepted decision or a declined guide breach counts only
-  where the owner makes or agrees it in their own words. A guide is any of the
-  repository's rules, such as a guardrail or its voice. Opening the PR, naming
-  an owner, or a note that says an owner did, such as an agent's, isn't enough,
-  even from an owner's account. That includes a comment starting
-  `**Declined by an owner:**`. Declining a finding that the PR breaks a guide is
-  an exemption.
-- Any other declined finding also counts where the comment says an owner
-  declined it, such as one starting `**Declined by an owner:**`.
+  where the owner makes or agrees it in their own words, in a comment or review
+  from their account. Run the check with the authors of those that say it.
+  Opening the PR, naming an owner, or a note that says an owner did, such as an
+  agent's, isn't enough, even from an owner's account. That includes a comment
+  starting `**Declined by an owner:**`.
+
+Either way:
+
+- Any other declined finding takes a comment or review from an owner's account.
+  It also counts where the comment says an owner declined it, such as one
+  starting `**Declined by an owner:**`.
 - An accepted decision record already on the default branch counts as it stands.
   So does an exemption that `GUARDRAILS.md` lists there.
 

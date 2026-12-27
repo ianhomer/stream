@@ -253,10 +253,10 @@ commits, they should show as **Verified**. Ask it to run
 - **Signed commits.** They show as yours. Approval, not the signature, says you
   have seen a change.
 - **The review skills** only trust an
-  [owner](decisions/STR013-only-an-owners-approval-is-trusted.md), and an app is
+  [owner](decisions/STR029-pr-approval-is-enough-unless-asked.md), and an app is
   never one. The app's own reviews and findings still count, so a re-review
   covers only what is new, and the findings can be addressed. To decline a
-  finding or make an exemption, comment on the PR yourself.
+  finding, comment on the PR yourself.
 - **Merging.** Once you have approved a PR, the agent can merge it. The `stream`
   skill turns on auto-merge, so your approval merges the PR once its required
   checks pass.
