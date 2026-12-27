@@ -156,6 +156,8 @@ it, and reports what's missing as a `TIP`:
   - A later helper may give that token, where the first gives none.
   - The script never prints the token.
 - The default branch requires a code owner's approval.
+- Every file has an `@user` or `@team` owner that isn't a bot, and every line of
+  the owners file can be read. Team members aren't checked.
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they're reported as

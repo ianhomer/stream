@@ -37,10 +37,11 @@ def lines_of(path, *options):
     return run.repeatable(command).splitlines()
 
 
-def codeowners(default):
+def codeowners(default=None, repo="{owner}/{repo}"):
     """Where the default branch's CODEOWNERS is and its text, or where one
-    would go and None.
+    would go and None. repo is this checkout's unless named.
     """
+    ref = f"?ref={default}" if default else ""
     for location in LOCATIONS:
         try:
             # Whole, as lines_of also breaks on characters that rules refuses
@@ -50,8 +51,7 @@ def codeowners(default):
                     "api",
                     "-H",
                     "Accept: application/vnd.github.raw+json",
-                    f"repos/{{owner}}/{{repo}}/contents/{location}"
-                    f"?ref={default}",
+                    f"repos/{repo}/contents/{location}{ref}",
                 ]
             )
         except run.CommandError as error:
@@ -82,8 +82,15 @@ def readable(pattern, owners):
     )
 
 
-def rules(text):
-    """The pattern and owners of each line."""
+def can_own(name):
+    """Whether a name in CODEOWNERS can stand for anyone here. An email address
+    can't be matched to a comment, and a bot is no owner.
+    """
+    return name.startswith("@") and not name.endswith("[bot]")
+
+
+def words_of(text):
+    """The number, text and words of each line, without its comment."""
     for number, line in enumerate(text.split("\n"), 1):
         line = line.removesuffix("\r")
         words = re.findall(r"[^ \t]+", line)
@@ -91,8 +98,22 @@ def rules(text):
             if word.startswith("#"):
                 del words[index:]
                 break
-        if not words:
-            continue
+        if words:
+            yield number, line, words
+
+
+def unreadable(text):
+    """The number and text of each line that we can't be sure of."""
+    return [
+        (number, line.strip())
+        for number, line, words in words_of(text)
+        if not readable(words[0], words[1:])
+    ]
+
+
+def rules(text):
+    """The pattern and owners of each line."""
+    for number, line, words in words_of(text):
         if not readable(words[0], words[1:]):
             raise Unreadable(
                 f"can't read line {number} of CODEOWNERS: {line.strip()!r}. "
@@ -154,9 +175,7 @@ class Owners:
                     "-q",
                     ".[].login",
                 )
-            elif not name.startswith("@") or name.endswith("[bot]"):
-                # An email address can't be matched to a comment, and a bot
-                # is no owner
+            elif not can_own(name):
                 logins = []
             elif "/" in name:
                 org, team = name[1:].split("/", 1)
