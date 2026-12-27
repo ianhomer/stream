@@ -19,7 +19,8 @@ to act.
    are still unanswered, reviews or other work still running in the background
    and changes not yet in a PR. Don't go looking through the machine for more.
 
-3. **Report**, without acting on any of it:
+3. **Report**, without acting on any of it, giving each item an ID, `CS1`
+   onwards, as [Report](SKILL.md#report) says for points:
    - What is needed from the user, first.
    - Each open PR, with its link, review, open findings and anything blocking
      it. Say which reviews are underway and which are due.

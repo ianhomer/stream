@@ -22,7 +22,7 @@ Recommend the five changes most worth making to the repository.
 ## Report
 
 List the top five changes, the most valuable first, weighing the harm or benefit
-against the effort. Give each an ID, `NX1` onwards, and keep it as
+against the effort. Give each an ID, `CN1` onwards, and keep it as
 [Report](SKILL.md#report) says for points. For each, give:
 
 - the change, in one line
