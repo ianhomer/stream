@@ -12,6 +12,9 @@ SHA = "a" * 40
 URL = "https://example.com/1"
 
 
+CREATE = ("create", "--title", "t", "--auto-merge")
+
+
 def act(*args, text=None, results=None):
     """The exit code, the output and each gh call with what it was sent.
 
@@ -190,19 +193,74 @@ class ActionsTest(unittest.TestCase):
                 code, _, calls = act(*args, results=[fault, "{}"])
                 self.assertEqual((code, len(calls)), (0, 2))
 
-    def test_auto_merge_squashes_where_allowed(self):
+    def test_auto_merge_is_turned_on_for_the_pr_it_creates(self):
         repo = merge_settings(True, "MERGE")
-        _, _, calls = act("auto-merge", "1", "on", results=[repo, ""])
+        code, printed, calls = act(
+            *CREATE, text="b", results=["main", URL, repo, ""]
+        )
+        self.assertEqual(code, 0)
         self.assertEqual(
-            calls[1][0], ["gh", "pr", "merge", "1", "--auto", "--squash"]
+            printed.splitlines(), [URL, "auto-merge is on"], printed
+        )
+        self.assertEqual(
+            calls[-1][0], ["gh", "pr", "merge", URL, "--auto", "--squash"]
         )
 
     def test_auto_merge_uses_the_default_where_squash_is_not_allowed(self):
         for method in ("MERGE", "REBASE"):
             with self.subTest(method):
                 repo = merge_settings(False, method)
-                _, _, calls = act("auto-merge", "1", "on", results=[repo, ""])
-                self.assertEqual(calls[1][0][-1], f"--{method.lower()}")
+                _, _, calls = act(
+                    *CREATE, text="b", results=["main", URL, repo, ""]
+                )
+                self.assertEqual(calls[-1][0][-1], f"--{method.lower()}")
+
+    def test_create_leaves_auto_merge_off_unless_asked(self):
+        _, _, calls = act("create", "--title", "t", "--base", "b", text="b")
+        self.assertEqual(len(calls), 1)
+
+    def test_no_auto_merge_where_the_base_is_not_the_default(self):
+        _, printed, calls = act(
+            *CREATE, "--base", "other", text="b", results=[URL, "main"]
+        )
+        self.assertIn("auto-merge is off", printed)
+        self.assertNotIn("--auto", [part for c, _ in calls for part in c])
+
+    def test_the_pr_stands_where_auto_merge_fails(self):
+        repo = merge_settings(True, "MERGE")
+        fault = run.CommandError(["gh"], 1, "HTTP 422")
+        results = ["main", URL, repo, fault]
+        code, printed, calls = act(*CREATE, text="b", results=results)
+        self.assertEqual((code, len(calls)), (0, 4))
+        self.assertIn(URL, printed)
+        self.assertIn("Only a person can turn it on", printed)
+
+    def test_says_that_auto_merge_may_be_on_after_an_unsure_failure(self):
+        repo = merge_settings(True, "MERGE")
+        for fault in (
+            run.TimedOut(["gh"], 60),
+            run.CommandError(["gh"], 1, "gh: Bad Gateway (HTTP 502)"),
+        ):
+            with self.subTest(str(fault)):
+                results = ["main", URL, repo, fault]
+                code, printed, calls = act(*CREATE, text="b", results=results)
+                self.assertEqual(code, 0)
+                # The merge call is the fourth, and isn't tried again
+                self.assertEqual(len(calls), 4)
+                self.assertIn("auto-merge may be on", printed)
+                self.assertIn("Check the PR", printed)
+                self.assertNotIn("could not be turned on", printed)
+
+    def test_no_auto_merge_where_no_pr_was_created(self):
+        fault = run.CommandError(["gh"], 1, "a pull request already exists")
+        code, _, calls = act(*CREATE, text="b", results=["main", fault])
+        self.assertEqual(code, 1)
+        self.assertNotIn("merge", [c[2] for c, _ in calls])
+
+    def test_never_turns_on_auto_merge_for_an_existing_pr(self):
+        for args in (("auto-merge", "1", "on"), ("edit", "1", "--auto-merge")):
+            with self.subTest(args), self.assertRaises(SystemExit):
+                act(*args)
 
     def test_turning_auto_merge_off_needs_no_method(self):
         _, _, calls = act("auto-merge", "1", "off")

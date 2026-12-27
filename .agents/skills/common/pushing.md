@@ -26,7 +26,8 @@ steps below.
    lists them.
 3. [Verify](verify.md), push with `git push -u origin HEAD`, and open the PR
    with `pr.py create --title <title> --file <file>`, adding `--base <base>` if
-   it isn't `<default>`. In its [description](pr-description.md), link the
+   it isn't `<default>`. Add `--auto-merge` only if you were asked to turn on
+   auto-merge for a new PR. In its [description](pr-description.md), link the
    merged PR.
 
 Tell the user, and give both PRs.
@@ -40,8 +41,8 @@ are pushing.
 
 1. Push what you can. Put the refused changes in their own commit, after the
    others, without rewriting any that are already pushed.
-2. Open the PR if anything was pushed, and say in its description what is
-   missing.
+2. Open the PR if anything was pushed, without `--auto-merge`, and say in its
+   description what is missing.
 3. Set the branch's upstream, so that a plain `git push` works, whether or not
    the branch is on the remote yet:
 

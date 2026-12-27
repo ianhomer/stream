@@ -1,7 +1,7 @@
 ---
 id: STR006
 status: accepted
-date: 2026-12-24
+date: 2026-12-27
 scope:
   - .agents/skills/**
   - GUARDRAILS.md
@@ -25,6 +25,12 @@ bypass the owner's checks, as
 [G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
 says. `review-pr` sets a `review` status, which an owner can require.
 
+Restricting auto-merge to the point of creation is a safeguard: it is turned on
+only as a PR is opened, by `pr.py create --auto-merge`. No command turns it on
+for a PR that is already open, so never for one that someone else opened, nor
+later for one of ours. Where it wasn't turned on then, or has been turned off,
+only a person can turn it on.
+
 Auto-merge squashes where the repository allows that, so that each PR lands as
 one commit. Elsewhere it uses the default that GitHub gives: the method last
 used by whoever is signed in, or the repository's own.
@@ -32,7 +38,9 @@ used by whoever is signed in, or the repository's own.
 ## Consequences
 
 - The repository's owner is responsible for the checks that hold a merge back.
-- Where nothing is required, a PR may merge at once.
+- Where nothing is required, a PR may merge at once, before its review or any
+  follow-up.
+- Where turning it on fails, it isn't tried again later.
 - An approved PR whose checks pass ships, even while further changes to it are
   being made, such as fixes for findings. A change that misses the merge goes in
   a new PR. So the skills don't turn auto-merge off to wait for them, unless the
@@ -47,6 +55,8 @@ used by whoever is signed in, or the repository's own.
 
 ## Rejected alternatives
 
+- Turn it on once the change is done, or after its review passes: that needs a
+  command that works on any open PR.
 - Turn on auto-merge only where the rules require an approval, dismiss stale
   approvals and require the `review` status: a repository's permission policy
   may allow merging without them.

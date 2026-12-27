@@ -137,11 +137,35 @@ def merge_method():
     return found["viewerDefaultMergeMethod"].lower()
 
 
-def auto_merge(number, on):
-    """Let the repository's rules decide when a PR merges, or stop that."""
-    options = ["--auto", f"--{merge_method()}"] if on else ["--disable-auto"]
-    run.repeatable(["gh", "pr", "merge", str(number), *options])
-    return f"auto-merge is {'on' if on else 'off'}"
+def auto_merge_new(url, base=None):
+    """Turn on auto-merge for the PR that create has just opened.
+
+    A safeguard: nothing else turns it on, so it can't be set on a PR that was
+    already there. Where it isn't turned on now, only a person can do it.
+    Whether it is known to be on, and the line to print.
+    """
+    by_hand = "Only a person can turn it on."
+    try:
+        if base and base != default_branch():
+            why = "the base is not the default branch"
+            return False, f"auto-merge is off: {why}. {by_hand}"
+        options = ["--auto", f"--{merge_method()}"]
+    except run.CommandError as error:
+        return False, f"auto-merge could not be turned on: {error}\n{by_hand}"
+    try:
+        # Once only, as a second try would turn it on after the PR was created
+        run.output(["gh", "pr", "merge", url, *options])
+    except run.CommandError as error:
+        if run.unsure(error):
+            check = "Check the PR, and don't try to turn it on again."
+            return False, f"auto-merge may be on: {error}\n{check}"
+        return False, f"auto-merge could not be turned on: {error}\n{by_hand}"
+    return True, "auto-merge is on"
+
+
+def auto_merge_off(number):
+    run.repeatable(["gh", "pr", "merge", str(number), "--disable-auto"])
+    return "auto-merge is off"
 
 
 def checks(number):
@@ -325,8 +349,13 @@ def parse(argv):
     command.add_argument("--title")
     command.add_argument("--base", help="the branch to merge into")
     command.add_argument("--file", type=Path)
-    command = add("auto-merge", "turn auto-merge on or off", "pr")
-    command.add_argument("switch", choices=("on", "off"))
+    commands.choices["create"].add_argument(
+        "--auto-merge",
+        action="store_true",
+        help="turn on auto-merge for the new PR, which can't be done later",
+    )
+    command = add("auto-merge", "turn auto-merge off", "pr")
+    command.add_argument("switch", choices=("off",))
     add("checks", "print the result of each check", "pr")
     add("underway", "mark a commit as under review", "commit", "of-pr")
     command = add(
@@ -356,12 +385,16 @@ def act(args):
     elif command == "default-branch":
         yield default_branch()
     elif command == "create":
-        yield create(args.title, read_text(args.file), args.base)
+        args.url = create(args.title, read_text(args.file), args.base)
+        yield args.url
+        if args.auto_merge:
+            args.merging, line = auto_merge_new(args.url, args.base)
+            yield line
     elif command == "edit":
         body = read_text(args.file) if args.file else None
         yield edit(args.pr, args.title, body, args.base)
     elif command == "auto-merge":
-        yield auto_merge(args.pr, args.switch == "on")
+        yield auto_merge_off(args.pr)
     elif command == "checks":
         yield checks(args.pr)
     elif command == "underway":
@@ -397,11 +430,15 @@ def log_step(args, status, last):
         # The line that says what the status is
         note = last if last.startswith("review status") else ""
     elif args.command == "create" and status == "done":
-        found = re.search(r"/pull/(\d+)", last)
+        found = re.search(r"/pull/(\d+)", args.url)
         number = int(found[1]) if found else None
     # Only a new PR is sure to be of the branch checked out here
     branch = None if args.command == "create" else ""
     step_log.record(STEPS[args.command], status, number, "", note, branch)
+    merging = getattr(args, "merging", None)
+    if merging is not None:
+        merged = "done" if merging else "failed"
+        step_log.record("auto-merge", merged, number, "", "on", branch)
 
 
 def main(argv):
