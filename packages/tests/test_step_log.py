@@ -145,6 +145,35 @@ class StepLogTest(unittest.TestCase):
             ("open-pr", "done", "7", "feat/a"),
         )
 
+    def test_pr_actions_log_whether_auto_merge_went_on(self):
+        url = "https://github.com/o/app/pull/7"
+        for merging, status in ((True, "done"), (False, "failed")):
+            with (
+                self.subTest(status),
+                mock.patch.object(pr_actions, "create", return_value=url),
+                mock.patch.object(pr_actions, "read_text", return_value="b"),
+                mock.patch.object(
+                    pr_actions,
+                    "auto_merge_new",
+                    return_value=(merging, "line"),
+                ),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.path.unlink(missing_ok=True)
+                pr_actions.main(
+                    ["create", "--title", "t", "--file", "f", "--auto-merge"]
+                )
+                self.assertEqual(
+                    [
+                        (e["step"], e["status"], e["pr"], e["note"])
+                        for e in self.events()
+                    ],
+                    [
+                        ("open-pr", "done", "7", ""),
+                        ("auto-merge", status, "7", "on"),
+                    ],
+                )
+
     def test_pr_actions_log_the_pr_they_are_given(self):
         with (
             mock.patch.object(pr_actions, "set_resolved", return_value="ok"),

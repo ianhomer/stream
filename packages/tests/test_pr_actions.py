@@ -230,6 +230,20 @@ class ActionsTest(unittest.TestCase):
         self.assertIn(URL, printed)
         self.assertIn("Only a person can turn it on", printed)
 
+    def test_says_that_auto_merge_may_be_on_after_an_unsure_failure(self):
+        repo = merge_settings(True, "MERGE")
+        for fault in (
+            run.TimedOut(["gh"], 60),
+            run.CommandError(["gh"], 1, "gh: Bad Gateway (HTTP 502)"),
+        ):
+            with self.subTest(str(fault)):
+                results = ["main", URL, repo, fault]
+                code, printed, _ = act(*CREATE, text="b", results=results)
+                self.assertEqual(code, 0)
+                self.assertIn("auto-merge may be on", printed)
+                self.assertIn("Check the PR", printed)
+                self.assertNotIn("could not be turned on", printed)
+
     def test_no_auto_merge_where_no_pr_was_created(self):
         fault = run.CommandError(["gh"], 1, "a pull request already exists")
         code, _, calls = act(*CREATE, text="b", results=["main", fault])

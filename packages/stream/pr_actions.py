@@ -126,7 +126,7 @@ def auto_merge_new(url, base=None):
 
     A safeguard: nothing else turns it on, so it can't be set on a PR that was
     already there. Where it isn't turned on now, only a person can do it.
-    Whether it is on, and the line to print.
+    Whether it is known to be on, and the line to print.
     """
     by_hand = "Only a person can turn it on."
     try:
@@ -134,8 +134,14 @@ def auto_merge_new(url, base=None):
             why = "the base is not the default branch"
             return False, f"auto-merge is off: {why}. {by_hand}"
         options = ["--auto", f"--{merge_method()}"]
+    except run.CommandError as error:
+        return False, f"auto-merge could not be turned on: {error}\n{by_hand}"
+    try:
         run.repeatable(["gh", "pr", "merge", url, *options])
     except run.CommandError as error:
+        if run.unsure(error):
+            check = "Check the PR, and don't try to turn it on again."
+            return False, f"auto-merge may be on: {error}\n{check}"
         return False, f"auto-merge could not be turned on: {error}\n{by_hand}"
     return True, "auto-merge is on"
 

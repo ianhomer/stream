@@ -94,7 +94,7 @@ it.
    | Has open findings not yet dealt with | Step 3                                       |
    | Has what an owner settled to record  | Step 3 or 1, passing what they settled       |
    | Has no review of its latest commit   | Step 2                                       |
-   | Passed its review                    | Step 5                                       |
+   | Passed its review                    | Report, item 5 below                         |
    | Has findings all dealt with          | Step 4                                       |
 
    What an owner settled goes to step 3 where a finding is about it. The rest,
@@ -132,7 +132,8 @@ default branch, or the PR is missing work, such as after a refused push.
 Never turn it on at any other time or in any other way, such as with `gh`: not
 on a PR that was already open, even one that you opened, and not after it failed
 or was turned off. Only a person can then turn it on, so tell the user that it
-is off and why. Never merge a PR another way.
+is off and why, or that it may be on where the script says so. Never merge a PR
+another way.
 
 Don't turn it off to wait for further changes, unless the user asks you to hold
 the merge. A PR that the rules let through ships, and what misses the merge goes
