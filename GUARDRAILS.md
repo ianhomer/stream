@@ -29,10 +29,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   added or changed later needs a new approval, or an owner's comment or review.
   Opening the pull request, or an agent's note, MUST NOT count as making or
   approving one.
-- Where the reviewer installed with `install.py --confirm-on-pr`, which asks an
-  owner to confirm on the pull request, one counts only once an owner does so
-  with a comment or review on it. Otherwise a review MAY pass one before it is
-  approved, without proof of who made it.
+- Where the reviewer installed with `install.py --comment-for-accept`, which
+  asks an owner to confirm on the pull request, one counts only once an owner
+  does so with a comment or review on it. Otherwise a review MAY pass one before
+  it is approved, without proof of who made it.
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
 - An exemption MUST be recorded: in a prominent section of the pull request's
