@@ -5,6 +5,9 @@ description: Take a change from request to a reviewed pull request, running the 
 
 # Stream
 
+The goal is a ready PR with as little from the user as possible: ideally they
+are only needed, as an owner, to decide and approve something substantial.
+
 Each of the other skills does one thing, then stops. This one says what comes
 next. Do each step by running the skill it names, without being asked. The user
 can ask you to stop after any step, or to leave one out.

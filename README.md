@@ -46,8 +46,7 @@ The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
 
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
-step yourself, delete the `stream` link in `~/.claude/skills/` (or under
-`$CLAUDE_CONFIG_DIR`). `./install.py` adds it back.
+step yourself, [install in standalone mode](#install).
 
 ## Why it works this way
 
@@ -65,6 +64,15 @@ agents into `~/.claude` (or `$CLAUDE_CONFIG_DIR`). Run it from a clone on
 It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
 the clone keeps the skills up to date.
+
+There are two modes. The mode isn't remembered, so give it on every run.
+
+| Command                          | What you get                                        |
+| -------------------------------- | --------------------------------------------------- |
+| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, |
+|                                  | and you're asked only what needs deciding           |
+| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as   |
+|                                  | implement, review and address findings              |
 
 ## Where worktrees go
 

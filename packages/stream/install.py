@@ -11,6 +11,13 @@ DESCRIPTION = """Link the skills and agents of this clone into Claude Code's
 user config, so they are available in every repository. Safe to run again. Never
 replaces anything that is already there."""
 
+# Only the stream mode has this skill, which runs the others in turn
+CHAIN = "stream"
+MODES = (CHAIN, "standalone")
+MODE_HELP = """stream (the default) installs the stream skill, which takes a
+change to a ready PR. standalone leaves it out, and removes its link, so that
+you ask for each step."""
+
 
 def in_worktree(repo):
     """Whether repo is a linked worktree rather than the main checkout."""
@@ -45,8 +52,23 @@ def link(source, directory):
     return True
 
 
-def install(repo, config):
-    """Install everything in repo into config. Returns the exit code."""
+def unlink(source, directory):
+    """Remove the link to source. False if something else has its name."""
+    target = directory / source.name
+    if target.is_symlink() and target.exists() and target.samefile(source):
+        target.unlink()
+        print(f"Removed: {target}")
+    elif target.exists() or target.is_symlink():
+        print(
+            f"Not removed, as it isn't a link to this clone: {target}",
+            file=sys.stderr,
+        )
+        return False
+    return True
+
+
+def install(repo, config, mode=CHAIN):
+    """Install what mode has of repo into config. Returns the exit code."""
     # A worktree holds unmerged work, and its links break once it is removed
     if in_worktree(repo):
         print(
@@ -58,24 +80,33 @@ def install(repo, config):
     if not found:
         print(f"Not installed, nothing to install in: {repo}", file=sys.stderr)
         return 1
-    skipped = False
+    skipped = left = False
     for source, kind in found:
         directory = config / kind
         directory.mkdir(parents=True, exist_ok=True)
-        skipped = not link(source, directory) or skipped
+        if mode != CHAIN and (kind, source.name) == ("skills", CHAIN):
+            left = not unlink(source, directory)
+        else:
+            skipped = not link(source, directory) or skipped
+    if left:
+        print(
+            f"The {CHAIN} skill may still be installed. Move that aside.",
+            file=sys.stderr,
+        )
     if skipped:
         print(
             "Not everything was installed. Move those aside and run again.",
             file=sys.stderr,
         )
+    if skipped or left:
         return 1
-    print("Done. Start a new Claude Code session to pick them up.")
+    print(f"Done, in {mode} mode. Start a new Claude Code session.")
     return 0
 
 
 def main(argv, repo):
-    argparse.ArgumentParser(
-        prog="install.py", description=DESCRIPTION
-    ).parse_args(argv)
+    parser = argparse.ArgumentParser(prog="install.py", description=DESCRIPTION)
+    parser.add_argument("--mode", choices=MODES, default=CHAIN, help=MODE_HELP)
+    args = parser.parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
-    return install(repo, Path(config).absolute())
+    return install(repo, Path(config).absolute(), args.mode)
