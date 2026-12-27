@@ -4,6 +4,7 @@ Only reads. See docs/github-app.md.
 """
 
 import json
+import os
 from pathlib import Path
 
 from stream import agent, run
@@ -19,10 +20,15 @@ NO_LOGIN = "gh keeps no login of yours"
 GIT_SIGN_IN = "git signs in as the app, or pushes over SSH as you"
 
 UNSCOPED_KEY = "credential.helper"
+SCOPED_KEY = "credential.https://github.com.helper"
 SCOPE_HELPER = (
     "Remove stream-agent from credential.helper, and set it on "
     "credential.https://github.com.helper, as step 3 of the guide."
 )
+
+# What GitHub starts an app's installation token with. A person's starts
+# otherwise, such as with ghp_, gho_, ghu_ or github_pat_
+APP_TOKEN = "ghs_"
 
 LOGOUT = "Run: gh auth logout --hostname github.com"
 
@@ -125,6 +131,33 @@ def credential_helpers():
     return [(key, value) for key, _, value in entries]
 
 
+def gets_app_token(url):
+    """Whether git's credential helpers give it an app's token for the URL.
+
+    Asks them as a push does, but with no prompting, and without telling them
+    to store or erase anything. The token goes no further than here, and nor
+    does an error, as a helper may quote a secret in one.
+    """
+    quiet = dict(
+        os.environ,
+        GIT_TERMINAL_PROMPT="0",
+        # Empty, so that git uses neither core.askPass nor SSH_ASKPASS
+        GIT_ASKPASS="",
+        # Git Credential Manager would open a window
+        GCM_INTERACTIVE="never",
+    )
+    try:
+        found = run.output(
+            ["git", "credential", "fill"],
+            data=f"url={url}\n\n".encode(),
+            env=quiet,
+        )
+    except run.CommandError:
+        return False
+    password = f"password={APP_TOKEN}"
+    return any(line.startswith(password) for line in found.split("\n"))
+
+
 def git_signs_in_as_app():
     title = GIT_SIGN_IN
     helpers = credential_helpers()
@@ -141,13 +174,19 @@ def git_signs_in_as_app():
         return OK, title, None
     if not url.startswith("https://github.com/"):
         return TIP, title, "Set origin to an SSH or https://github.com/ URL."
+    keys = [key for key, _ in helpers]
     helpers = [value for _, value in helpers]
-    # An empty value drops the helpers before it, and git then asks each of
-    # the rest in turn, so the app's has to be first
+    # An empty value drops the helpers before it, such as one that would keep
+    # a token after it expires. git then asks each of the rest in turn
     if "" in helpers:
         last = len(helpers) - 1 - helpers[::-1].index("")
         first = helpers[last + 1 : last + 2]
-        if first and first[0].endswith("stream-agent credential"):
+        # Ours needs no run. Any other is judged by what git gets from it, but
+        # only where git won't ask it for other hosts too
+        if first and (
+            first[0].endswith("stream-agent credential")
+            or (keys[last + 1] == SCOPED_KEY and gets_app_token(url))
+        ):
             return OK, title, None
     return TIP, title, "Set the credential helper, as step 3 of the guide."
 

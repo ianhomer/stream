@@ -1,3 +1,5 @@
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -37,11 +39,12 @@ def commands(**changed):
         "status": failure("You are not logged into any GitHub hosts."),
         "remote": "https://github.com/o/r.git",
         "config": HELPERS,
+        "fill": failure("fatal: terminal prompts disabled"),
         "contents": "* @you",
         **changed,
     }
 
-    def output(args):
+    def output(args, **options):
         for key, result in results.items():
             if any(key == arg or key in arg.split("/") for arg in args):
                 if isinstance(result, Exception):
@@ -68,6 +71,41 @@ def report(rules=RULES, local=True, settings=None, **changed):
 
 def titles(lines, status):
     return [line[5:] for line in lines if line.startswith(status)]
+
+
+class GetsAppTokenTest(unittest.TestCase):
+    """With the real git, and only the config that each test sets."""
+
+    def gets(self, helper=None, **environment):
+        with tempfile.TemporaryDirectory() as temp:
+            settings = Path(temp) / "config"
+            settings.write_text(
+                f'[credential]\n\thelper = "{helper}"\n' if helper else ""
+            )
+            repo = Path(temp) / "repo"
+            subprocess.run(["git", "init", "-q", "--bare", repo], check=True)
+            environment.update(
+                GIT_CONFIG_GLOBAL=str(settings), GIT_DIR=str(repo)
+            )
+            with mock.patch.dict(os.environ, environment):
+                return app_setup.gets_app_token("https://github.com/o/r.git")
+
+    def test_judges_what_the_helper_gives(self):
+        for token, expected in (("ghs_x", True), ("ghp_x", False)):
+            with self.subTest(token):
+                helper = (
+                    f"!f() {{ echo username=u; echo password={token}; }}; f"
+                )
+                self.assertIs(self.gets(helper), expected)
+
+    def test_nothing_is_asked_when_no_helper_answers(self):
+        with tempfile.TemporaryDirectory() as temp:
+            askpass = Path(temp) / "askpass"
+            askpass.write_text("#!/bin/sh\necho ghs_x\n")
+            askpass.chmod(0o700)
+            for name in ("GIT_ASKPASS", "SSH_ASKPASS"):
+                with self.subTest(name):
+                    self.assertFalse(self.gets(**{name: str(askpass)}))
 
 
 class ReportTest(unittest.TestCase):
@@ -123,6 +161,49 @@ class ReportTest(unittest.TestCase):
             titles(lines, "TIP"),
             ["git signs in as the app, or pushes over SSH as you"],
         )
+
+    def test_another_helper_that_gives_an_app_token(self):
+        lines = report(
+            config=config("", "!/session/bin/credential"),
+            fill="username=x-access-token\npassword=ghs_123_a.b.c",
+        )
+        self.assertEqual(titles(lines, "TIP"), [])
+        self.assertNotIn("ghs_", "\n".join(lines))
+
+    def test_another_helper_that_gives_your_token(self):
+        for token in ("ghp_x", "gho_x", "ghu_x", "github_pat_x", "unprefixed"):
+            with self.subTest(token):
+                lines = report(
+                    config=config("", "!/session/bin/credential"),
+                    fill=f"username=you\npassword={token}",
+                )
+                self.assertEqual(
+                    titles(lines, "TIP"),
+                    ["git signs in as the app, or pushes over SSH as you"],
+                )
+                self.assertNotIn(token, "\n".join(lines))
+
+    def test_a_failing_helper_is_not_quoted(self):
+        lines = report(
+            config=config("", "!/session/bin/credential"),
+            fill=failure("bad token ghp_secret"),
+        )
+        self.assertEqual(len(titles(lines, "TIP")), 1)
+        self.assertNotIn("ghp_secret", "\n".join(lines))
+
+    def test_another_helper_for_every_host_is_not_run(self):
+        unscoped = "credential.helper\n!/session/bin/credential\0"
+        lines = report(config=config("") + unscoped, fill=AssertionError("ran"))
+        self.assertEqual(
+            titles(lines, "TIP"),
+            ["git signs in as the app, or pushes over SSH as you"],
+        )
+
+    def test_no_helper_is_run_unless_earlier_ones_are_dropped(self):
+        for helpers in (config("osxkeychain"), config("osxkeychain", "")):
+            with self.subTest(helpers):
+                lines = report(config=helpers, fill=AssertionError("ran"))
+                self.assertEqual(len(titles(lines, "TIP")), 1)
 
     def test_an_earlier_system_helper_is_dropped(self):
         lines = report(config=config("osxkeychain", "", OURS))
