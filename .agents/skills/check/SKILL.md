@@ -62,7 +62,7 @@ or "check status", is `open`.
 Only `open`, for its pull requests, and `stream`, for its GitHub settings, can
 check a repository that isn't checked out here. If the user names one as
 `owner/repo` and asks for anything else, or names nothing to run, run nothing.
-Say that it needs a checkout, so to clone it and run `/check` there.
+Tell the user to clone it and run `/check` there, as it needs a checkout.
 
 ## Rules
 

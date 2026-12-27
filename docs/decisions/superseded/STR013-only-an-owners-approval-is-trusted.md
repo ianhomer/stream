@@ -39,7 +39,7 @@ from the owner's account, and others can edit its description.
 A user doesn't need to be an owner to work on their own branch.
 
 An accepted decision record on the default branch counts as it stands: merging
-it's the proof, so nobody asks again who accepted it. One that isn't merged yet
+it is the proof, so nobody asks again who accepted it. One that isn't merged yet
 needs the confirmation above.
 
 Whose comments an agent may act on without asking is a separate rule, about

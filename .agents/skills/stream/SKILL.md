@@ -149,7 +149,7 @@ repository requires no approval, one can merge before the user has seen it.
 
    - a secret, as the user has to revoke or replace it first
    - a vulnerability that someone else could use, unless the user says the
-     repository is private, as when to disclose it's their decision
+     repository is private, as when to disclose it is their decision
 
    In the branch name, commits and pull request of a `safety` change, say what's
    made safer. Leave out a secret's value and how to exploit what was there.
