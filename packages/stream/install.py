@@ -114,7 +114,10 @@ def save_protection(directory, protect):
     text = path.read_bytes().decode() if path.exists() else ""
     edited = with_protection(text, protect)
     if edited is None:
-        raise agent.AgentError(f"Set protect_workflows by hand in {path}")
+        value = "true" if protect else "false"
+        raise agent.AgentError(
+            f"Can't change protect_workflows in {path}. Set it to {value} by hand."
+        )
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     path.write_bytes(edited.encode())
 

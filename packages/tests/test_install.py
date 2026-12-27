@@ -98,6 +98,7 @@ class InstallTest(unittest.TestCase):
                 self.assertEqual(self.settings.read_text(), content)
                 self.assertIn(str(self.settings), self.output)
                 self.assertFalse(self.config.exists())
+        self.assertIn("Set it to true by hand.", self.output)
 
     def test_protection_is_off_unless_asked_for(self):
         for argv, protect in (
