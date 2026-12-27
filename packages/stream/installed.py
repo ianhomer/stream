@@ -6,11 +6,12 @@ import shutil
 import sys
 from pathlib import Path
 
-from stream import install, run
+from stream import agent, install, run, step_log
 
 DESCRIPTION = """Check that the skills and agents of this clone are linked into
-Claude Code's user config, and that what they need is on this machine. Changes
-nothing. Exits 1 if something needs fixing."""
+Claude Code's user config, and that what they need is on this machine, and say
+which optional settings are on. Changes nothing. Exits 1 if something needs
+fixing, which a setting that is off doesn't."""
 
 COMMANDS = ("git", "gh")
 
@@ -91,6 +92,52 @@ def clone(repo):
     return found or [("OK", f"{repo} is on main, as last fetched")]
 
 
+def stream_mode(repo, config):
+    """Whether the stream skill is installed, rather than standalone mode."""
+    source = repo / ".agents" / "skills" / install.CHAIN
+    target = config / "skills" / install.CHAIN
+    if target.is_symlink() and target.exists() and target.samefile(source):
+        return "ON", f"stream mode: {target} is installed"
+    if target.is_symlink() or target.exists():
+        return "SKIP", f"stream mode: {target} isn't a link to this clone"
+    return "OFF", f"stream mode: {target} isn't there, as in standalone mode"
+
+
+def workflow_protection(app_config):
+    """Whether your settings ask for workflows to be protected. GitHub is what
+    enforces it, through permissions that we can't see."""
+    try:
+        on = agent.config(app_config).get("protect_workflows", False)
+    except agent.AgentError as error:
+        return "SKIP", f"protect workflows: {error}"
+    path = agent.config_file(app_config)
+    if on:
+        return "ON", (
+            f"protect workflows: set in {path}. It holds only if the app lacks "
+            "the Workflows permission, which isn't checked"
+        )
+    return "OFF", (
+        f"protect workflows: not set in {path}. The app may still lack the "
+        "Workflows permission, which isn't checked"
+    )
+
+
+def step_logging():
+    """Whether the skills' steps are logged, from this process's environment."""
+    if step_log.enabled():
+        return "ON", f"step log: {step_log.LEVEL} is debug"
+    return "OFF", f"step log: {step_log.LEVEL} isn't debug in this environment"
+
+
+def settings(repo, config, app_config):
+    """Which optional settings are on. Neither on nor off is a fault."""
+    return [
+        stream_mode(repo, config),
+        workflow_protection(app_config),
+        step_logging(),
+    ]
+
+
 def check(repo, config):
     """Every result, as (result, what it is about) pairs."""
     results = [
@@ -106,7 +153,8 @@ def main(argv, repo):
         prog="installed.py", description=DESCRIPTION
     ).parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
-    results = check(repo, Path(config).absolute())
+    config = Path(config).absolute()
+    results = check(repo, config) + settings(repo, config, agent.config_dir())
     for result, about in results:
         print(f"{result}: {about}")
     return 1 if any(result == "FIX" for result, _ in results) else 0

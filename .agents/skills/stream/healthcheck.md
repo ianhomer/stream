@@ -7,7 +7,8 @@ stream steps.
 Check that stream is installed and configured OK, and report what needs fixing:
 
 1. **Install:** the skills and agents are linked into your Claude Code config,
-   and this machine has what they need.
+   and this machine has what they need. It also says which
+   [optional settings](#optional-settings) are on.
 2. **GitHub:** the repository is configured as our standard says.
 
 Run both, unless the user asks for only one. One that can't be checked doesn't
@@ -52,8 +53,9 @@ send anything but `GET` requests to the API. The user makes the fixes.
 3. **Report** as `check`'s [Report](../check/SKILL.md#report) says. Give a line
    for each part, the install first, starting with `OK`, `FIX` or `NOT CHECKED`,
    among the lines for the aspects. Then list every check that passed, a line
-   each. Each `FIX`, `TIP` and thing not checked is a point, with the IDs,
-   [priorities](../check/SKILL.md#priority) and
+   each. Then list every [optional setting](#optional-settings), a line each, as
+   on, off or not checked. Each `FIX`, `TIP` and thing not checked is a point,
+   with the IDs, [priorities](../check/SKILL.md#priority) and
    [top five](../check/SKILL.md#how-many) that `check` gives points.
 
    For each `FIX`, say what to change, using what the script prints, and give
@@ -62,6 +64,22 @@ send anything but `GET` requests to the API. The user makes the fixes.
    didn't check. The script doesn't know about decision records, so apply any
    exemption or rule of the repository's own to what it prints. If it could not
    check, give the error and don't guess the result.
+
+## Optional settings
+
+`installed.py` prints a line for each, starting with `ON`, `OFF` or `SKIP`:
+
+| Setting           | On means                                      | Set by                             |
+| ----------------- | --------------------------------------------- | ---------------------------------- |
+| Stream mode       | The `stream` skill is installed               | `install.py --mode`                |
+| Protect workflows | You asked to keep the app from changing CI    | `install.py --protect-workflows`   |
+| Step log          | The skills' steps are logged, in this session | `STREAM_LOG_LEVEL=debug`           |
+
+They are your choice, so `ON` and `OFF` are neither a pass nor a failure: give
+them no ID or priority, and always list them all, whatever the
+[top five](../check/SKILL.md#how-many) leaves out. A `SKIP` is not checked, so
+it is a point. Pass on what a line says isn't checked, such as the app's
+permissions.
 
 ## What is checked
 
