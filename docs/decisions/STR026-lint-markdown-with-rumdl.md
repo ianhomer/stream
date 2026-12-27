@@ -1,6 +1,6 @@
 ---
 id: STR026
-status: accepted
+status: proposed
 date: 2026-12-27
 scope:
   - .rumdl.toml
