@@ -4,9 +4,8 @@ status: accepted
 date: 2026-12-27
 scope:
   - .rumdl.toml
-  - test/rumdl.json
+  - test/requirements.txt
   - packages/stream/lint.py
-  - packages/stream/rumdl.py
 tags: [lint, markdown, dependencies]
 ---
 
@@ -20,20 +19,19 @@ the Markdown, and it was the only thing that needed Node.js and `pnpm`.
 ## Decision
 
 `rumdl` lints and formats the Markdown, and Prettier, Node.js and `pnpm` are
-gone. `make setup` downloads the `rumdl` binary from the package that it
-publishes to npm, and checks it against the checksum in
-[`test/rumdl.json`](../../test/rumdl.json).
+gone. `rumdl` is installed from PyPI as ruff is: `make setup` installs the
+version that [`test/requirements.txt`](../../test/requirements.txt) pins, and
+checks it against the hashes there.
 
 ## Consequences
 
 - Setup needs only Python.
 - Lint finds faults in Markdown, not only its layout.
 - Nothing checks the format of JSON and YAML files.
-- We have our own code to install `rumdl`, and a new version needs a checksum
-  for each platform.
+- A new version of `rumdl` needs a hash for each platform.
 
 ## Rejected alternatives
 
 - Keep Prettier for JSON and YAML: it keeps Node.js for very little.
-- `rumdl` from PyPI, in `test/requirements.txt`: simpler, but its checksums
-  couldn't be read, as PyPI was blocked where this was built.
+- The `rumdl` binary from its npm package: it needs our own code to download and
+  check it.

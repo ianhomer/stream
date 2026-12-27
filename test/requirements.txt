@@ -1,6 +1,7 @@
-# pip only installs a file that matches one of these hashes. ruff has a separate
-# file for each platform, so all are listed for make setup to work on any of
-# them. Replace them all when you change the version.
+# pip only installs a file that matches one of these hashes. rumdl and ruff have
+# a separate file for each platform, so all are listed for make setup to work on
+# any of them. Replace them all when you change a version.
+rumdl==0.4.4
 ruff==0.12.2 \
     --hash=sha256:093ea2b221df1d2b8e7ad92fc6ffdca40a2cb10d8564477a987b44fd4008a7be \
     --hash=sha256:09e4cf27cc10f96b1708100fa851e0daf21767e9709e1649175355280e0d950e \

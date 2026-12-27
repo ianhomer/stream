@@ -3,7 +3,6 @@ rumdl reads its config, which can name commands to run, from the checkout, so
 only lint a checkout that you trust."""
 
 import argparse
-import json
 import os
 import re
 import shutil
@@ -30,7 +29,6 @@ LINT_CONFIG = (
     "packages/stream/run.py",
     "ruff.toml",
     "test/requirements.txt",
-    "test/rumdl.json",
     "test/scripts/lint.py",
 )
 
@@ -77,8 +75,6 @@ def check_syntax(root, files):
 
 def pinned_version(root, name):
     """The version of a lint tool that its manifest pins, or None."""
-    if name == "rumdl":
-        return json.loads((root / "test/rumdl.json").read_text())["version"]
     lines = (root / "test/requirements.txt").read_text().splitlines()
     pins = dict(line.split("==", 1) for line in lines if "==" in line)
     # A line that hashes follow ends with a backslash

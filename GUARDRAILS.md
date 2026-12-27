@@ -131,11 +131,10 @@ so we keep them pinned and in one place, where we can see them.
 - A new manifest SHOULD NOT be added if an existing one can hold the entry.
 - A new or renamed manifest MUST be added to this table in the same change.
 
-| Manifest                                         | Lists                   |
-| ------------------------------------------------ | ----------------------- |
-| [`.python-version`](.python-version)             | Python version          |
-| [`test/requirements.txt`](test/requirements.txt) | Python packages         |
-| [`test/rumdl.json`](test/rumdl.json)             | `rumdl` binary download |
+| Manifest                                         | Lists           |
+| ------------------------------------------------ | --------------- |
+| [`.python-version`](.python-version)             | Python version  |
+| [`test/requirements.txt`](test/requirements.txt) | Python packages |
 
 CI actions are listed in the workflows that use them, in `.github/workflows/`.
 

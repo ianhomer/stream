@@ -91,11 +91,10 @@ class RumdlTest(unittest.TestCase):
 
 
 class OnPathTest(unittest.TestCase):
-    def find(self, name, printed, requirements="ruff==4.5.6\n"):
+    def find(self, name, printed, requirements="rumdl==1.2.3\nruff==4.5.6\n"):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "test").mkdir()
-            (root / "test/rumdl.json").write_text('{"version": "1.2.3"}')
             (root / "test/requirements.txt").write_text(requirements)
             with (
                 mock.patch.object(lint.shutil, "which", return_value=name),
