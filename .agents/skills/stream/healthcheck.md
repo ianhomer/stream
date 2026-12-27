@@ -78,7 +78,8 @@ send anything but `GET` requests to the API. The user makes the fixes.
 They are your choice, so `ON` and `OFF` are neither a pass nor a failure: give
 them no ID or priority, and always list them all, whatever the
 [top five](../check/SKILL.md#how-many) leaves out. A `SKIP` is not checked, so
-it is a point.
+it is a point, unless a `FIX` already covers what is wrong, as one does for
+stream mode. List that setting as not checked, but give it no point of its own.
 
 The protect workflows line also says whether the app can change workflow files,
 from the permissions of the app that `gh` is signed in as, whether the setting
