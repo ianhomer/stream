@@ -18,6 +18,10 @@ Run the aspects and [reports](#reports) that the user names, and no others. If
 they name none, run them all: the aspects first, then the reports in the order
 listed. Read only the files for what you run.
 
+A request about how stream or the repository is set up, such as "stream
+healthcheck", "setup stream", "set up this repository", "check the repo setup"
+or "check the branch rules", names the `stream` aspect.
+
 ## Aspects
 
 | Aspect     | Question                                                  | How                                        |

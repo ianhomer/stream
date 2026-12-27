@@ -24,6 +24,8 @@ send anything but `GET` requests to the API. The user makes the fixes.
 
 ## Steps
 
+`<skill-dir>` is the base directory of the `check` skill, which reads this page.
+
 1. **Check the install** with [installed.py](installed.py):
 
    ```bash
