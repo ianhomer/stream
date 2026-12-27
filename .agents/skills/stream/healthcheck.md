@@ -100,9 +100,6 @@ These repository settings are also recommended:
 - Automatically delete head branches, so that merged branches don't pile up.
   When GitHub deletes one, it points any open PR based on it at that branch's
   own base, so a stacked PR doesn't merge into a branch that is finished with.
-- Require branches to be up to date before merging, so that two PRs can't break
-  the default branch together. A PR that falls behind then waits until someone
-  updates its branch, and has it reviewed again.
 
 ## Recommended: the agent acts as a GitHub App
 

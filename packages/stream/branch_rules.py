@@ -40,15 +40,6 @@ def requires_status(rules, context):
     )
 
 
-def tests_latest_base(rules):
-    """Whether a PR has to pass its checks with the latest base to merge."""
-    return any(
-        r["type"] == "required_status_checks"
-        and r.get("parameters", {}).get("strict_required_status_checks_policy")
-        for r in rules
-    )
-
-
 def holds_back_merges(rules):
     """Whether a PR needs any check or approval before it can merge."""
     for rule in rules:
@@ -60,24 +51,6 @@ def holds_back_merges(rules):
         ):
             return True
     return False
-
-
-def recommend_rules(rules, url):
-    """Lines on rules that are recommended, but don't fail the check."""
-    title = "Requires checks to pass with the latest base"
-    if tests_latest_base(rules):
-        return [f"OK   {title}"]
-    return [
-        f"TIP  {title}",
-        "     Without this, two PRs that each pass can break the branch "
-        "together.",
-        "     Recommended: tick 'Require branches to be up to date before "
-        "merging'",
-        f"     in {url}/settings/rules",
-        "     A PR that falls behind then waits until someone updates its "
-        "branch, which",
-        "     auto-merge doesn't do, and has it reviewed again.",
-    ]
 
 
 def check(rules):
@@ -200,7 +173,7 @@ def report(name, branch, url, rules, settings):
             "is none, or set it to Active if it is Disabled or Evaluate.",
             f"{url}/settings/rules",
         ]
-    lines += recommend_rules(rules, url) + recommend(settings, url)
+    lines += recommend(settings, url)
     return lines, failed
 
 

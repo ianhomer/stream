@@ -1,6 +1,6 @@
 ---
 id: STR028
-status: accepted
+status: superseded
 date: 2026-12-27
 scope:
   - .agents/skills/stream/healthcheck.md
@@ -12,7 +12,7 @@ tags: [github, ruleset, merge, auto-merge, healthcheck]
 ## Context
 
 The healthcheck
-[recommends](../../.agents/skills/stream/healthcheck.md#what-is-checked) the
+[recommends](../../../.agents/skills/stream/healthcheck.md#what-is-checked) the
 ruleset setting "Require branches to be up to date before merging", so that two
 PRs can't break the default branch together. Whether it is on is the repository
 owner's decision, and the stream flow works either way.
@@ -26,7 +26,7 @@ number of open PRs.
 
 This record replaces one rule of the healthcheck for this repository: the
 recommended setting "Require branches to be up to date before merging", under
-[What is checked](../../.agents/skills/stream/healthcheck.md#what-is-checked).
+[What is checked](../../../.agents/skills/stream/healthcheck.md#what-is-checked).
 
 Instead, this repository doesn't require branches to be up to date before
 merging. A PR that is behind `main` MAY merge once it meets the other rules.
