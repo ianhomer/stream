@@ -3,6 +3,7 @@
 import argparse
 import datetime
 import fcntl
+import json
 import os
 import stat
 import sys
@@ -13,7 +14,7 @@ from stream import run
 
 DESCRIPTION = """Log a step that a skill took, or show the log. A step is
 logged if its level is STREAM_LOG_LEVEL or above: debug, info (the default), warn
-or error. The log is steps.csv, in the folder that STREAM_LOG_DIR names, or in
+or error. The log is steps.jsonl, in the folder that STREAM_LOG_DIR names, or in
 ~/.local/state/stream if that is unset or empty."""
 
 LEVEL = "STREAM_LOG_LEVEL"
@@ -22,10 +23,10 @@ LEVELS = ("debug", "info", "warn", "error")
 DEFAULT_LEVEL = "info"
 
 VARIABLE = "STREAM_LOG_DIR"
-NAME = "steps.csv"
+NAME = "steps.jsonl"
 
-# New columns go on the end, so that old logs still read
-COLUMNS = (
+# The keys of each line, all with string values
+FIELDS = (
     "time",
     "repo",
     "branch",
@@ -69,8 +70,8 @@ def log_file():
 
 
 def clean(value):
-    """A value that stays in its column and can't control a terminal."""
-    text = "".join(c if c.isprintable() and c != "," else " " for c in value)
+    """A value that stays on its line and can't control a terminal."""
+    text = "".join(c if c.isprintable() else " " for c in value)
     return text[:MAX_VALUE]
 
 
@@ -104,7 +105,8 @@ def append(path, values):
     fd = open_log(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT)
     try:
         lock(fd)
-        line = ",".join([now(), *(clean(value) for value in values)])
+        values = [now(), *(clean(value) for value in values)]
+        line = json.dumps(dict(zip(FIELDS, values)), ensure_ascii=False)
         os.write(fd, f"{line}\n".encode("utf-8", "replace"))
     finally:
         # Closing it lets go of the lock
@@ -169,10 +171,19 @@ def read_lines(path, offset=0):
 
 
 def parse_line(line):
+    """The event on a line, or None if it isn't a JSON object."""
+    try:
+        data = json.loads(line)
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(data, dict):
+        return None
     # An agent can write what it likes to the file, so clean it again
-    values = [clean(value) for value in line.split(",")]
-    values += [""] * len(COLUMNS)
-    return dict(zip(COLUMNS, values))
+    values = (data.get(field) for field in FIELDS)
+    return {
+        field: clean(value) if isinstance(value, str) else ""
+        for field, value in zip(FIELDS, values)
+    }
 
 
 def matching(lines, repo=None, pr=None):
@@ -180,7 +191,8 @@ def matching(lines, repo=None, pr=None):
     return [
         event
         for event in events
-        if (repo is None or event["repo"] == repo)
+        if event is not None
+        and (repo is None or event["repo"] == repo)
         and (pr is None or event["pr"] == str(pr))
     ]
 
@@ -195,7 +207,7 @@ def format_event(event):
     if event["skill"]:
         what = f"{event['skill']}: {what}"
     note = f" ({event['note']})" if event["note"] else ""
-    # Lines logged before there were levels have none, and were all info
+    # A line that an agent wrote itself may have none
     level = event["level"] or DEFAULT_LEVEL
     return f"{event['time']}  {level}  {where}  {what}{note}"
 
