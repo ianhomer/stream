@@ -96,6 +96,42 @@ class UnreviewedCodeTest(unittest.TestCase):
         self.assertEqual(ran.read_text() if ran.exists() else "", "")
 
 
+class RemovedNameTest(unittest.TestCase):
+    def test_finds_lines_naming_non_ascii_files(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        repo = Path(temp.name)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(repo)
+
+        def git(*args):
+            config = ["user.name=test", "user.email=test@example.com"]
+            config += ["commit.gpgsign=false"]
+            options = [part for c in config for part in ("-c", c)]
+            subprocess.run(
+                ["git", *options, *args], check=True, capture_output=True
+            )
+
+        def commit():
+            git("add", "-A")
+            git("commit", "-qm", "commit")
+
+        git("init", "-q")
+        (repo / "café.md").write_text("removed")
+        (repo / "naïve.md").write_text("renamed")
+        (repo / "links.md").write_text("café.md\nnaïve.md\n")
+        commit()
+        git("update-ref", "refs/remotes/origin/main", "HEAD")
+        (repo / "café.md").unlink()
+        (repo / "naïve.md").rename(repo / "plain.md")
+        commit()
+
+        self.assertEqual(
+            pr_setup.removed_name_lines(repo, "main", "HEAD"),
+            ["links.md:1:café.md", "links.md:2:naïve.md"],
+        )
+
+
 class UnderwayTest(unittest.TestCase):
     """Mark the head as under review, with git and GitHub stubbed."""
 
