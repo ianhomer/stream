@@ -136,12 +136,13 @@ and reports what is missing as a `TIP`:
 - `gh` acts as the app, and keeps no login of yours.
 - Where `git` pushes over HTTPS, it signs in as the app. Pushing over SSH as
   yourself is fine, as the app still opens the PR and you approve it.
-  - A credential helper counts only if it comes first after an empty one.
-  - One other than `stream-agent`'s must be set on
+  - The first credential helper after an empty one must be set on
     `credential.https://github.com.helper`, so that `git` asks it for no other
     host.
-  - For that one, the script runs `git credential fill` without prompts.
-  - It accepts only an app's token (`ghs_`), and never prints it.
+  - It must be `stream-agent`'s, or lead to an app's token (`ghs_`) when the
+    script runs `git credential fill` without prompts.
+  - A later helper may give that token, where the first gives none.
+  - The script never prints the token.
 - The default branch requires a code owner's approval.
 
 The sign-in checks are of the checkout you run in, so run the check from the
