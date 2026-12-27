@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -97,6 +98,15 @@ class UnfinishedTest(unittest.TestCase):
         (linked / "new").write_text("new")
         self.assertEqual(
             self.section("Uncommitted"), [f"- {linked} (side): 1 file"]
+        )
+
+    def test_says_that_a_locked_worktree_folder_is_missing(self):
+        linked = self.root / "linked"
+        self.git("worktree", "add", "-b", "side", str(linked))
+        self.git("worktree", "lock", str(linked))
+        shutil.rmtree(linked)
+        self.assertEqual(
+            self.section("Uncommitted"), [f"- {linked} (side): folder missing"]
         )
 
     def test_leaves_out_review_worktrees(self):
