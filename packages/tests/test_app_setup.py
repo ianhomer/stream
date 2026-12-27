@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import subprocess
 import tempfile
@@ -17,6 +19,7 @@ def config(*helpers):
 
 
 HELPERS = config("", OURS)
+ON = "team_owners = true\n"
 RULES = [
     {
         "type": "pull_request",
@@ -273,39 +276,72 @@ class ReportTest(unittest.TestCase):
                 )
 
     def test_a_team_with_a_member_owns_its_files(self):
-        lines = report(contents="* @o/team", members="ann")
+        lines = report(settings=ON, contents="* @o/team", members="ann")
         self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
 
     def test_an_empty_team_is_no_owner(self):
         for text in ("* @o/team", "* @you\n/docs/ @o/team"):
             with self.subTest(text):
-                lines = report(contents=text, members="")
+                lines = report(settings=ON, contents=text, members="")
                 self.assertEqual(
                     titles(lines, "TIP"), ["Requires a code owner's approval"]
                 )
                 self.assertIn("nobody in @o/team.", "\n".join(lines))
 
     def test_an_empty_team_beside_a_user_is_fine(self):
-        lines = report(contents="* @o/team @you", members="")
+        lines = report(settings=ON, contents="* @o/team @you", members="")
         self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
 
     def test_a_team_that_cant_be_listed_is_not_checked(self):
         for text in ("* @o/team", "* @you @o/team", "* @you\n/docs/ @o/team"):
             with self.subTest(text):
-                lines = report(contents=text, members=failure(APP))
+                lines = report(settings=ON, contents=text, members=failure(APP))
                 title = "Requires a code owner's approval"
                 self.assertIn(title, titles(lines, "SKIP"))
                 self.assertNotIn(title, titles(lines, "OK"))
                 self.assertIn(f"@o/team: {APP}", "\n".join(lines))
 
     def test_a_team_that_cant_be_listed_still_asks_for_the_rule(self):
-        lines = report(rules=[], contents="* @o/team", members=failure(APP))
+        lines = report(
+            settings=ON, rules=[], contents="* @o/team", members=failure(APP)
+        )
         self.assertIn("Requires a code owner's approval", titles(lines, "TIP"))
         self.assertIn("Require 1 approval and review", "\n".join(lines))
 
     def test_a_team_that_no_file_can_reach_is_not_asked_about(self):
-        lines = report(contents="/docs/ @o/team\n* @you", members=failure(APP))
+        lines = report(
+            settings=ON, contents="/docs/ @o/team\n* @you", members=failure(APP)
+        )
         self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
+
+    def test_a_team_is_not_looked_up_unless_asked_for(self):
+        title = "Requires a code owner's approval"
+        for settings in (None, "team_owners = false\n", 'team_owners = "y"'):
+            with self.subTest(settings=settings):
+                # Asking for members would fail, and give a SKIP
+                with contextlib.redirect_stderr(io.StringIO()):
+                    lines = report(
+                        settings=settings,
+                        contents="* @o/team",
+                        members=AssertionError("looked up a team"),
+                    )
+                self.assertIn(title, titles(lines, "SKIP"))
+                self.assertNotIn(title, titles(lines, "OK"))
+                self.assertIn("Didn't check @o/team,", "\n".join(lines))
+
+    def test_a_team_beside_a_user_needs_no_lookup(self):
+        lines = report(
+            contents="* @o/team @you",
+            members=AssertionError("looked up a team"),
+        )
+        self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
+
+    def test_an_unchecked_team_still_asks_for_the_rule(self):
+        lines = report(rules=[], contents="* @you\n/docs/ @o/team")
+        self.assertIn("Requires a code owner's approval", titles(lines, "TIP"))
+        found = "\n".join(lines)
+        self.assertIn("Didn't check @o/team,", found)
+        self.assertIn("Require 1 approval and review", found)
 
     def test_flags_each_line_that_owners_cant_read(self):
         lines = report(contents="* @you\n!a @you\n# [b]\n[c] @you")

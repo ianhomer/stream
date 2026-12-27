@@ -166,6 +166,17 @@ def comment_for_accept(app_config):
     return state, f"comment for accept: {'set' if on else 'not set'} in {path}"
 
 
+def team_owners(app_config):
+    """Whether your settings ask for team members to be looked up."""
+    try:
+        on = agent.config(app_config).get("team_owners", False)
+    except agent.AgentError as error:
+        return "SKIP", f"team owners: {error}"
+    path = agent.config_file(app_config)
+    state = "ON" if on else "OFF"
+    return state, f"team owners: {'set' if on else 'not set'} in {path}"
+
+
 def step_logging():
     """Whether the skills' steps are logged, from this process's environment."""
     level = step_log.threshold()
@@ -185,6 +196,7 @@ def settings(repo, config, app_config):
         stream_mode(repo, config),
         *workflow_protection(app_config),
         comment_for_accept(app_config),
+        team_owners(app_config),
         step_logging(),
     ]
 

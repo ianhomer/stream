@@ -230,6 +230,18 @@ def no_members(rules, found):
     return list(dict.fromkeys(nobody))
 
 
+def teams_only(rules):
+    """The teams on each line that names no user, so only a lookup can check
+    it.
+    """
+    found = []
+    for _, names in rules:
+        usable = [name for name in names if owners.can_own(name)]
+        if all("/" in name for name in usable):
+            found += usable
+    return list(dict.fromkeys(found))
+
+
 def approval_is_yours(name, rules):
     """Whether a code owner has to approve, so the app's approval won't do."""
     title = "Requires a code owner's approval"
@@ -253,7 +265,8 @@ def approval_is_yours(name, rules):
             f"Nobody counts as an owner, as owners.py can't read CODEOWNERS "
             f"{found}. Change what it can't read on the default branch.",
         )
-    found = owners.Owners(None, (location, text))
+    teams = agent.team_owners(agent.config_dir())
+    found = owners.Owners(None, (location, text), teams)
     lines = deciding_rules(found.rules)
     if not owns_everything(lines):
         return (
@@ -267,12 +280,26 @@ def approval_is_yours(name, rules):
         "default branch."
     )
     try:
-        nobody = no_members(lines, found)
+        # A team is only asked about where lookups are on
+        nobody = no_members(lines, found) if teams else []
     except Unlisted as error:
         detail = (
             f"Can't tell who the owners are, as GitHub didn't list {error}. "
             "Check that the team exists. Listing it needs permission to read "
             "the organisation's members."
+        )
+        if required:
+            return SKIP, title, detail
+        return TIP, title, f"{detail} {require}"
+    unchecked = [] if teams else teams_only(lines)
+    if unchecked:
+        # GitHub assigns no owner for a team that's missing or can't write
+        detail = (
+            f"Didn't check {', '.join(unchecked)}, as teams aren't looked up. "
+            "Check that each exists, has write access and has a member. To "
+            "look up members, run install.py --team-owners, with --mode "
+            "standalone if that's how you installed, and give the app Members: "
+            "Read-only."
         )
         if required:
             return SKIP, title, detail

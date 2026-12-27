@@ -82,6 +82,7 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 | Stream mode        | The `stream` skill is installed                        | `install.py --mode`                 |
 | Protect workflows  | The user asked to keep the GitHub App from changing CI | `install.py --protect-workflows`    |
 | Comment for accept | An owner confirms on the PR, beyond approval           | `install.py --comment-for-accept`   |
+| Team owners        | Team members are looked up and count as owners         | `install.py --team-owners`          |
 | Step log           | The skills' steps are logged, in this session          | `STREAM_LOG_LEVEL`, `info` if unset |
 
 They're the user's choice, so `ON` and `OFF` are neither a pass nor a failure.
@@ -158,10 +159,12 @@ it, and reports what's missing as a `TIP`:
 - The default branch requires a code owner's approval.
 - Every file has an `@user` or `@team` owner that isn't a bot, and every line of
   the owners file can be read.
-- A team counts only where GitHub lists a member of it. Where the team can't be
-  listed, this is a `SKIP`, or a `TIP` where the approval isn't required.
-  Listing needs permission to read the organisation's members, which the app in
-  the guide doesn't ask for.
+- Teams aren't looked up unless the [team owners setting](#optional-settings) is
+  on. With it off, a line that only teams own is a `SKIP`, as nothing checked
+  them.
+- With it on, a team counts only where GitHub lists a member of it. Where the
+  team can't be listed, this is a `SKIP`.
+- Either `SKIP` is a `TIP` where the approval isn't required.
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they're reported as

@@ -278,8 +278,10 @@ def fetch(number, only_new=False):
     repository = fetch_all(number)
     default = repository["defaultBranchRef"]["name"]
     pr = repository["pullRequest"]
+    teams = agent.team_owners(agent.config_dir())
     try:
-        found = summarise(pr, only_new, owners.Owners(default).share)
+        share = owners.Owners(default, teams=teams).share
+        found = summarise(pr, only_new, share)
     except (run.CommandError, owners.Unreadable) as error:
         # Better to trust nobody than to stop the review
         found = summarise(pr, only_new)
