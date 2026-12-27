@@ -104,7 +104,10 @@ its own.
    commit style for the title, and a description. If the change needs an
    unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
    update its description with `pr.py edit <pr> --file <file>` when it no longer
-   matches. Write it as [PR description](../common/pr-description.md) says.
+   matches, but only if it is
+   [yours to change](../common/pr-description.md#whose-you-may-change). If it
+   isn't, tell the user what is out of date. Write it as
+   [PR description](../common/pr-description.md) says.
 
 9. **Report** the PR URL, the worktree path, what changed, what was verified and
    what wasn't. Reviewing and merging the PR aren't part of this skill, so don't

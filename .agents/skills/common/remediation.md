@@ -30,5 +30,6 @@ the conversation is lost, and the next check raises the point again.
   repository, open the PR in the repository that holds these skills, and say so.
   If you can't open a PR where the source is, say so.
 - Batch small remediations into one PR. Give a large one its own.
-- Name the point IDs in the PR description.
+- Name the point IDs in the PR description, where it is
+  [yours to change](pr-description.md#whose-you-may-change).
 - A GitHub setting is still the user's to change. Say what to change.

@@ -1,5 +1,15 @@
 # PR description
 
+## Whose you may change
+
+Change the description only of a PR that the account you are signed in as
+opened. Never change another's, the user's included when you are signed in as
+something else, by any means. `pr.py edit` refuses to. Where another's is out of
+date or lacks something, such as an exemption, leave it, and tell the user what
+it should say, so that they or its author can act.
+
+## Writing it
+
 The description is a handover. Write for someone who hasn't seen the
 conversation and can read the diff. Start with the point, and use plain words
 and short sentences.
