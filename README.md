@@ -58,7 +58,8 @@ The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
 
 "do 5", with no check named, gets you a pull request for each of the five
-changes with the highest priority from all the checks together.
+changes with the highest priority from all the checks together. In any of these,
+tiny changes may share a pull request. Others each get their own.
 
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
 step yourself, [install in standalone mode](#install).

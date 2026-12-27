@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -142,11 +142,13 @@ approval, one can merge before the user has seen it.
    `address-findings`, which can also edit the PR and reply on it, as neither
    sees this conversation.
 
-3. **Take each through the [steps](#steps)**, one at a time, each on its own
-   branch and PR, in place of the batching of small ones that
-   [Remediation](../common/remediation.md) asks for. Where two depend on each
-   other or change the same lines, do one and pick another. If one turns out to
-   need a decision, stop work on it, open no PR for it, and pick another.
+3. **Take them through the [steps](#steps)**, one PR at a time. Use as many
+   atomic PRs as the changes call for: each change gets its own branch and PR,
+   and only tiny ones may share, as
+   [One change, one PR](../implement-change/SKILL.md#one-change-one-pr) says.
+   The number still counts changes, not PRs. Where two depend on each other or
+   change the same lines, do one and pick another. If one turns out to need a
+   decision, stop work on it, open no PR for it, and pick another.
 4. **Keep questions**, such as about a finding, until every change has had its
    turn, then ask them together.
 5. **Report** each PR, and what was passed over and why, so that the user can

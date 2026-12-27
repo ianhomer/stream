@@ -31,7 +31,8 @@ every step by hand.
 - Where the steps are driven for you, the aim is a ready pull request, asking an
   owner only to decide and approve what is substantial.
 - Where they aren't, no step leads to another: you ask for each.
-- Each pull request does one thing, on its own branch.
+- Each pull request does one thing, on its own branch. Only tiny changes may
+  share one, including those of a number you ask for.
 - Work on one change doesn't disturb another, or the main checkout.
 - Pushed history isn't rewritten.
 - A pull request can be understood without the conversation that led to it.
