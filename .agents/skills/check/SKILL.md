@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|alignment|status|what next] [owner/repo]"
+description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user) what next (the top five recommended changes) and tiny (three small things to fix). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check what next" or "what should we do next" or "check tiny". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|alignment|status|what next|tiny] [owner/repo]"
 ---
 
 # Check
@@ -35,6 +35,9 @@ instead of as [Report](#report) does.
 
 `what next` isn't an aspect either: it recommends changes. Run it only when
 asked for, by following [what-next.md](what-next.md), and report as it says.
+
+Nor is `tiny`: it lists small fixes. Run it only when asked for, by following
+[tiny.md](tiny.md), and report as it says.
 
 Only `status` can check a repository that isn't checked out here. If the user
 names one as `owner/repo` and asks for anything else, say that it needs a
@@ -80,12 +83,13 @@ what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
 you didn't check and why. Never report `OK` for something you didn't check.
 
 Give every point an ID, so that the user can refer to it: `GR1`, `GR2` for
-guardrails, `TS1` for testing, `VO1` for voice, `AL1` for alignment and `NX1`
-for what next. This covers each `FIX`, `TIP`, question for the user and thing
-not checked. Number them in order within each aspect. Keep a point's ID for the
-rest of the conversation, including when you run the check again, and don't
-reuse the ID of one that is gone. Where a point is about a guardrail rule, write
-the rule's ID beside it, as in `GR2 (rule G1)`, so that the two aren't confused.
+guardrails, `TS1` for testing, `VO1` for voice, `AL1` for alignment, `NX1` for
+what next and `TN1` for tiny. This covers each `FIX`, `TIP`, question for the
+user and thing not checked. Number them in order within each aspect. Keep a
+point's ID for the rest of the conversation, including when you run the check
+again, and don't reuse the ID of one that is gone. Where a point is about a
+guardrail rule, write the rule's ID beside it, as in `GR2 (rule G1)`, so that
+the two aren't confused.
 
 ## Remediation
 

@@ -38,6 +38,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/stream-healthcheck`  | Gaps in GitHub settings for these skills             |
 | `/check status`        | Open pull requests, and what needs you               |
 | `/check what next`     | The five changes most worth making                   |
+| `/check tiny`          | Three small things to fix                            |
 | `/check alignment`     | Where guardrails, specs, decisions and code disagree |
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
