@@ -191,6 +191,14 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(len(titles(lines, "TIP")), 1)
         self.assertNotIn("ghp_secret", "\n".join(lines))
 
+    def test_another_helper_for_every_host_is_not_run(self):
+        unscoped = "credential.helper\n!/session/bin/credential\0"
+        lines = report(config=config("") + unscoped, fill=AssertionError("ran"))
+        self.assertEqual(
+            titles(lines, "TIP"),
+            ["git signs in as the app, or pushes over SSH as you"],
+        )
+
     def test_no_helper_is_run_unless_earlier_ones_are_dropped(self):
         for helpers in (config("osxkeychain"), config("osxkeychain", "")):
             with self.subTest(helpers):

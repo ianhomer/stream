@@ -20,6 +20,7 @@ NO_LOGIN = "gh keeps no login of yours"
 GIT_SIGN_IN = "git signs in as the app, or pushes over SSH as you"
 
 UNSCOPED_KEY = "credential.helper"
+SCOPED_KEY = "credential.https://github.com.helper"
 SCOPE_HELPER = (
     "Remove stream-agent from credential.helper, and set it on "
     "credential.https://github.com.helper, as step 3 of the guide."
@@ -173,15 +174,18 @@ def git_signs_in_as_app():
         return OK, title, None
     if not url.startswith("https://github.com/"):
         return TIP, title, "Set origin to an SSH or https://github.com/ URL."
+    keys = [key for key, _ in helpers]
     helpers = [value for _, value in helpers]
     # An empty value drops the helpers before it, such as one that would keep
     # a token after it expires. git then asks each of the rest in turn
     if "" in helpers:
         last = len(helpers) - 1 - helpers[::-1].index("")
         first = helpers[last + 1 : last + 2]
-        # Ours needs no run. Any other is judged by what git gets from it
+        # Ours needs no run. Any other is judged by what git gets from it, but
+        # only where git won't ask it for other hosts too
         if first and (
-            first[0].endswith("stream-agent credential") or gets_app_token(url)
+            first[0].endswith("stream-agent credential")
+            or (keys[last + 1] == SCOPED_KEY and gets_app_token(url))
         ):
             return OK, title, None
     return TIP, title, "Set the credential helper, as step 3 of the guide."
