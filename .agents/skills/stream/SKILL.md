@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5 mini", "do 2 next", "do 3 optimise" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
 ---
 
 # Stream
@@ -81,15 +81,17 @@ If a PR merged without your last commits, the new PR for them gets its own
 
 ## Do picked changes
 
-"do 5 mini", "do 2 next" or "do 3 optimise" asks for changes picked from the
-`check` skill's `mini`, `next` or `optimise`. The number is how many changes to
-do, each taken to a PR that is ready for approval, not how many to list. It is
-work inside what is already agreed, so that the user has no decision to make
-before reviewing it. With no number, do five `mini`, one `next` or five
-`optimise`. These PRs get [auto-merge](#auto-merge) as any other does, so where
-the repository requires no approval, one can merge before the user has seen it.
+"do 5 mini", "do 2 next", "do 3 optimise" or "do 3 safety" asks for changes
+picked from the `check` skill's `mini`, `next`, `optimise` or `safety`. The
+number is how many changes to do, each taken to a PR that is ready for approval,
+not how many to list. It is work inside what is already agreed, so that the user
+has no decision to make before reviewing it. With no number, do five `mini`, one
+`next`, five `optimise` or five `safety`. These PRs get
+[auto-merge](#auto-merge) as any other does, so where the repository requires no
+approval, one can merge before the user has seen it.
 
-1. **Find them** by running the `check` skill with `mini`, `next` or `optimise`.
+1. **Find them** by running the `check` skill with `mini`, `next`, `optimise` or
+   `safety`, taking the most serious points of `safety` first.
 2. **Keep only those that need no decision.** A change qualifies where the
    repository's guardrails, accepted decisions and agreed specs already allow
    it, and it needs none of these:
@@ -104,6 +106,19 @@ the repository requires no approval, one can merge before the user has seen it.
    If in doubt, it doesn't qualify. Where fewer qualify than were asked for, ask
    the check for more candidates. Never widen what qualifies to reach the
    number. Say if you end up short.
+
+   A pull request can be read, and merge, before anyone has acted on what it
+   shows. So for `safety`, these don't qualify either:
+
+   - a secret, as the user has to revoke or replace it first
+   - a vulnerability that someone else could use, unless the user says the
+     repository is private, as when to disclose it is their decision
+
+   In the branch name, commits and pull request of a `safety` change, say what
+   is made safer, without a secret's value or how to exploit what was there.
+   Don't name the points that were passed over. With each `safety` change, give
+   this rule to `implement-change`, and to `address-findings`, which can also
+   edit the PR and reply on it, as neither sees this conversation.
 
 3. **Take each through the [steps](#steps)**, one at a time, each on its own
    branch and PR, in place of the batching of small ones that

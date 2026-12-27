@@ -38,6 +38,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | "do 5 mini"            | A pull request for each of five small fixes          |
 | "do 2 next"            | A pull request for each of two changes worth making  |
 | "do 3 optimise"        | A pull request for each of three savings             |
+| "do 3 safety"          | A pull request for each of three security fixes      |
 | `/check`               | Gaps in guardrails, testing and voice                |
 | `/stream-healthcheck`  | Gaps in the install and GitHub settings for stream   |
 | `/check status`        | Open pull requests, and what needs you               |
@@ -46,6 +47,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/check next`          | The five changes most worth making                   |
 | `/check mini`          | Five small things to fix                             |
 | `/check optimise`      | Ways to get the same result for less                 |
+| `/check safety`        | Vulnerabilities, security risks and unsafe practices |
 | `/check alignment`     | Where guardrails, specs, decisions and code disagree |
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.

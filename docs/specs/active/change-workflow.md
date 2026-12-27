@@ -16,11 +16,13 @@ every step by hand.
 ## Requirements
 
 - Asking for a change is enough to get a pull request for it.
-- You can ask for a number of small fixes, of the changes most worth making, or
-  of ways to get the same result for less, and get a pull request for each. Only
-  those that are within the guardrails, accepted decisions and agreed specs, and
-  need no decision from you first, are done. You are told which were passed
-  over, and why.
+- You can ask for a number of small fixes, of the changes most worth making, of
+  ways to get the same result for less or of security fixes, and get a pull
+  request for each. Only those that are within the guardrails, accepted
+  decisions and agreed specs, and need no decision from you first, are done. You
+  are told which were passed over, and why.
+- A pull request picked from a security check doesn't disclose a secret, or a
+  vulnerability that others could use in a repository they can read.
 - Each step can be taken on its own, and what drives one step to the next can be
   left out.
 - Where the steps are driven for you, the aim is a ready pull request, asking an
