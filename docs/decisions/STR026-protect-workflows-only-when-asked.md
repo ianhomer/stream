@@ -29,8 +29,11 @@ which is remembered until `--no-protect-workflows`.
 
 - The agent can change CI like any other file, and the change still needs
   approval to merge.
-- A workflow on a pushed branch runs with the repository's secrets before anyone
-  approves it, so by default the agent can read or use them.
+- A workflow on a pushed branch runs before anyone approves it, so by default
+  the agent can read or use the repository's secrets. It can also go beyond the
+  app's own permissions: ask for more for its `GITHUB_TOKEN` with
+  `permissions:`, even where the default is read-only, get cloud credentials
+  over OIDC with `id-token: write`, and run on self-hosted runners.
 - The setting only changes what `install.py` and `/check stream` say. GitHub
   enforces it, through the app's permissions.
 - An app registered without the permission stays protected until its owner adds

@@ -35,9 +35,10 @@ Tell the user, and give both PRs.
 ## When you can't push
 
 A push can be refused because you lack a permission, such as a GitHub App that
-may not change workflow files. The limit is deliberate, so don't try another
+may not change workflow files. The limit may be deliberate, so don't try another
 remote, login or token. The user pushes instead, once they have seen what they
-are pushing.
+are pushing. Where workflow files were refused, mention that an owner can add
+the **Workflows** permission to the app, unless they protect workflows.
 
 1. Push what you can. Put the refused changes in their own commit, after the
    others, without rewriting any that are already pushed.

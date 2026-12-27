@@ -43,9 +43,9 @@ though their commits are yours.
    | Workflows       | Read and write | Push changes to CI workflows    |
 
    Never grant **Administration**, which can change the rules in step 2. With
-   **Workflows**, a workflow that the agent pushes can run with the repository's
-   secrets before anyone approves it. To stop that,
-   [protect your workflows](#protect-your-workflows).
+   **Workflows**, a workflow that the agent pushes can run before anyone
+   approves it, with [more than the app's own access](#what-it-doesnt-protect).
+   To stop that, [protect your workflows](#protect-your-workflows).
 
 4. Select **Create GitHub App**, then note the **Client ID**. To give the app a
    logo, upload [`logo.png`](logo.png) under **Display information** on the same
@@ -64,8 +64,8 @@ This is off unless you turn it on. It takes both of these:
    refuses the app's pushes that change workflow files.
 2. From the main checkout of your clone of this repository, run
    `./install.py --protect-workflows`, adding `--mode standalone` if that is how
-   you installed. `/check stream` then asks you to check that the app has no
-   **Workflows** permission.
+   you installed. In `stream` mode, `/check stream` then asks you to check that
+   the app has no **Workflows** permission.
 
 The setting is remembered, so later installs keep it. To turn it off, run
 `./install.py --no-protect-workflows` and grant the permission.
@@ -235,8 +235,12 @@ commits, they should show as **Verified**. Ask it to run
   [protect your workflows](#protect-your-workflows), your pushes that change
   them are refused too.
 - **Workflows.** Unless you protect them, the agent can push a workflow that
-  reads the repository's Actions secrets, and it runs before you approve
-  anything.
+  runs before you approve anything. It can read the repository's Actions
+  secrets, and ask with `permissions:` for more than the app has, such as
+  `contents`, `packages`, `deployments` or `actions` write for its
+  `GITHUB_TOKEN`, even where the default is read-only. With `id-token: write` it
+  can get cloud credentials over OIDC, where your cloud trusts the branch, and
+  it can run on your self-hosted runners.
 - **Your agent's account.** If the agent signs in to its provider as you, and
   that account is connected to GitHub, the provider's connectors or cloud
   sessions can act there as you. Disconnect GitHub from it, or sign the agent in
