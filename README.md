@@ -52,6 +52,9 @@ None is needed to start.
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
 step yourself, [install in standalone mode](#install).
 
+To see what the skills put into an agent's context, and to run their commands
+yourself, see [Inspect what the skills load](docs/inspect-skill-context.md).
+
 ## Why it works this way
 
 - [Guardrails](GUARDRAILS.md): the purpose, and the limits on any change.
