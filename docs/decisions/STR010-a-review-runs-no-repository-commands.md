@@ -50,10 +50,12 @@ found in the PR's worktree.
 - A review finds syntax, formatting and lint faults only by reading. CI is what
   checks for them, so a repository without CI has nothing that does.
 - A change to the review guide takes effect only once merged.
-- The PR is checked out in `~/.worktrees/<repo>/pr-*-review`, beside the
-  worktrees that changes are made in. The folder is not a sandbox. A tool that
-  you have told to trust everything under `~/.worktrees` also trusts the PR
-  there.
+- The PR is checked out in a `pr-*-review` folder beside the worktrees that
+  changes are made in: in `~/.worktrees/<repo>/`, or in the folder that
+  `STREAM_WORKTREES_DIR` chooses
+  ([STR014](STR014-the-harness-names-the-worktree-folder.md)). The folder is not
+  a sandbox. A tool that you have told to trust everything under it also trusts
+  the PR there.
 - An interrupted review leaves its directory behind. The next review removes
   those more than a day old.
 - A review doesn't start with any other filter, such as `git-crypt`'s, even a

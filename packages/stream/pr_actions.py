@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-from stream import pr_data, run, step_log
+from stream import pr_data, run, status, step_log
 
 DESCRIPTION = """Act on a PR of the current directory's repository. Text comes
 from a file, as quotes in it can break a shell argument."""
@@ -180,6 +180,7 @@ def checks(number):
         # A check run has no conclusion until it completes
         result = check.get("state") or check.get("conclusion") or "not finished"
         name = check.get("context") or check.get("name")
+        name = status.printable(name)
         lines.append(f"{result.lower()}: {name}")
     return "\n".join(lines) or "no checks have started"
 

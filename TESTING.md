@@ -17,7 +17,7 @@ You only need to do this once. Run commands from the root of the checkout.
 1. Install the Python in [`.python-version`](.python-version), the Node.js in
    [`.node-version`](.node-version) and `pnpm`. **Changes your machine**
 2. Install Prettier and ruff, in the main checkout. A worktree uses the main
-   checkout's copy.\
+   checkout's copy. **Changes your machine**\
    `make setup`\
    runs in: 1s once downloaded
 

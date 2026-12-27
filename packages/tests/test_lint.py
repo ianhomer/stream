@@ -103,6 +103,10 @@ class PrettierTest(unittest.TestCase):
                 run.return_value.returncode = 0
                 return lint.check_prettier(root, ["notes.md"], False), run
 
+    def test_takes_no_file_name_as_an_option(self):
+        _, run = self.check(Path("/pinned/bin"))
+        self.assertEqual(run.call_args.args[0][-2:], ["--", "notes.md"])
+
     def test_puts_the_pinned_node_first(self):
         passed, run = self.check(Path("/pinned/bin"))
         self.assertTrue(passed)

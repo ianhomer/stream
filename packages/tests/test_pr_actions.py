@@ -340,6 +340,12 @@ class ActionsTest(unittest.TestCase):
             ["failure: lint", "not finished: test", "pending: review"],
         )
 
+    def test_keeps_a_check_name_to_its_own_line(self):
+        name = "lint\x1b[2K\nsuccess: test"
+        found = {"statusCheckRollup": [{"name": name, "conclusion": "FAILURE"}]}
+        _, text, _ = act("checks", "1", results=[json.dumps(found)])
+        self.assertEqual(text.splitlines(), ["failure: lint[2Ksuccess: test"])
+
     def test_a_comment_on_a_file_needs_the_commit(self):
         code, _, calls = act("comment", "1", "--path", "a.md", text="text")
         self.assertEqual((code, calls), (1, []))
