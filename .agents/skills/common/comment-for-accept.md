@@ -3,7 +3,7 @@
 Read this only where `commentForAccept` in what [pr-data.py](pr-data.py) prints
 is `true`: the install asks an owner to confirm on the PR, as
 `install.py --comment-for-accept` does. It is the reviewer's install that
-counts, so it says whether yours does.
+counts, so when you review, `commentForAccept` reflects yours.
 
 It changes what [Owners](owners.md) says in the ways below. The rest of that
 page still applies.
