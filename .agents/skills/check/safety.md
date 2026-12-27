@@ -29,6 +29,10 @@ not its guardrails ask for it.
    from, and whether something already stops it. Where you can't tell, say so,
    and report it as a `TIP`.
 
+   Confirm a secret without its line being output: read only the lines around
+   it. Where they may hold a secret too, or don't settle it, report it as
+   unconfirmed, for the user to check.
+
 For known vulnerabilities, don't run an audit tool, as it loads the repository's
 config. Look up public advisories, sending only the name and version of a public
 package. Where you can't, say that they are `NOT CHECKED`.
@@ -38,8 +42,8 @@ package. Where you can't, say that they are `NOT CHECKED`.
 Never print the value of a secret, or part of it, in the report or anywhere
 else. Search so that only the file and line, or the commit, come out, never the
 text that matched, such as with `git grep -nI <pattern> | cut -d: -f1,2` or
-`git log --format=%h -G<pattern>`. Say what kind of secret it is and where.
-Don't try it to see whether it works.
+`git log --all --no-textconv --format=%h -G<pattern>`. Say what kind of secret
+it is and where. Don't try it to see whether it works.
 
 A committed secret is exposed even once it is deleted, so its fix is for the
 user to revoke or replace it, and then to remove it from the files.
