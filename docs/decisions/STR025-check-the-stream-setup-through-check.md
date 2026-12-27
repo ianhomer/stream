@@ -25,11 +25,11 @@ nothing named. Both only where the `stream` skill is installed.
 ## Consequences
 
 - `/check` reports GitHub settings again, where `stream` is installed.
-- In standalone mode there is no check of the install or of GitHub settings, a
+- In standalone mode there's no check of the install or of GitHub settings, a
   default branch that needs nothing to merge included.
 - `check` reads a page of `stream`, but runs no skill.
 - An existing install keeps a `stream-healthcheck` link that goes nowhere, until
-  it is deleted.
+  it's deleted.
 
 ## Rejected alternatives
 

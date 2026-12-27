@@ -23,12 +23,12 @@ Keeping findings local is an alternative to sharing them, not a replacement.
   keeps them local.
 - The mode is a setting of the local install, so reviews there use one mode or
   the other, without being told in each request.
-- It is clear which mode is enabled.
+- It's clear which mode is enabled.
 - Local findings are recorded in a Markdown file, one for each pull request of
   each repository.
 - A person can read that file and understand it on its own.
 - In local mode, fixing findings and reviewing again use that file as the source
-  of truth for what was found and what is still open.
+  of truth for what was found and what's still open.
 - No finding is lost: each is fixed, needs no change, is declined by an owner or
   is left open, across reviews and sessions.
 - Nothing from a local review, neither a finding nor a reply to one, is sent to

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from stream import changed, run
 
-DESCRIPTION = """Lint the files of the checkout it is run in. With no checks
+DESCRIPTION = """Lint the files of the checkout it's run in. With no checks
 named, runs all.
 
   syntax  compile the Python files
@@ -85,7 +85,7 @@ def pinned_version(root, name):
 
 
 def on_path(root, name):
-    """The tool on PATH, if it is the pinned version, or None."""
+    """The tool on PATH, if it's the pinned version, or None."""
     found = shutil.which(name)
     if not found:
         return None
@@ -166,7 +166,7 @@ def main(argv):
     if unknown:
         parser.error(f"unknown check: {unknown[0]}")
 
-    # The checkout it is run in, which may not be the one holding this code
+    # The checkout it's run in, which may not be the one holding this code
     root = Path(run.output(["git", "rev-parse", "--show-toplevel"]))
     files = list_files(root)
     if args.changed:

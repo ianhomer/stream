@@ -33,7 +33,7 @@ A test fails if a skill or agent definition names a `gh` command to run.
 - The scripts can't approve a PR, request changes, or merge one other than by
   auto-merge. An agent that ignores the skill can still run `gh`, so the
   repository's rules are what hold a merge back.
-- What is posted once, such as a comment, isn't tried again after a time limit,
+- What's posted once, such as a comment, isn't tried again after a time limit,
   as it may have gone through. The script says to look first.
 - A new kind of call needs a change to a script.
 

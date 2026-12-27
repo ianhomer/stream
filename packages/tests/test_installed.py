@@ -124,7 +124,7 @@ class SettingsTest(unittest.TestCase):
         state, about = installed.step_logging()
         self.assertEqual(state, "ON")
         self.assertIn("level is info", about)
-        self.assertIn("STREAM_LOG_LEVEL=warning is not a level", about)
+        self.assertIn("STREAM_LOG_LEVEL=warning isn't a level", about)
 
     def test_all_on(self):
         (self.config / "skills/stream").symlink_to(self.source)

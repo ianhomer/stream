@@ -24,7 +24,7 @@ opened.
 The agent's `gh` acts as a GitHub App, and the repository requires a code
 owner's approval. The app opens the PRs, so you can approve them.
 [The GitHub App guide](../github-app.md) has the setup, and `/check stream`
-reports what is missing as a recommendation.
+reports what's missing as a recommendation.
 
 ## Consequences
 

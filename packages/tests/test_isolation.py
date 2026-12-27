@@ -25,7 +25,7 @@ class GitConfigTest(unittest.TestCase):
 # no failure shows what gh printed. A wrapper, such as agent.py's, may ask
 # GitHub for a token before it starts gh, and fail at the proxy itself, in
 # urllib's words
-@unittest.skipUnless(shutil.which("gh"), "gh is not installed")
+@unittest.skipUnless(shutil.which("gh"), "gh isn't installed")
 class GitHubTest(unittest.TestCase):
     def assert_stopped(self, reasons, **extra):
         done = subprocess.run(

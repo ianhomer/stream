@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from stream import run
 
 DESCRIPTION = """Print the open PRs of a repository, where each one's review and
-findings stand, and what is needed next, from you or from the agent."""
+findings stand, and what's needed next, from you or from the agent."""
 
 QUERY = """
 query($owner:String!,$repo:String!){
@@ -29,7 +29,7 @@ query($owner:String!,$repo:String!){
   }
 }"""
 
-# A review that has been pending for longer has most likely stopped
+# A review that's been pending for longer has most likely stopped
 STALE = timedelta(hours=1)
 
 FAILED = (
@@ -100,7 +100,7 @@ def checks(pr):
 
 
 def assess(pr, now):
-    """A PR's state, and what is needed from the user and from the agent."""
+    """A PR's state, and what's needed from the user and from the agent."""
     review, detail = review_state(pr, now)
     threads = pr["reviewThreads"]["nodes"]
     unresolved = [t for t in threads if not t["isResolved"]]
@@ -129,10 +129,10 @@ def assess(pr, now):
                 f"check {len(replied)} unresolved thread(s) with replies, "
                 "which may be waiting on you"
             )
-        # What was not fetched may block it, so don't call it ready
+        # What wasn't fetched may block it, so don't call it ready
         partial = more_threads or more_checks
         blocked = conflicting or failed or unresolved or partial
-        # GitHub says UNKNOWN while it is still working out mergeability
+        # GitHub says UNKNOWN while it's still working out mergeability
         mergeable = pr["mergeable"] == "MERGEABLE"
         ready = review == "passed" and mergeable and not blocked
         if partial:

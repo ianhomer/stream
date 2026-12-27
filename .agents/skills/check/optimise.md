@@ -22,7 +22,7 @@ changing any of the functionality.
    out any where you can't tell.
 4. **Leave out work in flight** and what has been ruled out, as
    [next](next.md#steps) says.
-5. **Confirm each one** by reading the files it is about, and whatever uses what
+5. **Confirm each one** by reading the files it's about, and whatever uses what
    it would change.
 
 ## Report

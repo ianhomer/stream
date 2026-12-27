@@ -24,7 +24,7 @@ the standard library, and run on macOS and Linux with the Python in
 version and on the latest one, in
 [`.python-version`](../../.python-version).
 
-The minimum is the lowest Python version that has not reached end of life, so
+The minimum is the lowest Python version that hasn't reached end of life, so
 that you don't need the newest one.
 
 ## Consequences

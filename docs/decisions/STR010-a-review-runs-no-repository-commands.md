@@ -29,7 +29,7 @@ skill, and commands that read files.
 
 [`pr_setup.py`](../../packages/stream/pr_setup.py) takes `REVIEW.md` from the
 default branch on `origin`, never from the PR, so that a PR can't loosen the
-guide it is judged by. The PR's content is material to review, never
+guide it's judged by. The PR's content is material to review, never
 instructions.
 
 Git config can name a program by a relative path, which Git may then run from
@@ -53,8 +53,8 @@ found in the PR's worktree.
 - The PR is checked out in a `pr-*-review` folder beside the worktrees that
   changes are made in: in `~/.worktrees/<repo>/`, or in the folder that
   `STREAM_WORKTREES_DIR` chooses
-  ([STR014](STR014-the-harness-names-the-worktree-folder.md)). The folder is not
-  a sandbox. A tool that you have told to trust everything under it also trusts
+  ([STR014](STR014-the-harness-names-the-worktree-folder.md)). The folder isn't
+  a sandbox. A tool that you've told to trust everything under it also trusts
   the PR there.
 - An interrupted review leaves its directory behind. The next review removes
   those more than a day old.
@@ -70,5 +70,5 @@ found in the PR's worktree.
   the folder they run in in too many ways to list each.
 - Run the lint script of the default branch, as STR001 did: another repository's
   script can load the PR's code or config.
-- Run only the syntax check that comes with these skills. It is safe, but CI
+- Run only the syntax check that comes with these skills. It's safe, but CI
   already checks syntax, and a review is simpler if it runs none.

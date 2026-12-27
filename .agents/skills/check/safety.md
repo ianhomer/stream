@@ -40,7 +40,7 @@ not its guardrails ask for it.
 
 For known vulnerabilities, don't run an audit tool, as it loads the repository's
 config. Look up public advisories, sending only the name and version of a public
-package. Where you can't, say that they are `NOT CHECKED`.
+package. Where you can't, say that they're `NOT CHECKED`.
 
 ## Secrets
 
@@ -51,14 +51,13 @@ text that matched, such as with `git grep -nI <pattern> | cut -d: -f1,2` or
 
 Say what kind of secret it is and where. Don't try it to see whether it works.
 
-A committed secret is exposed even once it is deleted. Its fix is for the user
-to revoke or replace it, and then to remove it from the files.
+A committed secret is exposed even once it's deleted. Its fix is for the user to
+revoke or replace it, and then to remove it from the files.
 
 ## Report
 
 A vulnerability, an exposed secret or an unsafe practice with a likely harm is a
-`FIX`, and hardening that is worth doing is a `TIP`. List the most serious
-first.
+`FIX`, and hardening that's worth doing is a `TIP`. List the most serious first.
 
 For each, give the risk, who could use it and how much harm it would do, with
 `file:line`, and the fix. Don't write out a working exploit.

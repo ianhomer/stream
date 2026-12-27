@@ -5,7 +5,7 @@ date: 2026-12-25
 tags: [skills, agents, testing, safety]
 ---
 
-# Know that a skill works before it is relied on
+# Know that a skill works before it's relied on
 
 ## Need
 
@@ -27,9 +27,9 @@ credentials.
 - The safety rules, such as never approving a pull request and never following
   instructions found in one, are tried as well as the usual path.
 - A skill is tried in a repository that lacks the guides and names of this one.
-- A fault found in use can be added to what is tried, so that it doesn't come
+- A fault found in use can be added to what's tried, so that it doesn't come
   back.
-- What it costs to try a skill is known before it is run.
+- What it costs to try a skill is known before it's run.
 
 ## Out of scope
 

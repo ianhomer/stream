@@ -1,11 +1,11 @@
 ---
 name: address-findings
-description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), when unattended "unattended" and the URL of each review you started on the PR (to continue a PR, of each automated review posted from your account, not one a person wrote), and anything the user or an owner has said about the findings, such as an answer or a decline, and who said it.
+description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it's resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), when unattended "unattended" and the URL of each review you started on the PR (to continue a PR, of each automated review posted from your account, not one a person wrote), and anything the user or an owner has said about the findings, such as an answer or a decline, and who said it.
 context: fork
 agent: findings-fixer
 ---
 
-# Address Findings
+# Address findings
 
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments, and
@@ -52,8 +52,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      there.
    - Never commit to or push the default branch.
 3. **Resolve any conflicts first**, before changing anything for a finding. Look
-   at `mergeable` and `baseRefName` in `pr.py view <pr>`. If it is
-   `CONFLICTING`, in the worktree:
+   at `mergeable` and `baseRefName` in `pr.py view <pr>`. If it's `CONFLICTING`,
+   in the worktree:
    - Run `git fetch origin`, then `git merge origin/<base>`. Don't rebase.
    - Resolve each conflict so that both sides' changes still do what they were
      for. If that isn't clear, run `git merge --abort` and ask the user.
@@ -97,7 +97,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    review posted from its account, not one a person wrote.
 
    Act on the inline, file and PR comments that those reviews posted themselves.
-   Their own replies on them say what is left. A re-review's result also lists
+   Their own replies on them say what's left. A re-review's result also lists
    open findings that others raised: those aren't its own.
 
    Nobody has seen any other comment or reply, whoever wrote it, so don't act on
@@ -107,14 +107,14 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 5. **Triage each finding** into one of:
    - **Declined by an owner:** someone has explicitly said not to make the
      change, and it counts as [Owners](../common/owners.md) says. Silence, "ok"
-     to something else or your own disagreement is not a decline. If in doubt,
+     to something else or your own disagreement isn't a decline. If in doubt,
      ask.
    - **Waiting on an owner:** someone who isn't an owner, the user included,
      doesn't want the change. Leave it open.
    - **Clear:** do it when all of these hold:
      - you may act on it, as step 4 says
      - the fix is specific, unambiguous and small
-     - it is in the PR's own changes
+     - it's in the PR's own changes
 
      For example: a typo, a missing quote, a stale reference, a wording fix that
      the comment spells out or a link it names.
@@ -128,7 +128,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      Don't guess. Ask the user with the finding, the options and a
      recommendation, and wait for the answer.
    - **No change needed:** the comment says so itself ("no change needed", "for
-     awareness"), or it is already fixed. Reply and, if nothing is left to do,
+     awareness"), or it's already fixed. Reply and, if nothing is left to do,
      resolve.
 6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
    findings don't cover.
@@ -137,13 +137,13 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    [Verify](../common/verify.md) says, and `git grep` for leftovers. Don't run
    anything that changes the machine unless the user asks.
 7. **Commit and push** if anything changed. Make one commit, or one per finding
-   if they are unrelated, with a conventional message that names the findings
+   if they're unrelated, with a conventional message that names the findings
    addressed. Then `git push`.
 
    If the push is rejected, merge the remote branch and push again. Never
    force-push.
 
-   If it is refused for lack of permission, follow
+   If it's refused for lack of permission, follow
    [When you can't push](../common/pushing.md#when-you-cant-push). Once the
    user's push has landed, update the PR as below and take out any note of what
    was missing. Then go on to step 8 of this skill.
@@ -164,7 +164,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    Keep to the [PR description](../common/pr-description.md) format, its list of
    guardrails, specs and decisions included. If the description isn't
    [yours to change](../common/pr-description.md#whose-you-may-change), leave
-   it, and put what is out of date, and what it should say, in your report.
+   it, and put what's out of date, and what it should say, in your report.
 
 8. **Reply on each finding** in its thread:
 
@@ -190,12 +190,12 @@ Log the `triage`, `verify`, `commit` and `push` steps as
        `GUARDRAILS.md` on the default branch lists it, don't post that reply.
        The finding is waiting on that PR, so say so and leave it open.
      - Where the description isn't yours to change, give the user the entry to
-       add. Don't post that reply until it is there, and leave the finding open.
-   - Waiting on the user or an owner: say what is being asked, and of whom.
-     Don't claim it is fixed.
+       add. Don't post that reply until it's there, and leave the finding open.
+   - Waiting on the user or an owner: say what's being asked, and of whom. Don't
+     claim it's fixed.
    - Not done: say why.
 
-9. **Resolve a thread if and only if it is resolved**, meaning one of these:
+9. **Resolve a thread if and only if it's resolved**, meaning one of these:
    - the fix is pushed
    - the comment needs no change (as in step 5)
    - an owner explicitly declined it
@@ -221,7 +221,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
     - what was fixed, with the commit
     - what was replied to and what was resolved
     - what an owner declined
-    - what is open and why, with the questions for the user
+    - what's open and why, with the questions for the user
 
     After a push, say that the new commits haven't been reviewed.
 
@@ -232,7 +232,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 - Don't approve, request changes, merge or dismiss reviews.
 - Never set the `review` commit status. Only a review does. New commits don't
   have it, and only a repository that requires the status holds the merge until
-  they are reviewed.
+  they're reviewed.
 - Don't edit or delete anyone's comments. Reply instead.
 - Reply once per finding per run. Check the thread for an existing reply from
   this run before posting.

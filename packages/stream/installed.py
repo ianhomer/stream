@@ -12,17 +12,17 @@ DESCRIPTION = """Check that this clone's skills and agents are linked
 into Claude Code's user config. Check that this machine has what they need, and
 say which optional settings are on.
 
-Changes nothing, and exits 1 if something needs fixing, which a setting that is
+Changes nothing, and exits 1 if something needs fixing, which a setting that's
 off doesn't."""
 
 COMMANDS = ("git", "gh")
 
-# install.py skips what is already there
+# install.py skips what's already there
 REPLACE = "move or delete it, then run install.py"
 
 
 def linked(source, directory):
-    """The result of one skill or agent, and what is wrong with it."""
+    """The result of one skill or agent, and what's wrong with it."""
     target = directory / source.name
     if target.is_symlink() and target.exists() and target.samefile(source):
         return "OK", f"{target} is installed"
@@ -173,7 +173,7 @@ def step_logging():
     value = os.environ.get(step_log.LEVEL, "")
     if value and value.lower() != level:
         ignored = f"{step_log.LEVEL}={step_log.clean(value)}"
-        about = f"step log: level is {level}, as {ignored} is not a level"
+        about = f"step log: level is {level}, as {ignored} isn't a level"
     if step_log.enabled("info"):
         return "ON", f"{about}, so info steps are logged"
     return "OFF", f"{about}, so info steps aren't logged"
@@ -190,7 +190,7 @@ def settings(repo, config, app_config):
 
 
 def check(repo, config):
-    """Every result, as (result, what it is about) pairs."""
+    """Every result, as (result, what it's about) pairs."""
     results = [
         linked(source, config / kind) for source, kind in install.sources(repo)
     ]

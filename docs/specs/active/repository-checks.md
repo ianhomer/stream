@@ -10,12 +10,12 @@ tags: [check, guardrails, testing, voice, safety, security, github]
 ## Need
 
 A repository's owner who works with agents relies on it stating its limits,
-being testable and being configured to hold back what isn't ready. It is hard to
-tell by eye what is missing.
+being testable and being configured to hold back what isn't ready. It's hard to
+tell by eye what's missing.
 
 ## Requirements
 
-- One command reports on any repository. It reports only what is named. With
+- One command reports on any repository. It reports only what's named. With
   nothing named, it reports everything these requirements ask of it, work in
   flight, unfinished work and waiting decisions included.
 - The same command reports whether these skills are installed and configured,
@@ -41,7 +41,7 @@ tell by eye what is missing.
   apart from needing no check or approval to merge, below. An exemption isn't an
   end state: it says whether what it covers will be fixed later, or the rule
   will be changed.
-- An exemption MUST be recorded: in the pull request if it is for that change
+- An exemption MUST be recorded: in the pull request if it's for that change
   alone. A long standing or wide ranging one from a guardrail goes under it in
   `GUARDRAILS.md`. One from another guide goes in a decision record.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
@@ -74,9 +74,9 @@ tell by eye what is missing.
 - Each point can be referred to by name.
 - Each point that suggests a change has a priority by the size of its impact: P1
   large, P2 medium or P3 low.
-- A point that is fixed is not raised again. One with an exemption recorded for
-  good is listed as an exemption, not a failure, until it is fixed or the rule
-  is changed.
+- A point that's fixed isn't raised again. One with an exemption recorded for
+  good is listed as an exemption, not a failure, until it's fixed or the rule is
+  changed.
 - An exemption never changes the rule itself. Needing no check or approval to
   merge stays a failure.
 
@@ -84,10 +84,10 @@ tell by eye what is missing.
 
 - Changing GitHub settings, which are the user's to change.
 - Reviewing a particular change.
-- What is reported of the work in flight, unfinished work and decisions, which
+- What's reported of the work in flight, unfinished work and decisions, which
   [change workflow](change-workflow.md) covers, apart from how many are listed.
 
 ## Success
 
 After acting on the report, a repository has no failures left and fixed points
-don't come back. Each exemption that is left says how it will end.
+don't come back. Each exemption that's left says how it will end.

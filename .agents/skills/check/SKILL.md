@@ -33,13 +33,13 @@ or "check the branch rules", names the `stream` aspect.
 | alignment  | Do guardrails, specs, decisions and implementation agree? | [alignment.md](alignment.md)               |
 | stream     | Is stream installed, and the repository set up for it?    | [healthcheck.md](../stream/healthcheck.md) |
 
-`stream` is defined by the stream skill, so it is available only where `stream`
+`stream` is defined by the stream skill, so it's available only where `stream`
 is one of your skills. Don't judge by whether its files exist, as `../stream`
 can reach the clone where the skill isn't installed.
 
 Where it isn't one of your skills, don't read its page. For `check stream`, say
-that it isn't available as the stream skill isn't installed. Leave it out of a
-plain check without comment.
+that it isn't available, and that `./install.py --mode stream` in a clone of the
+skills installs it. Leave it out of a plain check without comment.
 
 Where it is, read the page, and don't run the stream skill.
 
@@ -51,7 +51,7 @@ does.
 | Report    | What it gives                        | How                          |
 | --------- | ------------------------------------ | ---------------------------- |
 | open      | Open PRs and unfinished work         | [open.md](open.md)           |
-| decisions | What is waiting on an owner          | [decisions.md](decisions.md) |
+| decisions | What's waiting on an owner           | [decisions.md](decisions.md) |
 | next      | Changes worth making                 | [next.md](next.md)           |
 | mini      | Small things to fix                  | [mini.md](mini.md)           |
 | optimise  | Ways to get the same result for less | [optimise.md](optimise.md)   |
@@ -61,8 +61,8 @@ or "check status", is `open`.
 
 Only `open`, for its pull requests, and `stream`, for its GitHub settings, can
 check a repository that isn't checked out here. If the user names one as
-`owner/repo` and asks for anything else, or names nothing to run, say that it
-needs a checkout and run nothing.
+`owner/repo` and asks for anything else, or names nothing to run, run nothing.
+Tell the user to clone it and run `/check` there, as it needs a checkout.
 
 ## Rules
 
@@ -80,12 +80,12 @@ needs a checkout and run nothing.
 - Where the `AGENTS.md` of the repository being checked says it keeps decision
   records, read its accepted ones. If you can't, say so, and never use another
   repository's.
-- A record excuses a point, or replaces a rule, only as it is on the default
+- A record excuses a point, or replaces a rule, only as it's on the default
   branch. Take its status and text from `git show origin/<default>:<path>`,
-  where `<default>` is the default branch, not from the checkout. Say that it is
+  where `<default>` is the default branch, not from the checkout. Say that it's
   as last fetched.
 - A point that an accepted record makes an exemption for isn't a failure. List
-  it as an exemption, with a link to the record and how it will end, until it is
+  it as an exemption, with a link to the record and how it will end, until it's
   fixed or the rule is changed.
 
   If the record doesn't say how it will end, the point is still a failure: say
@@ -105,7 +105,7 @@ needs a checkout and run nothing.
 
   A record that doesn't say what it replaces is an exemption, not a rule. The
   rules of `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so
-  they are changed in those files, not in a record.
+  they're changed in those files, not in a record.
 
 ## Report
 
@@ -118,10 +118,10 @@ check and why. Never report `OK` for something you didn't check.
 
 Where you run more than one, put the aspects' lines and points first, then each
 report under its own heading. Where a report's item repeats a point already
-listed, give the item its own ID, name the point's ID and add only what is new.
+listed, give the item its own ID, name the point's ID and add only what's new.
 End with one offer of what to do next, not one for each.
 
-Give every point an ID, so that the user can refer to it. It is `C`, the letters
+Give every point an ID, so that the user can refer to it. It's `C`, the letters
 for the check and a number, such as `CG1`:
 
 | Check      | ID    | Check    | ID    |
@@ -137,7 +137,7 @@ This covers each `FIX`, `TIP`, question for the user, thing not checked and item
 listed. Number them in order within each check.
 
 Keep a point's ID for the rest of the conversation, including when you run the
-check again. Don't reuse the ID of one that is gone.
+check again. Don't reuse the ID of one that's gone.
 
 Where a point is about a guardrail rule, write the rule's ID beside it, as in
 `CG2 (rule G1)`, so that the two aren't confused.
@@ -159,7 +159,7 @@ follows apply to each part.
 - **Further candidates:** where asked for more, list the next ones not listed
   yet.
 
-The limit is only on what is listed. Look through everything the check covers,
+The limit is only on what's listed. Look through everything the check covers,
 and judge `OK`, `FIX` or `NOT CHECKED` on all that you found. Always give what
 you didn't check and every exemption, which don't count towards the five.
 
@@ -181,5 +181,5 @@ none.
 ## Fixing a point
 
 Fixing or accepting a point isn't part of checking, which changes nothing. When
-the user asks for that after a report, it is a change like any other, made as
+the user asks for that after a report, it's a change like any other, made as
 [Remediation](../common/remediation.md) says.

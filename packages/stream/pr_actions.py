@@ -1,7 +1,7 @@
 """Everything the skills do on GitHub to a PR, other than read its findings.
 
 The skills use this in place of gh. Each call has a time limit, and is tried
-again only where that is safe. It can neither approve a PR nor merge one past
+again only where that's safe. It can neither approve a PR nor merge one past
 the repository's rules.
 """
 
@@ -31,7 +31,7 @@ AUTHORED = """query($owner:String!,$repo:String!,$pr:Int!){
     pullRequest(number:$pr){viewerDidAuthor}}}"""
 
 NOT_OURS = """the description was left alone: the account signed in didn't \
-open this PR, so only its author may change it. Tell the user what is stale."""
+open this PR, so only its author may change it. Tell the user what's stale."""
 
 # The commands that change something, and the step that each logs
 STEPS = {
@@ -58,7 +58,7 @@ class Refused(Exception):
 def read_text(path):
     text = path.read_text()
     if not text.strip():
-        raise Refused(f"nothing in {path}")
+        raise Refused(f"nothing in {path}. Write the text to it.")
     return text
 
 
@@ -100,7 +100,7 @@ def create(title, body, base=None):
 
 
 def opened_by_us(number):
-    """Whether the account that is signed in opened the PR."""
+    """Whether the account that's signed in opened the PR."""
     which = ["-F", "owner={owner}", "-F", "repo={repo}", "-F", f"pr={number}"]
     found = pr_data.ask(AUTHORED, *which)
     return found["repository"]["pullRequest"]["viewerDidAuthor"] is True
@@ -108,7 +108,7 @@ def opened_by_us(number):
 
 def edit(number, title=None, body=None, base=None):
     if title is None and body is None and base is None:
-        raise Refused("give a title, a file or a base to change")
+        raise Refused("give --title, --file or --base to say what to change")
     # A safeguard: nobody else's description is ever written over
     if body is not None and not opened_by_us(number):
         raise Refused(NOT_OURS)
@@ -142,16 +142,16 @@ def auto_merge_new(url, base=None):
 
     A safeguard: nothing else turns it on, so it can't be set on a PR that was
     already there. Where it isn't turned on now, only a person can do it.
-    Whether it is known to be on, and the line to print.
+    Whether it's known to be on, and the line to print.
     """
     by_hand = "Only a person can turn it on."
     try:
         if base and base != default_branch():
-            why = "the base is not the default branch"
+            why = "the base isn't the default branch"
             return False, f"auto-merge is off: {why}. {by_hand}"
         options = ["--auto", f"--{merge_method()}"]
     except run.CommandError as error:
-        return False, f"auto-merge could not be turned on: {error}\n{by_hand}"
+        return False, f"auto-merge couldn't be turned on: {error}\n{by_hand}"
     try:
         # Once only, as a second try would turn it on after the PR was created
         run.output(["gh", "pr", "merge", url, *options])
@@ -159,7 +159,7 @@ def auto_merge_new(url, base=None):
         if run.unsure(error):
             check = "Check the PR, and don't try to turn it on again."
             return False, f"auto-merge may be on: {error}\n{check}"
-        return False, f"auto-merge could not be turned on: {error}\n{by_hand}"
+        return False, f"auto-merge couldn't be turned on: {error}\n{by_hand}"
     return True, "auto-merge is on"
 
 
@@ -212,7 +212,7 @@ def comment(number, body, path=None, commit=None):
     if path is None:
         return post(f"issues/{number}/comments", {"body": body})["html_url"]
     if commit is None:
-        raise Refused("a comment on a file needs the commit")
+        raise Refused("a comment on a file needs the commit. Add --commit.")
     payload = {
         "body": body,
         "path": path,
@@ -424,7 +424,7 @@ def act(args):
         yield underway(args.commit)
     elif command == "result":
         if args.open < 0:
-            raise Refused("open can't be less than 0")
+            raise Refused("--open must be 0 or more")
         yield result(args.commit, args.open, args.url)
     elif command == "review":
         yield from post_review(args.pr, args.commit, read_text(args.file))

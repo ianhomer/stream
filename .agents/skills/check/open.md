@@ -1,7 +1,7 @@
 # Open
 
-Report the work that is open or was started and not finished. That is each open
-PR, where its review stands and who needs to act, and what is left in the
+Report the work that's open or was started and not finished. That's each open
+PR, where its review stands and who needs to act, and what's left in the
 checkout. This looks through the machine, so it finds work that other sessions
 left.
 
@@ -16,14 +16,14 @@ left.
    ```
 
    It changes nothing, so it reads `origin` as last fetched. It exits 2 if it
-   could not check: give the error and don't guess the result.
+   couldn't check: give the error and don't guess the result.
 
    If the repository isn't checked out here, get only its [open PRs](#open-prs)
    and skip step 2. Say that no checkout or work in progress was checked.
 
-2. **Look for agreed work that is only partly done** in specs or decision
-   records that their guide marks as work in progress. The repository's
-   `AGENTS.md` says where they are. Read those from the default branch.
+2. **Look for agreed work that's only partly done** in specs or decision records
+   that their guide marks as work in progress. The repository's `AGENTS.md` says
+   where they are. Read those from the default branch.
 
 3. **Add what only this conversation knows:**
    - questions you asked the user that are still unanswered
@@ -41,7 +41,7 @@ left.
    - What could be lost first: uncommitted changes, commits that aren't pushed
      and stashes.
    - Then commits with no PR, or that a PR merged or closed without.
-   - Then what is needed from the user.
+   - Then what's needed from the user.
    - Then work in progress.
 
    Then the open PRs, each with its link, review, open findings and anything
@@ -60,16 +60,16 @@ To get only the open PRs of a repository, use [status.py](status.py):
 python3 <skill-dir>/status.py
 ```
 
-For another repository, pass it as `owner/repo`. It exits 2 if it could not
+For another repository, pass it as `owner/repo`. It exits 2 if it couldn't
 check: give the error and don't guess the result.
 
 ## Reading the output
 
-- What is on `origin` may be out of date: say so. A branch that has since been
+- What's on `origin` may be out of date: say so. A branch that has since been
   deleted there can still show.
 - A branch whose commits went into another PR, such as one that was
-  cherry-picked, still shows. Say so only if you have checked.
-- A worktree or branch can belong to a session that is still running.
+  cherry-picked, still shows. Say so only if you've checked.
+- A worktree or branch can belong to a session that's still running.
 - A review is `underway` or `due` for the latest commit, so a push makes it due
   again.
 - A finding can have no thread, so for a failed review the number in its

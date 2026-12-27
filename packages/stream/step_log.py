@@ -15,7 +15,7 @@ from stream import run
 DESCRIPTION = """Log a step that a skill took, or show the log. A step is
 logged if its level is STREAM_LOG_LEVEL or above: debug, info (the default), warn
 or error. The log is steps.jsonl, in the folder that STREAM_LOG_DIR names, or in
-~/.local/state/stream if that is unset or empty."""
+~/.local/state/stream if that's unset or empty."""
 
 LEVEL = "STREAM_LOG_LEVEL"
 # Lowest first
@@ -52,7 +52,7 @@ FOLLOW_WAIT = 1
 
 
 def threshold():
-    """The lowest level that is logged."""
+    """The lowest level that's logged."""
     value = os.environ.get(LEVEL, "").lower()
     return value if value in LEVELS else DEFAULT_LEVEL
 
@@ -65,7 +65,10 @@ def log_file():
     value = os.environ.get(VARIABLE)
     folder = Path(value) if value else Path.home() / ".local/state/stream"
     if not folder.is_absolute():
-        raise ValueError(f"{VARIABLE} is not an absolute path: {value}")
+        raise ValueError(
+            f"{VARIABLE} isn't an absolute path: {value}. "
+            "Set it to an absolute path, or unset it."
+        )
     return folder / NAME
 
 
@@ -81,7 +84,7 @@ def open_log(path, flags):
     fd = os.open(path, flags | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
     if not stat.S_ISREG(os.fstat(fd).st_mode):
         os.close(fd)
-        raise OSError(f"not a file: {path}")
+        raise OSError(f"not a file: {path}. Move it aside.")
     return fd
 
 

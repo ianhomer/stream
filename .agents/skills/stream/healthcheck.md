@@ -1,7 +1,7 @@
 # Stream healthcheck
 
-The `check` skill reads this page for `check stream`. It is in the stream skill,
-so that it is only available where that skill is installed.
+The `check` skill reads this page for `check stream`. It's in the stream skill,
+so that it's only available where that skill is installed.
 
 Check that stream is installed and configured OK, and report what needs fixing:
 
@@ -50,7 +50,7 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
    `python3 <skill-dir>/../stream/branch-rules.py owner/repo`.
 
    It exits 0 if everything passes, 1 if something needs fixing and 2 if it
-   could not check.
+   couldn't check.
 
 3. **Report** as `check`'s [Report](../check/SKILL.md#report) says. Give a line
    for each part, the install first, starting with `OK`, `FIX` or `NOT CHECKED`,
@@ -66,11 +66,11 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 
    For each `FIX`, say what to change, using what the script prints, and give
    any settings URL it prints. A `TIP` is a recommendation, not a failure: pass
-   it on as one. A `SKIP` is not checked.
+   it on as one. A `SKIP` isn't checked.
 
    Never report `OK` for something you didn't check. The script doesn't know
    about decision records, so apply any exemption or rule of the repository's
-   own to what it prints. If it could not check, give the error and don't guess
+   own to what it prints. If it couldn't check, give the error and don't guess
    the result.
 
 ## Optional settings
@@ -84,11 +84,11 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 | Comment for accept | An owner confirms on the PR, beyond approval           | `install.py --comment-for-accept`   |
 | Step log           | The skills' steps are logged, in this session          | `STREAM_LOG_LEVEL`, `info` if unset |
 
-They are the user's choice, so `ON` and `OFF` are neither a pass nor a failure.
+They're the user's choice, so `ON` and `OFF` are neither a pass nor a failure.
 Give them no ID or priority, and always list them all, whatever the
 [top five](../check/SKILL.md#how-many) leaves out.
 
-A `SKIP` is not checked, so it is a point, unless a `FIX` already covers what is
+A `SKIP` isn't checked, so it's a point, unless a `FIX` already covers what's
 wrong, as one does for stream mode. List that setting as not checked, but give
 it no point of its own.
 
@@ -137,13 +137,13 @@ These repository settings are also recommended:
   reads as the PRs do.
 - Automatically delete head branches, so that merged branches don't pile up.
   When GitHub deletes one, it points any open PR based on it at that branch's
-  own base. So a stacked PR doesn't merge into a branch that is finished with.
+  own base. So a stacked PR doesn't merge into a branch that's finished with.
 
 ## Recommended: the agent acts as a GitHub App
 
 We recommend the setup in the [GitHub App guide](../../../docs/github-app.md),
 so that only the user's approval lets an agent's change merge. The script checks
-it, and reports what is missing as a `TIP`:
+it, and reports what's missing as a `TIP`:
 
 - `gh` acts as the app, and keeps no login of the user's.
 - Where `git` pushes over HTTPS, it signs in as the app. Pushing over SSH as the
@@ -158,7 +158,7 @@ it, and reports what is missing as a `TIP`:
 - The default branch requires a code owner's approval.
 
 The sign-in checks are of the checkout you run in, so run the check from the
-agent's session. For a repository named as `owner/repo`, they are reported as
+agent's session. For a repository named as `owner/repo`, they're reported as
 `SKIP`.
 
 `branch-rules.py` can't see:
