@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check open", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|alignment|status|open|decisions|next|mini|optimise] [owner/repo]"
+description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, its security (safety) and the alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check safety", "security check", "check alignment", "check status", "what's in flight", "what needs my attention", "check open", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|safety|alignment|status|open|decisions|next|mini|optimise] [owner/repo]"
 ---
 
 # Check
@@ -19,11 +19,12 @@ Write any command for the user to run as
 | guardrails | Does the repository comply with every one?                | [guardrails.md](guardrails.md) | Yes     |
 | testing    | Is testing set up well?                                   | [testing.md](testing.md)       | Yes     |
 | voice      | Is the writing in the repository's voice?                 | [voice.md](voice.md)           | Yes     |
+| safety     | Are there vulnerabilities, risks or unsafe practices?     | [safety.md](safety.md)         | No      |
 | alignment  | Do guardrails, specs, decisions and implementation agree? | [alignment.md](alignment.md)   | No      |
 
-Run the aspects the user names, or the default ones if they name none.
-`alignment` is a deep check, which reads much of the repository, so run it only
-when the user names it. Read only the files for the aspects you run.
+Run the aspects the user names, or the default ones if they name none. `safety`
+and `alignment` are deep checks, which read much of the repository, so run one
+only when the user names it. Read only the files for the aspects you run.
 
 GitHub settings aren't an aspect: the
 [`stream-healthcheck`](../stream-healthcheck/SKILL.md) skill checks them.
@@ -104,8 +105,9 @@ for the check and a number, such as `CG1`:
 | guardrails | `CG1` | status   | `CS1` |
 | testing    | `CT1` | open     | `CU1` |
 | voice      | `CV1` | next     | `CN1` |
-| alignment  | `CA1` | mini     | `CM1` |
-| decisions  | `CD1` | optimise | `CO1` |
+| safety     | `CF1` | mini     | `CM1` |
+| alignment  | `CA1` | optimise | `CO1` |
+| decisions  | `CD1` |          |       |
 
 This covers each `FIX`, `TIP`, question for the user, thing not checked and item
 listed. Number them in order within each check. Keep a point's ID for the rest

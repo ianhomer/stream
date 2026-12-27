@@ -2,7 +2,7 @@
 id: repository-checks
 status: active
 date: 2026-12-25
-tags: [check, guardrails, testing, voice, github]
+tags: [check, guardrails, testing, voice, safety, security, github]
 ---
 
 # Know whether a repository is set up well
@@ -22,6 +22,9 @@ tell by eye what is missing.
 - A deeper check, run only when asked for, reports whether the guardrails,
   specs, decisions and implementation agree, and whether each gap between them
   is explicit. It reports the five most serious misalignments.
+- A deeper check, run only when asked for, reports the security vulnerabilities,
+  security risks and unsafe practices in the repository, the most serious first.
+  It never shows the value of a secret.
 - When asked what to do next, it recommends the five changes most worth making,
   and why.
 - When asked for something mini, it lists five small things to fix.
