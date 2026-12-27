@@ -81,7 +81,7 @@ make lint  # syntax and formatting
   - **⚠️ BLOCK** Must be fixed before merging (leaks a secret, loses user data,
     runs unreviewed code, wrong intent).
   - **RECOMMEND** Important quality, portability or edge-case concern.
-  - **TINY** Optional polish. It still blocks the merge until it is fixed or a
+  - **TINY** Optional polish. It still blocks the merge until it is fixed or an
     owner explicitly declines it.
 - **Verification:** what was read and checked, and what wasn't. Don't note that
   tests and lint weren't run, as they are always left to CI.
