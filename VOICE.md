@@ -17,7 +17,7 @@ Content MUST be succinct and relevant.
 
 ## V2. Plain and direct
 
-Use plain words. Start with the point, or with what to do.
+Use plain words.
 
 - A sentence MUST hold one idea, in 25 words or fewer.
 - A paragraph MUST hold one point, in three sentences or fewer.
@@ -40,7 +40,7 @@ Write:
 
 ## V3. Say why, briefly
 
-Where a rule isn't obvious, give its reason in a clause: "Make each change in
+Where something isn't obvious, give its reason in a clause: "Make each change in
 its own worktree, so that we can work on several at once." You MUST NOT justify
 what is obvious.
 
