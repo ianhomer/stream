@@ -31,7 +31,7 @@ reports what is missing as a recommendation.
 - Commits are attributed to you, while PRs, reviews and comments are the app's.
 - Pushing over SSH as yourself is accepted, as the app still opens the PR. Such
   a push can do what you can, including change workflows where the
-  [app's are protected](STR026-protect-workflows-only-when-asked.md).
+  [app's are protected](STR027-protect-workflows-only-when-asked.md).
 - The token is cached in a directory of its own, so that a sandbox can write
   there without being able to change the `gh` that runs outside it.
 - Without last-push approval, someone who pushes to a PR opened by another

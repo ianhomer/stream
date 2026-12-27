@@ -36,8 +36,9 @@ give it the PR's number.
    - Wait for its report, and don't change the PR's worktree until then. Ask the
      user the questions it reports, then run it again with the same arguments,
      their answers and who gave them.
-   - If it reports a refused push, give the user its steps. Once they have
-     pushed, run it again with the same arguments, saying that the push landed.
+   - If it reports a refused push, tell the user why, with any steps it gives
+     for them. Once they have pushed, run it again with the same arguments,
+     saying that the push landed.
    - A new run can't see the one before. So when you run it again, say that it
      follows up that run's work, and give the branch, worktree and any PR URL
      from its report.
@@ -68,8 +69,9 @@ give it the PR's number.
    - The skill runs in a subagent. Wait for its report, and don't change the
      PR's worktree until then. Ask the user the questions it reports, then run
      it again with the same arguments, their answers and who gave them.
-   - If it reports a refused push, give the user its steps. Once they have
-     pushed, run it again with the same arguments, saying that the push landed.
+   - If it reports a refused push, tell the user why, with any steps it gives
+     for them. Once they have pushed, run it again with the same arguments,
+     saying that the push landed.
    - Leave a review that the user or anyone else started until the user asks.
 4. **Request a re-review** with the `review-pr` skill if step 3 replied to a
    finding or pushed a commit, once every open finding is fixed, declined by an

@@ -1,5 +1,5 @@
 ---
-id: STR026
+id: STR027
 status: accepted
 date: 2026-12-27
 scope:
@@ -44,6 +44,9 @@ standard library can't write TOML, so `install.py` edits only that key.
 - What the skills say of protection is in a page of its own, which
   `refused-push.py` names only when a push is refused and the setting is on, or
   can't be read. Otherwise it takes none of the agent's context.
+- The steps that hand a refused push to the user are on that page too. With
+  protection off, the agent only says why a push was refused, whatever the
+  reason.
 - An app registered without the permission stays protected until its owner adds
   it.
 
