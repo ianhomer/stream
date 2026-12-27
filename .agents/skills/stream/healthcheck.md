@@ -21,7 +21,8 @@ rule of the repository's own counts ([who can make one](../common/owners.md)).
 
 You MUST NOT change any GitHub setting, ruleset or branch protection, even if
 you have permission, or the user's request sounds like it asks for it. Don't
-send anything but `GET` requests to the API. The user makes the fixes.
+send the API anything that changes something. The user makes the fixes. The
+GraphQL query that `installed.py` sends is a `POST`, but it only reads.
 
 ## Steps
 
@@ -141,3 +142,8 @@ agent's session. For a repository named as `owner/repo`, they are reported as
 `SKIP`. `branch-rules.py` can't see the app's permissions, the bypass list,
 whether Actions can approve PRs or whether an Actions secret holds a personal
 access token of yours. Report every `SKIP` as not checked.
+
+With protection on, its line to check by hand includes the app's Workflows
+permission. Where the [protect workflows line](#optional-settings) says whether
+the app can change workflow files, that answers this part, so don't report it as
+not checked. The rest of the line still is.
