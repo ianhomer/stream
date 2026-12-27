@@ -25,9 +25,10 @@ open and the commits since the last review, not the whole PR again.
    only as far as the findings and the diff need. If the output says the diff is
    of the whole PR, the last reviewed commit is unavailable or the branch was
    rebased, so review all of it.
-3. **Always post a new review** on the current head, as in `SKILL.md` step 7,
-   even when nothing is left. List any exemptions again, as `SKILL.md` step 4
-   says, after the opening line. Start the body with one of:
+3. **Always post a new review** on the reviewed commit, as in `SKILL.md` step 7,
+   even when nothing is left. `SKILL.md` step 8 still applies. List any
+   exemptions again, as `SKILL.md` step 4 says, after the opening line. Start
+   the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
