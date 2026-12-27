@@ -41,7 +41,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/check`               | Gaps in guardrails, testing and voice                |
 | `/stream-healthcheck`  | Gaps in the install and GitHub settings for stream   |
 | `/check status`        | Open pull requests, and what needs you               |
-| `/check unfinished`    | Work left in the checkout or in open pull requests   |
+| `/check open`          | Work left in the checkout or in open pull requests   |
 | `/check decisions`     | Decisions that are waiting on an owner               |
 | `/check next`          | The five changes most worth making                   |
 | `/check mini`          | Five small things to fix                             |

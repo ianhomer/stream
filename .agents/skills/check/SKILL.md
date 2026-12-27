@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work, decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check unfinished", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|alignment|status|unfinished|decisions|next|mini|optimise] [owner/repo]"
+description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check open", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|alignment|status|open|decisions|next|mini|optimise] [owner/repo]"
 ---
 
 # Check
@@ -32,9 +32,9 @@ GitHub settings aren't an aspect: the
 only when asked for, by following [status.md](status.md), and report as it says
 instead of as [Report](#report) does.
 
-`unfinished` isn't an aspect either: it reports work that was left unfinished.
-Run it only when asked for, by following [unfinished.md](unfinished.md), and
-report as it says.
+`open` isn't an aspect either: it reports work that was left unfinished. Run it
+only when asked for, by following [open.md](open.md), and report as it says. A
+request about open pull requests, such as "check open PRs", is `status`.
 
 `decisions` isn't an aspect either: it reports what is waiting on an owner. Run
 it only when asked for, by following [decisions.md](decisions.md), and report as
@@ -99,13 +99,13 @@ you didn't check and why. Never report `OK` for something you didn't check.
 Give every point an ID, so that the user can refer to it. It is `C`, the letters
 for the check and a number, such as `CG1`:
 
-| Check      | ID    | Check      | ID    |
-| ---------- | ----- | ---------- | ----- |
-| guardrails | `CG1` | status     | `CS1` |
-| testing    | `CT1` | unfinished | `CU1` |
-| voice      | `CV1` | next       | `CN1` |
-| alignment  | `CA1` | mini       | `CM1` |
-| decisions  | `CD1` | optimise   | `CO1` |
+| Check      | ID    | Check    | ID    |
+| ---------- | ----- | -------- | ----- |
+| guardrails | `CG1` | status   | `CS1` |
+| testing    | `CT1` | open     | `CU1` |
+| voice      | `CV1` | next     | `CN1` |
+| alignment  | `CA1` | mini     | `CM1` |
+| decisions  | `CD1` | optimise | `CO1` |
 
 This covers each `FIX`, `TIP`, question for the user, thing not checked and item
 listed. Number them in order within each check. Keep a point's ID for the rest

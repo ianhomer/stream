@@ -1,4 +1,4 @@
-# Unfinished
+# Open
 
 Report the work in this repository that was started and not finished, both in
 the checkout and on GitHub. Unlike [status](status.md), this looks through the
