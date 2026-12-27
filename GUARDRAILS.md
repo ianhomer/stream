@@ -172,6 +172,7 @@ it.
   reviews, such as its tests, lint or build, or load its code or config.
 - A review MUST NOT change the repository's files, branches or settings, or the
   pull request's code or description.
-- A review MAY run the review skill's own scripts, fetch, use a temporary
-  worktree of its own, post its review and replies, comment, reopen threads, set
-  the `review` status and log its steps.
+- A review MAY run the scripts of the installed review skill, never the pull
+  request's copy of them. It MAY also fetch, use a temporary worktree of its
+  own, post its review and replies, comment, reopen threads, set the `review`
+  status and log its steps.
