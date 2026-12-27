@@ -7,8 +7,9 @@ agents, code comments and the messages scripts print.
 
 Content MUST be succinct and relevant.
 
-- Cut what the reader can do without, such as a preamble.
-- Say each thing once. Elsewhere, link to it.
+- You MUST cut what the reader can do without, such as a preamble or history.
+- You MUST say each thing once, and link to detail rather than restate it.
+- Background, such as a Context section, MUST be three sentences or fewer.
 
 | Instead of                                       | Write                        |
 | ------------------------------------------------ | ---------------------------- |
@@ -18,31 +19,29 @@ Content MUST be succinct and relevant.
 
 Use plain words. Start with the point, or with what to do.
 
-- A sentence SHOULD hold one idea, in 25 words or fewer.
-- A paragraph SHOULD hold one point, in three sentences or fewer.
-- Lead with the rule. Put reasons and exceptions after it.
-- Parallel items or conditions SHOULD be a list or table.
+- A sentence MUST hold one idea, in 25 words or fewer.
+- A paragraph MUST hold one point, in three sentences or fewer.
+- A section or paragraph MUST lead with the rule or point.
+- Parallel rules or conditions MUST be a list or table.
+
+Code, quoted text and front matter don't count towards these limits.
 
 Instead of:
 
-> An owner approves an exemption in their own agent session, or with a comment
-> or review on the pull request, or by approving it, which covers what its
-> description records at the time, so a later change needs a new approval.
+> STR013 trusted only an owner, which we keep. It also had the owner confirm an
+> exemption, accepted decision or declined guide breach with a comment or review
+> on the pull request. That was too much friction, as the owner approves the
+> pull request anyway.
 
 Write:
 
-> An owner can approve an exemption:
->
-> - in their own agent session
-> - by commenting on or reviewing the pull request
-> - by approving it, if its description already records the exemption
->
-> A later change needs a new approval.
+> Owners had to accept changes with a comment on the pull request, as well as
+> approve it. That was too much friction.
 
 ## V3. Say why, briefly
 
 Where a rule isn't obvious, give its reason in a clause: "Make each change in
-its own worktree, so that we can work on several at once." Leave out reasons for
+its own worktree, so that we can work on several at once." You MUST NOT justify
 what is obvious.
 
 ## V4. You and we
@@ -60,7 +59,7 @@ copied, such as `make lint`. Say what isn't tested, enforced or known, as in
 ## V6. Requirement words
 
 Keep MUST, MUST NOT, SHOULD, SHOULD NOT and MAY, in capitals, for rules that a
-change is judged by, as [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+change is judged by. [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
 [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) define them. Elsewhere, say
 it plainly.
 

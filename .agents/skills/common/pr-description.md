@@ -13,7 +13,7 @@ should say, so that they or its author can act.
 
 The description is a handover. Write for someone who hasn't seen the
 conversation and can read the diff. Start with the point, and use plain words
-and short sentences.
+and short sentences. Follow the repository's voice guide, where it has one.
 
 It has two parts:
 

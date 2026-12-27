@@ -12,7 +12,8 @@ covers. Its front matter has:
 - `date`: when it was written
 - `tags`: words to search by
 
-Then give it these sections, under a title that states the aim:
+Then give it these sections, under a title that states the aim, written as
+[VOICE.md](../../VOICE.md) says:
 
 - **Need:** the problem, and who has it.
 - **Requirements:** what must be true, without saying how.

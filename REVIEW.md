@@ -54,9 +54,9 @@ other. If `main` has no copy yet, use the change's.
   conversation.
 - **Portability:** a skill used in several repositories does not assume the
   paths, files or commands of one of them.
-- **Voice:** follows [VOICE.md](VOICE.md).
-- **Readability:** plain words, short sentences, and a "why" for anything that
-  isn't obvious.
+- **Voice:** prose that the change adds or rewrites follows
+  [VOICE.md](VOICE.md). A breach of a MUST, such as wordy text, is at least
+  **RECOMMEND**, so it holds up the merge. Untouched prose isn't a finding.
 - **Structure:** logic is in `packages/` with unit tests, and scripts elsewhere
   only call it.
 - **Formatting:** not part of review, as the lint checks it.
