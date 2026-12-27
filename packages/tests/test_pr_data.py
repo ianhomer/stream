@@ -86,6 +86,10 @@ class SummariseTest(unittest.TestCase):
         found = summarise(pull_request([review(1, body)]))
         self.assertEqual(found["lastReview"]["id"], 1)
 
+    def test_gives_each_review_its_id(self):
+        pr = pull_request([review(1, "one"), review(2, "two")])
+        self.assertEqual([r["id"] for r in summarise(pr)["reviews"]], [1, 2])
+
     def test_new_leaves_out_a_draft_review(self):
         draft = {**review(2, "a draft"), "submittedAt": None}
         pr = pull_request([review(1, "**Verdict:** Approve"), draft])

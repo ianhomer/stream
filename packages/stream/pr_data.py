@@ -223,6 +223,7 @@ def summarise(pr, only_new=False, owns=owns_none):
         "lastReview": previous,
         "reviews": [
             {
+                "id": r["databaseId"],
                 "submittedAt": r["submittedAt"],
                 "viewerDidAuthor": r["viewerDidAuthor"],
                 "author": author_of(r),

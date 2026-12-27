@@ -1,6 +1,6 @@
 ---
 name: address-findings
-description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), when unattended "unattended" and the URL of each review you started on the PR, and anything the user or an owner has said about the findings, such as an answer or a decline, and who said it.
+description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), when unattended "unattended" and the URL of each review you started on the PR (to continue a PR, of each one `review-pr` posted from your account), and anything the user or an owner has said about the findings, such as an answer or a decline, and who said it.
 context: fork
 agent: findings-fixer
 ---
@@ -93,7 +93,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
    When the arguments say the run is unattended, fix only findings that the
    reviews whose URLs they give raised and that are still open. The caller gives
-   each review it started on this PR. Those are the inline comments, and the
+   each review it started on this PR, or, to continue a PR, each that
+   `review-pr` posted from its account. Those are the inline comments, and the
    file or PR comments, that the reviews posted themselves, with the reviews'
    own replies on them saying what is left. A re-review's result also lists open
    findings that others raised: those aren't its own. Nobody has seen any other
