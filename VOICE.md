@@ -5,8 +5,11 @@ agents, code comments and the messages scripts print.
 
 ## V1. Succinct and relevant
 
-Content MUST be succinct and relevant. Cut anything the reader can do without,
-such as a preamble that only announces what comes next.
+Content MUST be succinct and relevant.
+
+- You MUST cut what the reader can do without, such as a preamble or history.
+- You MUST say each thing once, and link to detail rather than restate it.
+- Background, such as a Context section, MUST be three sentences or fewer.
 
 | Instead of                                       | Write                        |
 | ------------------------------------------------ | ---------------------------- |
@@ -14,14 +17,32 @@ such as a preamble that only announces what comes next.
 
 ## V2. Plain and direct
 
-Use plain words and short sentences. Start with the point, or with what to do:
-"To check everything, run each step in turn."
+Use plain words.
 
-## V3. Say why
+- A sentence MUST hold one idea, in 25 words or fewer.
+- A paragraph MUST hold one point, in three sentences or fewer.
+- A section or paragraph MUST lead with the rule or point.
+- Parallel rules or conditions MUST be a list or table.
 
-Give the reason for anything that isn't obvious, so that the reader can judge a
-case you didn't foresee: "Make each change in its own worktree, so that we can
-work on several at once."
+Code, quoted text and front matter don't count towards these limits.
+
+Instead of:
+
+> STR013 trusted only an owner, which we keep. It also had the owner confirm an
+> exemption, accepted decision or declined guide breach with a comment or review
+> on the pull request. That was too much friction, as the owner approves the
+> pull request anyway.
+
+Write:
+
+> Owners had to accept changes with a comment on the pull request, as well as
+> approve it. That was too much friction.
+
+## V3. Say why, briefly
+
+Where something isn't obvious, give its reason in a clause: "Make each change in
+its own worktree, so that we can work on several at once." You MUST NOT justify
+what is obvious.
 
 ## V4. You and we
 
@@ -38,7 +59,7 @@ copied, such as `make lint`. Say what isn't tested, enforced or known, as in
 ## V6. Requirement words
 
 Keep MUST, MUST NOT, SHOULD, SHOULD NOT and MAY, in capitals, for rules that a
-change is judged by, as [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+change is judged by. [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
 [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) define them. Elsewhere, say
 it plainly.
 

@@ -15,7 +15,8 @@ superseded ones. Its front matter has:
 - `supersedes`: the `id` it replaces, if any
 - `tags`: words to search by
 
-Then give it these sections, under a title that states the decision:
+Then give it these sections, under a title that states the decision, written as
+[VOICE.md](../../VOICE.md) says:
 
 - **Context:** what led to it.
 - **Decision:** what we do.

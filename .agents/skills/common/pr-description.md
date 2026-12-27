@@ -12,8 +12,8 @@ should say, so that they or its author can act.
 ## Writing it
 
 The description is a handover. Write for someone who hasn't seen the
-conversation and can read the diff. Start with the point, and use plain words
-and short sentences.
+conversation and can read the diff. Start with the point, and follow the
+repository's voice guide, or else use plain words and short sentences.
 
 It has two parts:
 
