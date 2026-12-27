@@ -1,0 +1,44 @@
+---
+id: STR026
+status: accepted
+date: 2026-12-27
+scope:
+  - install.py
+  - packages/stream/install.py
+  - packages/stream/agent.py
+  - packages/stream/app_setup.py
+  - docs/github-app.md
+tags: [github, ci, security, install, autonomy]
+---
+
+# Protect CI workflows only when asked
+
+## Context
+
+The GitHub App had no Workflows permission, so the agent couldn't push a change
+to CI. That was too much friction as a default. We may still want to try a
+stricter setup.
+
+## Decision
+
+The guide grants the app Workflows: Read and write. Protecting workflows is
+opt-in: leave that permission out, and run `install.py --protect-workflows`,
+which is remembered until `--no-protect-workflows`.
+
+## Consequences
+
+- The agent can change CI like any other file, and the change still needs
+  approval to merge.
+- A workflow on a pushed branch runs with the repository's secrets before anyone
+  approves it, so by default the agent can read or use them.
+- The setting only changes what `install.py` and `/check stream` say. GitHub
+  enforces it, through the app's permissions.
+- An app registered without the permission stays protected until its owner adds
+  it.
+
+## Rejected alternatives
+
+- Protect by default: too much friction.
+- Drop the protection: we want to be able to try it.
+- Forget the setting on the next install, as with `--mode`: `/check stream`
+  would stop checking a protection that you still want.

@@ -39,6 +39,11 @@ def config_dir():
     return Path.home() / ".config" / "stream-agent"
 
 
+def workflow_protection(directory):
+    """The file that turns workflow protection on. install.py makes it."""
+    return directory / "protect-workflows"
+
+
 def settings(directory):
     """The values in app.env."""
     path = directory / "app.env"

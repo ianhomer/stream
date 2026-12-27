@@ -40,10 +40,12 @@ though their commits are yours.
    | Commit statuses | Read and write | Set the `review` status         |
    | Checks          | Read-only      | See CI results                  |
    | Actions         | Read-only      | Read the logs of failed CI runs |
+   | Workflows       | Read and write | Push changes to CI workflows    |
 
-   Never grant **Administration**, which can change the rules in step 2. Without
-   **Workflows** the app can't push changes to CI, which runs with the
-   repository's secrets.
+   Never grant **Administration**, which can change the rules in step 2. With
+   **Workflows**, a workflow that the agent pushes can run with the repository's
+   secrets before anyone approves it. To stop that,
+   [protect your workflows](#protect-your-workflows).
 
 4. Select **Create GitHub App**, then note the **Client ID**. To give the app a
    logo, upload [`logo.png`](logo.png) under **Display information** on the same
@@ -53,6 +55,31 @@ though their commits are yours.
    repositories.
 7. Note the number at the end of the page's URL,
    `https://github.com/settings/installations/<installation-id>`.
+
+### Protect your workflows
+
+This is off unless you turn it on. It takes both of these:
+
+1. Leave **Workflows** out of the app's permissions, or remove it. GitHub then
+   refuses the app's pushes that change workflow files.
+2. From the main checkout of your clone of this repository, run
+   `./install.py --protect-workflows`, adding `--mode standalone` if that is how
+   you installed. `/check stream` then asks you to check that the app has no
+   **Workflows** permission.
+
+The setting is remembered, so later installs keep it. To turn it off, run
+`./install.py --no-protect-workflows` and grant the permission.
+
+### Add the permission to an existing app
+
+An app without **Workflows** stays that way until you add it:
+
+1. Under [Developer settings](https://github.com/settings/apps), edit the app,
+   and under **Permissions & events** set **Workflows** to **Read and write**.
+2. Under [Installations](https://github.com/settings/installations), select the
+   app's **Configure**, and accept the new permission.
+
+A token made before then doesn't have it. The next one does, within an hour.
 
 ## 2. Require your approval
 
@@ -129,9 +156,9 @@ helper on that URL, as above, and don't set it as `credential.helper`.
 
 A clone with an `https://github.com/` URL pushes as the app. A clone that uses
 SSH pushes as you, which is fine: the app still opens the PR, so your approval
-still guards the merge. A push as you can do what you can, though, including
-change workflows, which run on a pushed branch before anyone approves it. To
-have the app push too, change the URL:
+still guards the merge. A push as you can do what you can, though, so it can
+change workflows even if you [protect them](#protect-your-workflows). To have
+the app push too, change the URL:
 
 ```bash
 git remote set-url origin https://github.com/<owner>/<repo>.git
@@ -204,8 +231,12 @@ commits, they should show as **Verified**. Ask it to run
   SSH keys, your browser's GitHub session and anything else you can.
 - **Your own `git`.** The settings above are global, so your pushes to
   `https://github.com/` URLs are made as the app too. Your pushes and private
-  fetches fail for repositories without the app, and your pushes that change
-  workflow files are refused.
+  fetches fail for repositories without the app. If you
+  [protect your workflows](#protect-your-workflows), your pushes that change
+  them are refused too.
+- **Workflows.** Unless you protect them, the agent can push a workflow that
+  reads the repository's Actions secrets, and it runs before you approve
+  anything.
 - **Your agent's account.** If the agent signs in to its provider as you, and
   that account is connected to GitHub, the provider's connectors or cloud
   sessions can act there as you. Disconnect GitHub from it, or sign the agent in

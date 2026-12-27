@@ -5,7 +5,7 @@ import os
 import sys
 from pathlib import Path
 
-from stream import run
+from stream import agent, run
 
 DESCRIPTION = """Link the skills and agents of this clone into Claude Code's
 user config, so they are available in every repository. Safe to run again. Never
@@ -17,6 +17,10 @@ MODES = (CHAIN, "standalone")
 MODE_HELP = """stream (the default) installs the stream skill, which takes a
 change to a ready PR. standalone leaves it out, and removes its link, so that
 you ask for each step."""
+PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
+stop doing so. Off unless you turn it on, and remembered until you turn it off.
+You also have to leave the app's Workflows permission out, as GitHub is what
+enforces it."""
 
 
 def in_worktree(repo):
@@ -67,7 +71,27 @@ def unlink(source, directory):
     return True
 
 
-def install(repo, config, mode=CHAIN):
+def set_protection(directory, protect, guide):
+    """Turn workflow protection on or off, or leave it where protect is None,
+    and say what there is to do on GitHub."""
+    marker = agent.workflow_protection(directory)
+    if protect:
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        marker.touch()
+    elif protect is False:
+        marker.unlink(missing_ok=True)
+        print(
+            "Workflow protection is off. To let the app change CI workflows, "
+            f"grant it the Workflows permission: {guide}"
+        )
+    if marker.exists():
+        print(
+            "Workflow protection is on. Remove the app's Workflows permission, "
+            f"or don't grant it: {guide}"
+        )
+
+
+def install(repo, config, mode=CHAIN, app_config=None, protect=None):
     """Install what mode has of repo into config. Returns the exit code."""
     # A worktree holds unmerged work, and its links break once it is removed
     if in_worktree(repo):
@@ -80,6 +104,11 @@ def install(repo, config, mode=CHAIN):
     if not found:
         print(f"Not installed, nothing to install in: {repo}", file=sys.stderr)
         return 1
+    set_protection(
+        app_config or agent.config_dir(),
+        protect,
+        repo / "docs" / "github-app.md",
+    )
     skipped = left = False
     for source, kind in found:
         directory = config / kind
@@ -107,6 +136,16 @@ def install(repo, config, mode=CHAIN):
 def main(argv, repo):
     parser = argparse.ArgumentParser(prog="install.py", description=DESCRIPTION)
     parser.add_argument("--mode", choices=MODES, default=CHAIN, help=MODE_HELP)
+    parser.add_argument(
+        "--protect-workflows",
+        action=argparse.BooleanOptionalAction,
+        help=PROTECT_HELP,
+    )
     args = parser.parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
-    return install(repo, Path(config).absolute(), args.mode)
+    return install(
+        repo,
+        Path(config).absolute(),
+        args.mode,
+        protect=args.protect_workflows,
+    )
