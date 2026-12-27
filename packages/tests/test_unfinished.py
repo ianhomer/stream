@@ -27,6 +27,7 @@ class UnfinishedTest(unittest.TestCase):
         self.commit("start")
         self.git("push", "-u", "origin", "main")
         self.pulls = []
+        self.ran = []
         before = os.getcwd()
         os.chdir(self.repo)
         self.addCleanup(os.chdir, before)
@@ -48,6 +49,7 @@ class UnfinishedTest(unittest.TestCase):
     def output(self, args, **options):
         """Run git for real, and stand in for gh."""
         if args[0] == "git":
+            self.ran.append((args, options.get("env")))
             return real_output(args, **options)
         if args[1:3] == ["pr", "list"]:
             return json.dumps(self.pulls)
@@ -208,6 +210,28 @@ class UnfinishedTest(unittest.TestCase):
         (self.repo / "start").write_text("changed")
         self.git("stash")
         self.assertIn("stash@{0}", self.section("Stashes")[0])
+
+    def test_finds_hooks_once_a_report_and_disables_them_for_all_of_it(self):
+        self.branch("one")
+        self.branch("two")
+        for hook in ("first", "second"):
+            # The second report must see the hook added since the first
+            self.git("config", f"hook.{hook}.command", "false")
+            self.ran.clear()
+            self.section("Branches")
+            finds = [args for args, _ in self.ran if args[1] == "config"]
+            self.assertEqual(len(finds), 1)
+            envs = [env for args, env in self.ran if args[1] != "config"]
+            self.assertGreater(len(envs), 1)
+            for env in envs:
+                config = {
+                    env[f"GIT_CONFIG_KEY_{n}"]: env[f"GIT_CONFIG_VALUE_{n}"]
+                    for n in range(int(env["GIT_CONFIG_COUNT"]))
+                }
+                self.assertEqual(config[f"hook.{hook}.enabled"], "false")
+                self.assertEqual(config["core.hooksPath"], os.devnull)
+                self.assertEqual(config["core.fsmonitor"], "false")
+                self.assertEqual(env["GIT_NO_LAZY_FETCH"], "1")
 
 
 if __name__ == "__main__":

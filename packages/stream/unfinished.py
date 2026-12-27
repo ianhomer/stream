@@ -1,6 +1,7 @@
 """The work left unfinished in a repository, in its checkout and on GitHub."""
 
 import argparse
+import functools
 import json
 import os
 import sys
@@ -18,12 +19,19 @@ PR_LIMIT = 1000
 PR_FIELDS = "number,state,headRefName,headRefOid,isCrossRepository"
 
 
+@functools.cache
+def safe_env():
+    """The environment for git. Kept for a whole report, as finding the hooks
+    to turn off starts a process."""
+    env = dict(os.environ, GIT_NO_LAZY_FETCH="1")
+    pr_setup.set_safe_config(env)
+    return env
+
+
 def git(*args, cwd=None, limit=run.LIMIT):
     """Run git with no hook or file system monitor, as either could run code
     from the checkout, and fetch nothing that a partial clone lacks."""
-    env = dict(os.environ, GIT_NO_LAZY_FETCH="1")
-    pr_setup.set_safe_config(env)
-    return run.output(["git", *args], cwd=cwd, env=env, limit=limit)
+    return run.output(["git", *args], cwd=cwd, env=safe_env(), limit=limit)
 
 
 def succeeds(*args):
@@ -204,6 +212,8 @@ def section(title, lines):
 
 def report():
     """The lines to print."""
+    # The hooks may differ from those of an earlier report
+    safe_env.cache_clear()
     name, open_pulls = status.fetch()
     default = run.repeatable(
         ["gh", "repo", "view", "--json", "defaultBranchRef"]
