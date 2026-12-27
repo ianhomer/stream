@@ -76,7 +76,8 @@ The skills also run Git commands that read, such as `git worktree list`,
 | `git fetch`, `pull`, `commit`, `merge`, `push` | Your checkout, or the remote                         |
 
 `pr-setup.py` prints much of what a review reads. If you want to see it, run it,
-then take away what it made with the directory that it printed:
+then take away what it made with the directory that it printed. Leave out
+`--underway`, which sets the `review` status:
 
 ```bash
 python3 ~/.claude/skills/review-pr/pr-setup.py 12

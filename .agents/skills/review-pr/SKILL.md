@@ -43,21 +43,15 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    pass the number, not a URL:
 
    ```bash
-   python3 <skill-dir>/pr-setup.py <pr>
+   python3 <skill-dir>/pr-setup.py <pr> --underway
    ```
 
-   One run gives the PR data, a worktree of the reviewed commit, the diff, the
-   lines naming removed files, `AGENTS.md` and `REVIEW.md`, so don't fetch or
-   set up any of them again. Once the review is posted, or if you stop early,
-   run the script again with `--remove` and the directory it printed, which
-   takes away the worktree and its other files.
-
-   For a first review or a re-review, then mark the reviewed commit as under
-   review, so that `/check status` can tell:
-
-   ```bash
-   python3 <skill-dir>/../common/pr.py underway <reviewed-sha> --pr <pr>
-   ```
+   `--underway` marks the reviewed commit as under review, so that
+   `/check status` can tell. One run gives the PR data, a worktree of the
+   reviewed commit, the diff, the lines naming removed files, `AGENTS.md` and
+   `REVIEW.md`, so don't fetch or set up any of them again. Once the review is
+   posted, or if you stop early, run the script again with `--remove` and the
+   directory it printed, which takes away the worktree and its other files.
 
    If `lastReview` in the PR data isn't `null`, the PR already has a review from
    this skill: follow [Re-review](#re-review) instead of the steps below. It
