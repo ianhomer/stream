@@ -159,6 +159,12 @@ class ReviewTest(unittest.TestCase):
 
 
 class ActionsTest(unittest.TestCase):
+    def test_view_asks_for_the_number_given_even_if_zero(self):
+        fault = run.CommandError(["gh"], 1, "no pull requests found")
+        code, _, calls = act("view", "0", results=[fault])
+        self.assertEqual(code, 1)
+        self.assertEqual(calls[0][0][:4], ["gh", "pr", "view", "0"])
+
     def test_posts_only_once(self):
         faults = (
             run.TimedOut(["gh"], 60),

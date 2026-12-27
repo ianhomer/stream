@@ -74,7 +74,7 @@ def post(path, payload, repeat=False):
 
 def view(number=None):
     """A PR, or the one for the current branch."""
-    command = ["gh", "pr", "view"] + ([str(number)] if number else [])
+    command = ["gh", "pr", "view"] + ([] if number is None else [str(number)])
     for wait in (*MERGEABLE_WAITS, None):
         found = json.loads(run.repeatable(command + ["--json", VIEW]))
         undecided = found["state"] == "OPEN" and found["mergeable"] == "UNKNOWN"
