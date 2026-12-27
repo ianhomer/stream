@@ -73,7 +73,9 @@ If a PR merged without your last commits, the new PR for them gets its own
 `mini` or `next`. The number is how many changes to do, each taken to a PR that
 is ready for approval, not how many to list. It is work inside what is already
 agreed, so that the user has no decision to make before reviewing it. With no
-number, do five `mini` or one `next`.
+number, do five `mini` or one `next`. These PRs get [auto-merge](#auto-merge) as
+any other does, so where the repository requires no approval, one can merge
+before the user has seen it.
 
 1. **Find them** by running the `check` skill with `mini` or `next`.
 2. **Keep only those that need no decision.** A change qualifies where the
@@ -92,9 +94,10 @@ number, do five `mini` or one `next`.
    number. Say if you end up short.
 
 3. **Take each through the [steps](#steps)**, one at a time, each on its own
-   branch and PR. Where two depend on each other or change the same lines, do
-   one and pick another. If one turns out to need a decision, stop work on it,
-   open no PR for it, and pick another.
+   branch and PR, in place of the batching of small ones that
+   [Remediation](../common/remediation.md) asks for. Where two depend on each
+   other or change the same lines, do one and pick another. If one turns out to
+   need a decision, stop work on it, open no PR for it, and pick another.
 4. **Keep questions**, such as about a finding, until every change has had its
    turn, then ask them together.
 5. **Report** each PR, and what was passed over and why, so that the user can
