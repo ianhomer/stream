@@ -11,9 +11,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 ## Changes and exemptions
 
 - This file MUST only be changed in a pull request that does nothing else, and
-  whose title says that it changes the guardrails. The one exception is an
-  update that G4 asks for, to its manifest table or its list of exclusions,
-  which goes in the change that causes it.
+  whose title says that it changes the guardrails. The exceptions go in the
+  change that causes them: an update that G4 asks for, to its manifest table or
+  its list of exclusions, and removing an exemption that the change fixes.
+  Adding an exemption is not an exception.
 - A **user** is whoever an agent is working for. An **owner of a file** is
   whoever the repository's `CODEOWNERS`, on the default branch, names for it, or
   a repository admin where it names no one. A user need not be an owner.
