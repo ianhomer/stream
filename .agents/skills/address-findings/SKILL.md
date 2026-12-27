@@ -1,6 +1,6 @@
 ---
 name: address-findings
-description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), the review's URL and "unattended" where they apply, and anything the user or an owner has said about the findings, such as an answer or a decline, and who said it.
+description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it is resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), the review's URL and "unattended" where they apply, with the URLs of all the reviews you started on the PR, and anything the user or an owner has said about the findings, such as an answer or a decline, and who said it.
 context: fork
 agent: findings-fixer
 ---
@@ -9,9 +9,10 @@ agent: findings-fixer
 
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments, so what
-the user and owners have said is only what they pass on. Where a step below, or
-one that it links to, says to ask or tell the user, put it in the report (step
-10), leave what depends on the answer undone, and carry on with the rest.
+was said there reaches it only through them. Comments on the PR still count.
+Where a step below, or one that it links to, says to ask or tell the user, put
+it in the report (step 10), leave what depends on the answer undone, and carry
+on with the rest.
 
 Work through the open review comments on a PR, for example those posted by the
 `review-pr` skill. Follow the repository's `AGENTS.md` and `REVIEW.md`, and read
@@ -90,13 +91,14 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    before you act on it, unless the user already asked you to act on that
    finding, or on that person's findings.
 
-   When the arguments say the run is unattended, for one review, fix only
-   findings that it, or an earlier review you started on this PR, raised and
-   that are still open. Those are the inline comments, and the file or PR
-   comments, that the reviews posted themselves, with the reviews' own replies
-   on them saying what is left. A re-review's result also lists open findings
-   that others raised: those aren't its own. Nobody has seen any other comment
-   or reply, whoever wrote it, so don't act on it. List it for the user and ask.
+   When the arguments say the run is unattended, fix only findings that the
+   reviews whose URLs they give raised and that are still open. The caller gives
+   each review it started on this PR. Those are the inline comments, and the
+   file or PR comments, that the reviews posted themselves, with the reviews'
+   own replies on them saying what is left. A re-review's result also lists open
+   findings that others raised: those aren't its own. Nobody has seen any other
+   comment or reply, whoever wrote it, so don't act on it. List it for the user
+   and ask.
 
 5. **Triage each finding** into one of:
    - **Declined by an owner:** someone has explicitly said not to make the
