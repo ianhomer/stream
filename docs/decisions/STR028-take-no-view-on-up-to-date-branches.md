@@ -1,11 +1,10 @@
 ---
-id: STR029
+id: STR028
 status: accepted
 date: 2026-12-27
 scope:
   - .agents/skills/stream/healthcheck.md
   - packages/stream/branch_rules.py
-supersedes: STR028
 tags: [github, ruleset, merge, auto-merge, healthcheck]
 ---
 
@@ -18,8 +17,8 @@ owner's decision, and the stream flow works either way. Requiring it stops two
 PRs that each pass from breaking the default branch together. It also means a PR
 that falls behind has to be updated and reviewed again before it can merge.
 
-The healthcheck recommended the setting. STR028 set that aside for this
-repository alone, and left the recommendation for every other one.
+The healthcheck recommended the setting, which takes a side on a choice that
+isn't stream's to make.
 
 ## Decision
 
