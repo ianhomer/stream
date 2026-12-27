@@ -4,8 +4,8 @@ Run what the skills run, to see what goes into an agent's context.
 
 A skill's context is made of:
 
-- **Always:** the `name` and `description` of every installed skill, and your
-  repository's `AGENTS.md` or `CLAUDE.md`.
+- **Always:** the `name` and `description` of every installed skill and agent,
+  and your repository's `AGENTS.md` or `CLAUDE.md`.
 - **When a skill runs:** its `SKILL.md`, and for a forked skill its agent
   definition.
 - **As steps need them:** the pages it links to, your repository's guides and
@@ -16,20 +16,20 @@ A skill's context is made of:
 The files are in `.agents/skills/`, and the agents in `.claude/agents/`.
 `common/` pages are read only when a step reaches their link.
 
-| Skill                | Its own files                     | Shared pages in `common/`                                                                                         | Your guides                                      |
-| -------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `stream`             | `SKILL.md`                        | `owners`, `remediation`                                                                                           | Those of the skills it runs                      |
-| `implement-change`   | `SKILL.md`, `change-implementer`  | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees` | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
-| `review-pr`          | `SKILL.md`, `pr-reviewer`         | `commands`, `owners`                                                                                              | `AGENTS.md`, `REVIEW.md` and the rules they name |
-| `address-findings`   | `SKILL.md`, `findings-fixer`      | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `verify`, `worktrees`                | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
-| `check`              | `SKILL.md`, one page for each ask | `commands`, `owners`, `remediation`                                                                               | What the ask judges, such as guardrails or specs |
-| `stream-healthcheck` | `SKILL.md`                        | `commands`, `owners`, `remediation`, and [the GitHub App guide](github-app.md)                                    | Decision records                                 |
+| Skill                | Its own files                                  | Shared pages in `common/`                                                                                         | Your guides                                      |
+| -------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `stream`             | `SKILL.md`                                     | `owners`, `remediation`                                                                                           | Those of the skills it runs                      |
+| `implement-change`   | `SKILL.md`, `change-implementer`               | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees` | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
+| `review-pr`          | `SKILL.md`, `pr-reviewer`                      | `commands`, `owners`                                                                                              | `AGENTS.md`, `REVIEW.md` and the rules they name |
+| `address-findings`   | `SKILL.md`, `findings-fixer`                   | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `verify`, `worktrees`                | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
+| `check`              | `SKILL.md`, one page for each ask              | `commands`, `owners`, `remediation`                                                                               | What the ask judges, such as guardrails or specs |
+| `stream-healthcheck` | `SKILL.md`, and `check/SKILL.md` for its rules | `commands`, `owners`, `remediation`, and [the GitHub App guide](github-app.md)                                    | Decision records                                 |
 
 ## Commands that only read
 
 Run these from a checkout of the repository you are asking about. They use the
-installed skills in `~/.claude/skills`. Replace `12` with a PR number and
-`LOGIN` with a GitHub login.
+installed skills in `~/.claude/skills`, or `$CLAUDE_CONFIG_DIR/skills` if you
+set it. Replace `12` with a PR number and `LOGIN` with a GitHub login.
 
 ```bash
 # Pull requests
@@ -42,7 +42,7 @@ python3 ~/.claude/skills/common/pr-data.py --new 12   # what a re-review reads
 # Owners, authors and the step log
 python3 ~/.claude/skills/common/owners.py README.md
 python3 ~/.claude/skills/common/owners.py --by LOGIN README.md
-python3 ~/.claude/skills/common/who-wrote.py 12       # open PRs only
+python3 ~/.claude/skills/common/who-wrote.py 12       # open PRs only; may add to the step log
 python3 ~/.claude/skills/common/steps.py show
 
 # check and stream-healthcheck
@@ -75,8 +75,8 @@ The skills also run Git commands that read, such as `git worktree list`,
 | `install.py`                                   | Links skills and agents into `~/.claude`             |
 | `git fetch`, `pull`, `commit`, `merge`, `push` | Your checkout, or the remote                         |
 
-`pr-setup.py` prints the most that a review reads. If you want to see it, run
-it, then take away what it made with the directory that it printed:
+`pr-setup.py` prints much of what a review reads. If you want to see it, run it,
+then take away what it made with the directory that it printed:
 
 ```bash
 python3 ~/.claude/skills/review-pr/pr-setup.py 12
