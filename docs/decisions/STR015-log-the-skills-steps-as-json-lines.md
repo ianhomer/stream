@@ -8,7 +8,7 @@ scope:
 tags: [harness, logging, sandbox]
 ---
 
-# Log the skills' steps to a CSV file
+# Log the skills' steps to a JSON Lines file
 
 ## Context
 
@@ -23,19 +23,24 @@ A step is logged if its level (`debug`, `info`, `warn` or `error`, lowest first)
 is `STREAM_LOG_LEVEL` or above, which is `info` if unset or unrecognised. Every
 step is logged at `info` today.
 
-Everything logs to one file, `steps.csv`, in the folder that `STREAM_LOG_DIR`
-names, by default `~/.local/state/stream`. Each line is one event, with no
-header:
+Everything logs to one file, `steps.jsonl`, in the folder that `STREAM_LOG_DIR`
+names, by default `~/.local/state/stream`. Each line is one event, as a JSON
+object whose values are all strings:
 
-```text
-time,repo,branch,pr,skill,step,status,note,level
+```json
+{"time": "2026-12-26T10:00:00.000Z", "repo": "app", "branch": "feat/a", "pr": "7", "skill": "", "step": "push", "status": "done", "note": "", "level": "info"}
 ```
 
 [`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
 line it opens the file to append, takes an exclusive `flock`, takes the time,
-writes the line with one `write` and closes the file. Commas and control
-characters in values are replaced, so nothing is quoted. New columns go on the
-end. A step is a name, not a number, which shifts when a skill is edited.
+writes the line with one `write` and closes the file.
+
+Non-printable characters in values are replaced, and long values are cut.
+
+A step is a name, not a number, which shifts when a skill is edited.
+
+Showing the log skips a line that isn't a JSON object, reads a value that isn't
+a string as empty, and cleans the rest again.
 
 Scripts log what they change, with no `skill`. An agent logs a step itself, with
 `steps.py`, only where no script runs.
@@ -50,10 +55,13 @@ Scripts log what they change, with no `skill`. An agent logs a step itself, with
   different folder from your own shell.
 - The lock is only reliable on a local disk.
 - The file grows until you delete it.
+- Entries in an old `steps.csv` are no longer shown. We don't move them.
 
 ## Rejected alternatives
 
-- JSON lines: harder to read by eye, for fields that we don't need.
+- CSV without a header: readers have to know the column order, and to avoid
+  quoting we replaced commas in values. `steps.py show` already gives a form
+  that is easy to read.
 - Reading a harness's transcripts: works for one harness only, and infers steps
   from commands.
 - A session column: repository, branch and pull request are enough to group

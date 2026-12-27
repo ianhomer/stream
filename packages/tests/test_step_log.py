@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import os
 import tempfile
 import threading
@@ -15,7 +16,7 @@ class StepLogTest(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.folder = Path(directory.name) / "log"
-        self.path = self.folder / "steps.csv"
+        self.path = self.folder / "steps.jsonl"
         self.patch(
             os.environ,
             {"STREAM_LOG_DIR": str(self.folder), "STREAM_LOG_LEVEL": "debug"},
@@ -50,7 +51,7 @@ class StepLogTest(unittest.TestCase):
         (event,) = self.events()
         self.assertRegex(event["time"], r"^\d{4}-.*T.*\.\d{3}Z$")
         self.assertEqual(
-            [event[c] for c in step_log.COLUMNS[1:]],
+            [event[c] for c in step_log.FIELDS[1:]],
             ["app", "feat/a", "3", "implement", "push", "done", "", "info"],
         )
 
@@ -99,7 +100,8 @@ class StepLogTest(unittest.TestCase):
 
     def test_shows_a_line_without_a_level_as_info(self):
         self.folder.mkdir()
-        self.path.write_text("t,app,,,,push,done,\n")
+        line = {"time": "t", "repo": "app", "step": "push", "status": "done"}
+        self.path.write_text(json.dumps(line) + "\n")
         _, out, _ = self.run_main("show")
         self.assertEqual(out, "t  info  app  push done\n")
 
@@ -108,12 +110,16 @@ class StepLogTest(unittest.TestCase):
         self.assertEqual((code, err), (0, ""))
         self.assertEqual(self.events()[0]["skill"], "")
 
-    def test_values_stay_in_their_column_and_line(self):
+    def test_values_stay_on_their_line(self):
         step_log.record(
-            "push", "done", note="a,b\nc\x1b[2J", branch="", level="info"
+            "push", "done", note='a,"b"\nc\x1b[2J', branch="", level="info"
         )
         self.assertEqual(self.path.read_text().count("\n"), 1)
-        self.assertEqual(self.events()[0]["note"], "a b c [2J")
+        self.assertEqual(self.events()[0]["note"], 'a,"b" c [2J')
+
+    def test_cuts_long_values(self):
+        step_log.record("push", "done", note="x" * 500, level="info")
+        self.assertEqual(self.events()[0]["note"], "x" * step_log.MAX_VALUE)
 
     def test_lines_from_several_writers_stay_whole(self):
         def write():
@@ -128,8 +134,10 @@ class StepLogTest(unittest.TestCase):
             writer.join()
         lines = self.path.read_text().splitlines()
         self.assertEqual(len(lines), 100)
-        self.assertTrue(all(line.endswith("," + "x" * 100) for line in lines))
-        self.assertEqual(lines, sorted(lines))
+        events = [json.loads(line) for line in lines]
+        self.assertTrue(all(event["repo"] == "x" * 100 for event in events))
+        times = [event["time"] for event in events]
+        self.assertEqual(times, sorted(times))
 
     def test_failing_to_log_never_fails_the_step(self):
         self.patch(os.environ, {"STREAM_LOG_DIR": "relative"})
@@ -158,10 +166,34 @@ class StepLogTest(unittest.TestCase):
 
     def test_cleans_what_it_shows(self):
         self.folder.mkdir()
-        self.path.write_text("t,\x1b]0;x\x07\n")
-        _, out, _ = self.run_main("show")
-        self.assertNotIn("\x1b", out)
-        self.assertNotIn("\x07", out)
+        # Raw, and escaped so that it is valid JSON
+        escaped = json.dumps({"time": "t", "note": "\x1b]0;x\x07\n\ud800"})
+        self.path.write_text(f'{{"note": "\x1b]0;x\x07"}}\n{escaped}\n')
+        code, out, _ = self.run_main("show")
+        self.assertEqual(code, 0)
+        self.assertEqual(out.count("\n"), 1)
+        self.assertTrue(out.rstrip("\n").isprintable())
+
+    def test_skips_lines_that_are_not_objects(self):
+        self.folder.mkdir()
+        bad = ["", "t,app,push", '{"time":', "[1]", '"a"', "3", "null"]
+        bad += ["[" * 100_000, "9" * 10_000]
+        good = json.dumps({"time": "t", "step": "push", "status": "done"})
+        self.path.write_text("\n".join([*bad, good]) + "\n")
+        code, out, _ = self.run_main("show")
+        self.assertEqual((code, out), (0, "t  info    push done\n"))
+
+    def test_ignores_values_that_are_not_strings(self):
+        self.folder.mkdir()
+        line = {"time": 1, "repo": ["a"], "pr": 3, "note": {"a": "b"}}
+        self.path.write_text(json.dumps({**line, "step": "push"}) + "\n")
+        (event,) = self.events()
+        self.assertEqual(
+            [event[field] for field in step_log.FIELDS],
+            ["", "", "", "", "", "push", "", "", ""],
+        )
+        code, _, _ = self.run_main("show")
+        self.assertEqual(code, 0)
 
     def test_reads_only_whole_lines_and_then_the_rest(self):
         self.folder.mkdir()
@@ -171,6 +203,20 @@ class StepLogTest(unittest.TestCase):
         with self.path.open("a") as log:
             log.write("o\n")
         self.assertEqual(step_log.read_lines(self.path, offset)[0], ["two"])
+
+    def test_follows_past_a_bad_line(self):
+        self.folder.mkdir()
+        self.path.write_text("")
+        good = json.dumps({"time": "t", "step": "push", "status": "done"})
+
+        def sleep(seconds):
+            if self.path.stat().st_size:
+                raise KeyboardInterrupt
+            self.path.write_text(f"[1]\nbad\n{good}\n")
+
+        with mock.patch.object(step_log.time, "sleep", side_effect=sleep):
+            code, out, _ = self.run_main("show", "--follow")
+        self.assertEqual((code, out), (0, "t  info    push done\n"))
 
     def test_pr_actions_log_what_they_change(self):
         url = "https://github.com/o/app/pull/7"
