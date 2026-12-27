@@ -73,13 +73,14 @@ session using the checkout.
    If it prints nothing, the checkout is not on a branch. Stop and ask the user.
 2. Switch to the branch to try\
    `git -C <main-checkout> switch --detach <branch>`
-3. For a new skill or agent, link it\
+3. For a new skill or agent, link it, adding `--mode standalone` if that is how
+   you installed\
    `<main-checkout>/install.py`
 4. Start a new session and use the skill.
 5. Switch back to the branch from step 1\
    `git -C <main-checkout> switch <noted-branch>`
 6. Delete any link that step 3 added for a skill or agent that branch doesn't
-   have, as `install.py` never removes links. Look in `~/.claude/skills/` and
+   have, as `install.py` doesn't remove them. Look in `~/.claude/skills/` and
    `~/.claude/agents/`, or under `$CLAUDE_CONFIG_DIR`.
 
 ### Lint problems

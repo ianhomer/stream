@@ -20,6 +20,8 @@ next, and the copies drift apart.
 - What differs between repositories comes from their own guides, and a missing
   guide doesn't stop the work.
 - Installing is one command, which is safe to run again and replaces nothing.
+- You choose at install whether the steps of a change are driven for you, which
+  is the default, or each is asked for.
 - An improvement to an installed skill or agent reaches every repository without
   installing it again. Installing again adds new ones.
 - They work on macOS and Linux, and what your machine needs first is listed.
