@@ -1,7 +1,7 @@
 # Remediation
 
-How a point from `check` or `stream-healthcheck` is fixed or accepted. Those
-skills only report, so this is a change of its own, made after the report.
+How a point from `check` is fixed or accepted. It only reports, so this is a
+change of its own, made after the report.
 
 When the user asks for a point to be fixed, or says it is fine as it is, always
 open a PR that records that in the source of truth. A decision that is only in

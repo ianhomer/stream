@@ -1,9 +1,8 @@
----
-name: stream-healthcheck
-description: Check that stream is installed and configured OK - its skills and agents, the tools they need, and the repository's GitHub configuration, such as branch rules, merge settings and GitHub App sign-in - and report what needs fixing. Use when the user says "stream healthcheck", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for the repository's guardrails, testing, voice, work in flight or what to do next (check), or for installing the skills.
----
-
 # Stream healthcheck
+
+The `check` skill reads this page for `check stream`. It is in the stream skill,
+so that it is only available where that skill is installed. It isn't one of the
+stream steps.
 
 Check that stream is installed and configured OK, and report what needs fixing:
 
@@ -14,12 +13,8 @@ Check that stream is installed and configured OK, and report what needs fixing:
 Run both, unless the user asks for only one. One that can't be checked doesn't
 stop the other.
 
-Follow the [rules](../check/SKILL.md#rules) of `check`, such as how an exemption
-or a rule of the repository's own counts
-([who can make one](../common/owners.md)). Where the user asks for a point to be
-fixed, or accepted as it is, follow its [Remediation](../common/remediation.md).
-Write any command for the user to run as
-[Commands for the user](../common/commands.md) says.
+`check`'s [rules](../check/SKILL.md#rules) apply, such as how an exemption or a
+rule of the repository's own counts ([who can make one](../common/owners.md)).
 
 ## Never change the configuration
 
@@ -29,11 +24,12 @@ send anything but `GET` requests to the API. The user makes the fixes.
 
 ## Steps
 
-1. **Check the install** with [installed.py](installed.py) in this skill's base
-   directory (`<skill-dir>`):
+`<skill-dir>` is the base directory of the `check` skill, which reads this page.
+
+1. **Check the install** with [installed.py](installed.py):
 
    ```bash
-   python3 <skill-dir>/installed.py
+   python3 <skill-dir>/../stream/installed.py
    ```
 
    It exits 0 if nothing needs fixing and 1 if something does. Where
@@ -41,31 +37,31 @@ send anything but `GET` requests to the API. The user makes the fixes.
    clone.
 
 2. **Check GitHub** from the repository being set up, with
-   [branch-rules.py](branch-rules.py) in this skill's base directory
-   (`<skill-dir>`):
+   [branch-rules.py](branch-rules.py):
 
    ```bash
-   python3 <skill-dir>/branch-rules.py
+   python3 <skill-dir>/../stream/branch-rules.py
    ```
 
    If the user names another repository, pass it as `owner/repo`:
-   `python3 <skill-dir>/branch-rules.py owner/repo`.
+   `python3 <skill-dir>/../stream/branch-rules.py owner/repo`.
 
    It exits 0 if everything passes, 1 if something needs fixing and 2 if it
    could not check.
 
-3. **Report**, the install first, each part starting with `OK`, `FIX` or
-   `NOT CHECKED`. Then give every check with its result. For each `FIX`, say
-   what to change, using what the script prints, and give any settings URL it
-   prints. A `TIP` is a recommendation, not a failure: pass it on as one. Never
-   report `OK` for something you didn't check. The script doesn't know about
-   decision records, so apply any exemption or rule of the repository's own to
-   what it prints. If it could not check, give the error and don't guess the
-   result.
+3. **Report** as `check`'s [Report](../check/SKILL.md#report) says. Give a line
+   for each part, the install first, starting with `OK`, `FIX` or `NOT CHECKED`,
+   among the lines for the aspects. Then list every check that passed, a line
+   each. Each `FIX`, `TIP` and thing not checked is a point, with the IDs,
+   [priorities](../check/SKILL.md#priority) and
+   [top five](../check/SKILL.md#how-many) that `check` gives points.
 
-   Give every point an ID, `ST1` onwards, so that the user can refer to it. Keep
-   a point's ID for the rest of the conversation, and don't reuse the ID of one
-   that is gone.
+   For each `FIX`, say what to change, using what the script prints, and give
+   any settings URL it prints. A `TIP` is a recommendation, not a failure: pass
+   it on as one. A `SKIP` is not checked. Never report `OK` for something you
+   didn't check. The script doesn't know about decision records, so apply any
+   exemption or rule of the repository's own to what it prints. If it could not
+   check, give the error and don't guess the result.
 
 ## What is checked
 

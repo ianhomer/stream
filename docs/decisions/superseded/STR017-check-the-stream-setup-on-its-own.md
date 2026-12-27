@@ -1,6 +1,6 @@
 ---
 id: STR017
-status: accepted
+status: superseded
 date: 2026-12-26
 scope:
   - .agents/skills/check/**
@@ -18,9 +18,8 @@ use them.
 
 ## Decision
 
-`check` is for any repository. The
-[`stream-healthcheck`](../../.agents/skills/stream-healthcheck/SKILL.md) skill
-alone checks that a repository is set up for these skills.
+`check` is for any repository. The `stream-healthcheck` skill alone checks that
+a repository is set up for these skills.
 
 ## Consequences
 
