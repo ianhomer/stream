@@ -24,8 +24,8 @@ the standard library, and run on macOS and Linux with the Python in
 version and on the latest one, in
 [`.python-version`](../../.python-version).
 
-The minimum is 3.11, so that you don't need the newest Python. It reaches end of
-life in October 2027.
+The minimum is the lowest Python version that has not reached end of life, so
+that you don't need the newest one.
 
 ## Consequences
 
