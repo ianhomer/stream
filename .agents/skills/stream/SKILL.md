@@ -27,7 +27,9 @@ give it the PR's number.
    [Remediation](../common/remediation.md). If the user asked for findings to be
    addressed, start at step 3.
    - The skill runs in a subagent that can't see the conversation, so give it
-     the whole request and what was said that bears on it.
+     the whole request and what was said that bears on it. Include the paths,
+     relative to the repository, and what you have already learned about them,
+     so that it doesn't search for them again.
    - Wait for its report, and don't change the PR's worktree until then. Ask the
      user the questions it reports, then run it again with the same arguments,
      their answers and who gave them.
