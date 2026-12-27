@@ -163,6 +163,17 @@ A check reports, so you can run it at any time without it changing anything.
 - The `check` skill, and every script it runs, MUST NOT change any state: no
   file, Git ref, setting or anything on GitHub.
 
+### Exemptions
+
+`check` doesn't meet this guardrail yet. These are exempt until a later change
+removes them, as STR020 records. A change that fixes one MUST remove it from
+this list.
+
+| What `check` does                                     | How it ends                |
+| ----------------------------------------------------- | -------------------------- |
+| Runs `git fetch`, pruning in `check unfinished`       | It stops fetching          |
+| Opens a pull request to fix or record a point you ask | Fixing moves into `stream` |
+
 ## G6. A review runs none of the code and changes none of it
 
 A review reads code that nobody may have seen, and judges it without touching
