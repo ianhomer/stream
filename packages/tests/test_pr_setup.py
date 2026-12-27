@@ -10,11 +10,90 @@ from unittest import mock
 from stream import pr_setup, worktrees
 
 
+class FilterCommandTest(unittest.TestCase):
+    def test_accepts_programs_found_outside_the_worktree(self):
+        for command in (
+            "git-lfs smudge -- %f",
+            "git-lfs filter-process",
+            '"git-crypt" smudge',
+            "/usr/local/bin/filter --key=/etc/key %f",
+            "~/bin/filter",
+            '"$HOME/my tools/filter" %f',
+            "sh /opt/filter.sh %f",
+            "python3 -u /opt/filter.py smudge",
+            "cat",
+            "jq .",
+        ):
+            with self.subTest(command):
+                self.assertFalse(pr_setup.may_be_relative(command))
+
+    def test_refuses_what_may_be_in_the_worktree(self):
+        for command in (
+            "./filter",
+            "tools/filter %f",
+            '"../filter"',
+            "cat|./filter",
+            "env A=1 tools/filter",
+            "/opt/filter --config=conf/filter",
+            "sh filter.sh",
+            "/usr/bin/python3 -m filter",
+            "env ruby filter.rb",
+            "sh -c 'filter.sh'",
+            ". filter",
+            "$PWD/filter",
+            "$(pwd)/filter",
+            "`pwd`/filter",
+            "'unclosed",
+            "npx prettier",
+            "/usr/bin/env make smudge",
+        ):
+            with self.subTest(command):
+                self.assertTrue(pr_setup.may_be_relative(command))
+
+
 class UnreviewedCodeTest(unittest.TestCase):
     """Set up a review with real git, in a repository that names programs by
     relative paths."""
 
     def test_runs_nothing_from_the_pr(self):
+        root, ran, _, data = self.make_review()
+        with (
+            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+            mock.patch.object(pr_setup.run, "repeatable"),
+            mock.patch("sys.stdout", new_callable=io.StringIO) as printed,
+        ):
+            self.assertEqual(pr_setup.main(["1"]), 0)
+            guides = printed.getvalue().split("== AGENTS.md on origin/main")[1]
+            self.assertIn("rules on main", guides)
+            self.assertNotIn("rules of the PR", guides)
+            [made] = (root / ".worktrees" / "repo").iterdir()
+            self.assertRegex(made.name, r"^pr-1-.+-review$")
+            self.assertTrue((made / "wt-review" / "file.txt").exists())
+            self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
+            self.assertFalse(made.exists())
+        self.assertEqual(ran.read_text() if ran.exists() else "", "")
+
+    def test_doesnt_start_with_a_relative_filter(self):
+        for kind in ("clean", "smudge", "process"):
+            with self.subTest(kind):
+                root, ran, git, data = self.make_review()
+                git("config", f"filter.named.{kind}", "programs/external")
+                with (
+                    mock.patch.object(
+                        pr_setup.pr_data, "fetch", return_value=data
+                    ),
+                    mock.patch.object(pr_setup.run, "repeatable") as fetched,
+                    mock.patch("sys.stderr", new_callable=io.StringIO) as err,
+                ):
+                    self.assertEqual(pr_setup.main(["1"]), 1)
+                self.assertIn(f"filter.named.{kind}", err.getvalue())
+                fetched.assert_not_called()
+                self.assertFalse((root / ".worktrees").exists())
+                self.assertFalse(ran.exists())
+
+    def make_review(self):
+        """A repository that names programs by relative paths, as the current
+        directory, and the data of a PR to review in it."""
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name).resolve()
@@ -79,21 +158,7 @@ class UnreviewedCodeTest(unittest.TestCase):
         }
         self.addCleanup(os.chdir, os.getcwd())
         os.chdir(repo)
-        with (
-            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
-            mock.patch.object(pr_setup.run, "repeatable"),
-            mock.patch("sys.stdout", new_callable=io.StringIO) as printed,
-        ):
-            self.assertEqual(pr_setup.main(["1"]), 0)
-            guides = printed.getvalue().split("== AGENTS.md on origin/main")[1]
-            self.assertIn("rules on main", guides)
-            self.assertNotIn("rules of the PR", guides)
-            [made] = (root / ".worktrees" / "repo").iterdir()
-            self.assertRegex(made.name, r"^pr-1-.+-review$")
-            self.assertTrue((made / "wt-review" / "file.txt").exists())
-            self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
-            self.assertFalse(made.exists())
-        self.assertEqual(ran.read_text() if ran.exists() else "", "")
+        return root, ran, git, data
 
 
 class RemovedNameTest(unittest.TestCase):

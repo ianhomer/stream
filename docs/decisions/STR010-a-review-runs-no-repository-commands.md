@@ -38,6 +38,11 @@ defines, the file system monitor and diff drivers for the Git commands it runs.
 The review runs its own Git commands in the worktree through
 [`pr-git.py`](../../packages/stream/pr_git.py), which does the same.
 
+Filter drivers stay on, so that Git LFS works. Instead `pr_setup.py` doesn't
+start a review if a `clean`, `smudge` or `process` command in Git config may
+name a program or script by a relative path, or runs one that does what the
+folder's files say, such as `npx` or `make`.
+
 ## Consequences
 
 - That the review uses `pr-git.py` rests on the reviewer following the skill.
@@ -50,10 +55,12 @@ The review runs its own Git commands in the worktree through
   there.
 - An interrupted review leaves its directory behind. The next review removes
   those more than a day old.
-- Filter drivers are still on, so that Git LFS works. If your Git config sets
-  `filter.<name>.smudge` or `process` to a relative path, adding the worktree
-  can run the PR's copy of it. We mean to close this gap, but it isn't a
-  priority.
+- The check of filter commands errs towards refusing, so it can refuse a safe
+  one, such as `sed 's/a/b/'`. You then have to change your Git config to
+  review.
+- It reads the command, not what the program does. It knows the common
+  interpreters and task runners, so another program that loads code from the
+  folder it runs in isn't caught.
 - The review tooling itself runs from the installed clone, not the default
   branch on `origin`. If this repository's main checkout is on a PR's branch, a
   review runs that PR's unreviewed code.

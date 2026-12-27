@@ -100,6 +100,8 @@ session using the checkout.
   use a temporary directory for files.
 - Tests don't see your own or the system's Git config, so set what a test needs
   in the test.
+- Tests don't have your GitHub login, and HTTP goes to a proxy that isn't there,
+  so a test that misses a stand-in fails.
 - A new test file goes in `packages/tests/` and is named `test_*.py`.
 - List a test that reads files of the repository in `READS` in
   [`unit_tests.py`](packages/stream/unit_tests.py), or `make test-changed` can

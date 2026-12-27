@@ -2,6 +2,8 @@
 
 import argparse
 import os
+import re
+import shlex
 import shutil
 import sys
 import tempfile
@@ -14,7 +16,8 @@ DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
 the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
 default branch. The diff is what changed since the last review-pr review, or
 the whole PR if there is none. With --underway, also mark the head commit as
-under review. Does nothing more if the PR isn't open. With --remove, take
+under review. Does nothing more if the PR isn't open, and fails if a filter in
+Git config could run the PR's code. With --remove, take
 away what an earlier run made, given the directory that it printed."""
 
 # What the directories that this makes are called
@@ -41,20 +44,79 @@ SAFE_CONFIG = {"core.hooksPath": os.devnull, "core.fsmonitor": "false"}
 # Diff drivers run programs too, and only options turn them off
 DIFF = ["git", "diff", "--no-ext-diff", "--no-textconv"]
 
+# Filters can't be turned off, as Git LFS needs them, so a review doesn't start
+# if one names a relative path. These begin a path that isn't relative
+NOT_RELATIVE = ("/", "~/", "$HOME/", "${HOME}/")
 
-def config_hooks():
-    """The names of the hooks that Git config defines. core.hooksPath doesn't
-    turn these off."""
+# Programs that run a script or module named by their first argument
+INTERPRETERS = re.compile(
+    r"(ba|da|fi|k|z)?sh|(lua|node|perl|php|python|ruby)[\d.]*|source|\."
+)
+
+# Programs that run what the files of the folder they are in tell them to
+RUNNERS = {"bundle", "make", "npm", "npx", "pnpm", "poetry", "uv", "yarn"}
+
+
+def matching_config(*args):
+    """What git config prints for what matches."""
     try:
-        keys = run.output(
-            ["git", "config", "--name-only", "--get-regexp"]
-            + [r"^hook\..*\.command$"]
-        ).splitlines()
+        return run.output(["git", "config", *args])
     except run.CommandError as error:
         # git config exits with 1 when nothing matches
         if error.code != 1:
             raise
-        return []
+        return ""
+
+
+def may_be_relative(command):
+    """Whether a filter command may name a program or script by a relative
+    path, or runs what the folder says. Errs towards yes."""
+    if "`" in command or "$(" in command:
+        return True
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    try:
+        words = list(lexer)
+    except ValueError:
+        return True
+    for number, word in enumerate(words):
+        value = word.rpartition("=")[2]
+        if "/" in value or "$" in value:
+            if not value.startswith(NOT_RELATIVE):
+                return True
+        program = word.rsplit("/", 1)[-1]
+        if program in RUNNERS:
+            return True
+        if INTERPRETERS.fullmatch(program):
+            rest = words[number + 1 :]
+            script = next((w for w in rest if not w.startswith("-")), None)
+            if script and not script.startswith(NOT_RELATIVE):
+                return True
+    return False
+
+
+def check_filters():
+    """Refuse a filter that could run the PR's copy of a program."""
+    found = matching_config(
+        "-z", "--get-regexp", r"^filter\..*\.(clean|smudge|process)$"
+    )
+    for entry in found.split("\0"):
+        key, _, command = entry.partition("\n")
+        if may_be_relative(command):
+            raise ValueError(
+                f"Not reviewing: {key} in your Git config could run the PR's"
+                f" code: {command}\n"
+                "Name the program on PATH, or it and its scripts by absolute"
+                " paths."
+            )
+
+
+def config_hooks():
+    """The names of the hooks that Git config defines. core.hooksPath doesn't
+    turn these off."""
+    keys = matching_config(
+        "--name-only", "--get-regexp", r"^hook\..*\.command$"
+    ).splitlines()
     names = {k.removeprefix("hook.").removesuffix(".command") for k in keys}
     return sorted(names)
 
@@ -161,6 +223,7 @@ def setup(number, underway=False):
         print(f"PR {number} is {state}, not OPEN. Nothing to review.")
         return
 
+    check_filters()
     print("== PR data")
     print(pr_data.dumps(data))
 
