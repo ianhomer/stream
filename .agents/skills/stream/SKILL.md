@@ -31,7 +31,11 @@ give it the PR's number.
    - Wait for its report, and don't change the PR's worktree until then. Ask the
      user the questions it reports, then run it again with the same arguments,
      their answers and who gave them.
-   - If it reports a refused push, give the user its steps.
+   - If it reports a refused push, give the user its steps. Once they have
+     pushed, run it again with the same arguments, saying that the push landed.
+   - A new run can't see the one before. So when you run it again, say that it
+     follows up that run's work, and give the branch, worktree and any PR URL
+     from its report.
 2. **When the change is done**, **start a review** with the `review-pr` skill,
    passing only the PR number. Review a new PR, and again after each follow-up,
    as a review covers only the commits it saw. Each review costs tokens, so
