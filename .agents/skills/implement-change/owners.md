@@ -61,6 +61,7 @@ authors of those that say it.
 - Any other declined finding also counts where the comment says an owner
   declined it, such as one starting `**Declined by an owner:**`.
 - An accepted decision record already on the default branch counts as it stands.
+  So does an exemption that `GUARDRAILS.md` lists there.
 
 ## Whose comments to act on
 

@@ -34,10 +34,14 @@ tell by eye what is missing.
   end state: it says whether what it covers will be fixed later, or the rule
   will be changed.
 - An exemption MUST be recorded: in the pull request if it is for that change
-  alone, or in a decision record if it is long standing or wide ranging.
+  alone. If it is long standing or wide ranging, one from a guardrail is in
+  `GUARDRAILS.md`, under that guardrail, and one from another guide in a
+  decision record.
+- A long standing or wide ranging exemption from a guardrail MUST be on the
+  default branch before the change that needs it can pass review. That change
+  links the pull request that records it.
 - An exemption recorded in a pull request counts only once an owner confirms it
-  there. One in an accepted decision record on the default branch counts as it
-  stands.
+  there. One recorded for good on the default branch counts as it stands.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 - A default branch that needs no check or approval to merge is always reported
@@ -50,8 +54,8 @@ tell by eye what is missing.
   reported as passing.
 - Each failure and recommendation says where the problem is and what to change.
 - Each point can be referred to by name.
-- A point that is fixed is not raised again. One with an exemption in a decision
-  record is listed as an exemption, not a failure, until it is fixed or the rule
+- A point that is fixed is not raised again. One with an exemption recorded for
+  good is listed as an exemption, not a failure, until it is fixed or the rule
   is changed. An exemption never changes the rule itself. Needing no check or
   approval to merge stays a failure.
 

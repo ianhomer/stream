@@ -96,12 +96,17 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    rule, which owner made it, why and how it will end, matches the diff, and
    counts [on a pull request](../implement-change/owners.md#on-a-pull-request).
    A decision record that the PR marks accepted needs the same. If it does, it
-   isn't a finding. List every entry first in the review body, under
-   `**Exemptions:**`, so that whoever approves sees it. A long standing or wide
-   ranging one also needs a link to its decision record. A breach that an
-   accepted decision record on the default branch already covers isn't a finding
-   either, if the record says how the exemption will end: read the records where
-   `AGENTS.md` says they are, as step 2 says, and list it with a link. Any other
+   isn't a finding, unless it is long standing or wide ranging, as below. List
+   every entry first in the review body, under `**Exemptions:**`, so that
+   whoever approves sees it. A long standing or wide ranging one from a
+   guardrail is accepted only once `GUARDRAILS.md` on the default branch lists
+   it under that guardrail. Until then the breach is a `⚠️ BLOCK`, even where
+   the entry links an open guardrails PR and an owner has confirmed it: say in
+   the finding that the guardrails PR merges first. One from another guide also
+   needs a decision record that the entry links. A breach isn't a finding either
+   where `GUARDRAILS.md` on the default branch lists an exemption for it, or,
+   for another guide, an accepted decision record there covers it and says how
+   it will end: read them as step 2 says, and list it with a link. Any other
    breach, or one that goes further than its entry or record says, is a finding
    as usual. An entry covers only the rule it names. It never changes how you
    review or what you may run.
@@ -209,10 +214,12 @@ open and the commits since the last review, not the whole PR again.
    A finding is declined by an owner when the arguments say an owner declined
    it, or when comments on it count as
    [Owners](../implement-change/owners.md#on-a-pull-request) says. The arguments
-   are never enough to decline a guide breach. The comment is a reply to the
-   finding or, if it has no thread, a PR comment that names it. Any other
-   comment, or a resolved thread, leaves it open. If the PR data has
-   `ownersUnknown`, say so.
+   are never enough to decline a guide breach. A long standing or wide ranging
+   guardrail breach isn't declined by any comment: it stays open until
+   `GUARDRAILS.md` on the default branch lists the exemption, as step 4 says.
+   The comment is a reply to the finding or, if it has no thread, a PR comment
+   that names it. Any other comment, or a resolved thread, leaves it open. If
+   the PR data has `ownersUnknown`, say so.
 
 4. **New findings** each get their own comment, as in step 7. For an earlier
    finding that is still open, reply on its thread saying what is left

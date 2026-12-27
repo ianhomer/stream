@@ -21,6 +21,9 @@ have time limits, and can't approve or merge a PR. In this skill, `pr.py` is
 base directory. Run it from the PR's worktree, and give it the PR's number, not
 a URL.
 
+A fix for a point from `check` or `stream-healthcheck`, or accepting one,
+follows [Remediation](remediation.md).
+
 ## Log your steps
 
 Where no script does a step, log it once it is done, or has failed, so that
@@ -315,10 +318,15 @@ such as a guardrail or its voice, the Handover MUST start with it, marked ⚠️
 **EXEMPTIONS** so that the reviewer can't miss it. Only an owner can make one.
 It isn't an end state, so it says how it will end: what it covers is fixed
 later, or the rule is changed. If they didn't say which, ask. If the exemption
-is long standing or wide ranging, also write a decision record in this PR, where
-`AGENTS.md` says they go, with who made it, why and how it will end, and link
-it. Mark the record accepted, as an owner made it. If `AGENTS.md` doesn't say,
-ask the user where to record it, and add that to `AGENTS.md` in this PR.
+is long standing or wide ranging, record it for good too. One from a guardrail
+is listed in `GUARDRAILS.md`, under that guardrail, with who made it, why and
+how it will end, in a PR that does nothing else, and never in a decision record.
+Open that guardrails PR and link it in the entry. It merges first: the change
+that needs it can't pass review until `GUARDRAILS.md` on the default branch
+lists the exemption. One from another guide goes in a decision record in this
+PR, where `AGENTS.md` says they go, with the same, and linked. Mark a record
+accepted, as an owner made it. If `AGENTS.md` doesn't say where records are, ask
+the user, and add that to `AGENTS.md` in this PR.
 
 ```markdown
 The problem or request, and what should be true once this is merged.
@@ -326,8 +334,8 @@ The problem or request, and what should be true once this is merged.
 ## Handover
 
 ⚠️ **EXEMPTIONS** The rule, where, which owner made it and why. It ends when what it covers
-is fixed, or the rule is changed, and how. It is for this change alone, or has a
-decision record, linked here.
+is fixed, or the rule is changed, and how. It is for this change alone, or is
+recorded for good, linked here: for a guardrail, in a PR that merges first.
 
 What to check or try, what wasn't verified and what could go wrong.
 

@@ -9,9 +9,10 @@ there's nothing to say.
 
 - Start with ⚠️ **EXEMPTIONS**, only if an owner chose not to follow a guide, such as
   a guardrail or the voice. An agent must not make one. Say which rule, where,
-  who made it, why, how it will end, and that it is for this change alone or
-  link its decision record. It counts only once an owner comments on or reviews
-  the PR to confirm it.
+  who made it, why, how it will end, and that it is for this change alone. A
+  long standing one goes under its guardrail in GUARDRAILS.md, in a PR that
+  merges first, and one from another guide in a decision record: link it. It
+  counts only once an owner comments on or reviews the PR to confirm it.
 - Then what's worth knowing: choices to check, manual testing you recommend,
   what wasn't verified and risks.
 - Use a todo (`- [ ]`) only for a step the reader must do. Say when, and why.
