@@ -86,7 +86,6 @@ guess about which lines those are could give a file to another owner.
 - A setting per repository: it was asked for per installation.
 - Trust GitHub's `OWNER` label: nobody has it in an organisation's repository.
 - Trust only repository admins: that ignores `CODEOWNERS`.
-- A `CODEOWNERS` library: it would be a new dependency in the approval path, and
-  [STR003](STR003-write-scripts-in-python.md) allows only the standard library.
+- A `CODEOWNERS` library: it would be a new dependency in the approval path.
 - `fnmatch`: its `*` also matches `/`.
 - Skip a line that can't be read: the file could go to an earlier line's owner.
