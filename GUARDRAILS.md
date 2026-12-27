@@ -189,3 +189,29 @@ it.
   request's copy of them. It MAY also fetch, use a temporary worktree of its
   own, post its review and replies, comment, reopen threads, set the `review`
   status and log its steps.
+
+## G7. The change, review and findings skills stand alone
+
+You can cherry-pick one of these skills into your own installation, so each has
+to work without the others.
+
+- The `implement-change`, `review-pr` and `address-findings` skills MUST each
+  work on its own, without either of the others installed or run.
+- One of them MUST NOT reference another: not by name, by link or by using its
+  files.
+- What they share MUST be in a common folder that belongs to none of them, or in
+  the Python package in `packages/stream`, which their scripts import.
+  Cherry-picking one then takes its own folder, its agent definition if it has
+  one, the common folder and `packages/stream`.
+
+### Exemptions
+
+These skills don't meet this guardrail yet. @ianhomer exempts what is listed, as
+separating them is left to a later change. A change that fixes one MUST remove
+it from this list.
+
+| Skill              | What it references                                  | How it ends                 |
+| ------------------ | --------------------------------------------------- | --------------------------- |
+| `implement-change` | `review-pr` and its scripts, and `address-findings` | Shared parts move, links go |
+| `review-pr`        | `implement-change`'s pages                          | Shared parts move, links go |
+| `address-findings` | `implement-change`'s pages and scripts, `review-pr` | Shared parts move, links go |
