@@ -37,6 +37,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | "continue pr 12"       | Where the pull request is up to, then carried on     |
 | "do 5 mini"            | A pull request for each of five small fixes          |
 | "do 2 next"            | A pull request for each of two changes worth making  |
+| "do 3 optimise"        | A pull request for each of three savings             |
 | `/check`               | Gaps in guardrails, testing and voice                |
 | `/stream-healthcheck`  | Gaps in the install and GitHub settings for stream   |
 | `/check status`        | Open pull requests, and what needs you               |
