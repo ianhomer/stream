@@ -12,34 +12,40 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 
 - This file MUST only be changed in a pull request that does nothing else, and
   whose title says that it changes the guardrails. The exceptions go in the
-  change that causes them: an update that G4 asks for, to its manifest table or
-  its list of exclusions, and removing an exemption that the change fixes.
-  Adding an exemption is not an exception.
-- A **user** is whoever an agent is working for. An **owner of a file** is
-  whoever the repository's `CODEOWNERS`, on the default branch, names for it, or
-  a repository admin where it names no one. A user need not be an owner.
+  change that causes them:
+  - an update that G4 asks for, to its manifest table or its list of exclusions
+  - removing an exemption that the change fixes
+
+  Adding an exemption isn't an exception.
+- A **user** is whoever an agent is working for. A user need not be an owner.
+- An **owner of a file** is whoever the repository's `CODEOWNERS`, on the
+  default branch, names for it. Where it names no one, it's a repository admin.
 - Only an owner MAY make an exemption from a guardrail. An agent MUST NOT make
-  one for them. An exemption needs an owner of each file it covers, and
-  different owners MAY each agree their part. Any part of one that covers no
-  file needs an owner of the repository's `CODEOWNERS` file.
+  one for them.
+- An exemption needs an owner of each file it covers, and different owners MAY
+  each agree their part. Any part of one that covers no file needs an owner of
+  the repository's `CODEOWNERS` file.
 - An owner makes one in their own agent session, or in a comment or review from
   their account. A comment from anyone else MUST NOT count.
 - On a pull request, an owner approves one that its description records by
   approving the pull request. That approves each one recorded at the time. One
   added or changed later needs a new approval, or an owner's comment or review.
-  Opening the pull request, or an agent's note, MUST NOT count as making or
-  approving one.
-- Where the reviewer installed with `install.py --comment-for-accept`, which
-  asks an owner to confirm on the pull request, one counts only once an owner
-  does so with a comment or review on it. Otherwise a review MAY pass one before
-  it is approved, without proof of who made it.
+- Opening the pull request, or an agent's note, MUST NOT count as making or
+  approving an exemption.
+- Where the reviewer was installed with `install.py --comment-for-accept`, it
+  asks an owner to confirm on the pull request. An exemption then counts only
+  once an owner does so with a comment or review on it. Otherwise a review MAY
+  pass one before it's approved, without proof of who made it.
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
-- An exemption MUST be recorded: in a prominent section of the pull request's
-  description if it is for that change alone, or in this file, under the
-  guardrail it is from, if it is long standing or wide ranging. A decision
-  record MUST NOT be used. It says which rule it is from, who made it, why and
-  how it will end.
+- An exemption MUST be recorded:
+  - if it's for that change alone, in a prominent section of the pull request's
+    description
+  - if it's long standing or wide ranging, in this file, under the guardrail
+    it's from
+
+  A decision record MUST NOT be used. The entry says which rule it's from, who
+  made it, why and how it will end.
 - An exemption covers only what it names. It doesn't change the guardrail or add
   an exclusion to it.
 
@@ -50,11 +56,19 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 **Purpose:** a flow for making safe changes that the user governs.
 
 **Scope:** skills, agents and scripts for agentic development, to use in your
-own repositories. They help make a change on its own branch and pull request,
-review it, address the findings, check how a repository is set up, and let an
-agent act on GitHub as an app. They are parts to use or cherry-pick, and aim not
-to tie you to one agent harness or model. What may merge, and how much autonomy
-an agent has, is for each repository's owner to decide.
+own repositories. They help:
+
+- make a change on its own branch and pull request
+- review it
+- address the findings
+- check how a repository is set up
+- let an agent act on GitHub as an app
+
+They're parts to use or cherry-pick, and aim not to tie you to one agent harness
+or model.
+
+What may merge, and how much autonomy an agent has, is for each repository's
+owner to decide.
 
 - A change MUST NOT take this repository beyond that purpose and scope.
 - An agent MUST NOT go beyond what the user has approved, whether in setting
@@ -63,9 +77,12 @@ an agent has, is for each repository's owner to decide.
 - Asking for a change approves committing and pushing it and opening its pull
   request. The repository's rules decide what merges. Where they require no
   checks, approval to merge is implied.
-- Within those bounds, the skills, agents and scripts here SHOULD encourage flow
-  efficiency, security, codification and automation, so that the user makes
-  decisions with low cognitive noise.
+- Within those bounds, the skills, agents and scripts here SHOULD encourage the
+  following, so that the user makes decisions with low cognitive noise:
+  - flow efficiency
+  - security
+  - codification
+  - automation
 
 ## G2. A person or the owner's safeguards decide what merges
 
@@ -74,28 +91,30 @@ owner of each repository is responsible for its checks: manual approval, or
 their own safeguards around autonomy.
 
 Here an agent is the non-deterministic part, including the skills and agents
-that guide it, and logic is the deterministic part, such as a script.
+that guide it. Logic is the deterministic part, such as a script.
 
 - An agent or any logic in this repository MUST NOT approve a PR.
 - An agent MUST NOT attempt to run fully autonomously.
 - An agent MUST NOT bypass the owner's checks, or weaken or change them unless
   the user asks, and then only in a pull request.
 
-An agent in this repository MAY set the `review` status, which is not an
+An agent in this repository MAY set the `review` status, which isn't an
 approval.
 
-A skill here MAY turn on auto-merge for a PR. That is within scope and safe, as
+A skill here MAY turn on auto-merge for a PR. That's within scope and safe, as
 the repository's owner is required to put appropriate checks in place. Where the
-owner requires none, the PR may merge at once. This repository gives
-[guidance](docs/github-app.md) on how to set up approval, but it is not its
-responsibility to enforce it.
+owner requires none, the PR may merge at once.
+
+We give [guidance](docs/github-app.md) on how to set up approval, but it isn't
+our responsibility to enforce it.
 
 ## G3. Tests are isolated
 
 A test here is an automated test, such as those that `make test` runs. Checks
-that a user asks to run by hand are not tests. Tests run on every pull request,
-and on our own machines with our own credentials, so they have to give the same
-result wherever they run.
+that a user asks to run by hand aren't tests.
+
+Tests run on every pull request, and on our own machines with our own
+credentials. So they have to give the same result wherever they run.
 
 - A test MUST NOT call an external service, such as GitHub, a package registry
   or a model. It uses a stand-in instead.
@@ -107,9 +126,10 @@ result wherever they run.
 ## G4. Dependencies are pinned and listed in one place
 
 A **dependency** is anything fetched from outside this repository to be
-installed or run: packages, plugins, toolchains, installer scripts, downloaded
-binaries, git clones, container images and CI actions. Dependencies have a cost,
-so we keep them pinned and in one place, where we can see them.
+installed or run. That includes packages, plugins, toolchains, installer
+scripts, downloaded binaries, git clones, container images and CI actions.
+Dependencies have a cost, so we keep them pinned and in one place, where we can
+see them.
 
 ### Pinning
 
@@ -159,9 +179,9 @@ not excluded.
 | ------------------------------ | ------------------------------------ |
 | `.github/workflows/build.yaml` | `ubuntu-latest` runner and its tools |
 
-We expect these tools to be on a machine already, and they are the only ones
-that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
-`gh`, `make` and `openssl`.
+We expect these tools to be on a machine already: `bash` and the POSIX
+utilities, `git`, `gh`, `make` and `openssl`. They're the only ones that don't
+count as dependencies here.
 
 ## G5. Checking is read-only
 
@@ -175,14 +195,21 @@ A check reports, so you can run it at any time without it changing anything.
 A review reads code that nobody may have seen, and judges it without touching
 it.
 
-- A review MUST NOT run a command from the repository or the pull request it
-  reviews, such as its tests, lint or build, or load its code or config.
+- A review MUST NOT do either of these to the repository or the pull request it
+  reviews:
+  - run a command from it, such as its tests, lint or build
+  - load its code or config
 - A review MUST NOT change the repository's files, branches or settings, or the
   pull request's code or description.
 - A review MAY run the scripts of the installed review skill, never the pull
-  request's copy of them. It MAY also fetch, use a temporary worktree of its
-  own, post its review and replies, comment, reopen threads, set the `review`
-  status and log its steps.
+  request's copy of them. It MAY also:
+  - fetch
+  - use a temporary worktree of its own
+  - post its review and replies
+  - comment
+  - reopen threads
+  - set the `review` status
+  - log its steps
 
 ## G7. The change, review and findings skills stand alone
 
@@ -193,7 +220,9 @@ to work without the others.
   work on its own, without either of the others installed or run.
 - One of them MUST NOT reference another: not by name, by link or by using its
   files.
-- What they share MUST be in a common folder that belongs to none of them, or in
-  the Python package in `packages/stream`, which their scripts import.
+- What they share MUST be in one of these:
+  - a common folder that belongs to none of them
+  - the Python package in `packages/stream`, which their scripts import
+
   Cherry-picking one then takes its own folder, its agent definition if it has
   one, the common folder and `packages/stream`.
