@@ -195,8 +195,9 @@ A check reports, so you can run it at any time without it changing anything.
 A review reads code that nobody may have seen, and judges it without touching
 it.
 
-- A review MUST NOT, from the repository or the pull request it reviews:
-  - run a command, such as its tests, lint or build
+- A review MUST NOT do either of these to the repository or the pull request it
+  reviews:
+  - run a command from it, such as its tests, lint or build
   - load its code or config
 - A review MUST NOT change the repository's files, branches or settings, or the
   pull request's code or description.
