@@ -47,7 +47,10 @@ Each PR does one well bounded thing, so we can review, merge and revert it on
 its own.
 
 - Give every independent change its own branch and PR, even when it arrives in
-  the same conversation or message as another, or while another PR is open.
+  the same conversation or message as another, or while another PR is open. Only
+  tiny changes, each a line or two that needs no thought to review, such as a
+  typo or a broken link, may share one. Never bundle others because they came
+  from one request or check.
 - A change is a follow-up, not independent, when it fixes, adjusts or completes
   what an open PR does. Add it to that PR.
 - If the user says to combine changes, or to split them differently, do that.

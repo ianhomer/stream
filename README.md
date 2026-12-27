@@ -35,10 +35,10 @@ reviewed.** `/check stream` shows what to require.
 | "review PR 12"                    | A review, against the repository's `REVIEW.md`       |
 | "address the findings"            | Clear findings fixed, and questions about the rest   |
 | "continue pr 12"                  | Where the pull request is up to, then carried on     |
-| "do 5 mini"                       | A pull request for each of five small fixes          |
-| "do 2 next"                       | A pull request for each of two changes worth making  |
-| "do 3 optimise"                   | A pull request for each of three savings             |
-| "do 3 safety"                     | A pull request for each of three security fixes      |
+| "do 5 mini"                       | Atomic pull requests for five small fixes            |
+| "do 2 next"                       | Atomic pull requests for two changes worth making    |
+| "do 3 optimise"                   | Atomic pull requests for three savings               |
+| "do 3 safety"                     | Atomic pull requests for three security fixes        |
 | `/check`                          | Everything that `/check` can report                  |
 | `/check guardrails testing voice` | Gaps in guardrails, testing and voice                |
 | `/check status`                   | Open pull requests, and what needs you               |
@@ -58,7 +58,8 @@ The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
 
 "do 5", with no check named, gets you a pull request for each of the five
-changes with the highest priority from all the checks together.
+changes with the highest priority from all the checks together. In any of these,
+tiny changes may share a pull request. Others each get their own.
 
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
 step yourself, [install in standalone mode](#install).
