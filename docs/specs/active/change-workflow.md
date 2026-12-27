@@ -41,6 +41,7 @@ every step by hand.
 - You can see the work in flight, and what needs you.
 - You can ask where a pull request is up to, and have it carried on from there,
   such as after an owner accepts a decision or makes an exemption.
+- You can see every decision that is waiting on an owner.
 - You can see what was started and not finished, in your checkout as well as on
   GitHub.
 - A decision that needs a person is asked, not guessed.

@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed), unfinished work (in the checkout and on GitHub), what next (the top five recommended changes) and dinky (three small things to fix). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check unfinished", "is there any unfinished work", "check what next", "what should we do next" or "check dinky". Checking only reports; a fix or accepted point is then recorded in a PR. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|alignment|status|unfinished|what next|dinky] [owner/repo]"
+description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work, decisions waiting on an owner, what to change next and three small fixes (mini). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check unfinished", "is there any unfinished work", "check decisions", "check what next", "what should we do next" or "check mini". Checking only reports; a fix or accepted point is then recorded in a PR. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|alignment|status|unfinished|decisions|what next|mini] [owner/repo]"
 ---
 
 # Check
@@ -37,11 +37,15 @@ instead of as [Report](#report) does.
 Run it only when asked for, by following [unfinished.md](unfinished.md), and
 report as it says.
 
+`decisions` isn't an aspect either: it reports what is waiting on an owner. Run
+it only when asked for, by following [decisions.md](decisions.md), and report as
+it says.
+
 `what next` isn't an aspect either: it recommends changes. Run it only when
 asked for, by following [what-next.md](what-next.md), and report as it says.
 
-Nor is `dinky`: it lists small fixes. Run it only when asked for, by following
-[dinky.md](dinky.md), and report as it says.
+Nor is `mini`: it lists small fixes. Run it only when asked for, by following
+[mini.md](mini.md), and report as it says.
 
 Only `status` can check a repository that isn't checked out here. If the user
 names one as `owner/repo` and asks for anything else, say that it needs a
@@ -94,7 +98,8 @@ for the check and a number, such as `CG1`:
 | guardrails | `CG1` | status     | `CS1` |
 | testing    | `CT1` | unfinished | `CU1` |
 | voice      | `CV1` | what next  | `CN1` |
-| alignment  | `CA1` | dinky      | `CD1` |
+| alignment  | `CA1` | mini       | `CM1` |
+| decisions  | `CD1` |            |       |
 
 This covers each `FIX`, `TIP`, question for the user, thing not checked and item
 listed. Number them in order within each check. Keep a point's ID for the rest

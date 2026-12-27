@@ -39,8 +39,9 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/stream-healthcheck`  | Gaps in the install and GitHub settings for stream   |
 | `/check status`        | Open pull requests, and what needs you               |
 | `/check unfinished`    | Work left in the checkout or in open pull requests   |
+| `/check decisions`     | Decisions that are waiting on an owner               |
 | `/check what next`     | The five changes most worth making                   |
-| `/check dinky`         | Three small things to fix                            |
+| `/check mini`          | Three small things to fix                            |
 | `/check alignment`     | Where guardrails, specs, decisions and code disagree |
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
