@@ -49,10 +49,82 @@ class MatchesTest(unittest.TestCase):
             ("**/logs", "a/b/logs/c", True),
             ("a/**/c", "a/c", True),
             ("a/**", "a/b/c", True),
+            ("a/**", "a", False),
+            ("a/**/c", "a/b/d/c", True),
+            # A "**" that is only part of a name doesn't cross a "/"
+            ("a**b", "axxb", True),
+            ("a**b", "a/x/b", False),
+            ("a/**.py", "a/b.py", True),
+            ("a/**.py", "a/b/c.py", False),
+            ("docs/**b", "docs/a/b", False),
+            # As "foo*", which covers what is in a directory that it matches
+            ("foo**", "foobar/x/y", True),
         ]
         for pattern, path, expected in cases:
             with self.subTest(pattern=pattern, path=path):
                 self.assertEqual(owners.matches(pattern, path), expected)
+
+    def test_githubs_examples(self):
+        """The patterns in GitHub's page about code owners, and what it says
+        they match.
+        """
+        cases = [
+            ("*", "a/b", True),
+            ("*.js", "a/b.js", True),
+            ("*.js", "a/b.go", False),
+            ("/build/logs/", "build/logs/a/b", True),
+            ("/build/logs/", "scripts/build/logs/a", False),
+            ("docs/*", "docs/getting-started.md", True),
+            ("docs/*", "docs/build-app/troubleshooting.md", False),
+            ("apps/", "a/apps/b", True),
+            ("/docs/", "docs/a/b", True),
+            ("/docs/", "a/docs/b", False),
+            ("/scripts/", "scripts/a/b", True),
+            ("**/logs", "build/logs/a", True),
+            ("**/logs", "scripts/logs/a", True),
+            ("**/logs", "deeply/nested/logs/a", True),
+            ("/apps/", "apps/github", True),
+            ("/apps/github", "apps/github", True),
+        ]
+        for pattern, path, expected in cases:
+            with self.subTest(pattern=pattern, path=path):
+                self.assertEqual(owners.matches(pattern, path), expected)
+
+
+class RulesTest(unittest.TestCase):
+    def test_reads_comments_tabs_and_owners(self):
+        text = (
+            "# [a] \\\n\n  *\t@a-b_c @org/team a@b.com @app[bot] #c\n/d/ # @e"
+        )
+        self.assertEqual(
+            list(owners.rules(text)),
+            [
+                ("*", ["@a-b_c", "@org/team", "a@b.com", "@app[bot]"]),
+                ("/d/", []),
+            ],
+        )
+
+    def test_refuses_what_it_cannot_be_sure_of(self):
+        lines = [
+            "my\\ dir/ @a",
+            "\\#x @b",
+            "\\!a @b",
+            "!a @b",
+            "[ab].py @b",
+            "a#b @b",
+            "a//b @b",
+            "***/a @b",
+            "/ @b",
+            "a\xa0@b",
+            "\ufeff* @b",
+            "a @b writer",
+            "a @b#c",
+            "a b c",
+        ]
+        for line in lines:
+            with self.subTest(line=line):
+                with self.assertRaisesRegex(owners.Unreadable, "line 2"):
+                    list(owners.rules(f"* @all\n{line}"))
 
 
 class OwnersTest(unittest.TestCase):
@@ -89,6 +161,11 @@ class OwnersTest(unittest.TestCase):
             self.assertEqual(found.share("ann", ["a", "b"]), ["a"])
             self.assertIs(found.share("ann", ["a"]), True)
             self.assertIs(found.share("eve", ["a", "b"]), False)
+
+    def test_a_line_it_cannot_read_leaves_nobody_an_owner(self):
+        with repository("* @all\n[a] @ann"):
+            with self.assertRaises(owners.Unreadable):
+                owners.Owners("main")
 
     def test_passes_on_other_faults(self):
         error = run.CommandError(["gh"], 1, "HTTP 403")
@@ -139,6 +216,12 @@ class VerdictTest(unittest.TestCase):
 
     def test_a_pr_with_no_files_counts_for_nobody(self):
         self.assertEqual(self.run_main("--by", "boss", "--pr", "1")[0], 1)
+
+    def test_cannot_tell_from_a_line_it_cannot_read(self):
+        err = io.StringIO()
+        with repository("* @boss\n!a @ann"), redirect_stderr(err):
+            self.assertEqual(owners.main(["--by", "boss", "b"]), 2)
+        self.assertIn("line 2", err.getvalue())
 
     def test_cannot_tell(self):
         error = run.CommandError(["gh"], 1, "HTTP 403")

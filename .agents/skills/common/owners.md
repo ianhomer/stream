@@ -31,8 +31,9 @@ Give it what is concerned:
 Where it covers files too, give both.
 
 It exits 0 if it counts, 1 if it doesn't, naming who could, and 2 if it can't
-tell, when it doesn't count. Never take someone's word that they are an owner,
-and don't work it out from `byOwner`.
+tell, when it doesn't count. It can't tell where a line of `CODEOWNERS` has
+syntax that it can't read, and names the line. Never take someone's word that
+they are an owner, and don't work it out from `byOwner`.
 
 ## In your session
 

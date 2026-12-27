@@ -195,17 +195,24 @@ class OwnersUnknownTest(unittest.TestCase):
             "defaultBranchRef": {"name": "main"},
             "pullRequest": connected(pull_request()),
         }
-        error = pr_data.run.CommandError(["gh"], 1, "HTTP 403")
-        with (
-            mock.patch.object(pr_data, "fetch_all", return_value=repository),
-            mock.patch.object(pr_data.owners, "Owners", side_effect=error),
-            mock.patch.object(
-                pr_data.agent, "comment_for_accept", return_value=False
-            ),
-        ):
-            found = pr_data.fetch(1)
-        self.assertEqual(found["ownersUnknown"], "HTTP 403")
-        self.assertEqual(found["reviews"], [])
+        errors = [
+            pr_data.run.CommandError(["gh"], 1, "HTTP 403"),
+            pr_data.owners.Unreadable("can't read line 1"),
+        ]
+        for error in errors:
+            with (
+                self.subTest(error=error),
+                mock.patch.object(
+                    pr_data, "fetch_all", return_value=repository
+                ),
+                mock.patch.object(pr_data.owners, "Owners", side_effect=error),
+                mock.patch.object(
+                    pr_data.agent, "comment_for_accept", return_value=False
+                ),
+            ):
+                found = pr_data.fetch(1)
+                self.assertEqual(found["ownersUnknown"], str(error))
+                self.assertEqual(found["reviews"], [])
 
 
 if __name__ == "__main__":

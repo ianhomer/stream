@@ -270,7 +270,7 @@ def fetch(number, only_new=False):
     pr = repository["pullRequest"]
     try:
         found = summarise(pr, only_new, owners.Owners(default).share)
-    except run.CommandError as error:
+    except (run.CommandError, owners.Unreadable) as error:
         # Better to trust nobody than to stop the review
         found = summarise(pr, only_new)
         found["ownersUnknown"] = str(error)
