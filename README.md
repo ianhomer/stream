@@ -41,8 +41,7 @@ reviewed.** `/check stream` shows what to require.
 | "do 3 safety"                     | Atomic pull requests for three security fixes        |
 | `/check`                          | Everything that `/check` can report                  |
 | `/check guardrails testing voice` | Gaps in guardrails, testing and voice                |
-| `/check status`                   | Open pull requests, and what needs you               |
-| `/check open`                     | Work left in the checkout or in open pull requests   |
+| `/check open`                     | Open pull requests, unfinished work and your actions |
 | `/check decisions`                | Decisions that are waiting on an owner               |
 | `/check next`                     | The five changes most worth making                   |
 | `/check mini`                     | Five small things to fix                             |

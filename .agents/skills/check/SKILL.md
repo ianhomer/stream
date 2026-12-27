@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety), the alignment of guardrails, specs, decisions and code, and how stream is installed and set up, such as GitHub settings (stream, only where the stream skill is installed). Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, changes worth making (next), small fixes (mini) and efficiencies (optimise). Runs all unless some are named. Use for "check", "/check", "check everything", "assess this repo", "check guardrails/testing/voice/safety/alignment/status/open/decisions/next/mini/optimise", "security check", "what's in flight", "what needs my attention", "is there any unfinished work", "what should we do next", "check stream", "stream healthcheck", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|safety|alignment|stream|status|open|decisions|next|mini|optimise] [owner/repo]"
+description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety), the alignment of guardrails, specs, decisions and code, and how stream is installed and set up, such as GitHub settings (stream, only where the stream skill is installed). Also reports open PRs and unfinished work (open), decisions waiting on an owner, changes worth making (next), small fixes (mini) and efficiencies (optimise). Runs all unless some are named. Use for "check", "/check", "check everything", "assess this repo", "check guardrails/testing/voice/safety/alignment/open/decisions/next/mini/optimise", "security check", "what's in flight", "what needs my attention", "is there any unfinished work", "what should we do next", "check stream", "stream healthcheck", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|safety|alignment|stream|open|decisions|next|mini|optimise] [owner/repo]"
 ---
 
 # Check
@@ -47,20 +47,19 @@ does.
 
 | Report    | What it gives                        | How                          |
 | --------- | ------------------------------------ | ---------------------------- |
-| status    | The work in flight                   | [status.md](status.md)       |
-| open      | Work that was left unfinished        | [open.md](open.md)           |
+| open      | Open PRs and unfinished work         | [open.md](open.md)           |
 | decisions | What is waiting on an owner          | [decisions.md](decisions.md) |
 | next      | Changes worth making                 | [next.md](next.md)           |
 | mini      | Small things to fix                  | [mini.md](mini.md)           |
 | optimise  | Ways to get the same result for less | [optimise.md](optimise.md)   |
 
-A request about open pull requests, such as "check open PRs", is `status`, not
-`open`.
+A request about open pull requests or work in flight, such as "check open PRs"
+or "check status", is `open`.
 
-Only `status`, and `stream` for its GitHub settings, can check a repository that
-isn't checked out here. If the user names one as `owner/repo` and asks for
-anything else, or names nothing to run, say that it needs a checkout and run
-nothing.
+Only `open`, for its pull requests, and `stream`, for its GitHub settings, can
+check a repository that isn't checked out here. If the user names one as
+`owner/repo` and asks for anything else, or names nothing to run, say that it
+needs a checkout and run nothing.
 
 ## Rules
 
@@ -112,14 +111,14 @@ End with one offer of what to do next, not one for each.
 Give every point an ID, so that the user can refer to it. It is `C`, the letters
 for the check and a number, such as `CG1`:
 
-| Check      | ID    | Check    | ID     |
-| ---------- | ----- | -------- | ------ |
-| guardrails | `CG1` | status   | `CS1`  |
-| testing    | `CT1` | open     | `CU1`  |
-| voice      | `CV1` | next     | `CN1`  |
-| safety     | `CF1` | mini     | `CM1`  |
-| alignment  | `CA1` | optimise | `CO1`  |
-| decisions  | `CD1` | stream   | `CST1` |
+| Check      | ID    | Check    | ID    |
+| ---------- | ----- | -------- | ----- |
+| guardrails | `CG1` | open     | `CU1` |
+| testing    | `CT1` | next     | `CN1` |
+| voice      | `CV1` | mini     | `CM1` |
+| safety     | `CF1` | optimise | `CO1` |
+| alignment  | `CA1` | stream   | `CR1` |
+| decisions  | `CD1` |          |       |
 
 This covers each `FIX`, `TIP`, question for the user, thing not checked and item
 listed. Number them in order within each check. Keep a point's ID for the rest
@@ -156,9 +155,9 @@ removes or the benefit it brings, not the work it takes:
 - `P3`: low impact
 
 This is for every check, `FIX` and `TIP` alike. A point that suggests no change,
-such as an exemption, a thing not checked, a question or an item of `status`,
-`open` or `decisions`, has none. Priority sets the order only where the check's
-page gives none.
+such as an exemption, a thing not checked, a question or an item of `open` or
+`decisions`, has none. Priority sets the order only where the check's page gives
+none.
 
 ## Fixing a point
 
