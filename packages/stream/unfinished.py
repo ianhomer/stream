@@ -90,17 +90,22 @@ def uncommitted(trees):
     for path, head, branch in trees:
         if of_a_review(path):
             continue
-        # Without a lock, as another session may be using the worktree
-        changed = git(
-            "--no-optional-locks",
-            "status",
-            "--porcelain",
-            "--untracked-files=normal",
-            cwd=path,
-        ).splitlines()
         where = status.printable(f"{path} ({branch or 'detached'})")
-        if changed:
-            lines.append(f"{where}: {plural(len(changed), 'file')}")
+        # Git doesn't mark a locked worktree as prunable when its folder is
+        # gone, such as one on an unplugged drive
+        if not os.path.isdir(path):
+            lines.append(f"{where}: folder missing")
+        else:
+            # Without a lock, as another session may be using the worktree
+            changed = git(
+                "--no-optional-locks",
+                "status",
+                "--porcelain",
+                "--untracked-files=normal",
+                cwd=path,
+            ).splitlines()
+            if changed:
+                lines.append(f"{where}: {plural(len(changed), 'file')}")
         # Commits on no branch are lost if the worktree goes
         if not branch and not git(
             "for-each-ref", "--count=1", "--contains", head
