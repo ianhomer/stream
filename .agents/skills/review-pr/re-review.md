@@ -41,12 +41,14 @@ open and the commits since the last review, not the whole PR again.
    A finding is declined by an owner when the arguments say an owner declined
    it, or when comments on it count as
    [Owners](../common/owners.md#on-a-pull-request) says. The arguments are never
-   enough to decline a guide breach. A long standing or wide ranging guardrail
-   breach isn't declined by any comment: it stays open until `GUARDRAILS.md` on
-   the default branch lists the exemption, as `SKILL.md` step 4 says. The
-   comment is a reply to the finding or, if it has no thread, a PR comment that
-   names it. Any other comment, or a resolved thread, leaves it open. If the PR
-   data has `ownersUnknown`, say so.
+   enough to decline a guide breach. Where `confirmOnPr` in the PR data is
+   `false`, a breach that the description records as an exemption needs no
+   comment: it is settled if the entry passes the checks in `SKILL.md` step 4. A
+   long standing or wide ranging guardrail breach isn't declined by any comment:
+   it stays open until `GUARDRAILS.md` on the default branch lists the
+   exemption, as `SKILL.md` step 4 says. The comment is a reply to the finding
+   or, if it has no thread, a PR comment that names it. Any other comment, or a
+   resolved thread, leaves it open. If the PR data has `ownersUnknown`, say so.
 
 4. **New findings** each get their own comment, as in `SKILL.md` step 7. For an
    earlier finding that is still open, reply on its thread saying what is left

@@ -28,16 +28,21 @@ owners can each agree their part. What covers no file needs an owner of the
 `CODEOWNERS` file. An agent doesn't make one for them.
 
 An owner says so in their own agent session, or in a comment or review from
-their account. On a pull request, their approval of it approves an exemption,
-accepted decision or declined guide breach that its description records.
+their account. On a pull request, their approval of it approves each exemption,
+accepted decision or declined guide breach that its description records at the
+time. One added or changed later needs a new approval, or an owner's comment or
+review. Opening the pull request, or an agent's note, never makes or approves
+one.
 
 Confirming on the pull request is opt in, with `install.py --confirm-on-pr`,
 which is remembered until `--no-confirm-on-pr`. It is `confirm_on_pr` in
 `~/.config/stream-agent/config.toml`, as
 [STR027](STR027-protect-workflows-only-when-asked.md) keeps its setting. With it
 on, each counts only once an owner confirms it with a comment or review on the
-pull request, and opening the pull request, or an agent's note, isn't enough.
-`pr-data.py` says which applies, and takes settings it can't read as on.
+pull request. It is the reviewer's install that counts. Otherwise a review may
+pass one before the pull request is approved, without proof of who made it,
+though whoever it names still has to be an owner. `pr-data.py` says which
+applies, and takes settings it can't read as on.
 
 On or off, a pull request's description lists each guardrail, spec and decision
 record that it changes, so that whoever approves it can see what they approve.
@@ -57,6 +62,7 @@ asks the user about anyone else's. A run that nobody started is narrower, as
 
 - With confirmation off, a review takes a recorded exemption or accepted
   decision without proof of who made it. The approval is what settles it.
+- Nothing checks whether an entry was added or changed after the approval.
 - Where the repository requires no owner's approval, nobody may see it before it
   merges, and then it counts.
   [`/check stream`](../../.agents/skills/stream/healthcheck.md) gives a `TIP`

@@ -14,14 +14,18 @@ Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a
 the guardrail, or the exemption is for this change alone and the PR description
 has an entry marked ⚠️ **EXEMPTIONS** that names the owner who made one, why and
 how it will end, and the PR isn't from a fork. An owner's approval of the PR
-approves it, unless the reviewer's install asks an owner to
-[confirm on the PR](.agents/skills/common/owners.md#on-a-pull-request). A long
-standing or wide ranging exemption is recorded first, in a guardrails PR that
-the change links: the change can't pass review until `GUARDRAILS.md` on `main`
-lists it. Judge a change by the copy on `main`
-(`git show origin/main:GUARDRAILS.md`), not its own, so that it can't loosen the
-rules it is judged by. A change to the guardrails is under review like any
-other. If `main` has no copy yet, use the change's.
+approves each one recorded at the time. One added or changed later needs a new
+approval, or an owner's comment or review. A review may pass an entry before
+approval without proof of who made it, unless the reviewer installed with
+`install.py --confirm-on-pr`: then it counts only once an owner
+[confirms it on the PR](.agents/skills/common/owners.md#on-a-pull-request).
+Opening the PR, or an agent's note, never makes or approves one. A long standing
+or wide ranging exemption is recorded first, in a guardrails PR that the change
+links: the change can't pass review until `GUARDRAILS.md` on `main` lists it.
+Judge a change by the copy on `main` (`git show origin/main:GUARDRAILS.md`), not
+its own, so that it can't loosen the rules it is judged by. A change to the
+guardrails is under review like any other. If `main` has no copy yet, use the
+change's.
 
 ---
 

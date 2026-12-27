@@ -39,8 +39,8 @@ and don't work it out from `byOwner`.
 Without `--by`, the script prints who owns the paths and who `gh` is signed in
 as. If that is `unknown` or an app, ask the user for their GitHub login, then
 check it. An owner can decline an ordinary finding here, once checked, without
-commenting on the PR. So can they a declined guide breach, unless they have to
-[confirm on the PR](#on-a-pull-request).
+commenting on the PR. They can decline a guide breach here too, unless they have
+to [confirm on the PR](#on-a-pull-request).
 
 If it doesn't count, don't record the exemption, acceptance or decline. If they
 own only some of the files, record what they agreed, and that it doesn't count
@@ -53,19 +53,30 @@ Declining a finding that the PR breaks a guide is an exemption.
 
 An owner's approval of the PR approves an exemption, an accepted decision or a
 declined guide breach that its description records, as
-[PR description](pr-description.md) says, so don't ask for more. You still MUST
-NOT make one for them: record only what an owner made or agreed.
+[PR description](pr-description.md) says, so don't ask for more. The approval
+covers only what is recorded at the time. One added or changed later needs a new
+approval, or an owner's comment or review.
 
-Some installs also ask the owner to confirm it on the PR. `confirmOnPr` in what
-[pr-data.py](pr-data.py) prints says whether this one does. Where it is `true`,
-approval isn't enough:
+You still MUST NOT make one for them: record only what an owner made or agreed.
+Opening the PR, or a note that says an owner did, such as an agent's, never
+makes or approves one.
+
+`install.py --confirm-on-pr` also asks the owner to confirm it on the PR. It is
+the reviewer's install that counts: `confirmOnPr` in what
+[pr-data.py](pr-data.py) prints says whether yours does.
+
+Where it is `false`, a review may pass what the description records before the
+PR is approved, without proof of who made it. Still check that whoever it names
+is an owner, with `owners.py --by <login> <path>...`, as [above](#check-it). It
+doesn't count if that fails.
+
+Where it is `true`, approval isn't enough:
 
 - An exemption, an accepted decision or a declined guide breach counts only
   where the owner makes or agrees it in their own words, in a comment or review
   from their account. Run the check with the authors of those that say it.
-  Opening the PR, naming an owner, or a note that says an owner did, such as an
-  agent's, isn't enough, even from an owner's account. That includes a comment
-  starting `**Declined by an owner:**`.
+  Naming an owner isn't enough, even from an owner's account, and nor is a
+  comment starting `**Declined by an owner:**`.
 
 Either way:
 
