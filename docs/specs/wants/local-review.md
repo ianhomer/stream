@@ -49,9 +49,9 @@ findings local is an alternative to sharing them, not a replacement.
 
 ## Success
 
-You ask for a local review, then for its findings to be fixed, then for another
-review. Each step knows what the last one found and did, and the pull request
-shows no finding or reply.
+With local mode enabled, you ask for a review, then for its findings to be
+fixed, then for another review. Each step knows what the last one found and did,
+and the pull request shows no finding or reply.
 
 # TODOs
 
