@@ -235,50 +235,72 @@ def set_resolved(thread, resolved):
     return "resolved" if resolved else "reopened"
 
 
+def check_fields(value, name, needed, optional=()):
+    """Refuse anything but an object with the fields needed, and no others."""
+    allowed = (*needed, *optional)
+    fields = f"{', '.join(allowed[:-1])} and {allowed[-1]}"
+    if not isinstance(value, dict):
+        shape = fields
+        if optional:
+            shape = (
+                f"{', '.join(needed)}, and optionally {' and '.join(optional)}"
+            )
+        raise Refused(f"{name} isn't an object with {shape}")
+    missing = [key for key in needed if key not in value]
+    if missing:
+        raise Refused(f"{name} is missing {', '.join(missing)}")
+    unknown = sorted(set(value) - set(allowed))
+    if unknown:
+        raise Refused(
+            f"{name} has unknown fields: {', '.join(unknown)}. "
+            f"Use only {fields}"
+        )
+
+
 def check_finding(finding):
-    if not isinstance(finding, dict) or not set(finding) <= {
-        "path",
-        "line",
-        "body",
-    }:
-        raise Refused("a finding has path, line and body, and nothing else")
+    check_fields(finding, "a finding", ("body",), ("path", "line"))
     for key in ("path", "body"):
-        text = finding.get(key, "" if key == "body" else "none")
+        if key not in finding:
+            continue
+        text = finding[key]
         if not isinstance(text, str) or not text.strip():
-            raise Refused(f"the {key} of a finding is text")
+            raise Refused(f"the {key} of a finding is empty or isn't text")
     if "line" in finding:
         if type(finding["line"]) is not int or finding["line"] < 1:
-            raise Refused("the line of a finding is a number from 1")
+            raise Refused(
+                "the line of a finding must be a whole number, 1 or more"
+            )
         if "path" not in finding:
             raise Refused("a finding with a line needs a path")
 
 
 def parse_review(text):
     """A review's body, its findings and how many findings are open in all."""
-    review = json.loads(text)
-    if not isinstance(review, dict) or set(review) != {
-        "body",
-        "findings",
-        "open",
-    }:
-        raise Refused("a review has body, findings and open, and nothing else")
+    try:
+        review = json.loads(text)
+    except json.JSONDecodeError as error:
+        raise Refused(f"the review file isn't valid JSON: {error}") from error
+    check_fields(review, "the review", ("body", "findings", "open"))
     body, findings, remaining = (
         review["body"],
         review["findings"],
         review["open"],
     )
     if not isinstance(body, str) or not body.strip():
-        raise Refused("a review needs a body")
+        raise Refused("the review's body is empty or isn't text")
     if not pr_data.OUR_REVIEW.match(body):
         raise Refused(
             "the body has to start with **Verdict, **Re-review or **Exemptions"
         )
     if not isinstance(findings, list):
-        raise Refused("findings is a list")
+        raise Refused("findings isn't a list")
     for finding in findings:
         check_finding(finding)
     if type(remaining) is not int or remaining < len(findings):
-        raise Refused("open counts every open finding, these included")
+        raise Refused(
+            "open is too low or isn't a whole number. "
+            "Count every open finding, these included"
+        )
     return body, findings, remaining
 
 

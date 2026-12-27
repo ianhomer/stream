@@ -49,20 +49,39 @@ of them doesn't count. Leave the boxes for the reader to tick. When a later
 commit changes what belongs there, update the list, keeping the ticks of lines
 that still say the same.
 
-If an [owner](owners.md) makes an exemption from one of the repository's guides,
-such as a guardrail or its voice, the Handover MUST start with it, marked ⚠️
-**EXEMPTIONS** so that the reviewer can't miss it. Only an owner can make one.
-It isn't an end state, so it says how it will end: what it covers is fixed
-later, or the rule is changed. If they didn't say which, ask. If the exemption
-is long standing or wide ranging, record it for good too. One from a guardrail
-is listed in `GUARDRAILS.md`, under that guardrail, with who made it, why and
-how it will end, in a PR that does nothing else, and never in a decision record.
-Open that guardrails PR and link it in the entry. It merges first: the change
-that needs it can't pass review until `GUARDRAILS.md` on the default branch
-lists the exemption. One from another guide goes in a decision record in this
-PR, where `AGENTS.md` says they go, with the same, and linked. Mark a record
-accepted, as an owner made it. If `AGENTS.md` doesn't say where records are, ask
-the user, and add that to `AGENTS.md` in this PR.
+## Exemptions
+
+An exemption is from one of the repository's guides, such as a guardrail or its
+voice. If an [owner](owners.md) makes one, the Handover MUST start with it,
+marked ⚠️ **EXEMPTIONS** so that the reviewer can't miss it.
+
+- Only an owner can make one.
+- It isn't an end state, so it says how it will end: what it covers is fixed
+  later, or the rule is changed. If they didn't say which, ask.
+- If it is long standing or wide ranging, [record it for good](#for-good) too.
+
+### For good
+
+Record who made it, why and how it will end. Where that goes depends on the
+guide.
+
+One from a guardrail:
+
+- List it in `GUARDRAILS.md`, under that guardrail, never in a decision record.
+- Do that in a PR that does nothing else.
+- Where a change needs it, open that PR and link it in the change's entry. It
+  merges first: the change can't pass review until `GUARDRAILS.md` on the
+  default branch lists the exemption.
+
+One from another guide:
+
+- Write a decision record in this PR, where `AGENTS.md` says they go, and link
+  it.
+- Mark the record accepted, as an owner made it.
+- If `AGENTS.md` doesn't say where records are, ask the user, and add that to
+  `AGENTS.md` in this PR.
+
+## Example
 
 ```markdown
 The problem or request, and what should be true once this is merged.

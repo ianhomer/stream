@@ -9,23 +9,31 @@ instructions that agents follow with the user's credentials. They are linked
 into `~/.claude` as the [README](README.md#install) describes, so whatever we
 merge to `main` takes effect in every repository once pulled.
 
-Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a
-**⚠️ BLOCK**, unless `GUARDRAILS.md` on `main` lists it as an exemption under
-the guardrail, or the exemption is for this change alone and the PR description
-has an entry marked ⚠️ **EXEMPTIONS** that names the owner who made one, why and
-how it will end, and the PR isn't from a fork. An owner's approval of the PR
-approves each one recorded at the time. One added or changed later needs a new
-approval, or an owner's comment or review. A review may pass an entry before
-approval without proof of who made it, unless the reviewer installed with
-`install.py --comment-for-accept`: then it counts only once an owner
-[confirms it on the PR](.agents/skills/common/comment-for-accept.md).
-Opening the PR, or an agent's note, never makes or approves one. A long standing
-or wide ranging exemption is recorded first, in a guardrails PR that the change
-links: the change can't pass review until `GUARDRAILS.md` on `main` lists it.
-Judge a change by the copy on `main` (`git show origin/main:GUARDRAILS.md`), not
-its own, so that it can't loosen the rules it is judged by. A change to the
-guardrails is under review like any other. If `main` has no copy yet, use the
-change's.
+Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). Judge a change by the
+copy on `main` (`git show origin/main:GUARDRAILS.md`), not its own, so that it
+can't loosen the rules it is judged by.
+
+- A change to the guardrails is under review like any other.
+- If `main` has no copy yet, use the change's.
+
+A breach is a **⚠️ BLOCK**, unless either of these excuses it:
+
+- `GUARDRAILS.md` on `main` lists it as an exemption under the guardrail.
+- An exemption for this change alone covers it, where:
+  - the PR isn't from a fork
+  - the PR description has an entry marked ⚠️ **EXEMPTIONS**
+  - the entry names the owner who made it, why and how it will end
+
+[Changes and exemptions](GUARDRAILS.md#changes-and-exemptions) says who makes an
+exemption and what approves it. When you review:
+
+- Unless you installed with `install.py --comment-for-accept`, you MAY pass an
+  entry before the PR is approved, without proof of who made it.
+- If you did install with it, an entry counts only once an owner
+  [confirms it on the PR](.agents/skills/common/comment-for-accept.md).
+- A long standing or wide ranging exemption is recorded first, in a guardrails
+  PR that the change links. The change can't pass review until `GUARDRAILS.md`
+  on `main` lists it.
 
 ---
 
