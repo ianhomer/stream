@@ -7,9 +7,11 @@ the base directory of the skill you are running.
 
 Make each change in its own worktree, so that we can work on several at once.
 The main checkout may be in use, by the user, by other sessions or as live
-configuration. Never switch its branch, edit files in it or commit there. The
-only changes to make there are bringing `<default>` up to date and running setup
-that installs a missing tool inside it.
+configuration.
+
+Never switch its branch, edit files in it or commit there. The only changes to
+make there are bringing `<default>` up to date and running setup that installs a
+missing tool inside it.
 
 - Worktrees live in `<worktrees>/<type>-<short-name>`. Get `<worktrees>` from
   [worktrees.py](worktrees.py) before you create a branch or a worktree, and

@@ -23,8 +23,9 @@ following the instructions.
 
 A skill never runs `gh` itself. [`pr.py`](../../packages/stream/pr_actions.py)
 and the other scripts do, with a time limit on each call. They try again only
-where a second try does no harm. A test fails if a skill or agent definition
-names a `gh` command to run.
+where a second try does no harm.
+
+A test fails if a skill or agent definition names a `gh` command to run.
 
 ## Consequences
 

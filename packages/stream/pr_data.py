@@ -10,13 +10,23 @@ import sys
 
 from stream import agent, owners, run
 
-DESCRIPTION = """Print what an agent needs to know about a PR, as compact JSON.
+DESCRIPTION = """Print what an agent needs to know about a PR, as
+compact JSON.
+
 With --new, if the PR has a review from review-pr, print only what a re-review
-needs: unresolved threads, threads from or commented on since that review, and
-later review bodies. PR comments are all printed. byOwner says whether the author
-owns the thread's file or, for anything else, the PR's files: true for all,
-false for none, or the list of those they own. commentForAccept says whether
-your settings ask an owner to confirm on the PR."""
+needs:
+  - unresolved threads
+  - threads from that review, or commented on since it
+  - later review bodies
+PR comments are all printed.
+
+byOwner says whether the author owns the thread's file or, for anything else,
+the PR's files:
+  - true for all
+  - false for none
+  - or the list of those they own
+
+commentForAccept says whether your settings ask an owner to confirm on the PR."""
 
 THREAD_COMMENT = """databaseId createdAt viewerDidAuthor author{login}
   pullRequestReview{databaseId} body"""
@@ -38,7 +48,7 @@ LISTS = {
     "comments": ("createdAt viewerDidAuthor author{login} body", True),
 }
 
-# A hundred of each, so far more than any PR that can be reviewed
+# At 100 a page, about 5,000 of each, far more than a reviewable PR has
 MAX_PAGES = 50
 
 
@@ -291,7 +301,11 @@ def pr_number(text):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(prog="pr-data.py", description=DESCRIPTION)
+    parser = argparse.ArgumentParser(
+        prog="pr-data.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("pr", type=pr_number)
     parser.add_argument("--new", action="store_true")
     args = parser.parse_args(argv)

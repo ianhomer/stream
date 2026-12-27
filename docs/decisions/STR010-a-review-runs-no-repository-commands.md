@@ -70,5 +70,5 @@ found in the PR's worktree.
   the folder they run in in too many ways to list each.
 - Run the lint script of the default branch, as STR001 did: another repository's
   script can load the PR's code or config.
-- Run only the syntax check that comes with these skills: it is safe, but CI
-  already checks syntax, and a review is simpler if it runs no checks.
+- Run only the syntax check that comes with these skills. It is safe, but CI
+  already checks syntax, and a review is simpler if it runs none.

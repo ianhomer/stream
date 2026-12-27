@@ -23,8 +23,8 @@ PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
 enforces it."""
-COMMENT_HELP = """Ask an owner to confirm an exemption, an accepted decision or
-a declined guide breach with a comment or review on the PR, or stop asking. Off
+COMMENT_HELP = """Ask an owner to confirm exemptions, accepted decisions and
+declined guide breaches by comment or review on the PR, or stop asking. Off
 unless you turn it on, and remembered until you turn it off. Without it,
 approving the PR is enough."""
 
@@ -144,8 +144,8 @@ def set_protection(directory, protect, guide):
 
 
 def set_comment_for_accept(directory, comment):
-    """Turn comment-for-accept on or off, or leave it where comment is None,
-    and say which it is where it was given or is on."""
+    """Turn comment-for-accept on or off, or leave it where comment is None.
+    Say which it is if it was given or is on."""
     on = agent.config(directory).get("comment_for_accept", False)
     if comment is not None and comment != on:
         save_setting(directory, "comment_for_accept", comment)

@@ -16,7 +16,7 @@ tags: [review, security, untrusted-input]
 ## Context
 
 A review runs with the user's credentials, on a branch that nobody has reviewed
-yet. A script or config taken from that branch would run with them, and a guide
+yet. A script or config taken from that branch would run with them. A guide
 taken from it could loosen the rules it is judged by.
 
 ## Decision

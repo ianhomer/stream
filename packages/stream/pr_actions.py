@@ -1,7 +1,7 @@
 """Everything the skills do on GitHub to a PR, other than read its findings.
 
-The skills use this in place of gh, so that each call has a time limit, is tried
-again only where that is safe, and can neither approve a PR nor merge one past
+The skills use this in place of gh. Each call has a time limit, and is tried
+again only where that is safe. It can neither approve a PR nor merge one past
 the repository's rules.
 """
 

@@ -1,8 +1,8 @@
 # Workflow protection
 
-The owner keeps you from changing CI workflow files, so a push that was refused
-for them was refused on purpose. Don't suggest that the app is given the
-**Workflows** permission.
+Don't suggest that the app is given the **Workflows** permission. The owner
+keeps you from changing CI workflow files, so a push that was refused for them
+was refused on purpose.
 
 ## Hand the push to the user
 
@@ -29,9 +29,11 @@ whichever permission the push was refused for.
       ```
 
    2. Inspect what `<sha>` adds to `<pushed>`, in the git tool they prefer. Ask
-      them to, as they push with their own access. Don't give a command or show
-      the diff for this, as their check must not rely on you. Tell them that a
-      changed workflow can run as soon as it arrives.
+      them to, as they push with their own access.
+
+      Don't give a command or show the diff for this, as their check must not
+      rely on you. Tell them that a changed workflow can run as soon as it
+      arrives.
    3. Push:
 
       ```bash

@@ -1,7 +1,7 @@
 """The git commands that a reviewer runs in the worktree of a PR.
 
-Git can run a program that config names by a relative path, from the worktree it
-is working on, which here would run the PR's copy of it.
+Config can name a program by a relative path. Git would then run the PR's copy
+of it from the worktree.
 """
 
 import os
@@ -11,8 +11,8 @@ from stream import pr_setup, run
 
 USAGE = """usage: pr-git.py <worktree> diff|grep|log|show [arguments]
 
-Run a git command that only reads in the worktree of a PR, with hooks, the file
-system monitor, diff drivers and signature checks turned off."""
+Run a read-only git command in a PR's worktree, with hooks, the file system
+monitor, diff drivers and signature checks turned off."""
 
 # What each command needs so that config can't have it run a program
 COMMANDS = {

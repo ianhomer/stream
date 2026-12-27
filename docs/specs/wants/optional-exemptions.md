@@ -11,8 +11,8 @@ tags: [exemptions, owner, install, feature-flag, skills, review]
 
 The exemption process is opinionated: who can make an exemption, how it is
 confirmed, how it ends and where it is recorded. A developer who wants the rest
-of these skills can't leave it out, and someone who wants to change it has to
-find it across several skills.
+of these skills can't leave the process out. Changing it means finding it in
+several skills.
 
 ## Requirements
 
@@ -44,10 +44,10 @@ find it across several skills.
 
 ## Success
 
-Installed as usual, nothing changes. Installed with exemptions turned off, a
-breach of a guide stays open until it is fixed or the guide is changed, and you
-are never asked to exempt it. A change to the exemption process is made in one
-place.
+Installed as usual, nothing changes. With exemptions off, a breach stays open
+until it is fixed or the guide is changed. You're never asked to exempt it.
+
+A change to the exemption process is made in one place.
 
 # TODOs
 

@@ -116,8 +116,8 @@ def output_bytes(args, cwd=None, data=None, limit=LIMIT, env=None):
 
 def wait_for(args, cwd, data, limit, env=None):
     try:
-        # In a session of its own, so that it can be stopped as a whole, and
-        # so that it can't wait for someone to type a password
+        # In a session of its own, so that it can be stopped as a whole. It also
+        # can't wait for someone to type a password
         process = subprocess.Popen(
             args,
             cwd=cwd,

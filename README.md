@@ -109,10 +109,11 @@ the clone and link to it.
 ## Where worktrees go
 
 Changes and reviews are made in worktrees, in `~/.worktrees/<repo>/`. To use
-another folder, such as one that your agent's sandbox can write to, set
-`STREAM_WORKTREES_DIR` to its absolute path in the environment that your agent
-runs in. Worktrees then go in `$STREAM_WORKTREES_DIR/<repo>/`. In Claude Code,
-you can set it under `env` in `settings.json`.
+another folder, set `STREAM_WORKTREES_DIR` to its absolute path where your agent
+runs. Worktrees then go in `$STREAM_WORKTREES_DIR/<repo>/`.
+
+You might choose a folder that your agent's sandbox can write to. In Claude
+Code, you can set `STREAM_WORKTREES_DIR` under `env` in `settings.json`.
 
 A sandbox also has to allow writes to the main checkout's `.git`, which adding a
 worktree changes. Reviews check out unreviewed PR code here, so don't choose a
@@ -141,6 +142,7 @@ python3 ~/.claude/skills/common/steps.py show --follow
 `--repo <name>` and `--pr <number>` narrow it down. To log to another folder,
 set `STREAM_LOG_DIR` to its absolute path, as for
 [worktrees](#where-worktrees-go). A sandbox has to allow writes to the folder.
+
 An agent can leave out a line or write a false one, so don't take the log as
 proof.
 

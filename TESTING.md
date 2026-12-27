@@ -1,11 +1,16 @@
 # Testing
 
 This repository holds skills, agents and the Python behind their scripts. We
-test it in two ways: [`lint.py`](test/scripts/lint.py) checks Python syntax and
-formatting, and `unittest` tests in `packages/tests/` cover the modules in
-`packages/stream/` and check what the skill files in `.agents/skills/` and the
-agent files in `.claude/agents/` say. [CI](.github/workflows/build.yaml) runs
-both on every pull request, and on every push to `main`.
+test it in two ways:
+
+- [`lint.py`](test/scripts/lint.py) checks Python syntax and formatting, and
+  Markdown.
+- `unittest` tests in `packages/tests/` cover the modules in `packages/stream/`.
+  They also check what the skill files in `.agents/skills/` and the agent files
+  in `.claude/agents/` say.
+
+[CI](.github/workflows/build.yaml) runs both on every pull request, and on every
+push to `main`.
 
 Nothing tests what the skills do yet. [Try them](#trying-a-skill) by hand, and
 if you've not tried a change to one, say so.
@@ -72,8 +77,11 @@ installed skills don't, as they link to the main checkout.
 
 This switches the main checkout, so every session runs the branch, with your
 credentials. **Changes your machine**\
-Only do this when the user asks, for a branch you trust, and with no other
-session using the checkout.
+Only do this:
+
+- when the user asks
+- for a branch you trust
+- with no other session using the checkout
 
 1. Note the branch the main checkout is on\
    `git -C <main-checkout> branch --show-current`\
@@ -102,7 +110,7 @@ session using the checkout.
 
 ### Tests
 
-- Tests must not reach GitHub or change the machine. Replace `run.output`, and
+- Tests MUST NOT reach GitHub or change the machine. Replace `run.output`, and
   use a temporary directory for files.
 - Tests don't see your own or the system's Git config, so set what a test needs
   in the test.

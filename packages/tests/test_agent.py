@@ -189,6 +189,10 @@ class AgentTest(unittest.TestCase):
         (self.directory / "app.env").write_text("CLIENT_ID=abc\n")
         self.assertEqual(self.main("token"), (1, ""))
 
+    def test_fails_if_the_reply_has_no_token(self):
+        self.post.return_value = {}
+        self.assertEqual(self.main("token"), (1, ""))
+
     def test_rejects_anything_else(self):
         for argv in ([], ["claude"], ["--model", "x"]):
             with self.subTest(argv):

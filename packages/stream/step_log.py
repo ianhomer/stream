@@ -132,8 +132,10 @@ def found(look):
 
 
 def record(step, status, pr=None, skill="", note="", branch=None, *, level):
-    """Log a step. It never raises, as failing to log must not fail the step.
-    Why it couldn't, or None. A branch of None means the current one."""
+    """Log a step, and return why it couldn't, or None. It never raises, as
+    failing to log must not fail the step.
+
+    A branch of None means the current one."""
     if not enabled(level):
         return None
     try:
