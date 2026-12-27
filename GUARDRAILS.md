@@ -155,3 +155,23 @@ not excluded.
 We expect these tools to be on a machine already, and they are the only ones
 that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
 `gh`, `make` and `openssl`.
+
+## G5. Checking is read-only
+
+A check reports, so you can run it at any time without it changing anything.
+
+- The `check` skill, and every script it runs, MUST NOT change any state: no
+  file, Git ref, setting or anything on GitHub.
+
+## G6. A review runs none of the code and changes none of it
+
+A review reads code that nobody may have seen, and judges it without touching
+it.
+
+- A review MUST NOT run a command from the repository or the pull request it
+  reviews, such as its tests, lint or build, or load its code or config.
+- A review MUST NOT change the repository's files, branches or settings, or the
+  pull request's code or description.
+- A review MAY run the review skill's own scripts, fetch, use a temporary
+  worktree of its own, post its review and replies, comment, reopen threads, set
+  the `review` status and log its steps.
