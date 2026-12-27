@@ -27,7 +27,8 @@ LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
 NOT_LOOKED_UP = (
     "Not looked up, so their members don't count: {}. To count them, run "
-    "install.py --team-owners and give the app Members: Read-only."
+    "install.py --team-owners, with --mode standalone if that's how you "
+    "installed, and give the app Members: Read-only."
 )
 
 # A user, team, app or email address

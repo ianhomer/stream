@@ -40,9 +40,10 @@ agent doesn't make one for them.
   [owners.md](../../.agents/skills/common/owners.md) has the rules.
 - A team's members are only looked up if the `team-owners` flag is on. It's off
   by default. Turn it on with `install.py --team-owners`, and off with
-  `--no-team-owners`. GitHub enforces code owner approval for teams itself, so
-  the lookup only serves what GitHub doesn't decide, such as a comment that
-  declines a finding, and it needs the app to have `Members: Read-only`.
+  `--no-team-owners`.
+- GitHub enforces code owner approval for teams itself. The lookup only serves
+  what GitHub doesn't decide, such as a comment that declines a finding. It
+  needs the app to have `Members: Read-only`.
 - With the flag off, a team stands for nobody, and admins don't stand in for it.
 - The extra rules for when `comment-for-accept` is on are only in
   [comment-for-accept.md](../../.agents/skills/common/comment-for-accept.md),
@@ -76,9 +77,9 @@ guess about which lines those are could give a file to another owner.
 - Two reviewers can reach different results, as each has their own install.
 - If the settings can't be read, `comment-for-accept` counts as on and
   `team-owners` as off, so that nobody more is trusted.
-- With `team-owners` off, where only a team owns a file, no comment or named
-  exemption counts for it, and `/check stream` doesn't check that the team has
-  members.
+- With `team-owners` off, no comment or named exemption counts where only a team
+  owns a file. `/check stream` gives a `SKIP` or `TIP` for such a line, as it
+  can't check the team.
 - If GitHub won't say who the owners are, nobody counts as one. Email addresses
   in `CODEOWNERS` match no one.
 - One line that can't be read stops every answer until it is changed on the

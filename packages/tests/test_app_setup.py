@@ -325,7 +325,23 @@ class ReportTest(unittest.TestCase):
                         contents="* @o/team",
                         members=AssertionError("looked up a team"),
                     )
-                self.assertIn(title, titles(lines, "OK"))
+                self.assertIn(title, titles(lines, "SKIP"))
+                self.assertNotIn(title, titles(lines, "OK"))
+                self.assertIn("Didn't check @o/team,", "\n".join(lines))
+
+    def test_a_team_beside_a_user_needs_no_lookup(self):
+        lines = report(
+            contents="* @o/team @you",
+            members=AssertionError("looked up a team"),
+        )
+        self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
+
+    def test_an_unchecked_team_still_asks_for_the_rule(self):
+        lines = report(rules=[], contents="* @you\n/docs/ @o/team")
+        self.assertIn("Requires a code owner's approval", titles(lines, "TIP"))
+        found = "\n".join(lines)
+        self.assertIn("Didn't check @o/team,", found)
+        self.assertIn("Require 1 approval and review", found)
 
     def test_flags_each_line_that_owners_cant_read(self):
         lines = report(contents="* @you\n!a @you\n# [b]\n[c] @you")

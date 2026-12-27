@@ -98,8 +98,10 @@ review on the PR, run `./install.py --comment-for-accept`. It's remembered until
 `--no-comment-for-accept`.
 
 A team in `CODEOWNERS` isn't looked up, though GitHub still enforces its
-approval. So a member's comment on a PR doesn't count as an owner's. To have it
-count, run `./install.py --team-owners`, which needs the app's
+approval. So a member's comment on a PR doesn't count as an owner's.
+
+To have it count, run `./install.py --team-owners`, adding `--mode standalone`
+if that's how you installed. It needs the app's
 [Members: Read-only permission](docs/github-app.md). It's remembered until
 `--no-team-owners`.
 

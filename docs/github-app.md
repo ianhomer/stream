@@ -43,7 +43,8 @@ though their commits are yours.
    | Workflows       | Read and write | Push changes to CI workflows    |
 
    The organisation permission **Members: Read-only** is only needed if you run
-   `./install.py --team-owners`, to count team members as owners.
+   `./install.py --team-owners`, to count team members as owners, adding
+   `--mode standalone` if that's how you installed.
 
    Never grant **Administration**, which can change the rules in step 2. See
    [Limits](#limits) for the risk of **Workflows**, and

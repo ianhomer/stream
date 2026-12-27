@@ -159,10 +159,12 @@ it, and reports what's missing as a `TIP`:
 - The default branch requires a code owner's approval.
 - Every file has an `@user` or `@team` owner that isn't a bot, and every line of
   the owners file can be read.
-- A team passes without a lookup, as GitHub enforces its approval. With the
-  [team owners setting](#optional-settings) on, a team counts only where GitHub
-  lists a member of it. Where the team can't be listed, this is then a `SKIP`,
-  or a `TIP` where the approval isn't required.
+- Teams aren't looked up unless the [team owners setting](#optional-settings) is
+  on. With it off, a line that only teams own is a `SKIP`, as nothing checked
+  them.
+- With it on, a team counts only where GitHub lists a member of it. Where the
+  team can't be listed, this is a `SKIP`.
+- Either `SKIP` is a `TIP` where the approval isn't required.
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they're reported as
