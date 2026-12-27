@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
 ---
 
 # Stream
@@ -82,7 +82,8 @@ If a PR merged without your last commits, the new PR for them gets its own
 ## Do picked changes
 
 "do 5 mini", "do 2 next", "do 3 optimise" or "do 3 safety" asks for changes
-picked from the `check` skill's `mini`, `next`, `optimise` or `safety`. The
+picked from the `check` skill's `mini`, `next`, `optimise` or `safety`. "do 5"
+or "do 3", with no check named, asks for changes picked from every check. The
 number is how many changes to do, each taken to a PR that is ready for approval,
 not how many to list. It is work inside what is already agreed, so that the user
 has no decision to make before reviewing it. With no number, do five `mini`, one
@@ -92,6 +93,15 @@ approval, one can merge before the user has seen it.
 
 1. **Find them** by running the `check` skill with `mini`, `next`, `optimise` or
    `safety`, taking the most serious points of `safety` first.
+
+   With no check named, run it with nothing named, which runs every check that a
+   plain `check` does. Pool the points that have a
+   [priority](../check/SKILL.md#priority), which are those that suggest a
+   change, from all of them. Take every `P1` before any `P2`, and every `P2`
+   before any `P3`, whichever check raised it, and within a priority in the
+   order that the report lists them. The number is for all the checks together,
+   not for each. Points that ask for the same change count once.
+
 2. **Keep only those that need no decision.** A change qualifies where the
    repository's guardrails, accepted decisions and agreed specs already allow
    it, and it needs none of these:
@@ -104,11 +114,14 @@ approval, one can merge before the user has seen it.
    - anything that a spec not yet agreed, or a proposed decision, would settle
 
    If in doubt, it doesn't qualify. Where fewer qualify than were asked for, ask
-   the check for more candidates. Never widen what qualifies to reach the
-   number. Say if you end up short.
+   the check for more candidates, once any pooled points are used up. Never
+   widen what qualifies to reach the number. Say if you end up short.
 
    A pull request can be read, and merge, before anyone has acted on what it
-   shows. So for `safety`, these don't qualify either:
+   shows. A `safety` change is one picked from `safety`, or, with no check
+   named, one that fixes a vulnerability, security risk, unsafe practice or
+   exposed secret, whichever check raised it. For a `safety` change, these don't
+   qualify either:
 
    - a secret, as the user has to revoke or replace it first
    - a vulnerability that someone else could use, unless the user says the

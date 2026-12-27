@@ -21,8 +21,11 @@ every step by hand.
   request for each. Only those that are within the guardrails, accepted
   decisions and agreed specs, and need no decision from you first, are done. You
   are told which were passed over, and why.
-- A pull request picked from a security check doesn't disclose a secret, or a
-  vulnerability that others could use in a repository they can read.
+- You can ask for a number of changes without saying what kind, and get those
+  with the highest priority of all that checking finds, on the same terms.
+- A pull request for a security fix picked in either way doesn't disclose a
+  secret, or a vulnerability that others could use in a repository they can
+  read.
 - Each step can be taken on its own, and what drives one step to the next can be
   left out.
 - Where the steps are driven for you, the aim is a ready pull request, asking an
