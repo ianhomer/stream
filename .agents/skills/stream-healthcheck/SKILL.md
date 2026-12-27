@@ -1,6 +1,6 @@
 ---
 name: stream-healthcheck
-description: Check that stream is installed and configured OK - its skills and agents, the tools they need, and the repository's GitHub configuration, such as branch rules, merge settings and GitHub App sign-in - and report what needs fixing. Use when the user says "stream healthcheck", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for the repository's guardrails, testing, voice, work in flight or what next (check), or for installing the skills.
+description: Check that stream is installed and configured OK - its skills and agents, the tools they need, and the repository's GitHub configuration, such as branch rules, merge settings and GitHub App sign-in - and report what needs fixing. Use when the user says "stream healthcheck", "check stream", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for the repository's guardrails, testing, voice, work in flight or what to do next (check), or for installing the skills.
 ---
 
 # Stream healthcheck
