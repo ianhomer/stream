@@ -82,13 +82,17 @@ def on_branch(branch, path):
 
 def removed_name_lines(worktree, base, head):
     """Lines naming a file that the PR removes or renames."""
+    # -z, as Git otherwise quotes and escapes unusual names
     changes = run.output(
-        [*DIFF, "--name-status", "--diff-filter=DR"]
+        [*DIFF, "--name-status", "-z", "--diff-filter=DR"]
         + [f"origin/{base}...{head}"]
     )
+    fields = iter(changes.split("\0"))
     lines = []
-    for change in changes.splitlines():
-        name = change.split("\t")[1].rsplit("/", 1)[-1]
+    for status in filter(None, fields):
+        name = next(fields).rsplit("/", 1)[-1]
+        if status.startswith("R"):
+            next(fields)  # the new path
         try:
             found = run.output(
                 ["git", "-C", str(worktree), "grep", "-nIF", "-e", name]
