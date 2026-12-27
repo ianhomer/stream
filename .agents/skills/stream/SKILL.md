@@ -77,16 +77,24 @@ auto-merge and review, as in step 2.
    counts only once it is checked.
 4. **Say where it is up to**, then take the first step that applies:
 
-   | The PR                               | Next                              |
-   | ------------------------------------ | --------------------------------- |
-   | Merged or closed                     | Stop                              |
-   | Has a merge conflict                 | Step 3, to resolve it             |
-   | Has a review underway                | Wait for its result               |
-   | Has open findings not yet dealt with | Step 3                            |
-   | Has what an owner settled to record  | Step 3, passing what they settled |
-   | Has no review of its latest commit   | Step 2                            |
-   | Has findings all dealt with          | Step 4                            |
-   | Passed its review                    | Turn on auto-merge if it is off   |
+   | The PR                               | Next                                         |
+   | ------------------------------------ | -------------------------------------------- |
+   | Merged or closed                     | Stop                                         |
+   | Has a merge conflict                 | Step 3, to resolve it                        |
+   | Has a review underway                | Wait if you started it, else say so and stop |
+   | Has open findings not yet dealt with | Step 3                                       |
+   | Has what an owner settled to record  | Step 3 or 1, passing what they settled       |
+   | Has no review of its latest commit   | Step 2                                       |
+   | Passed its review                    | Turn on auto-merge if it is off              |
+   | Has findings all dealt with          | Step 4                                       |
+
+   What an owner settled goes to step 3 where a finding is about it. The rest,
+   such as a decision they accepted that no finding raised, goes to step 1, as a
+   follow-up, before any re-review.
+
+   Turn on auto-merge, in step 2 or from this table, only for a PR that you
+   opened and weren't asked to hold. Otherwise leave it, and report if it is
+   off.
 
    Then carry on through the steps as for any other PR. Asking to check a PR
    asks for it to be addressed, within the [limit on rounds](#limit-on-rounds),
