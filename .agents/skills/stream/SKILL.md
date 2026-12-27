@@ -129,9 +129,14 @@ approval, one can merge before the user has seen it.
 
    In the branch name, commits and pull request of a `safety` change, say what
    is made safer, without a secret's value or how to exploit what was there.
-   Don't name the points that were passed over. With each `safety` change, give
-   this rule to `implement-change`, and to `address-findings`, which can also
-   edit the PR and reply on it, as neither sees this conversation.
+   Don't name the points that were passed over.
+
+   No branch name, commit or pull request of any change from "do N", `safety` or
+   not, names a passed over security point: one about a vulnerability, security
+   risk, unsafe practice or exposed secret. With every change, give this rule,
+   and for a `safety` change those above, to `implement-change`, and to
+   `address-findings`, which can also edit the PR and reply on it, as neither
+   sees this conversation.
 
 3. **Take each through the [steps](#steps)**, one at a time, each on its own
    branch and PR, in place of the batching of small ones that
