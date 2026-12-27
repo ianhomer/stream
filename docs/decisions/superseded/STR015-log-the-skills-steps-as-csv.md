@@ -1,6 +1,6 @@
 ---
 id: STR015
-status: accepted
+status: superseded
 date: 2026-12-26
 scope:
   - packages/stream/step_log.py
@@ -13,9 +13,9 @@ tags: [harness, logging, sandbox]
 ## Context
 
 We want to follow how far the skills have got, and later to check that they took
-their steps in order, as the [step log spec](../specs/active/step-log.md) says.
-Several agents and scripts can run at once, and the log must not depend on one
-harness.
+their steps in order, as the [step log spec](../../specs/active/step-log.md)
+says. Several agents and scripts can run at once, and the log must not depend on
+one harness.
 
 ## Decision
 
@@ -30,7 +30,7 @@ header:
 time,repo,branch,pr,skill,step,status,note
 ```
 
-[`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
+[`step_log.py`](../../../packages/stream/step_log.py) alone writes it. For each
 line it opens the file to append, takes an exclusive `flock`, takes the time,
 writes the line with one `write` and closes the file. Commas and control
 characters in values are replaced, so nothing is quoted. New columns go on the

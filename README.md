@@ -120,9 +120,17 @@ folder inside one that your agent, editor or other tools trust.
 
 ## Follow the steps
 
-Set `STREAM_LOG_LEVEL` to `debug`, in the environment that your agent runs in,
-and the skills log the steps they take to `steps.csv`, in
-`~/.local/state/stream/`. Nothing is logged otherwise. To watch them:
+The skills log the steps they take to `steps.csv`, in `~/.local/state/stream/`.
+To choose what is logged, set `STREAM_LOG_LEVEL` where your agent runs:
+
+| `STREAM_LOG_LEVEL`  | Levels logged                    |
+| ------------------- | -------------------------------- |
+| `debug`             | `debug`, `info`, `warn`, `error` |
+| `info`, the default | `info`, `warn`, `error`          |
+| `warn`              | `warn`, `error`                  |
+| `error`             | `error`                          |
+
+Every step is logged at `info` today. To watch them:
 
 ```bash
 python3 ~/.claude/skills/common/steps.py show --follow

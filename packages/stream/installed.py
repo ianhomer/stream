@@ -166,9 +166,10 @@ def comment_for_accept(app_config):
 
 def step_logging():
     """Whether the skills' steps are logged, from this process's environment."""
-    if step_log.enabled():
-        return "ON", f"step log: {step_log.LEVEL} is debug"
-    return "OFF", f"step log: {step_log.LEVEL} isn't debug in this environment"
+    about = f"step log: {step_log.LEVEL} is {step_log.threshold()}"
+    if step_log.enabled("info"):
+        return "ON", f"{about}, so info steps are logged"
+    return "OFF", f"{about}, so info steps aren't logged"
 
 
 def settings(repo, config, app_config):

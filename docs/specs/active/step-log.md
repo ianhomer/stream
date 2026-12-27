@@ -16,7 +16,8 @@ whether it took its steps.
 
 - You can see the steps taken, on which repository and pull request, and whether
   each worked, while the work goes on.
-- Nothing is logged unless you turn logging on.
+- Steps are logged unless you turn that down.
+- You can choose the lowest level that is logged, and each line says its level.
 - Work from any agent harness is logged in one place.
 - Several agents and scripts can log at once without losing or mixing lines.
 - Failing to log never fails a step.
