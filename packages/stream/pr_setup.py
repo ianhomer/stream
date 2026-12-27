@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -14,8 +15,9 @@ DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
 the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
 default branch. The diff is what changed since the last review-pr review, or
 the whole PR if there is none. With --underway, also mark the head commit as
-under review. Does nothing more if the PR isn't open. With --remove, take
-away what an earlier run made, given the directory that it printed."""
+under review. Does nothing more if the PR isn't open, and fails if Git config
+has a filter other than Git LFS. With --remove, take away what an earlier run
+made, given the directory that it printed."""
 
 # What the directories that this makes are called
 # No implementation worktree starts with pr-, so these can't be mistaken
@@ -41,27 +43,63 @@ SAFE_CONFIG = {"core.hooksPath": os.devnull, "core.fsmonitor": "false"}
 # Diff drivers run programs too, and only options turn them off
 DIFF = ["git", "diff", "--no-ext-diff", "--no-textconv"]
 
+# Filters can't be turned off, as Git LFS needs them. A filter can run the PR's
+# code in too many ways to refuse each, so these are the only ones that a review
+# starts with: what git lfs install writes, with and without --skip-smudge, and
+# none
+SAFE_FILTERS = {
+    "",
+    "git-lfs clean -- %f",
+    "git-lfs smudge -- %f",
+    "git-lfs smudge --skip -- %f",
+    "git-lfs filter-process",
+    "git-lfs filter-process --skip",
+}
 
-def config_hooks():
-    """The names of the hooks that Git config defines. core.hooksPath doesn't
-    turn these off."""
+
+def matching_config(*args):
+    """What git config prints for what matches."""
     try:
-        keys = run.output(
-            ["git", "config", "--name-only", "--get-regexp"]
-            + [r"^hook\..*\.command$"]
-        ).splitlines()
+        return run.output(["git", "config", *args])
     except run.CommandError as error:
         # git config exits with 1 when nothing matches
         if error.code != 1:
             raise
-        return []
+        return ""
+
+
+def check_filters():
+    """Refuse a filter that could run the PR's code."""
+    found = matching_config(
+        "-z", "--get-regexp", r"^filter\..*\.(clean|smudge|process)$"
+    )
+    for entry in found.split("\0"):
+        key, _, command = entry.partition("\n")
+        if command not in SAFE_FILTERS:
+            raise ValueError(
+                f"Not reviewing: {key} in your Git config isn't Git LFS, so it"
+                f" could run the PR's code: {command}\n"
+                "Take it out of your Git config to review."
+            )
+
+
+def config_hooks():
+    """The names of the hooks that Git config defines. core.hooksPath doesn't
+    turn these off."""
+    keys = matching_config(
+        "--name-only", "--get-regexp", r"^hook\..*\.command$"
+    ).splitlines()
     names = {k.removeprefix("hook.").removesuffix(".command") for k in keys}
     return sorted(names)
 
 
 def set_safe_config(env, more=()):
     """Give SAFE_CONFIG, and more, to every git command started with this
-    environment."""
+    environment, and take the relative entries out of its PATH."""
+    if "PATH" in env:
+        # One is looked up from the worktree, so would find the PR's programs
+        entries = env["PATH"].split(os.pathsep)
+        env["PATH"] = os.pathsep.join(filter(os.path.isabs, entries))
     config = {**SAFE_CONFIG, **dict(more)}
     for name in config_hooks():
         config[f"hook.{name}.enabled"] = "false"
@@ -161,6 +199,7 @@ def setup(number, underway=False):
         print(f"PR {number} is {state}, not OPEN. Nothing to review.")
         return
 
+    check_filters()
     print("== PR data")
     print(pr_data.dumps(data))
 

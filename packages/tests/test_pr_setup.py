@@ -10,11 +10,109 @@ from unittest import mock
 from stream import pr_setup, worktrees
 
 
+class FilterCommandTest(unittest.TestCase):
+    def check(self, command):
+        found = f"filter.named.smudge\n{command}\0"
+        with mock.patch.object(pr_setup, "matching_config", return_value=found):
+            pr_setup.check_filters()
+
+    def test_accepts_git_lfs(self):
+        for command in (
+            "git-lfs clean -- %f",
+            "git-lfs smudge -- %f",
+            "git-lfs smudge --skip -- %f",
+            "git-lfs filter-process",
+            "git-lfs filter-process --skip",
+            "",
+        ):
+            with self.subTest(command):
+                self.check(command)
+
+    def test_refuses_everything_else(self):
+        for command in (
+            "./filter",
+            "/usr/local/bin/filter %f",
+            "cat",
+            "git-lfs smudge -- %f; ./filter",
+            "perl -I /opt/lib filter.pl",
+            "python3 -mfilter",
+            'sh -c "/opt/wrap ./filter"',
+            "awk -f filter.awk",
+            "java -jar filter.jar",
+            "/opt/f a#b; ./x",
+        ):
+            with self.subTest(command):
+                with self.assertRaisesRegex(ValueError, "filter.named.smudge"):
+                    self.check(command)
+
+
 class UnreviewedCodeTest(unittest.TestCase):
     """Set up a review with real git, in a repository that names programs by
     relative paths."""
 
     def test_runs_nothing_from_the_pr(self):
+        root, ran, _, data = self.make_review()
+        with (
+            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+            mock.patch.object(pr_setup.run, "repeatable"),
+            mock.patch("sys.stdout", new_callable=io.StringIO) as printed,
+        ):
+            self.assertEqual(pr_setup.main(["1"]), 0)
+            guides = printed.getvalue().split("== AGENTS.md on origin/main")[1]
+            self.assertIn("rules on main", guides)
+            self.assertNotIn("rules of the PR", guides)
+            [made] = (root / ".worktrees" / "repo").iterdir()
+            self.assertRegex(made.name, r"^pr-1-.+-review$")
+            self.assertTrue((made / "wt-review" / "file.txt").exists())
+            self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
+            self.assertFalse(made.exists())
+        self.assertEqual(ran.read_text() if ran.exists() else "", "")
+
+    def test_finds_git_lfs_in_no_relative_path_entry(self):
+        root, ran, git, data = self.make_review()
+        # A stand-in, so that it doesn't matter whether Git LFS is installed
+        installed = root / "bin"
+        installed.mkdir()
+        (installed / "git-lfs").write_text("#!/bin/sh\nexec cat\n")
+        (installed / "git-lfs").chmod(0o755)
+        git("config", "filter.lfs.smudge", "git-lfs smudge -- %f")
+        # Checked out after programs, so they are there for the filter to find
+        Path("z.lfs").write_text("z")
+        git("add", "z.lfs")
+        git("commit", "-qm", "commit")
+        data["head"] = git("rev-parse", "HEAD")
+        Path(".git/info/attributes").write_text("*.lfs filter=lfs\n")
+        entries = ["programs", str(installed), os.environ["PATH"]]
+        with (
+            mock.patch.dict(os.environ, {"PATH": os.pathsep.join(entries)}),
+            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+            mock.patch.object(pr_setup.run, "repeatable"),
+            mock.patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            self.assertEqual(pr_setup.main(["1"]), 0)
+        self.assertEqual(ran.read_text() if ran.exists() else "", "")
+
+    def test_doesnt_start_with_a_relative_filter(self):
+        for kind in ("clean", "smudge", "process"):
+            with self.subTest(kind):
+                root, ran, git, data = self.make_review()
+                git("config", f"filter.named.{kind}", "programs/external")
+                with (
+                    mock.patch.object(
+                        pr_setup.pr_data, "fetch", return_value=data
+                    ),
+                    mock.patch.object(pr_setup.run, "repeatable") as fetched,
+                    mock.patch("sys.stderr", new_callable=io.StringIO) as err,
+                ):
+                    self.assertEqual(pr_setup.main(["1"]), 1)
+                self.assertIn(f"filter.named.{kind}", err.getvalue())
+                fetched.assert_not_called()
+                self.assertFalse((root / ".worktrees").exists())
+                self.assertFalse(ran.exists())
+
+    def make_review(self):
+        """A repository that names programs by relative paths, as the current
+        directory, and the data of a PR to review in it."""
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name).resolve()
@@ -56,6 +154,7 @@ class UnreviewedCodeTest(unittest.TestCase):
             "textconv",
             "external",
             "config-hook",
+            "git-lfs",
         ):
             (programs / name).write_text(f'#!/bin/sh\necho {name} >>"{ran}"\n')
             (programs / name).chmod(0o755)
@@ -79,21 +178,7 @@ class UnreviewedCodeTest(unittest.TestCase):
         }
         self.addCleanup(os.chdir, os.getcwd())
         os.chdir(repo)
-        with (
-            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
-            mock.patch.object(pr_setup.run, "repeatable"),
-            mock.patch("sys.stdout", new_callable=io.StringIO) as printed,
-        ):
-            self.assertEqual(pr_setup.main(["1"]), 0)
-            guides = printed.getvalue().split("== AGENTS.md on origin/main")[1]
-            self.assertIn("rules on main", guides)
-            self.assertNotIn("rules of the PR", guides)
-            [made] = (root / ".worktrees" / "repo").iterdir()
-            self.assertRegex(made.name, r"^pr-1-.+-review$")
-            self.assertTrue((made / "wt-review" / "file.txt").exists())
-            self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
-            self.assertFalse(made.exists())
-        self.assertEqual(ran.read_text() if ran.exists() else "", "")
+        return root, ran, git, data
 
 
 class RemovedNameTest(unittest.TestCase):
