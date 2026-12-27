@@ -41,8 +41,7 @@ reviewed.** `/check stream` shows what to require.
 | "do 3 safety"                     | Atomic pull requests for three security fixes        |
 | `/check`                          | Everything that `/check` can report                  |
 | `/check guardrails testing voice` | Gaps in guardrails, testing and voice                |
-| `/check status`                   | Open pull requests, and what needs you               |
-| `/check open`                     | Work left in the checkout or in open pull requests   |
+| `/check open`                     | Open pull requests, unfinished work and your actions |
 | `/check decisions`                | Decisions that are waiting on an owner               |
 | `/check next`                     | The five changes most worth making                   |
 | `/check mini`                     | Five small things to fix                             |
@@ -51,8 +50,9 @@ reviewed.** `/check stream` shows what to require.
 | `/check alignment`                | Where guardrails, specs, decisions and code disagree |
 | `/check stream`                   | Gaps in the install and GitHub settings for stream   |
 
-Each check lists its top five and says how many more there are. Ask for another
-number, or for all.
+Each check lists its top five and says how many more there are. `/check open`
+lists five pull requests and five items of local work. Ask for another number,
+or for all.
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.

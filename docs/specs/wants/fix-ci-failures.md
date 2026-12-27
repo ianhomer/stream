@@ -44,7 +44,7 @@ without opening the logs.
 # TODOs
 
 - Does the agent fix a failure only when asked, or also when it comes across
-  one, such as in `/check status`?
+  one, such as in `/check open`?
 - How does it read the logs: a new command in a script, as
   [STR009](../../decisions/STR009-call-github-only-through-scripts.md) asks for,
   or something else?

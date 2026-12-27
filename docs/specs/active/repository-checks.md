@@ -64,9 +64,10 @@ tell by eye what is missing.
   reported as passing.
 - Each failure and recommendation says where the problem is and what to change.
 - Each check, those of the work in flight, unfinished work and waiting decisions
-  included, lists its top five unless asked for another number or for all. It
-  says how many more there are, and how many of those are urgent. The limit
-  never makes a failure look like a pass.
+  included, lists its top five unless asked for another number or for all. Open
+  pull requests and unfinished local work each have their own five. It says how
+  many more there are, and how many of those are urgent. The limit never makes a
+  failure look like a pass.
 - Each point can be referred to by name.
 - Each point that suggests a change has a priority by the size of its impact: P1
   large, P2 medium or P3 low.
