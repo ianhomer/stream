@@ -123,7 +123,9 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    and push again. Never force-push. If it is refused for lack of permission,
    follow [When you can't push](../common/pushing.md#when-you-cant-push). Once
    the user's push has landed, update the PR as below, taking out any note of
-   what was missing, and go on to step 8 of this skill.
+   what was missing, and go on to step 8 of this skill. Where no page asks the
+   user to push, none will land, so go on to step 8 now. Reply on each finding
+   whose fix isn't pushed that it isn't, and why, and leave its thread open.
 
    After a push, check that the PR didn't merge without it, as
    [When the PR merged first](../common/pushing.md#when-the-pr-merged-first)

@@ -108,7 +108,7 @@ its own.
      again.
    - If it is refused for lack of permission, follow
      [When you can't push](../common/pushing.md#when-you-cant-push), then carry
-     on with step 8.
+     on with step 8 if the branch is on the remote.
    - If the branch already had a PR, check it after the push, as
      [When the PR merged first](../common/pushing.md#when-the-pr-merged-first)
      says.

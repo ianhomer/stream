@@ -197,9 +197,16 @@ def report(name, rules, local):
         lines.append(f"{status} {title}")
         if detail:
             lines.append(f"     {detail}")
+    try:
+        protect = agent.config(agent.config_dir()).get("protect_workflows")
+    except agent.AgentError as error:
+        lines += [f"{TIP} Your settings can be read", f"     {error}"]
+        # It may have asked for protection, so check for it
+        protect = True
+    denied = "Administration or Workflows" if protect else "Administration"
     lines.append(
-        "SKIP Check by hand: the app has no Administration or Workflows "
-        "permission and is not on the bypass list, Actions can't approve PRs, "
-        "and no Actions secret holds a personal access token of yours"
+        f"SKIP Check by hand: the app has no {denied} permission and is not on "
+        "the bypass list, Actions can't approve PRs, and no Actions secret "
+        "holds a personal access token of yours"
     )
     return lines

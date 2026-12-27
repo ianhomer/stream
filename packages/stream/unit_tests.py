@@ -24,7 +24,10 @@ EVERYTHING = (
 
 # Tests that read files of the repository, which no import shows, by where
 # those files are
-READS = {"tests.test_skills": (".agents/skills/", ".claude/agents/")}
+READS = {
+    "tests.test_refused_push": (".agents/skills/common/",),
+    "tests.test_skills": (".agents/skills/", ".claude/agents/"),
+}
 
 
 def imports(path):

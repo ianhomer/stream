@@ -11,6 +11,7 @@ import shutil
 import sys
 import tempfile
 import time
+import tomllib
 import urllib.request
 from pathlib import Path
 
@@ -37,6 +38,31 @@ class AgentError(Exception):
 
 def config_dir():
     return Path.home() / ".config" / "stream-agent"
+
+
+def config_file(directory):
+    """Your settings. install.py writes it."""
+    return directory / "config.toml"
+
+
+def config(directory):
+    """The values in config.toml, none if there is no file.
+
+    A file that can't be understood is an error, so that it is never taken to
+    turn a setting off.
+    """
+    path = config_file(directory)
+    try:
+        found = tomllib.loads(path.read_bytes().decode())
+    except FileNotFoundError:
+        return {}
+    except ValueError as error:
+        raise AgentError(f"{path} isn't valid TOML: {error}") from error
+    except OSError as error:
+        raise AgentError(f"Can't read {path}: {error}") from error
+    if not isinstance(found.get("protect_workflows", False), bool):
+        raise AgentError(f"protect_workflows isn't true or false in {path}")
+    return found
 
 
 def settings(directory):

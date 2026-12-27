@@ -92,6 +92,10 @@ There are two modes. The mode isn't remembered, so give it on every run.
 | `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                             |
 | `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there is no `/check stream` |
 
+If the agent [acts as a GitHub App](#require-your-approval), it may change CI
+workflows. To stop that, see
+[Protect your workflows](docs/github-app.md#protect-your-workflows).
+
 To take only one of `implement-change`, `review-pr` or `address-findings`, take
 its folder, `common`, `packages/stream` and its agent in `.claude/agents/`,
 where it has one. Its scripts find `packages/stream` three folders up, so keep
