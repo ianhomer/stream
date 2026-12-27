@@ -14,7 +14,7 @@ List small things in the repository that could be fixed.
    first.
 3. **Leave out work in flight** and what has been ruled out, as
    [next](next.md#steps) says.
-4. **Confirm each one** by reading the files it is about.
+4. **Confirm each one** by reading the files it's about.
 
 ## Report
 

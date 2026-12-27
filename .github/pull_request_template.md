@@ -12,7 +12,7 @@ there's nothing to say.
   - the rule and where
   - who made it and why
   - how it will end
-  - that it is for this change alone, or where it is recorded for good
+  - that it's for this change alone, or where it's recorded for good
 - A long standing exemption is recorded for good, and linked:
   - one from a guardrail goes in GUARDRAILS.md, in a PR that merges first
   - any other goes in a decision record

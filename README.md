@@ -18,13 +18,13 @@ signed in to GitHub.
    ```
 
 2. Start a new Claude Code session in a repository of yours.
-3. Ask `/check`. It reports what is missing, runs none of your code and changes
+3. Ask `/check`. It reports what's missing, runs none of your code and changes
    no files.
 4. Ask for a small change, such as "fix the typo in the README".
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a
 pull request, review it and turn on auto-merge. **Unless your repository
-requires the `review` status check, the pull request may merge before it is
+requires the `review` status check, the pull request may merge before it's
 reviewed.** `/check stream` shows what to require.
 
 ## What you can ask
@@ -87,15 +87,15 @@ the clone keeps the skills up to date.
 
 There are two modes. The mode isn't remembered, so give it on every run.
 
-| Command                          | What you get                                                                                                              |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                             |
-| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there is no `/check stream` |
+| Command                          | What you get                                                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                            |
+| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there's no `/check stream` |
 
 Approving a pull request approves the exemptions and decisions it records at the
 time. To have your reviews also ask an owner to confirm each with a comment or
-review on the PR, run `./install.py --comment-for-accept`. It is remembered
-until `--no-comment-for-accept`.
+review on the PR, run `./install.py --comment-for-accept`. It's remembered until
+`--no-comment-for-accept`.
 
 If the agent [acts as a GitHub App](#require-your-approval), it may change CI
 workflows. To stop that, see
@@ -122,7 +122,7 @@ folder inside one that your agent, editor or other tools trust.
 ## Follow the steps
 
 The skills log the steps they take to `steps.csv`, in `~/.local/state/stream/`.
-To choose what is logged, set `STREAM_LOG_LEVEL` where your agent runs:
+To choose what's logged, set `STREAM_LOG_LEVEL` where your agent runs:
 
 | `STREAM_LOG_LEVEL`  | Levels logged                    |
 | ------------------- | -------------------------------- |

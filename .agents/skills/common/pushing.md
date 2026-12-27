@@ -1,16 +1,16 @@
 # Pushing
 
 In this page, `pr.py` is `python3 <skill-dir>/../common/pr.py`, where
-`<skill-dir>` is the base directory of the skill you are running.
+`<skill-dir>` is the base directory of the skill you're running.
 
 ## When the PR merged first
 
-A PR can merge while you are still making changes to it. After a push to its
+A PR can merge while you're still making changes to it. After a push to its
 branch, run `pr.py view <pr>`. If `state` is `MERGED` and `headRefOid` isn't the
 commit you pushed, what came after `headRefOid` missed the merge.
 
 Open a new PR for it. `<base>` is `<default>`, unless the merged PR was stacked
-on a branch that hasn't merged yet: then it is that branch, `baseRefName`. Then
+on a branch that hasn't merged yet: then it's that branch, `baseRefName`. Then
 check who wrote its PR, as [Code that someone else wrote](others-code.md) says,
 before the steps below.
 

@@ -21,13 +21,13 @@ records stop being true, and an agent follows them just as faithfully.
 - A change is made with the decisions that cover it, and a review says where it
   goes against one.
 - A change is judged by the decisions on the default branch, so that it can't
-  loosen the one it is judged by. A decision that the change adds or replaces is
+  loosen the one it's judged by. A decision that the change adds or replaces is
   under review with it.
 - A repository's `AGENTS.md` says where its decisions are, and the skills look
   there. A review reads that from the default branch too.
 - For any part of the repository, you can find the decisions that cover it.
 - Each record says enough to act on: what we do, and why.
-- Where a choice that guides later changes has no record, that is pointed out.
+- Where a choice that guides later changes has no record, that's pointed out.
 - You can see which records are incomplete, out of date or in conflict, with a
   suggestion for putting each right. You decide what to do, and whether the
   record or the code is wrong.

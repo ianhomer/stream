@@ -44,7 +44,7 @@ def succeeds(*args):
 
 
 def contains(commit, tip):
-    """Whether commit has tip in it, as it does if they are the same. False if
+    """Whether commit has tip in it, as it does if they're the same. False if
     they differ and either isn't here."""
     return commit == tip or succeeds("merge-base", "--is-ancestor", tip, commit)
 

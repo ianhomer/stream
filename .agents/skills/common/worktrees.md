@@ -3,7 +3,7 @@
 `<main-checkout>` is the first path that `git worktree list` prints, and
 `<default>` is the repository's default branch, which
 `python3 <skill-dir>/../common/pr.py default-branch` prints. `<skill-dir>` is
-the base directory of the skill you are running.
+the base directory of the skill you're running.
 
 Make each change in its own worktree, so that we can work on several at once.
 The main checkout may be in use, by the user, by other sessions or as live
@@ -33,5 +33,5 @@ missing tool inside it.
 - Leave the worktrees in `pr-*-review` directories there. They belong to
   reviews, which remove them.
 - Once a PR is merged or closed, remove its worktree with
-  `git worktree remove <dir>`. Don't add `--force`: if it refuses, there is
+  `git worktree remove <dir>`. Don't add `--force`: if it refuses, there's
   uncommitted work, so leave it and tell the user.

@@ -287,7 +287,7 @@ class ActionsTest(unittest.TestCase):
                 self.assertEqual(len(calls), 4)
                 self.assertIn("auto-merge may be on", printed)
                 self.assertIn("Check the PR", printed)
-                self.assertNotIn("could not be turned on", printed)
+                self.assertNotIn("couldn't be turned on", printed)
 
     def test_no_auto_merge_where_no_pr_was_created(self):
         fault = run.CommandError(["gh"], 1, "a pull request already exists")
@@ -343,7 +343,7 @@ class ActionsTest(unittest.TestCase):
                 results = [authored(False)]
                 code, printed, calls = act(*args, text="b", results=results)
                 self.assertEqual((code, len(calls)), (1, 1))
-                self.assertIn("Tell the user what is stale", printed)
+                self.assertIn("Tell the user what's stale", printed)
 
     def test_no_edit_where_the_author_is_not_known(self):
         fault = run.CommandError(["gh"], 1, "HTTP 401")

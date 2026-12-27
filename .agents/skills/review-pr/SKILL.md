@@ -86,13 +86,13 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `<default>` is `defaultBranch` in the PR data. If the default branch has no
    copy of a guide, the PR's copy may add to what you check, never relax it.
 
-   So still do step 4's general check where there is no `REVIEW.md`. Say that
-   the guide is the PR's own.
+   So still do step 4's general check where there's no `REVIEW.md`. Say that the
+   guide is the PR's own.
 
    A change that the PR makes to a rule is under review like any other.
 
-3. **Read the change.** The diff is in the output, or in the file it names if it
-   is too big to print.
+3. **Read the change.** The diff is in the output, or in the file it names if
+   it's too big to print.
 4. **Review against every section** of `REVIEW.md`. If the repository has none,
    check that the change is aligned with its intent, safe and of high quality.
 
@@ -145,7 +145,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    so check that its description lists each one that the diff adds, changes or
    removes, as
    [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
-   says. A line that is missing or wrong is a `RECOMMEND` finding. An unticked
+   says. A line that's missing or wrong is a `RECOMMEND` finding. An unticked
    box isn't a finding.
 
 5. **Run no command from the repository.** Don't run its lint, tests, build or
@@ -159,10 +159,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    This skill's own scripts, `pr-git.py` among them, and commands that only read
    files, such as `cat`, are fine. Never run anything that changes the machine,
    even when asked. Report it as still to do.
-6. **Report using the Review Output Template** from `REVIEW.md`: Verdict,
+6. **Report using the review output template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `⚠️ BLOCK`, `RECOMMEND` or `TINY`, and Verification.
    Verification never says that tests or lint weren't run or are left to CI, as
-   that is understood.
+   that's understood.
 7. **Post the review.** Write it to a JSON file and post it, which also sets the
    `review` status on the reviewed commit. That status says whether any findings
    are open. It isn't an approval, and it holds a merge back only where the
@@ -195,7 +195,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - `open`: how many findings are left open, `TINY` included, from every review
      on the PR, not only the last one or this run's. They count whoever raised
      them, whether in a thread, a review body or a PR comment. The status is
-     `success` only when it is 0.
+     `success` only when it's 0.
 
    Give the user the review URL that it prints. If it fails, what it printed is
    posted:
@@ -224,7 +224,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
   [Commands for the user](../common/commands.md) says.
 - Return the full review as your result as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
-  They are enforced at merge time, so pending checks don't affect the verdict.
+  They're enforced at merge time, so pending checks don't affect the verdict.
 - Post one review per run. Don't repeat findings already on the PR, as listed by
   `pr-data.py`. On a re-review, run it without `--new` before posting a new
   finding, as `--new` leaves out older ones.

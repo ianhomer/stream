@@ -21,7 +21,7 @@ Recommend the changes most worth making to the repository.
 
    Also leave out what an [owner](../common/owners.md) has declined, and what a
    guardrail or a spec rules out.
-4. **Confirm each one** by reading the files it is about.
+4. **Confirm each one** by reading the files it's about.
 
 ## Report
 
@@ -30,7 +30,7 @@ with IDs `CN1` onwards. [Report](SKILL.md#report) says how many to list and how
 to keep the IDs. For each, give:
 
 - the change, in one line
-- why it is worth making now, with `file:line` or a link as evidence
+- why it's worth making now, with `file:line` or a link as evidence
 - its size: small, medium or large
 - what has to be agreed first, such as a spec or a decision
 

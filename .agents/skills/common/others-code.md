@@ -12,14 +12,14 @@ or build run with the user's credentials, and so can hooks kept in the
 repository.
 
 Run it from the common folder, staying in the repo. `<skill-dir>` is the base
-directory of the skill you are running:
+directory of the skill you're running:
 
 ```bash
 python3 <skill-dir>/../common/who-wrote.py <pr>
 ```
 
 It checks every commit that isn't on the default branch yet, including those of
-any PR it is stacked on and of its base branch. It asks GitHub, so there is no
+any PR it's stacked on and of its base branch. It asks GitHub, so there's no
 need to pull first. Run it again when either branch has new commits.
 
 It exits:

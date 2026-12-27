@@ -19,7 +19,7 @@ Only reads. Exit codes:
   1  they don't
   2  it can't tell, so treat nobody as an owner"""
 
-# Where GitHub looks, in order. It uses the first that is there
+# Where GitHub looks, in order. It uses the first that's there
 LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
 
@@ -70,7 +70,7 @@ def matches(pattern, path):
     if pattern.endswith("/"):
         end = "/.*"
     elif pattern == "/*" or body.endswith("/*"):
-        # Only what is directly in the directory
+        # Only what's directly in the directory
         end = ""
     else:
         end = "(?:/.*)?"

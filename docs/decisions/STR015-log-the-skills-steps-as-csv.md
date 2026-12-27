@@ -49,7 +49,7 @@ Scripts log what they change, with no `skill`. An agent logs a step itself, with
 ## Consequences
 
 - Two sessions on the same pull request show as one timeline.
-- It is a record, not proof.
+- It's a record, not proof.
 - A step taken while logging is off can't be seen later.
 - An agent runs one more command for each step that no script does.
 - A sandbox needs to write to the folder, and a sandboxed agent may use a

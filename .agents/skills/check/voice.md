@@ -3,7 +3,7 @@
 Check that what the repository says is in its tone of voice.
 
 1. Read `VOICE.md` at the root of the repository, or the file `AGENTS.md` names
-   for its voice. If there is none, report `NOT CHECKED` and suggest adding one.
+   for its voice. If there's none, report `NOT CHECKED` and suggest adding one.
 2. Go through every rule against all the prose in tracked files
    (`git ls-files`): docs, skills, agents, code comments and messages shown to
    people. Read the files, as a search for known phrases misses most breaches.
