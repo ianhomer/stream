@@ -67,10 +67,12 @@ auto-merge and review, as in step 2.
 ## Continue a PR
 
 "continue pr" finds where a PR is up to in these steps, and carries on from
-there.
+there. "continue pr 12" does so for PR 12, whether or not this session has seen
+it.
 
-1. **Pick the PR:** the number given, or else the one from this conversation or
-   for the current branch (`pr.py view`). If it isn't clear, ask.
+1. **Pick the PR:** the number or URL given, or else the one from this
+   conversation or for the current branch (`pr.py view`). If it isn't clear,
+   ask.
 2. **Read where it is:** `pr.py view <pr>`, and its reviews, threads and
    comments with `python3 <skill-dir>/../review-pr/pr-data.py <pr>`. Its
    `review` status is in what `python3 <skill-dir>/../check/status.py` prints.
@@ -99,6 +101,13 @@ there.
    Turn on auto-merge, in step 2 or from this table, only for a PR that you
    opened and weren't asked to hold. Otherwise leave it, and report if it is
    off.
+
+   Run step 3 unattended from here, passing the URL of every review on the PR
+   that the account you are signed in as posted with `review-pr`, from this
+   session or not. In `pr-data.py`'s `reviews`, each has `viewerDidAuthor`
+   `true` and the summary that `review-pr` writes, and its URL is the PR's with
+   `#pullrequestreview-<id>`. Step 3 lists other comments, and you ask about
+   them.
 
    Then carry on through the steps as for any other PR. Asking to continue a PR
    asks for it to be addressed, within the [limit on rounds](#limit-on-rounds),
