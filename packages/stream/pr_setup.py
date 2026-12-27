@@ -9,14 +9,15 @@ import tempfile
 import time
 from pathlib import Path
 
-from stream import pr_actions, pr_data, run, step_log, worktrees
+from stream import pr_actions, pr_data, programs, run, step_log, worktrees
 
 DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
 the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
 default branch. The diff is what changed since the last review-pr review, or
 the whole PR if there is none. With --underway, also mark the head commit as
 under review. Does nothing more if the PR isn't open, and fails if Git config
-has a filter other than Git LFS. With --remove, take away what an earlier run
+has a filter other than Git LFS, or names a program that could be the PR's
+copy. With --remove, take away what an earlier run
 made, given the directory that it printed."""
 
 # What the directories that this makes are called
@@ -81,6 +82,27 @@ def check_filters():
                 f" could run the PR's code: {command}\n"
                 "Take it out of your Git config to review."
             )
+
+
+def check_programs():
+    """Refuse a setting that could run the PR's copy of a program. Its value
+    can hold a token, so only its name is printed."""
+    found = matching_config("-z", "--get-regexp", programs.CONFIG_PATTERN)
+    for entry in found.split("\0"):
+        key, _, value = entry.partition("\n")
+        if key and not programs.config_passes(key, value):
+            refuse_program(f"{key} in your Git config")
+    for name, forms in programs.ENVIRONMENT.items():
+        if not programs.passes(forms, os.environ.get(name, "")):
+            refuse_program(name)
+
+
+def refuse_program(where):
+    raise ValueError(
+        f"Not reviewing: {where} could run the PR's copy of a program.\n"
+        "Name it by an absolute path or a bare name, without other arguments,"
+        " or take it out to review."
+    )
 
 
 def config_hooks():
@@ -200,6 +222,7 @@ def setup(number, underway=False):
         return
 
     check_filters()
+    check_programs()
     print("== PR data")
     print(pr_data.dumps(data))
 

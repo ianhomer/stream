@@ -12,6 +12,16 @@ for name in list(os.environ):
     if name.startswith("GIT_CONFIG"):
         del os.environ[name]
 
+# Programs that Git would run, which a review checks
+for name in (
+    "GIT_ASKPASS",
+    "SSH_ASKPASS",
+    "GIT_SSH",
+    "GIT_SSH_COMMAND",
+    "GIT_PROXY_COMMAND",
+):
+    os.environ.pop(name, None)
+
 os.environ["GIT_CONFIG_GLOBAL"] = os.devnull
 os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
 os.environ["GIT_ATTR_NOSYSTEM"] = "1"

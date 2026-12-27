@@ -5,6 +5,7 @@ date: 2026-12-26
 scope:
   - packages/stream/pr_git.py
   - packages/stream/pr_setup.py
+  - packages/stream/programs.py
   - .agents/skills/review-pr/**
   - .claude/agents/pr-reviewer.md
 supersedes: STR001
@@ -44,6 +45,14 @@ config is one that `git lfs install` writes, or is empty. The Git commands of a
 review also run without the relative entries of `PATH`, so that `git-lfs` isn't
 found in the PR's worktree.
 
+Git and Git LFS also run other programs that Git config or the environment
+names, such as credential helpers, ssh, askpass programs and LFS extensions and
+transfer agents. `pr_setup.py` doesn't start a review unless each is in a form
+that [`programs.py`](../../packages/stream/programs.py) passes: a bare name or
+an absolute path, with only arguments that can't name a file of the PR. For a
+`!` credential helper or an ssh command, the shell can also expand `~/`. Git LFS
+ignores these settings in a PR's `.lfsconfig`.
+
 ## Consequences
 
 - That the review uses `pr-git.py` rests on the reviewer following the skill.
@@ -58,12 +67,20 @@ found in the PR's worktree.
   those more than a day old.
 - A review doesn't start with any other filter, such as `git-crypt`'s, even a
   safe one. You then have to take it out of your Git config to review.
+- A review also doesn't start with a helper or command that is safe but not in a
+  form that passes, such as `!aws codecommit credential-helper $@`.
+- Settings are read in the main checkout. One that an `includeIf` adds only in a
+  review's worktree isn't checked.
+- Programs that other config names, such as a `ProxyCommand` in `~/.ssh/config`,
+  aren't checked.
 - The review tooling itself runs from the installed clone, not the default
   branch on `origin`. If this repository's main checkout is on a PR's branch, a
   review runs that PR's unreviewed code.
 
 ## Rejected alternatives
 
+- Refuse only values that look like a relative path: an argument, as in
+  `!sh helper.sh`, names one too.
 - Refuse only filter commands that name a relative path: programs take code from
   the folder they run in in too many ways to list each.
 - Run the lint script of the default branch, as STR001 did: another repository's

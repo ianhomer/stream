@@ -1,5 +1,6 @@
 import io
 import os
+import re
 import subprocess
 import tempfile
 import time
@@ -44,6 +45,91 @@ class FilterCommandTest(unittest.TestCase):
             with self.subTest(command):
                 with self.assertRaisesRegex(ValueError, "filter.named.smudge"):
                     self.check(command)
+
+
+class ProgramTest(unittest.TestCase):
+    """What Git config and the environment can name to run."""
+
+    def check(self, key, value, environment=()):
+        found = f"{key}\n{value}\0" if key else ""
+        with (
+            mock.patch.object(pr_setup, "matching_config", return_value=found),
+            mock.patch.dict(os.environ, dict(environment)),
+        ):
+            pr_setup.check_programs()
+
+    def test_accepts_what_cant_be_in_the_pr(self):
+        helper = "credential.helper"
+        github = "credential.https://github.com.helper"
+        for key, value in (
+            (helper, ""),
+            (helper, "osxkeychain"),
+            (helper, "/usr/local/share/gcm-core/git-credential-manager"),
+            (helper, "cache --timeout=3600"),
+            (helper, "store --file ~/.git-credentials"),
+            (helper, "oauth -device"),
+            (github, "!gh auth git-credential"),
+            (github, "!/opt/homebrew/bin/gh auth git-credential"),
+            (github, "!/home/a/.local/bin/stream-agent credential"),
+            (github, "!'/home/a b/.session.x1/bin/credential'"),
+            (github, "!~/bin/helper"),
+            ("core.sshcommand", "ssh -i ~/.ssh/work -o IdentitiesOnly=yes"),
+            ("core.sshcommand", "/usr/local/bin/ssh-wrapper"),
+            ("core.askpass", "/Applications/An App.app/askpass"),
+            ("core.gitproxy", "/usr/local/bin/proxy for example.com"),
+            ("lfs.extension.a.clean", "lfs-a clean -- %f"),
+            ("lfs.customtransfer.a.path", "git-lfs-a"),
+            ("lfs.customtransfer.a.args", ""),
+            ("remote.origin.uploadpack", "git-upload-pack"),
+        ):
+            with self.subTest(value):
+                self.check(key, value)
+
+    def test_refuses_what_could_be_in_the_pr(self):
+        helper = "credential.https://github.com.helper"
+        for key, value in (
+            (helper, "bin/helper"),
+            (helper, "./helper"),
+            (helper, "~/bin/helper"),
+            (helper, "!./helper"),
+            (helper, "!bin/helper"),
+            (helper, "!sh helper.sh"),
+            (helper, "!gh auth git-credential; ./x"),
+            (helper, "!f() { ./x; }; f"),
+            (helper, "/usr/bin/python3 helper.py"),
+            (helper, "store --file=creds;./x"),
+            ("core.sshcommand", "./ssh"),
+            ("core.sshcommand", "ssh -F config"),
+            ("core.sshcommand", "ssh -o ProxyCommand=./x"),
+            ("core.askpass", "bin/askpass"),
+            ("core.askpass", "~/bin/askpass"),
+            ("core.gitproxy", "bin/proxy for example.com"),
+            ("core.alternaterefscommand", "bin/refs"),
+            ("lfs.extension.a.clean", "bin/a clean %f"),
+            ("lfs.extension.a.smudge", "python3 a.py %f"),
+            ("lfs.customtransfer.a.path", "bin/transfer"),
+            ("lfs.customtransfer.a.args", "transfer.py"),
+            ("remote.origin.uploadpack", "./upload-pack"),
+            ("remote.origin.vcs", "../x"),
+        ):
+            with self.subTest(value):
+                with self.assertRaisesRegex(
+                    ValueError, re.escape(key)
+                ) as found:
+                    self.check(key, value)
+                self.assertNotIn(value, str(found.exception))
+
+    def test_checks_the_environment(self):
+        for name, value in (
+            ("GIT_ASKPASS", "bin/askpass"),
+            ("SSH_ASKPASS", "./askpass"),
+            ("GIT_SSH", "bin/ssh"),
+            ("GIT_SSH_COMMAND", "sh ssh.sh"),
+            ("GIT_PROXY_COMMAND", "bin/proxy"),
+        ):
+            with self.subTest(name):
+                with self.assertRaisesRegex(ValueError, name):
+                    self.check("", "", {name: value})
 
 
 class UnreviewedCodeTest(unittest.TestCase):
@@ -109,6 +195,27 @@ class UnreviewedCodeTest(unittest.TestCase):
                 fetched.assert_not_called()
                 self.assertFalse((root / ".worktrees").exists())
                 self.assertFalse(ran.exists())
+
+    def test_doesnt_start_with_a_relative_program(self):
+        for key in (
+            "credential.https://example.com/Some.Repo.helper",
+            "lfs.extension.named.smudge",
+            "lfs.customtransfer.named.path",
+        ):
+            with self.subTest(key):
+                root, _, git, data = self.make_review()
+                git("config", key, "programs/external")
+                with (
+                    mock.patch.object(
+                        pr_setup.pr_data, "fetch", return_value=data
+                    ),
+                    mock.patch.object(pr_setup.run, "repeatable") as fetched,
+                    mock.patch("sys.stderr", new_callable=io.StringIO) as err,
+                ):
+                    self.assertEqual(pr_setup.main(["1"]), 1)
+                self.assertIn(key, err.getvalue())
+                fetched.assert_not_called()
+                self.assertFalse((root / ".worktrees").exists())
 
     def make_review(self):
         """A repository that names programs by relative paths, as the current
