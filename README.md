@@ -68,12 +68,10 @@ the clone keeps the skills up to date.
 
 There are two modes. The mode isn't remembered, so give it on every run.
 
-| Command                          | What you get                                        |
-| -------------------------------- | --------------------------------------------------- |
-| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, |
-|                                  | and you're asked only what needs deciding           |
-| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as   |
-|                                  | implement, review and address findings              |
+| Command                          | What you get                                                                                  |
+| -------------------------------- | --------------------------------------------------------------------------------------------- |
+| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding |
+| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings      |
 
 ## Where worktrees go
 
