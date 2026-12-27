@@ -2,7 +2,9 @@
 
 import argparse
 import os
+import re
 import sys
+import tomllib
 from pathlib import Path
 
 from stream import agent, run
@@ -71,20 +73,65 @@ def unlink(source, directory):
     return True
 
 
+# The line that sets it, up to its value
+PROTECT_LINE = re.compile(
+    r"""^([ \t]*(["']?)protect_workflows\2[ \t]*=[ \t]*)(?:true|false)""",
+    re.MULTILINE,
+)
+
+
+def with_protection(text, protect):
+    """The TOML text with the top-level protect_workflows set to protect, and
+    all else as it was. None if that can't be done.
+
+    The standard library can't write TOML, so this edits the text.
+    """
+    found = tomllib.loads(text)
+    value = "true" if protect else "false"
+    if "protect_workflows" not in found:
+        # First, as a key after a [table] would belong to the table
+        edits = [f"protect_workflows = {value}\n{text}"]
+    else:
+        # A table or a string can hold a line like it, so try each
+        edits = [
+            text[: line.end(1)] + value + text[line.end() :]
+            for line in PROTECT_LINE.finditer(text)
+        ]
+    expected = found | {"protect_workflows": protect}
+    for edit in edits:
+        try:
+            if tomllib.loads(edit) == expected:
+                return edit
+        except tomllib.TOMLDecodeError:
+            pass
+    return None
+
+
+def save_protection(directory, protect):
+    """Set protect_workflows in the settings file, making it if need be."""
+    path = agent.config_file(directory)
+    # As bytes, to keep its line endings
+    text = path.read_bytes().decode() if path.exists() else ""
+    edited = with_protection(text, protect)
+    if edited is None:
+        raise agent.AgentError(f"Set protect_workflows by hand in {path}")
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    path.write_bytes(edited.encode())
+
+
 def set_protection(directory, protect, guide):
     """Turn workflow protection on or off, or leave it where protect is None,
     and say what there is to do on GitHub."""
-    marker = agent.workflow_protection(directory)
-    if protect:
-        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-        marker.touch()
-    elif protect is False:
-        marker.unlink(missing_ok=True)
+    on = agent.config(directory).get("protect_workflows", False)
+    if protect is not None and protect != on:
+        save_protection(directory, protect)
+        on = protect
+    if protect is False:
         print(
             "Workflow protection is off. To let the app change CI workflows, "
             f"grant it the Workflows permission: {guide}"
         )
-    if marker.exists():
+    if on:
         print(
             "Workflow protection is on. Remove the app's Workflows permission, "
             f"or don't grant it: {guide}"
@@ -104,11 +151,15 @@ def install(repo, config, mode=CHAIN, app_config=None, protect=None):
     if not found:
         print(f"Not installed, nothing to install in: {repo}", file=sys.stderr)
         return 1
-    set_protection(
-        app_config or agent.config_dir(),
-        protect,
-        repo / "docs" / "github-app.md",
-    )
+    try:
+        set_protection(
+            app_config or agent.config_dir(),
+            protect,
+            repo / "docs" / "github-app.md",
+        )
+    except (agent.AgentError, OSError) as error:
+        print(f"Not installed: {error}", file=sys.stderr)
+        return 1
     skipped = left = False
     for source, kind in found:
         directory = config / kind

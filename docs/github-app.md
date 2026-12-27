@@ -67,8 +67,9 @@ This is off unless you turn it on. It takes both of these:
    you installed. In `stream` mode, `/check stream` then asks you to check that
    the app has no **Workflows** permission.
 
-The setting is remembered, so later installs keep it. To turn it off, run
-`./install.py --no-protect-workflows` and grant the permission.
+The setting is kept as `protect_workflows = true` in
+`~/.config/stream-agent/config.toml`, so later installs keep it. To turn it off,
+run `./install.py --no-protect-workflows` and grant the permission.
 
 ### Add the permission to an existing app
 
@@ -196,8 +197,9 @@ can run shell code before each command, have it run the output of
 
 The sandbox needs to read `~/.config/stream-agent`, and to write only to its
 `cache` directory, where the token is kept. Don't let it write to the rest, as
-`bin/gh` there also runs outside the sandbox. Run `stream-agent env` before the
-sandbox starts, which makes `bin/gh` and `cache`.
+`bin/gh` there also runs outside the sandbox, and `config.toml` holds your
+settings. Run `stream-agent env` before the sandbox starts, which makes `bin/gh`
+and `cache`.
 
 A sandbox that reads the whole directory reads `private-key.pem` too. With it,
 the agent can make its own tokens, even after the sandbox ends, until you delete

@@ -2,6 +2,7 @@ import contextlib
 import io
 import subprocess
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -17,7 +18,7 @@ class InstallTest(unittest.TestCase):
         self.repo = self.root / "repo"
         self.config = self.root / "config"
         self.app_config = self.root / "app"
-        self.marker = agent.workflow_protection(self.app_config)
+        self.settings = agent.config_file(self.app_config)
         (self.repo / ".agents/skills/one").mkdir(parents=True)
         (self.repo / ".claude/agents").mkdir(parents=True)
         (self.repo / ".claude/agents/two.md").write_text("agent")
@@ -47,11 +48,56 @@ class InstallTest(unittest.TestCase):
     def test_protection_stays_until_turned_off(self):
         for protect in (True, None):
             self.assertEqual(self.install(protect=protect), 0)
-            self.assertTrue(self.marker.exists())
+            self.assertTrue(self.saved()["protect_workflows"])
             self.assertIn("Workflow protection is on", self.output)
         self.assertEqual(self.install(protect=False), 0)
-        self.assertFalse(self.marker.exists())
+        self.assertFalse(self.saved()["protect_workflows"])
         self.assertIn("Workflow protection is off", self.output)
+
+    def saved(self):
+        return tomllib.loads(self.settings.read_text())
+
+    def test_protection_keeps_the_rest_of_the_settings(self):
+        self.app_config.mkdir()
+        for before, protect, after in (
+            (
+                "# Mine\n[other]\nprotect_workflows = false\n",
+                True,
+                "protect_workflows = true\n"
+                "# Mine\n[other]\nprotect_workflows = false\n",
+            ),
+            (
+                "a = 1\r\nprotect_workflows=true  # why\r\n[b]\r\n",
+                False,
+                "a = 1\r\nprotect_workflows=false  # why\r\n[b]\r\n",
+            ),
+            (
+                's = """\nprotect_workflows = false\n"""\n'
+                '"protect_workflows" = false\n',
+                True,
+                's = """\nprotect_workflows = false\n"""\n'
+                '"protect_workflows" = true\n',
+            ),
+        ):
+            with self.subTest(before):
+                self.settings.write_bytes(before.encode())
+                self.assertEqual(self.install(protect=protect), 0)
+                self.assertEqual(self.settings.read_bytes(), after.encode())
+
+    def test_settings_that_cant_be_used_are_left_alone(self):
+        self.app_config.mkdir()
+        for content in (
+            "[",
+            'protect_workflows = "false"\n',
+            # Valid, but not a line that can be edited
+            '"protect\\u005fworkflows" = false\n',
+        ):
+            with self.subTest(content):
+                self.settings.write_text(content)
+                self.assertEqual(self.install(protect=True), 1)
+                self.assertEqual(self.settings.read_text(), content)
+                self.assertIn(str(self.settings), self.output)
+                self.assertFalse(self.config.exists())
 
     def test_protection_is_off_unless_asked_for(self):
         for argv, protect in (

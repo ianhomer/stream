@@ -52,7 +52,7 @@ def commands(**changed):
     return output
 
 
-def report(rules=RULES, local=True, protect=False, **changed):
+def report(rules=RULES, local=True, settings=None, **changed):
     with (
         tempfile.TemporaryDirectory() as temp,
         mock.patch.object(app_setup.run, "output", commands(**changed)),
@@ -61,8 +61,8 @@ def report(rules=RULES, local=True, protect=False, **changed):
             app_setup.agent, "config_dir", return_value=Path(temp)
         ),
     ):
-        if protect:
-            agent.workflow_protection(Path(temp)).touch()
+        if settings is not None:
+            agent.config_file(Path(temp)).write_text(settings)
         return app_setup.report("o/r", rules, local)
 
 
@@ -214,7 +214,15 @@ class ReportTest(unittest.TestCase):
                 self.assertNotIn("Workflows", by_hand)
 
     def test_protected_workflows_are_checked_by_hand(self):
-        by_hand = titles(report(protect=True), "SKIP")[-1]
+        lines = report(settings="protect_workflows = true\n")
+        by_hand = titles(lines, "SKIP")[-1]
+        self.assertIn("no Administration or Workflows permission", by_hand)
+
+    def test_settings_that_cant_be_read_are_reported(self):
+        lines = report(settings="[")
+        self.assertIn("Your settings can be read", titles(lines, "TIP"))
+        self.assertIn("isn't valid TOML", "\n".join(lines))
+        by_hand = titles(lines, "SKIP")[-1]
         self.assertIn("no Administration or Workflows permission", by_hand)
 
 
