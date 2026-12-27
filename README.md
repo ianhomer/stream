@@ -114,7 +114,9 @@ instead helps in two ways:
   a pull request you opened. The app opens the agent's, so you can approve them.
 
 The app is a handy way to try this at a small scale, not the only way to keep
-approval separate. In a larger team, for example, a colleague can approve.
+approval separate. In a larger team, for example, a colleague can approve. We
+don't recommend the app at enterprise scale, where individuals don't normally
+have access to create their own GitHub Apps.
 
 To use it, [set up the GitHub App](docs/github-app.md), then run
 `/stream-healthcheck` from the agent's session.
