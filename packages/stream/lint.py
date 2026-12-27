@@ -1,6 +1,6 @@
-"""The one way to lint this repository. It doesn't run the files it checks, but
-rumdl reads its config, which can name commands to run, from the checkout, so
-only lint a checkout that you trust."""
+"""The one way to lint this repository. It doesn't run the files it checks. But
+rumdl's config, read from the checkout, can name commands to run, so only lint a
+checkout that you trust."""
 
 import argparse
 import os
@@ -12,9 +12,11 @@ from pathlib import Path
 
 from stream import changed, run
 
-DESCRIPTION = """Lint the files of the checkout it is run in. With no checks
-named, runs all. syntax: compile the Python files. format: rumdl, which lints
-and formats Markdown, and ruff format for Python."""
+DESCRIPTION = """Lint the files of the checkout it's run in. With no checks
+named, runs all.
+
+  syntax  compile the Python files
+  format  lint and format Markdown with rumdl, and Python with ruff format"""
 
 CHECKS = ("syntax", "format")
 RUMDL = Path("test/.venv/bin/rumdl")
@@ -83,7 +85,7 @@ def pinned_version(root, name):
 
 
 def on_path(root, name):
-    """The tool on PATH, if it is the pinned version, or None."""
+    """The tool on PATH, if it's the pinned version, or None."""
     found = shutil.which(name)
     if not found:
         return None
@@ -151,7 +153,11 @@ def check_format(root, files, fix):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(prog="lint.py", description=DESCRIPTION)
+    parser = argparse.ArgumentParser(
+        prog="lint.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("--fix", action="store_true", help="fix what it can")
     parser.add_argument("checks", nargs="*", metavar="|".join(CHECKS))
     changed.add_arguments(parser)
@@ -160,7 +166,7 @@ def main(argv):
     if unknown:
         parser.error(f"unknown check: {unknown[0]}")
 
-    # The checkout it is run in, which may not be the one holding this code
+    # The checkout it's run in, which may not be the one holding this code
     root = Path(run.output(["git", "rev-parse", "--show-toplevel"]))
     files = list_files(root)
     if args.changed:

@@ -8,9 +8,9 @@ from pathlib import Path
 
 from stream import run
 
-DESCRIPTION = """Print the folder for this repository's worktrees, once it is
-known to be writable. It is named after the main checkout, in the folder that
-STREAM_WORKTREES_DIR names, or in ~/.worktrees if that is unset or empty."""
+DESCRIPTION = """Print the folder for this repository's worktrees, once it's
+known to be writable. It's named after the main checkout, in the folder that
+STREAM_WORKTREES_DIR names, or in ~/.worktrees if that's unset or empty."""
 
 VARIABLE = "STREAM_WORKTREES_DIR"
 
@@ -20,7 +20,10 @@ def folder():
     value = os.environ.get(VARIABLE)
     base = Path(value) if value else Path.home() / ".worktrees"
     if not base.is_absolute():
-        raise ValueError(f"{VARIABLE} is not an absolute path: {value}")
+        raise ValueError(
+            f"{VARIABLE} isn't an absolute path: {value}. "
+            "Set it to an absolute path, or unset it."
+        )
     listed = run.output(["git", "worktree", "list", "--porcelain"])
     # The first one listed is the main checkout
     main_checkout = Path(listed.splitlines()[0].removeprefix("worktree "))

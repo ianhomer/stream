@@ -55,8 +55,8 @@ def acts_as_app():
 
 
 def app_permissions():
-    """The permissions of the app that gh is signed in as, as the app asks for
-    them. Its installation lacks one that was added and not yet accepted.
+    """The permissions requested by the app that gh is signed in as. Its
+    installation lacks any that were added but not yet accepted.
 
     Only reads, and uses gh's token, so it needs no private key.
     """
@@ -103,7 +103,7 @@ def no_login_kept():
         found = error.output.decode("utf-8", "replace") + str(error)
         if "not logged in" in str(error) or only_from_environment(found):
             return OK, title, None
-        # A login that is stored, but that gh can't use just now
+        # A login that's stored, but that gh can't use just now
         if "Failed to log in" in str(error):
             return TIP, title, LOGOUT
         return SKIP, title, str(error)
@@ -262,7 +262,10 @@ def approval_is_yours(name, rules):
             "Give each line in CODEOWNERS an @user or @team that isn't a bot, "
             "and have a '*' line.",
         )
-    require = "Require 1 approval and review from Code Owners."
+    require = (
+        "Require 1 approval and review from Code Owners in a ruleset on the "
+        "default branch."
+    )
     try:
         nobody = no_members(lines, found)
     except Unlisted as error:
@@ -315,8 +318,8 @@ def report(name, rules, local):
         protect = True
     denied = "Administration or Workflows" if protect else "Administration"
     lines.append(
-        f"SKIP Check by hand: the app has no {denied} permission and is not on "
-        "the bypass list, Actions can't approve PRs, and no Actions secret "
-        "holds a personal access token of yours"
+        f"SKIP Check by hand that: the app has no {denied} permission; it "
+        "isn't on the bypass list; Actions can't approve PRs; and no Actions "
+        "secret holds a personal access token of yours"
     )
     return lines

@@ -26,7 +26,7 @@ The files are in `.agents/skills/`, and the agents in `.claude/agents/`.
 
 ## Commands that only read
 
-Run these from a checkout of the repository you are asking about. They use the
+Run these from a checkout of the repository you're asking about. They use the
 installed skills in `~/.claude/skills`, or `$CLAUDE_CONFIG_DIR/skills` if you
 set it. Replace `12` with a PR number and `LOGIN` with a GitHub login.
 
@@ -112,7 +112,7 @@ Look for:
   own
 - script output with fields that no step uses, or that repeats the diff or the
   PR description
-- a guide of yours that is read by more than one forked agent in one change
+- a guide of yours that's read by more than one forked agent in one change
 
 Then ask for the change, giving the file or command and its size. A smaller
 skill that skips a safety step costs more than it saves, so keep what the

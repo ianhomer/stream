@@ -14,7 +14,7 @@ tags: [agents, harness, github]
 ## Context
 
 `agent.py` started Claude Code, so using the GitHub App setup with another agent
-meant taking the script apart. Which harness you use is not for this repository
+meant taking the script apart. Which harness you use isn't for this repository
 to decide.
 
 ## Decision

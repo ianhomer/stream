@@ -20,7 +20,7 @@ and could leave a new branch behind.
 
 The harness sets `STREAM_WORKTREES_DIR`, an absolute path, and makes it
 writable. Worktrees go in `$STREAM_WORKTREES_DIR/<repo>/`, or in
-`~/.worktrees/<repo>/` if it is unset or empty.
+`~/.worktrees/<repo>/` if it's unset or empty.
 
 [`worktrees.py`](../../packages/stream/worktrees.py) alone works out the folder.
 Skills get it from that script, which first checks that a file can be written
@@ -32,7 +32,7 @@ fallback.
 - Any harness that can set an environment variable can choose the folder.
 - A skill runs one more command before it adds a worktree.
 - Worktrees made before the variable changes stay where they are, and
-  `git worktree list` still finds them. Review folders left behind there are not
+  `git worktree list` still finds them. Review folders left behind there aren't
   cleared away.
 - Review worktrees, which hold unreviewed PR code, go in the chosen folder too.
   What [STR010](STR010-a-review-runs-no-repository-commands.md) warns about
@@ -44,5 +44,5 @@ fallback.
 ## Rejected alternatives
 
 - An instruction in the harness's own guidance: it competes with the path in the
-  skill, and the review script would not see it.
+  skill, and the review script wouldn't see it.
 - Falling back to `~/.worktrees`: it hides a wrong setting.

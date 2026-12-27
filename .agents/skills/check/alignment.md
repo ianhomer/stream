@@ -28,17 +28,17 @@ with the implementation and with each other. Look for:
   doesn't meet, or only partly meets.
 - **Unrecorded:** behaviour or a choice that matters, with no spec or decision
   behind it, or beyond what they or the guardrails allow.
-- **Stale:** a record that describes what is no longer there.
+- **Stale:** a record that describes what's no longer there.
 
 A gap is explicit, and not a misalignment, where the repository says that it
-exists. A gap that is described wrongly is still a misalignment.
+exists. A gap that's described wrongly is still a misalignment.
 
 - **From a guardrail:** only an exclusion it lists, or an exemption that the
   [Rules](SKILL.md#rules) accept, makes a gap explicit. List an exemption as
   they say. [Owners](../common/owners.md) says who can make one.
 - **Between specs, decisions and implementation:** any statement of it will do,
-  such as a record's consequences or a spec's open questions, even in a source
-  that doesn't bind.
+  such as a record's consequences or a spec's open questions. A source that
+  doesn't bind counts too.
 
 Confirm each misalignment by reading both sides. A search that finds nothing
 isn't enough to say that something is missing.
@@ -56,5 +56,5 @@ For each, give:
 - which side looks wrong, and the fix: change the implementation, change the
   record, or make the gap explicit. The user decides.
 
-Each is a `FIX`, or a `TIP` if it is only about a SHOULD or SHOULD NOT. If you
+Each is a `FIX`, or a `TIP` if it's only about a SHOULD or SHOULD NOT. If you
 found none, report `OK`. Say what you didn't compare.

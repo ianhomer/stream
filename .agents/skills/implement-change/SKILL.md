@@ -5,30 +5,36 @@ context: fork
 agent: change-implementer
 ---
 
-# Implement Change
+# Implement change
 
 This runs in a subagent that can't see the conversation or ask the user
-questions. All it has from the conversation is the skill's arguments. Where a
-step below, or one that it links to, says to ask or tell the user, put it in the
-report (step 9), leave what depends on the answer undone, and carry on with the
-rest.
+questions. All it has from the conversation is the skill's arguments.
+
+You can't ask or tell the user. Where a step, or a page it links to, says to,
+put it in the report (step 9).
+
+Leave what depends on the answer undone, and carry on with the rest.
 
 Every change goes through its own branch, worktree and pull request. This helps
-us ship small changes often, and get feedback on each one quickly. Follow the
-repository's `AGENTS.md` and `REVIEW.md`, and read its `TESTING.md` before
-verifying, where it has them. Asking for a change is permission to commit, push
-and open the PR without asking again.
+us ship small changes often, and get feedback on each one quickly.
 
-In this skill, `<main-checkout>` is the first path that `git worktree list`
-prints. `<worktrees>` is what `python3 <skill-dir>/../common/worktrees.py`
-prints. `<default>` is the repository's default branch, often `main`. Get it
-with `pr.py default-branch`.
+Follow the repository's `AGENTS.md` and `REVIEW.md`, and read its `TESTING.md`
+before verifying, where it has them. Asking for a change is permission to
+commit, push and open the PR without asking again.
+
+In this skill:
+
+- `<main-checkout>` is the first path that `git worktree list` prints
+- `<worktrees>` is what `python3 <skill-dir>/../common/worktrees.py` prints
+- `<default>` is the repository's default branch, often `main`, which
+  `pr.py default-branch` prints
 
 For anything on GitHub, use the scripts in the [common](../common) folder, not
-`gh`. They have time limits, and can't approve or merge a PR. In this skill,
-`pr.py` is `python3 <skill-dir>/../common/pr.py`, where `<skill-dir>` is this
-skill's base directory. Run it from the PR's worktree, and give it the PR's
-number, not a URL.
+`gh`. They have time limits, and can't approve or merge a PR.
+
+In this skill, `pr.py` is `python3 <skill-dir>/../common/pr.py`, where
+`<skill-dir>` is this skill's base directory. Run it from the PR's worktree, and
+give it the PR's number, not a URL.
 
 Write any command for the user to run as
 [Commands for the user](../common/commands.md) says.
@@ -46,10 +52,12 @@ A fix for a point from `check`, or accepting one, follows
 Each PR does one well bounded thing, so we can review, merge and revert it on
 its own.
 
-- Give every independent change its own branch and PR, even when it arrives in
-  the same conversation or message as another, or while another PR is open. Only
-  tiny changes, each a line or two that needs no thought to review, such as a
-  typo or a broken link, may share one. Never bundle others because they came
+- Give every independent change its own branch and PR. Do so even when it
+  arrives in the same conversation or message as another, or while another PR is
+  open.
+
+  Only tiny changes, each a line or two that needs no thought to review, such as
+  a typo or a broken link, may share one. Never bundle others because they came
   from one request or check.
 - A change is a follow-up, not independent, when it fixes, adjusts or completes
   what an open PR does. Add it to that PR.
@@ -63,11 +71,14 @@ its own.
 
 1. **Check the starting point.** Run `git worktree list`, and remove the
    [worktrees](../common/worktrees.md) of PRs that are merged or closed.
-   - For a follow-up, check the PR is still open (`pr.py view <pr>`), check who
-     wrote it, as [Code that someone else wrote](../common/others-code.md) says,
-     then use its branch's worktree, adding one if it has none
-     (`git worktree add <dir> <branch>`), and run `git pull --no-rebase` there
-     to pick up remote commits. If it was merged or closed, start a new branch.
+   - For a follow-up:
+     1. Check the PR is still open (`pr.py view <pr>`). If it was merged or
+        closed, start a new branch.
+     2. Check who wrote it, as
+        [Code that someone else wrote](../common/others-code.md) says.
+     3. Use its branch's worktree, adding one if it has none
+        (`git worktree add <dir> <branch>`).
+     4. Run `git pull --no-rebase` there to pick up remote commits.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `<default>`** in the main checkout, for a new change or a follow-up,
@@ -76,7 +87,7 @@ its own.
      `git -C <main-checkout> pull --ff-only origin <default>`.
    - If not, run `git -C <main-checkout> fetch origin <default>:<default>`,
      which updates `<default>` without switching to it. Then tell the user that
-     the main checkout doesn't have the latest `<default>`, and what is checked
+     the main checkout doesn't have the latest `<default>`, and what's checked
      out there.
    - If either fails, don't force, stash or merge. Carry on, and tell the user.
 3. **Create a branch and worktree** for an independent change from the latest
@@ -106,27 +117,31 @@ its own.
      further changes as new commits, and don't amend or rebase commits that are
      already pushed. If a push is rejected, merge the remote branch and push
      again.
-   - If it is refused for lack of permission, follow
-     [When you can't push](../common/pushing.md#when-you-cant-push), then carry
+   - If it's refused for lack of permission, follow
+     [When you can't push](../common/pushing.md#when-you-cant-push). Then carry
      on with step 8 if the branch is on the remote.
    - If the branch already had a PR, check it after the push, as
      [When the PR merged first](../common/pushing.md#when-the-pr-merged-first)
      says.
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title, and a description. If the change needs an
-   unmerged PR, add `--base <that-branch>`. Add `--auto-merge` only if you were
-   asked to turn on auto-merge, and leave it out if anything asked for is not in
-   the PR, such as what waits on an answer. Never turn it on for a PR that is
-   already open. If the branch already has a PR, update its description with
-   `pr.py edit <pr> --file <file>` when it no longer matches, but only if it is
+   unmerged PR, add `--base <that-branch>`.
+
+   Add `--auto-merge` only if you were asked to turn on auto-merge. Leave it out
+   if anything asked for isn't in the PR, such as what waits on an answer. Never
+   turn it on for a PR that's already open.
+
+   If the branch already has a PR, update its description with
+   `pr.py edit <pr> --file <file>` when it no longer matches, but only if it's
    [yours to change](../common/pr-description.md#whose-you-may-change). If it
-   isn't, tell the user what is out of date. Write it as
-   [PR description](../common/pr-description.md) says.
+   isn't, tell the user what's out of date.
+
+   Write the description as [PR description](../common/pr-description.md) says.
 
    If the change records what an owner said on the PR,
-   [acknowledge it](../common/owners.md#acknowledge-it) once it is pushed.
+   [acknowledge it](../common/owners.md#acknowledge-it) once it's pushed.
 
 9. **Report** the PR URL, the branch, the worktree path, what changed, what was
    verified and what wasn't, with any questions. Reviewing and merging the PR
    aren't part of this skill, so don't claim either. Don't wait for, watch or
-   poll CI checks, as they are enforced at merge time.
+   poll CI checks, as they're enforced at merge time.

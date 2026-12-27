@@ -13,17 +13,16 @@ tags: [subagent, context, cost]
 
 ## Context
 
-Making a change ran in the session that asked for it, so each change added its
-reading and output to that session's context, and was made with whatever else
-the session had been doing.
+Changes ran in the session that asked for them. Each added its reading and
+output to that session's context, and carried the session's history.
 
 ## Decision
 
 `implement-change` forks into an agent of its own, `change-implementer`, which
 runs the session's model. As with
 [`address-findings`](STR018-address-findings-in-a-subagent.md), it can't see the
-conversation or ask the user, so it takes what was said as arguments and returns
-its questions in its report.
+conversation or ask the user. It takes what was said as arguments and reports
+its questions.
 
 ## Consequences
 

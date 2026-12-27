@@ -16,9 +16,8 @@ tags: [review, autonomy, security, untrusted-input]
 
 [STR004](superseded/STR004-fix-only-the-first-reviews-findings-unasked.md) fixed
 only the first review's findings unasked, so that reviews and fixes didn't loop.
-Stopping there is too soon, as later findings are often just as clear. Whether a
-change merges is controlled by the checks and approval on its pull request, but
-an agent and a reviewer that disagree could go round forever.
+Checks and approval on the pull request control whether a change merges. An
+agent and a reviewer that disagree could still go round forever.
 
 Others can still comment on a PR, and nobody has seen those comments before
 something acts on them.
@@ -30,8 +29,8 @@ to address, re-reviews included. Unattended, it fixes only the clear findings
 that those reviews raised, and asks about those that need a decision. Any other
 comment or reply waits for the user, whoever wrote it.
 
-After three rounds of fixes and re-review on a PR, it stops and asks the user,
-who can tell it to go on or settle a deadlock.
+After three rounds of fixes and re-review on a PR, it stops and asks the user to
+continue or settle it.
 
 ## Consequences
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from stream import changed, run
 
-DESCRIPTION = """Run the unit tests of the checkout it is run in. With
+DESCRIPTION = """Run the unit tests of the checkout it's run in. With
 --changed, only the test files that changed, that import a changed module or that
 read a changed file."""
 
