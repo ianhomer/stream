@@ -145,6 +145,9 @@ and reports what is missing as a `TIP`:
   - The script never prints the token.
 - The default branch requires a code owner's approval, and every file has a code
   owner who [can be one](../common/owners.md), with no line that can't be read.
+  A team counts only where GitHub lists a member of it. Where it can't list one,
+  this is a `SKIP`. Listing needs permission to read the organisation's members,
+  which the app in the guide doesn't ask for.
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they are reported as

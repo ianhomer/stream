@@ -37,6 +37,10 @@ FROM_ENVIRONMENT = ("(GH_TOKEN)", "(GITHUB_TOKEN)")
 LOGIN_LINES = ("Logged in to", "Failed to log in", "Timeout trying to log in")
 
 
+class Unlisted(Exception):
+    """GitHub didn't say who is in a team."""
+
+
 def acts_as_app():
     """Whether the gh that the agent runs is signed in as an app."""
     title = ACTS_AS_APP
@@ -189,19 +193,41 @@ def git_signs_in_as_app():
     return TIP, title, "Set the credential helper, as step 3 of the guide."
 
 
-def owns_everything(text):
-    """Whether every file has an owner who can be one. Takes CODEOWNERS with
-    no line that owners.py can't read.
+def deciding_rules(rules):
+    """The rules that can be the last match for a file: the last "*" and those
+    after it. None where there is no "*".
     """
-    covered = False
-    for pattern, names in owners.rules(text):
-        named = any(owners.can_own(name) for name in names)
-        if pattern == "*":
-            covered = named
-        elif not named:
-            # A later rule with no owner leaves its files to anyone
-            covered = False
-    return covered
+    stars = [
+        index for index, (pattern, _) in enumerate(rules) if pattern == "*"
+    ]
+    return rules[stars[-1] :] if stars else []
+
+
+def owns_everything(rules):
+    """Whether every file has an owner who can be one. Takes the deciding rules.
+    Doesn't ask who is in a team.
+    """
+    return bool(rules) and all(
+        any(owners.can_own(name) for name in names) for _, names in rules
+    )
+
+
+def no_members(rules, found):
+    """The names on each line that stands for nobody, such as an empty team.
+    Asks for every name, as owners.py does, so raises Unlisted if it can't
+    list one, even beside a user.
+    """
+    nobody = []
+    for _, names in rules:
+        logins = set()
+        for name in names:
+            try:
+                logins |= found.members(name)
+            except run.CommandError as error:
+                raise Unlisted(f"{name}: {error}") from error
+        if not logins:
+            nobody += names
+    return list(dict.fromkeys(nobody))
 
 
 def approval_is_yours(name, rules):
@@ -214,9 +240,10 @@ def approval_is_yours(name, rules):
         for r in rules
     )
     try:
-        text = owners.codeowners(repo=name)[1] or ""
+        location, text = owners.codeowners(repo=name)
     except run.CommandError as error:
         return SKIP, title, str(error)
+    text = text or ""
     bad = owners.unreadable(text)
     if bad:
         found = "; ".join(f"line {number}: {line!r}" for number, line in bad)
@@ -226,11 +253,31 @@ def approval_is_yours(name, rules):
             f"Nobody counts as an owner, as owners.py can't read CODEOWNERS "
             f"{found}. Change what it can't read on the default branch.",
         )
-    if not owns_everything(text):
+    found = owners.Owners(None, (location, text))
+    lines = deciding_rules(found.rules)
+    if not owns_everything(lines):
         return TIP, title, "Add '* @<your-login>' to .github/CODEOWNERS."
+    require = "Require 1 approval and review from Code Owners."
+    try:
+        nobody = no_members(lines, found)
+    except Unlisted as error:
+        detail = (
+            f"Can't tell who the owners are, as GitHub didn't list {error}. "
+            "Listing a team needs permission to read the organisation's "
+            "members."
+        )
+        return SKIP, title, detail if required else f"{detail} {require}"
+    if nobody:
+        return (
+            TIP,
+            title,
+            f"Some files have no owner, as GitHub lists nobody in "
+            f"{', '.join(nobody)}. Add a member, or name another owner in "
+            "CODEOWNERS.",
+        )
     if required:
         return OK, title, None
-    return TIP, title, "Require 1 approval and review from Code Owners."
+    return TIP, title, require
 
 
 def report(name, rules, local):

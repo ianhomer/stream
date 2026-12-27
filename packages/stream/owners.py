@@ -155,8 +155,9 @@ def named(lines, path):
 class Owners:
     """The owners of a repository's files. Asks GitHub for each thing once."""
 
-    def __init__(self, default):
-        self.location, text = codeowners(default)
+    def __init__(self, default, found=None):
+        """found is what codeowners() gave, for a caller that has asked it."""
+        self.location, text = found or codeowners(default)
         # Read every line now, so that a bad one stops any answer
         self.rules = list(rules(text or ""))
         self.found = {}
