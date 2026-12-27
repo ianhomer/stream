@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5 mini", "do 2 next" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
 ---
 
 # Stream
@@ -76,6 +76,42 @@ give it the PR's number.
 
 If a PR merged without your last commits, the new PR for them gets its own
 [auto-merge](#auto-merge) as it is opened, and its own review.
+
+## Do picked changes
+
+"do 5 mini" or "do 2 next" asks for changes picked from the `check` skill's
+`mini` or `next`. The number is how many changes to do, each taken to a PR that
+is ready for approval, not how many to list. It is work inside what is already
+agreed, so that the user has no decision to make before reviewing it. With no
+number, do five `mini` or one `next`. These PRs get [auto-merge](#auto-merge) as
+any other does, so where the repository requires no approval, one can merge
+before the user has seen it.
+
+1. **Find them** by running the `check` skill with `mini` or `next`.
+2. **Keep only those that need no decision.** A change qualifies where the
+   repository's guardrails, accepted decisions and agreed specs already allow
+   it, and it needs none of these:
+
+   - a choice between reasonable options that they don't settle
+   - a new or changed guardrail, decision or spec
+   - an exemption, a declined finding or anything else from an
+     [owner](../common/owners.md)
+   - a change to a setting, such as on GitHub
+   - anything that a spec not yet agreed, or a proposed decision, would settle
+
+   If in doubt, it doesn't qualify. Where fewer qualify than were asked for, ask
+   the check for more candidates. Never widen what qualifies to reach the
+   number. Say if you end up short.
+
+3. **Take each through the [steps](#steps)**, one at a time, each on its own
+   branch and PR, in place of the batching of small ones that
+   [Remediation](../common/remediation.md) asks for. Where two depend on each
+   other or change the same lines, do one and pick another. If one turns out to
+   need a decision, stop work on it, open no PR for it, and pick another.
+4. **Keep questions**, such as about a finding, until every change has had its
+   turn, then ask them together.
+5. **Report** each PR, and what was passed over and why, so that the user can
+   decide on it.
 
 ## Continue a PR
 

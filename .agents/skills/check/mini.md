@@ -16,9 +16,11 @@ List five small things in the repository that could be fixed.
 
 ## Report
 
-List five, with IDs `CM1` onwards, kept as [Report](SKILL.md#report) says for
-points. For each, give the fault and its fix in a line or two, with `file:line`.
+List five, or the number asked for, with IDs `CM1` onwards, kept as
+[Report](SKILL.md#report) says for points. Where asked for further candidates,
+list ones not listed yet. For each, give the fault and its fix in a line or two,
+with `file:line`.
 
-If there are fewer than five, list only those. Don't pad the list. Say what you
+If there are fewer than that, list only those. Don't pad the list. Say what you
 didn't look at. These are suggestions, not failures, so don't report `OK` or
 `FIX`. Offer to fix them.

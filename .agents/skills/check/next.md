@@ -21,14 +21,16 @@ Recommend the five changes most worth making to the repository.
 
 ## Report
 
-List the top five changes, the most valuable first, weighing the harm or benefit
-against the effort. Give each an ID, `CN1` onwards, and keep it as
-[Report](SKILL.md#report) says for points. For each, give:
+List the top five changes, or the number asked for, the most valuable first,
+weighing the harm or benefit against the effort. Where asked for further
+candidates, list the next most valuable not listed yet. Give each an ID, `CN1`
+onwards, and keep it as [Report](SKILL.md#report) says for points. For each,
+give:
 
 - the change, in one line
 - why it is worth making now, with `file:line` or a link as evidence
 - its size: small, medium or large
 - what has to be agreed first, such as a spec or a decision
 
-If fewer than five are worth making, list only those. Say what you didn't look
+If fewer than that are worth making, list only those. Say what you didn't look
 at. These are recommendations, not failures, so don't report `OK` or `FIX`.
