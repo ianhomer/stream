@@ -164,7 +164,7 @@ repository requires no approval, one can merge before the user has seen it.
    and `address-findings` can also edit the PR and reply on it.
 
 3. **Take them through the [steps](#steps)**, one PR at a time. Give each change
-   its own PR, as
+   its own PR, and let only tiny ones share, as
    [One change, one PR](../implement-change/SKILL.md#one-change-one-pr) says.
    The number still counts changes, not PRs.
 
