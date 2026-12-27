@@ -36,7 +36,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | "address the findings" | Clear findings fixed, and questions about the rest   |
 | "continue pr 12"       | Where the pull request is up to, then carried on     |
 | `/check`               | Gaps in guardrails, testing and voice                |
-| `/stream-healthcheck`  | Gaps in GitHub settings for these skills             |
+| `/stream-healthcheck`  | Gaps in the install and GitHub settings for stream   |
 | `/check status`        | Open pull requests, and what needs you               |
 | `/check unfinished`    | Work left in the checkout or in open pull requests   |
 | `/check what next`     | The five changes most worth making                   |
@@ -47,8 +47,7 @@ The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
 
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
-step yourself, delete the `stream` link in `~/.claude/skills/` (or under
-`$CLAUDE_CONFIG_DIR`). `./install.py` adds it back.
+step yourself, [install in standalone mode](#install).
 
 ## Why it works this way
 
@@ -66,6 +65,15 @@ agents into `~/.claude` (or `$CLAUDE_CONFIG_DIR`). Run it from a clone on
 It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
 the clone keeps the skills up to date.
+
+There are two modes. The mode isn't remembered, so give it on every run.
+
+| Command                          | What you get                                        |
+| -------------------------------- | --------------------------------------------------- |
+| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, |
+|                                  | and you're asked only what needs deciding           |
+| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as   |
+|                                  | implement, review and address findings              |
 
 ## Where worktrees go
 

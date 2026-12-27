@@ -17,8 +17,8 @@ tell by eye what is missing.
 
 - One command reports on any repository, in whole or one aspect at a time. It
   covers the guardrails, testing and voice.
-- A separate command reports only on whether the repository is set up for these
-  skills, such as its GitHub settings.
+- A separate command reports only on whether these skills are installed and
+  configured, such as the repository's GitHub settings.
 - A deeper check, run only when asked for, reports whether the guardrails,
   specs, decisions and implementation agree, and whether each gap between them
   is explicit. It reports the five most serious misalignments.

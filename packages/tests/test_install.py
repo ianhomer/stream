@@ -20,17 +20,37 @@ class InstallTest(unittest.TestCase):
         (self.repo / ".claude/agents/two.md").write_text("agent")
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
 
-    def install(self):
+    def install(self, mode="stream"):
         quiet = io.StringIO()
         with contextlib.redirect_stdout(quiet):
             with contextlib.redirect_stderr(quiet):
-                return install.install(self.repo, self.config)
+                return install.install(self.repo, self.config, mode)
 
     def test_links_and_can_run_again(self):
         self.assertEqual(self.install(), 0)
         self.assertEqual(self.install(), 0)
         self.assertTrue((self.config / "skills/one").is_symlink())
         self.assertTrue((self.config / "agents/two.md").is_symlink())
+
+    def test_standalone_leaves_out_the_stream_skill(self):
+        (self.repo / ".agents/skills/stream").mkdir()
+        self.assertEqual(self.install("standalone"), 0)
+        self.assertTrue((self.config / "skills/one").is_symlink())
+        self.assertFalse((self.config / "skills/stream").exists())
+
+    def test_switching_modes_adds_and_removes_stream(self):
+        (self.repo / ".agents/skills/stream").mkdir()
+        link = self.config / "skills/stream"
+        self.assertEqual(self.install(), 0)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(self.install("standalone"), 0)
+        self.assertFalse(link.is_symlink())
+
+    def test_standalone_keeps_a_stream_that_is_not_ours(self):
+        (self.repo / ".agents/skills/stream").mkdir()
+        (self.config / "skills/stream").mkdir(parents=True)
+        self.assertEqual(self.install("standalone"), 1)
+        self.assertTrue((self.config / "skills/stream").is_dir())
 
     def test_never_replaces_what_is_there(self):
         (self.config / "skills/one").mkdir(parents=True)
