@@ -10,8 +10,8 @@ from pathlib import Path
 from stream import agent, run
 
 DESCRIPTION = """Link the skills and agents of this clone into Claude Code's
-user config, so they are available in every repository. Safe to run again. Never
-replaces anything that is already there."""
+user config, so they're available in every repository. Safe to run again. Never
+replaces anything that's already there."""
 
 # Only the stream mode has this skill, which runs the others in turn
 CHAIN = "stream"
@@ -23,8 +23,8 @@ PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
 enforces it."""
-COMMENT_HELP = """Ask an owner to confirm an exemption, an accepted decision or
-a declined guide breach with a comment or review on the PR, or stop asking. Off
+COMMENT_HELP = """Ask an owner to confirm exemptions, accepted decisions and
+declined guide breaches by comment or review on the PR, or stop asking. Off
 unless you turn it on, and remembered until you turn it off. Without it,
 approving the PR is enough."""
 
@@ -144,8 +144,8 @@ def set_protection(directory, protect, guide):
 
 
 def set_comment_for_accept(directory, comment):
-    """Turn comment-for-accept on or off, or leave it where comment is None,
-    and say which it is where it was given or is on."""
+    """Turn comment-for-accept on or off, or leave it where comment is None.
+    Say which it is if it was given or is on."""
     on = agent.config(directory).get("comment_for_accept", False)
     if comment is not None and comment != on:
         save_setting(directory, "comment_for_accept", comment)
@@ -162,7 +162,7 @@ def install(
     repo, config, mode=CHAIN, app_config=None, protect=None, comment=None
 ):
     """Install what mode has of repo into config. Returns the exit code."""
-    # A worktree holds unmerged work, and its links break once it is removed
+    # A worktree holds unmerged work, and its links break once it's removed
     if in_worktree(repo):
         print(
             "Not installed: run this from the main checkout, not a worktree.",
@@ -171,7 +171,11 @@ def install(
         return 1
     found = sources(repo)
     if not found:
-        print(f"Not installed, nothing to install in: {repo}", file=sys.stderr)
+        print(
+            f"Not installed, nothing to install in: {repo}. "
+            "Run install.py from a clone of stream.",
+            file=sys.stderr,
+        )
         return 1
     try:
         directory = app_config or agent.config_dir()

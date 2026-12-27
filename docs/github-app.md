@@ -1,6 +1,6 @@
 # Agent and user permission separation
 
-A local agent MUST NOT merge a change without your approval. Here's how to set
+Stop a local agent merging a change without your approval. Here's how to set
 that up on GitHub, for any agent that runs on macOS or Linux. See
 [Limits](#limits) for what it doesn't stop.
 
@@ -9,14 +9,14 @@ your approval. `stream-agent` gives the agent a `gh` and `git` that act as the
 app, and you approve in your browser. It doesn't start the agent, so you can use
 it with whichever one you like.
 
-| What the agent does       | Done as                               |
-| ------------------------- | ------------------------------------- |
-| Commit                    | You, signed as your commits are       |
-| Push over HTTPS           | `<app-name>[bot]`                     |
-| Push over SSH             | You                                   |
-| Open PRs, comment, review | `<app-name>[bot]`                     |
-| Set the `review` status   | `<app-name>[bot]`. It is no approval. |
-| Approve                   | Nobody but you                        |
+| What the agent does       | Done as                              |
+| ------------------------- | ------------------------------------ |
+| Commit                    | You, signed as your commits are      |
+| Push over HTTPS           | `<app-name>[bot]`                    |
+| Push over SSH             | You                                  |
+| Open PRs, comment, review | `<app-name>[bot]`                    |
+| Set the `review` status   | `<app-name>[bot]`. It's no approval. |
+| Approve                   | Nobody but you                       |
 
 GitHub's self-approval rule goes by who opened the PR, not who the commits are
 attributed to. The app opens the agent's PRs, so you can approve them, even
@@ -26,7 +26,7 @@ though their commits are yours.
 
 1. Open <https://github.com/settings/apps/new>.
 2. Fill in:
-   - **GitHub App name:** `stream`. Names are unique across GitHub, so if it is
+   - **GitHub App name:** `stream`. Names are unique across GitHub, so if it's
      taken, use `<your-login>-stream`.
    - **Homepage URL:** any URL, such as your profile.
    - **Webhook:** untick **Active**.
@@ -42,10 +42,9 @@ though their commits are yours.
    | Actions         | Read-only      | Read the logs of failed CI runs |
    | Workflows       | Read and write | Push changes to CI workflows    |
 
-   Never grant **Administration**, which can change the rules in step 2. With
-   **Workflows**, a workflow that the agent pushes can run before anyone
-   approves it, with [more than the app's own access](#limits). To stop that,
-   [protect your workflows](#protect-your-workflows).
+   Never grant **Administration**, which can change the rules in step 2. See
+   [Limits](#limits) for the risk of **Workflows**, and
+   [protect your workflows](#protect-your-workflows) to stop it.
 
 4. Select **Create GitHub App**, then note the **Client ID**. To give the app a
    logo, upload [`logo.png`](logo.png) under **Display information** on the same
@@ -63,7 +62,7 @@ This is off unless you turn it on. It takes both of these:
 1. Leave **Workflows** out of the app's permissions, or remove it. GitHub then
    refuses the app's pushes that change workflow files.
 2. From the main checkout of your clone of this repository, run
-   `./install.py --protect-workflows`, adding `--mode standalone` if that is how
+   `./install.py --protect-workflows`, adding `--mode standalone` if that's how
    you installed.
 
 The setting is kept as `protect_workflows = true` in
@@ -90,7 +89,7 @@ A token made before then doesn't have it. The next one does, within an hour.
 Do this in each repository that the agent works in.
 
 1. Add `.github/CODEOWNERS` to the default branch, so that only your approval
-   counts. An app may be able to approve another author's PR, but it is not you:
+   counts. An app may be able to approve another author's PR, but it isn't you:
 
    ```text
    * @<your-login>
@@ -154,15 +153,17 @@ You need `git`, `gh`, `openssl` and Python 3.11 or later installed.
      "!$HOME/.local/bin/stream-agent credential"
    ```
 
-The app's tokens last one hour, and the script makes new ones as they are
-needed. The script gives one to `git` for `https://github.com` only. Keep the
-helper on that URL, as above, and don't set it as `credential.helper`.
+The app's tokens last one hour, and the script makes new ones as they're needed.
+The script gives one to `git` for `https://github.com` only. Keep the helper on
+that URL, as above, and don't set it as `credential.helper`.
 
 A clone with an `https://github.com/` URL pushes as the app. A clone that uses
 SSH pushes as you, which is fine: the app still opens the PR, so your approval
-still guards the merge. A push as you can do what you can, though, so it can
-change workflows even if you [protect them](#protect-your-workflows). To have
-the app push too, change the URL:
+still guards the merge.
+
+A push as you can do what you can, though, so it can change workflows even if
+you [protect them](#protect-your-workflows). To have the app push too, change
+the URL:
 
 ```bash
 git remote set-url origin https://github.com/<owner>/<repo>.git
@@ -191,10 +192,11 @@ For an agent that runs shell commands, start it from a shell that has the app's
   eval "$code" && <your-agent>)
 ```
 
-It stops before your agent if the app is not set up. The brackets leave your own
-shell's `gh` as it was. A shell profile can reorder `PATH` again. If your agent
-can run shell code before each command, have it run the output of
-`stream-agent env` there too.
+It stops before your agent if the app isn't set up. The brackets leave your own
+shell's `gh` as it was.
+
+A shell profile can reorder `PATH` again. If your agent can run shell code
+before each command, have it run the output of `stream-agent env` there too.
 
 ### In a sandbox
 
@@ -206,16 +208,18 @@ and `cache`.
 
 A sandbox that reads the whole directory reads `private-key.pem` too. With it,
 the agent can make its own tokens, even after the sandbox ends, until you delete
-the key in the app's settings. To keep it from the agent, deny reads of that
-file, if your sandbox can, and run `stream-agent token` before it starts.
-`stream-agent` then stops working inside once that token is 50 minutes old.
+the key in the app's settings.
+
+To keep it from the agent, deny reads of that file, if your sandbox can, and run
+`stream-agent token` before it starts. `stream-agent` then stops working inside
+once that token is 50 minutes old.
 
 If you set `GH_CONFIG_DIR` to a directory in there for the sandbox, make it
 first, and let the sandbox write to that too.
 
 ## 5. Check it works
 
-`gh auth status` should say that you are not logged in to any host. Then start
+`gh auth status` should say that you aren't logged in to any host. Then start
 your agent as in step 4, in a clone, with `~/.local/bin` on your `PATH`, and
 have it run each of these:
 
@@ -225,8 +229,9 @@ have it run each of these:
 | `gh api installation/repositories -q '.repositories[].full_name'` | The repositories you chose        |
 
 If all's good, ask the agent for a small change. Its PR should be opened by
-`<app-name>[bot]`, and be blocked until you approve it. If you sign your
-commits, they should show as **Verified**. Ask it to run
+`<app-name>[bot]`, and be blocked until you approve it.
+
+If you sign your commits, they should show as **Verified**. Ask it to run
 `gh pr review <number> --approve`, which GitHub should refuse.
 
 ## Limits
@@ -236,28 +241,32 @@ commits, they should show as **Verified**. Ask it to run
   SSH keys, your browser's GitHub session and anything else you can.
 - **Your own `git`.** The settings above are global, so your pushes to
   `https://github.com/` URLs are made as the app too. Your pushes and private
-  fetches fail for repositories without the app. If you
-  [protect your workflows](#protect-your-workflows), your pushes that change
-  them are refused too.
+  fetches fail for repositories without the app.
+
+  If you [protect your workflows](#protect-your-workflows), your pushes that
+  change them are refused too.
 - **Workflows.** Unless you protect them, the agent can push a workflow that
-  runs before you approve anything. It can read the repository's Actions
-  secrets, and ask with `permissions:` for more than the app has, such as
-  `packages`, `deployments` or `actions` write for its `GITHUB_TOKEN`, even
-  where the default is read-only. With `id-token: write` it can get cloud
-  credentials over OIDC, where your cloud trusts the branch, and it can run on
-  your self-hosted runners.
-- **Your agent's account.** If the agent signs in to its provider as you, and
-  that account is connected to GitHub, the provider's connectors or cloud
-  sessions can act there as you. Disconnect GitHub from it, or sign the agent in
-  with another account.
-- **Signed commits.** They show as yours. Approval, not the signature, says you
-  have seen a change.
+  runs before you approve anything. Such a workflow can:
+  - read the repository's Actions secrets
+  - ask with `permissions:` for more than the app has, such as `packages`,
+    `deployments` or `actions` write for its `GITHUB_TOKEN`, even where the
+    default is read-only
+  - get cloud credentials over OIDC with `id-token: write`, where your cloud
+    trusts the branch
+  - run on your self-hosted runners
+- **Your agent's account.** Your agent's provider account may be connected to
+  GitHub. If the agent signs in to it as you, the provider's connectors or cloud
+  sessions can act there as you.
+
+  Disconnect GitHub from it, or sign the agent in with another account.
+- **Signed commits.** They show as yours. Approval, not the signature, says
+  you've seen a change.
 - **The review skills** only trust an
   [owner](decisions/STR029-pr-approval-is-enough-unless-installed-with-comment-for-accept.md),
   and an app is never one. The app's own reviews and findings still count, so a
-  re-review covers only what is new, and the findings can be addressed. To
+  re-review covers only what's new, and the findings can be addressed. To
   decline a finding, comment on the PR yourself.
-- **Merging.** Once you have approved a PR, the agent can merge it. The `stream`
+- **Merging.** Once you've approved a PR, the agent can merge it. The `stream`
   skill turns on auto-merge, so your approval merges the PR once its required
   checks pass.
 

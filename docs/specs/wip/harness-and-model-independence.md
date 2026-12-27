@@ -9,12 +9,12 @@ tags: [agents, harness, models, install, portability, worktrees, sandbox]
 
 ## Need
 
-A developer chooses their own agent harness and models, and may change them. The
-skills and their install assume Claude Code, and the reviewer agent names a
-model, so another choice means changing this repository.
+You choose your agent harness and models, and may change them. The skills and
+their install assume Claude Code, and the reviewer agent names a model. So
+another choice means changing this repository.
 
-A harness also decides where an agent may write, such as with a sandbox. Skills
-that name a folder of their own fail there, and can leave work half done, such
+A harness can limit where an agent may write, such as with a sandbox. Skills
+that name a folder of their own then fail. That can leave work half done, such
 as a branch with no worktree.
 
 [Reusable skills](../active/reusable-skills.md) and
@@ -22,8 +22,8 @@ as a branch with no worktree.
 
 ## Requirements
 
-- You can install and use the skills and agents with any harness that can run
-  shell commands, read and edit files, and follow a skill's instructions.
+- You can install and use the skills and agents with any harness. It needs only
+  to run shell commands, read and edit files, and follow a skill's instructions.
 - Claude Code comes first.
 - You can use them with any model, and choose which one does each job.
 - The reviewer may have a default model, to keep its token use down, which you

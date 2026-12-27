@@ -11,12 +11,16 @@ import sys
 
 from stream import run
 
-DESCRIPTION = """Print who owns each path, and who gh is signed in as. With
---by, say instead whether those logins between them own every file concerned.
-Only reads. Exits 0, 1 if they don't, or 2 if it can't tell, when nobody is to
-be treated as an owner."""
+DESCRIPTION = """Print who owns each path, and who gh is signed in as.
+With --by, say instead whether those logins between them own every file
+concerned.
 
-# Where GitHub looks, in order. It uses the first that is there
+Only reads. Exit codes:
+  0  they do, or without --by, the owners were printed
+  1  they don't
+  2  it can't tell, so treat nobody as an owner"""
+
+# Where GitHub looks, in order. It uses the first that's there
 LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
 # A user, team, app or email address
@@ -136,7 +140,7 @@ def matches(pattern, path):
     if pattern.endswith("/"):
         end = "/.*"
     elif pattern == "/*" or body.endswith("/*"):
-        # Only what is directly in the directory
+        # Only what's directly in the directory
         end = ""
     else:
         end = "(?:/.*)?"
@@ -251,7 +255,11 @@ def verdict(owners, logins, paths):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(prog="owners.py", description=DESCRIPTION)
+    parser = argparse.ArgumentParser(
+        prog="owners.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("paths", nargs="*", metavar="path")
     parser.add_argument(
         "--by",

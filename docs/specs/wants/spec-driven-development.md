@@ -15,21 +15,21 @@ that wasn't wanted, or that was ruled out.
 
 ## Requirements
 
-- Something new has its spec agreed before it is built. A small change needs
+- Something new has its spec agreed before it's built. A small change needs
   none.
 - Only an owner agrees a spec.
 - A change is made with the specs that cover it, and a review says where it goes
   against one.
 - A change is judged by the specs on the default branch, so that it can't loosen
-  the spec it is judged by. A change to a spec is under review like any other.
+  the spec it's judged by. A change to a spec is under review like any other.
 - A repository's `AGENTS.md` says where its specs are, and the skills look
   there. A review reads that from the default branch too.
 - For any part of the repository, you can find the specs that cover it.
 - A requirement can be referred to by name, so that a review can say which one a
   change goes against.
 - Each spec says enough to act on: what to aim for, and why.
-- A spec's open questions are listed, so you can see what is left to agree.
-- A spec that has been met can be told apart from one still being built.
+- A spec's open questions are listed, so you can see what's left to agree.
+- A spec that's been met can be told apart from one still being built.
 - A replaced or retired spec is no longer followed, and is still there to read.
 - You can see which specs are vague, out of date or in conflict, with a
   suggestion for putting each right. You decide what to do.
@@ -39,7 +39,7 @@ that wasn't wanted, or that was ruled out.
 
 - A tracker of tasks, priorities or dates.
 - Requiring a repository to keep specs.
-- Writing specs for what is already built.
+- Writing specs for what's already built.
 - Rewriting specs unasked.
 - Proving that the code meets a spec.
 

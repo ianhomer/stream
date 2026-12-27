@@ -18,7 +18,7 @@ TIDY_LIMIT = 5
 # Seconds to wait before each further try
 WAITS = (1, 4)
 
-# What git and gh print for a fault that is likely to pass
+# What git and gh print for a fault that's likely to pass
 PASSING = (
     "HTTP 500",
     "HTTP 502",
@@ -87,9 +87,9 @@ def stop(process):
 
 @contextlib.contextmanager
 def ending_with_us():
-    """Raise when we are told to end, so that a running command is stopped.
+    """Raise when we're told to end, so that a running command is stopped.
 
-    It is in a session of its own, so it doesn't get the signal itself.
+    It's in a session of its own, so it doesn't get the signal itself.
     """
 
     def end(number, frame):
@@ -116,8 +116,8 @@ def output_bytes(args, cwd=None, data=None, limit=LIMIT, env=None):
 
 def wait_for(args, cwd, data, limit, env=None):
     try:
-        # In a session of its own, so that it can be stopped as a whole, and
-        # so that it can't wait for someone to type a password
+        # In a session of its own, so that it can be stopped as a whole. It also
+        # can't wait for someone to type a password
         process = subprocess.Popen(
             args,
             cwd=cwd,
@@ -164,7 +164,7 @@ def unsure(error):
 
 
 def repeatable(args, **options):
-    """As output, trying again after a fault that is likely to pass.
+    """As output, trying again after a fault that's likely to pass.
 
     Only for a command that does no harm when run twice, as one that seems to
     have failed may have taken effect.

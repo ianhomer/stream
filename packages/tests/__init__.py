@@ -25,8 +25,8 @@ for name in ("GH", "GITHUB", "GH_ENTERPRISE", "GITHUB_ENTERPRISE"):
     os.environ[f"{name}_TOKEN"] = "not-a-token"
 for name in ("GH_HOST", "GH_REPO"):
     os.environ.pop(name, None)
-# Nothing listens on this port, so nothing gets out over HTTP, even with a login
-# from elsewhere, such as a wrapper for gh that sets its own token
+# Nothing listens on this port, so nothing gets out over HTTP. That holds even
+# for a login from elsewhere, such as a gh wrapper's token
 for name in ("http_proxy", "https_proxy", "all_proxy"):
     os.environ[name] = os.environ[name.upper()] = "http://127.0.0.1:9"
 os.environ["no_proxy"] = os.environ["NO_PROXY"] = "localhost,127.0.0.1"

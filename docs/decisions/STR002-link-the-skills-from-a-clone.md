@@ -19,15 +19,15 @@ copied from the README failed when run a second time.
 ## Decision
 
 [`install.py`](../../install.py) links each skill and agent into `~/.claude`, or
-`$CLAUDE_CONFIG_DIR`. It is safe to run again, never replaces what is already
-there and refuses to run from a worktree, which holds unmerged work and whose
-links would break once it is removed.
+`$CLAUDE_CONFIG_DIR`. It's safe to run again and never replaces what's already
+there. It refuses to run from a worktree, which holds unmerged work and whose
+links would break once removed.
 
 ## Consequences
 
-- A `git pull` in the clone updates what is installed.
-- The installed skills are whatever the main checkout has checked out, so if it
-  is in use, work on this repository happens in a worktree.
+- A `git pull` in the clone updates what's installed.
+- The installed skills are whatever the main checkout has checked out, so if
+  it's in use, work on this repository happens in a worktree.
 - What merges to `main` takes effect in every repository once pulled, so
   [REVIEW.md](../../REVIEW.md) judges changes with that in mind.
 - A new skill or agent needs another run, and a removed one leaves its link

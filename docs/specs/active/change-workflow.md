@@ -9,27 +9,31 @@ tags: [pull-request, review, skills, developer-experience]
 
 ## Need
 
-A developer working with agents, often on several changes at once, needs each
-one to be quick to review, safe to merge and easy to revert, without driving
+A developer working with agents often has several changes at once. Each one
+needs to be quick to review, safe to merge and easy to revert. They can't drive
 every step by hand.
 
 ## Requirements
 
 - Asking for a change is enough to get a pull request for it.
-- You can ask for a number of small fixes, of the changes most worth making, of
-  ways to get the same result for less or of security fixes, and get them in
-  atomic pull requests. Only those that are within the guardrails, accepted
-  decisions and agreed specs, and need no decision from you first, are done. You
-  are told which were passed over, and why.
-- You can ask for a number of changes without saying what kind, and get those
+- You can ask for a number of the following, and get them in atomic pull
+  requests:
+  - small fixes
+  - the changes most worth making
+  - ways to get the same result for less
+  - security fixes
+- Of those, only the ones that are within the guardrails, accepted decisions and
+  agreed specs, and need no decision from you first, are done. You're told which
+  were passed over, and why.
+- You can ask for a number of changes without saying what kind. You get those
   with the highest priority of all that checking finds, on the same terms.
 - A pull request for a security fix picked in either way doesn't disclose a
-  secret, or a vulnerability that others could use in a repository they can
-  read.
+  secret. Nor does it disclose a vulnerability that others could use in a
+  repository they can read.
 - Each step can be taken on its own, and what drives one step to the next can be
   left out.
 - Where the steps are driven for you, the aim is a ready pull request, asking an
-  owner only to decide and approve what is substantial.
+  owner only to decide and approve what's substantial.
 - Where they aren't, no step leads to another: you ask for each.
 - Each pull request does one thing, on its own branch. Only tiny changes may
   share one, including those of a number you ask for.
@@ -38,7 +42,7 @@ every step by hand.
 - A pull request can be understood without the conversation that led to it.
 - What was checked and what wasn't is reported, and nothing unchecked is
   reported as passing.
-- A change is verified before it is pushed, with the checks that cover it, so
+- A change is verified before it's pushed, with the checks that cover it, so
   that CI doesn't fail. When CI does fail, what let the fault through is fixed
   too.
 - Each change is reviewed against the repository's own guide, unless you ask for
@@ -46,13 +50,13 @@ every step by hand.
   rules.
 - A review counts only for the commits it covered.
 - Findings are fixed, declined by an owner or left open, and none is lost.
-- A re-review covers only what is new or still open.
-- Rounds of fixes and re-reviews are limited, and then you are asked how to go
+- A re-review covers only what's new or still open.
+- Rounds of fixes and re-reviews are limited, and then you're asked how to go
   on.
 - You can see the work in flight, and what needs you.
-- You can ask where a pull request is up to, and have it carried on from there,
-  such as after an owner accepts a decision or makes an exemption.
-- You can see every decision that is waiting on an owner: the top five and how
+- You can ask where a pull request is up to and have it carried on. An example
+  is after an owner accepts a decision or makes an exemption.
+- You can see every decision that's waiting on an owner: the top five and how
   many more, or all if you ask.
 - You can see what was started and not finished, in your checkout as well as on
   GitHub.
@@ -67,16 +71,16 @@ every step by hand.
   that whoever approves it can't miss them.
 - A pull request that the owner's rules let through may merge, even while
   further changes to it are being made. Those merge later, so merging before
-  them is not a fault.
+  them isn't a fault.
 
 ## Out of scope
 
 - Running without a person or the owner's safeguards to decide what merges.
 - Approving pull requests.
-- Deploying or releasing what is merged.
+- Deploying or releasing what's merged.
 
 ## Success
 
 You ask for a change and get a reviewed pull request without driving each step,
 and are asked only for decisions that are yours. The pull request alone tells
-you what changed and why, what was checked and what is still open.
+you what changed and why, what was checked and what's still open.

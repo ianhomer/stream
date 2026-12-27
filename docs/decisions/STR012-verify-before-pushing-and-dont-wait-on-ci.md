@@ -19,12 +19,14 @@ have found the faults, but late, and it holds the agent up on every push.
 
 ## Decision
 
-Before each push, the skills run enough to be confident that CI will pass, the
-selective checks that cover the change where there are any, and don't wait on
-CI. CI is the gate that holds a fault back, not where we expect to find one.
-When CI fails on something that wasn't caught locally, the local verification is
-improved as well as the fault being fixed, never by weakening a check. We aim
-for CI never to fail.
+Before each push, the skills run enough to be confident that CI will pass, using
+selective checks where they cover the change. They don't wait on CI.
+
+CI is the gate that holds a fault back, not where we expect to find one. When CI
+catches a fault that was missed, we fix it and improve local verification. We
+never do so by weakening a check.
+
+We aim for CI never to fail.
 
 ## Consequences
 

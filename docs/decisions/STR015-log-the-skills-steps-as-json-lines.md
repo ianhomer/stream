@@ -12,10 +12,9 @@ tags: [harness, logging, sandbox]
 
 ## Context
 
-We want to follow how far the skills have got, and later to check that they took
-their steps in order, as the [step log spec](../specs/active/step-log.md) says.
-Several agents and scripts can run at once, and the log must not depend on one
-harness.
+We want to follow the skills' progress, and later check that they took their
+steps in order. See the [step log spec](../specs/active/step-log.md). Several
+agents and scripts can run at once, and the log must not depend on one harness.
 
 ## Decision
 
@@ -32,8 +31,13 @@ object whose values are all strings:
 ```
 
 [`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
-line it opens the file to append, takes an exclusive `flock`, takes the time,
-writes the line with one `write` and closes the file.
+line it:
+
+1. opens the file to append
+2. takes an exclusive `flock`
+3. takes the time
+4. writes the line with one `write`
+5. closes the file
 
 Non-printable characters in values are replaced, and long values are cut.
 
@@ -48,7 +52,7 @@ Scripts log what they change, with no `skill`. An agent logs a step itself, with
 ## Consequences
 
 - Two sessions on the same pull request show as one timeline.
-- It is a record, not proof.
+- It's a record, not proof.
 - A step taken while logging is off can't be seen later.
 - An agent runs one more command for each step that no script does.
 - A sandbox needs to write to the folder, and a sandboxed agent may use a
