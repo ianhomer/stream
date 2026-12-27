@@ -110,6 +110,9 @@ its own.
    isn't, tell the user what is out of date. Write it as
    [PR description](../common/pr-description.md) says.
 
+   If the change records what an owner said on the PR,
+   [acknowledge it](../common/owners.md#acknowledge-it) once it is pushed.
+
 9. **Report** the PR URL, the worktree path, what changed, what was verified and
    what wasn't. Reviewing and merging the PR aren't part of this skill, so don't
    claim either. Don't wait for, watch or poll CI checks, as they are enforced
