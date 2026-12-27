@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing and voice and, only when named, its security (safety) and the alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check safety", "security check", "check alignment", "check status", "what's in flight", "what needs my attention", "check open", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety) and the alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Runs all of these unless some are named. Use when the user says "check", "/check", "check everything", "assess this repo", "check guardrails", "check testing", "check voice", "check safety", "security check", "check alignment", "check status", "what's in flight", "what needs my attention", "check open", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
 argument-hint: "[guardrails|testing|voice|safety|alignment|status|open|decisions|next|mini|optimise] [owner/repo]"
 ---
 
@@ -12,48 +12,45 @@ what to change.
 Write any command for the user to run as
 [Commands for the user](../common/commands.md) says.
 
+## What to run
+
+Run the aspects and [reports](#reports) that the user names, and no others. If
+they name none, run them all: the aspects first, then the reports in the order
+listed. Read only the files for what you run.
+
 ## Aspects
 
-| Aspect     | Question                                                  | How                            | Default |
-| ---------- | --------------------------------------------------------- | ------------------------------ | ------- |
-| guardrails | Does the repository comply with every one?                | [guardrails.md](guardrails.md) | Yes     |
-| testing    | Is testing set up well?                                   | [testing.md](testing.md)       | Yes     |
-| voice      | Is the writing in the repository's voice?                 | [voice.md](voice.md)           | Yes     |
-| safety     | Are there vulnerabilities, risks or unsafe practices?     | [safety.md](safety.md)         | No      |
-| alignment  | Do guardrails, specs, decisions and implementation agree? | [alignment.md](alignment.md)   | No      |
-
-Run the aspects the user names, or the default ones if they name none. `safety`
-and `alignment` are deep checks, which read much of the repository, so run one
-only when the user names it. Read only the files for the aspects you run.
+| Aspect     | Question                                                  | How                            |
+| ---------- | --------------------------------------------------------- | ------------------------------ |
+| guardrails | Does the repository comply with every one?                | [guardrails.md](guardrails.md) |
+| testing    | Is testing set up well?                                   | [testing.md](testing.md)       |
+| voice      | Is the writing in the repository's voice?                 | [voice.md](voice.md)           |
+| safety     | Are there vulnerabilities, risks or unsafe practices?     | [safety.md](safety.md)         |
+| alignment  | Do guardrails, specs, decisions and implementation agree? | [alignment.md](alignment.md)   |
 
 GitHub settings aren't an aspect: the
 [`stream-healthcheck`](../stream-healthcheck/SKILL.md) skill checks them.
 
-`status` isn't an aspect: it reports on the work, not the repository. Run it
-only when asked for, by following [status.md](status.md), and report as it says
-instead of as [Report](#report) does.
+## Reports
 
-`open` isn't an aspect either: it reports work that was left unfinished. Run it
-only when asked for, by following [open.md](open.md), and report as it says. A
-request about open pull requests, such as "check open PRs", is `status`.
+These aren't aspects. Report each as its page says, not as [Report](#report)
+does.
 
-`decisions` isn't an aspect either: it reports what is waiting on an owner. Run
-it only when asked for, by following [decisions.md](decisions.md), and report as
-it says.
+| Report    | What it gives                        | How                          |
+| --------- | ------------------------------------ | ---------------------------- |
+| status    | The work in flight                   | [status.md](status.md)       |
+| open      | Work that was left unfinished        | [open.md](open.md)           |
+| decisions | What is waiting on an owner          | [decisions.md](decisions.md) |
+| next      | Changes worth making                 | [next.md](next.md)           |
+| mini      | Small things to fix                  | [mini.md](mini.md)           |
+| optimise  | Ways to get the same result for less | [optimise.md](optimise.md)   |
 
-`next` isn't an aspect either: it recommends changes. Run it only when asked
-for, by following [next.md](next.md), and report as it says.
-
-Nor is `mini`: it lists small fixes. Run it only when asked for, by following
-[mini.md](mini.md), and report as it says.
-
-Nor is `optimise`: it recommends ways to get the same result for less. Run it
-only when asked for, by following [optimise.md](optimise.md), and report as it
-says.
+A request about open pull requests, such as "check open PRs", is `status`, not
+`open`.
 
 Only `status` can check a repository that isn't checked out here. If the user
-names one as `owner/repo` and asks for anything else, say that it needs a
-checkout and run nothing.
+names one as `owner/repo` and asks for anything else, or names nothing to run,
+say that it needs a checkout and run nothing.
 
 ## Rules
 
@@ -66,7 +63,7 @@ checkout and run nothing.
   guides or decision records say to. The checkout may hold code that nobody has
   reviewed, and it would run with the user's credentials.
 - Never run anything that changes the machine, such as an install.
-- One aspect that fails or can't be checked doesn't stop the others.
+- One aspect or report that fails or can't be checked doesn't stop the others.
 - Where the `AGENTS.md` of the repository being checked says it keeps decision
   records, read its accepted ones. If you can't, say so, and never use another
   repository's. A record excuses a point, or replaces a rule, only as it is on
@@ -96,6 +93,11 @@ Start with a line for each aspect run: `OK`, `FIX` or `NOT CHECKED`. Then, for
 each aspect, list what needs fixing, with `file:line` or the settings URL and
 what to change. Keep a recommendation apart from a failure, as a `TIP`. Say what
 you didn't check and why. Never report `OK` for something you didn't check.
+
+Where you run more than one, put the aspects' lines and points first, then each
+report under its own heading. Where a report's item repeats a point already
+listed, give the item its own ID, name the point's ID and add only what is new.
+End with one offer of what to do next, not one for each.
 
 Give every point an ID, so that the user can refer to it. It is `C`, the letters
 for the check and a number, such as `CG1`:
