@@ -44,8 +44,8 @@ though their commits are yours.
 
    Never grant **Administration**, which can change the rules in step 2. With
    **Workflows**, a workflow that the agent pushes can run before anyone
-   approves it, with [more than the app's own access](#what-it-doesnt-protect).
-   To stop that, [protect your workflows](#protect-your-workflows).
+   approves it, with [more than the app's own access](#limits). To stop that,
+   [protect your workflows](#protect-your-workflows).
 
 4. Select **Create GitHub App**, then note the **Client ID**. To give the app a
    logo, upload [`logo.png`](logo.png) under **Display information** on the same
