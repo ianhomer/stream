@@ -120,10 +120,11 @@ it.
 
 ## Auto-merge
 
-Auto-merge is a safeguarded setting. It is turned on only for a PR that you are
-opening, as you open it, with `pr.py create --auto-merge`. The repository's
-rules decide what a PR needs before it merges. Where they need nothing, it may
-merge at once, and that is fine.
+Restricting auto-merge to the point of creation is a safeguard. It is turned on
+only for a PR that you are opening, as you open it, with
+`pr.py create --auto-merge`. The repository's rules decide what a PR needs
+before it merges. Where they need nothing, it may merge at once, and that is
+fine.
 
 Leave `--auto-merge` out if the user asked you to, the PR's base is not the
 default branch, or the PR is missing work, such as after a refused push.

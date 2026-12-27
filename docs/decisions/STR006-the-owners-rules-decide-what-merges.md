@@ -25,11 +25,11 @@ bypass the owner's checks, as
 [G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
 says. `review-pr` sets a `review` status, which an owner can require.
 
-As a safeguard, auto-merge is turned on only as a PR is opened, by
-`pr.py create --auto-merge`. No command turns it on for a PR that is already
-open, so never for one that someone else opened, nor later for one of ours.
-Where it wasn't turned on then, or has been turned off, only a person can turn
-it on.
+Restricting auto-merge to the point of creation is a safeguard: it is turned on
+only as a PR is opened, by `pr.py create --auto-merge`. No command turns it on
+for a PR that is already open, so never for one that someone else opened, nor
+later for one of ours. Where it wasn't turned on then, or has been turned off,
+only a person can turn it on.
 
 Auto-merge squashes where the repository allows that, so that each PR lands as
 one commit. Elsewhere it uses the default that GitHub gives: the method last
