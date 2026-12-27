@@ -144,6 +144,35 @@ class ReviewTest(unittest.TestCase):
                 code, _, calls = act("review", "1", SHA, text=text)
                 self.assertEqual((code, calls), (1, []))
 
+    def test_says_what_is_wrong(self):
+        finding = {"path": "a.md", "body": "**TINY** text"}
+        for text, message in (
+            ("text", "the review file isn't valid JSON: "),
+            ("[]", "the review isn't an object with body, findings and open"),
+            ('{"body": "b", "findings": []}', "the review is missing open"),
+            (review(event="APPROVE"), "the review has unknown fields: event"),
+            (review(findings=None), "findings isn't a list"),
+            (review(findings=["a"]), "a finding isn't an object with body"),
+            (review(findings=[{}]), "a finding is missing body"),
+            (
+                review(findings=[{**finding, "side": "LEFT"}]),
+                "a finding has unknown fields: side",
+            ),
+            (
+                review(findings=[{**finding, "path": " "}]),
+                "the path of a finding is empty or isn't text",
+            ),
+            (
+                review(findings=[{**finding, "line": 0}]),
+                "must be a whole number, 1 or more",
+            ),
+            (review(open="none"), "open is too low or isn't a whole number"),
+        ):
+            with self.subTest(message):
+                with self.assertRaises(pr_actions.Refused) as raised:
+                    pr_actions.parse_review(text)
+                self.assertIn(message, str(raised.exception))
+
     def test_a_failure_part_way_sets_no_status(self):
         text = review(findings=[{"body": "**TINY** text"}], open=1)
         results = [

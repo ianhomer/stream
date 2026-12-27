@@ -106,7 +106,11 @@ def add_rest(found, next_page):
         found["pageInfo"] = page["pageInfo"]
         pages += 1
         if pages > MAX_PAGES:
-            raise TooMuch("too much to fetch")
+            raise TooMuch(
+                "too much to fetch: a list on the PR, such as its files or "
+                "comments, has about 5,000 entries or more. Review it by hand, "
+                "or split it into smaller PRs"
+            )
 
 
 def fetch_all(number):

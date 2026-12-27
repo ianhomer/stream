@@ -165,7 +165,7 @@ class PagesTest(unittest.TestCase):
 
     def test_gives_up_in_the_end(self):
         info = {"hasNextPage": True, "endCursor": "a"}
-        with self.assertRaises(pr_data.TooMuch):
+        with self.assertRaisesRegex(pr_data.TooMuch, "5,000 entries"):
             self.rest(info, {"a": {"nodes": [1], "pageInfo": info}})
 
 
