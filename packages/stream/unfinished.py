@@ -106,7 +106,8 @@ def have(pull):
     if succeeds("cat-file", "-e", commit):
         return True
     # A deleted branch can leave commits that only the PR still has
-    succeeds("fetch", "--quiet", "origin", f"pull/{pull['number']}/head")
+    head = f"pull/{pull['number']}/head"
+    succeeds("fetch", "--quiet", "--no-recurse-submodules", "origin", head)
     return succeeds("cat-file", "-e", commit)
 
 
