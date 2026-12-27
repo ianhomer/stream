@@ -6,8 +6,8 @@ Use them in any of your repositories.
 
 ## Getting started
 
-You'll need macOS or Linux, Claude Code, Python 3.15, `git` and `gh`, signed in
-to GitHub.
+You'll need macOS or Linux, Claude Code, Python 3.11 or later, `git` and `gh`,
+signed in to GitHub.
 
 1. Clone and install:
 

@@ -141,6 +141,7 @@ so we keep them pinned and in one place, where we can see them.
 | Manifest                                         | Lists           |
 | ------------------------------------------------ | --------------- |
 | [`.python-version`](.python-version)             | Python version  |
+| [`.python-version-min`](.python-version-min)     | Oldest Python   |
 | [`test/requirements.txt`](test/requirements.txt) | Python packages |
 
 CI actions are listed in the workflows that use them, in `.github/workflows/`.
