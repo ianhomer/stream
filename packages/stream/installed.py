@@ -166,7 +166,12 @@ def comment_for_accept(app_config):
 
 def step_logging():
     """Whether the skills' steps are logged, from this process's environment."""
-    about = f"step log: {step_log.LEVEL} is {step_log.threshold()}"
+    level = step_log.threshold()
+    about = f"step log: level is {level} ({step_log.LEVEL})"
+    value = os.environ.get(step_log.LEVEL, "")
+    if value and value.lower() != level:
+        ignored = f"{step_log.LEVEL}={step_log.clean(value)}"
+        about = f"step log: level is {level}, as {ignored} is not a level"
     if step_log.enabled("info"):
         return "ON", f"{about}, so info steps are logged"
     return "OFF", f"{about}, so info steps aren't logged"

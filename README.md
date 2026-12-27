@@ -130,7 +130,8 @@ To choose what is logged, set `STREAM_LOG_LEVEL` where your agent runs:
 | `warn`              | `warn`, `error`                  |
 | `error`             | `error`                          |
 
-Every step is logged at `info` today. To watch them:
+Every step is logged at `info` today. The file grows until you delete it. To log
+nothing today, set `warn`. To watch the steps:
 
 ```bash
 python3 ~/.claude/skills/common/steps.py show --follow
