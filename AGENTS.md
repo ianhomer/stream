@@ -18,7 +18,7 @@ stream/
 │   ├── decisions/     # Why things are the way they are
 │   └── specs/         # What we want and why
 ├── packages/          # Python modules behind the scripts, and their tests
-├── test/              # Lint script and the tools it runs
+├── test/              # Lint and test scripts, and the lint tools
 ├── GUARDRAILS.md      # Safety boundaries for every change
 ├── REVIEW.md          # Code review guide
 ├── install.py         # Links the skills and agents into ~/.claude
