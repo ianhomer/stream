@@ -1,6 +1,6 @@
 ---
 id: STR015
-status: superseded
+status: accepted
 date: 2026-12-26
 scope:
   - packages/stream/step_log.py
@@ -13,24 +13,25 @@ tags: [harness, logging, sandbox]
 ## Context
 
 We want to follow how far the skills have got, and later to check that they took
-their steps in order, as the [step log spec](../../specs/active/step-log.md)
-says. Several agents and scripts can run at once, and the log must not depend on
-one harness.
+their steps in order, as the [step log spec](../specs/active/step-log.md) says.
+Several agents and scripts can run at once, and the log must not depend on one
+harness.
 
 ## Decision
 
-Nothing is logged unless `STREAM_LOG_LEVEL` is `debug`. It is off by default, so
-that no file is written unless someone wants to follow the steps.
+A step is logged if its level (`debug`, `info`, `warn` or `error`, lowest first)
+is `STREAM_LOG_LEVEL` or above, which is `info` if unset or unrecognised. Every
+step is logged at `info` today.
 
 Everything logs to one file, `steps.csv`, in the folder that `STREAM_LOG_DIR`
 names, by default `~/.local/state/stream`. Each line is one event, with no
 header:
 
 ```text
-time,repo,branch,pr,skill,step,status,note
+time,repo,branch,pr,skill,step,status,note,level
 ```
 
-[`step_log.py`](../../../packages/stream/step_log.py) alone writes it. For each
+[`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
 line it opens the file to append, takes an exclusive `flock`, takes the time,
 writes the line with one `write` and closes the file. Commas and control
 characters in values are replaced, so nothing is quoted. New columns go on the
