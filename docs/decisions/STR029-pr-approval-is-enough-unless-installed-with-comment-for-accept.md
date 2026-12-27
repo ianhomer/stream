@@ -26,6 +26,9 @@ This covers the exemptions, accepted decisions and declined guide breaches that
 the description records when they approve. One added or changed later needs a
 new approval, or an owner's comment.
 
+Exemptions, accepted decisions and declined findings still need an owner. An
+agent doesn't make one for them.
+
 - The flag is off by default. Turn it on with `install.py --comment-for-accept`,
   and off with `--no-comment-for-accept`. The reviewer's install is the one that
   counts.
