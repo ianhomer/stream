@@ -105,7 +105,8 @@ def pinned_version(root, name):
         return manifest["devDependencies"].get(name)
     lines = (root / "test/requirements.txt").read_text().splitlines()
     pins = dict(line.split("==", 1) for line in lines if "==" in line)
-    return pins.get(name)
+    # A line that hashes follow ends with a backslash
+    return pins[name].split()[0] if name in pins else None
 
 
 def on_path(root, name, env=None):
