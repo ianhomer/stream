@@ -120,8 +120,9 @@ folder inside one that your agent, editor or other tools trust.
 
 ## Follow the steps
 
-The skills log the steps they take to `steps.csv`, in `~/.local/state/stream/`.
-To choose what is logged, set `STREAM_LOG_LEVEL` where your agent runs:
+The skills log the steps they take to `steps.jsonl`, in
+`~/.local/state/stream/`. To choose what is logged, set `STREAM_LOG_LEVEL` where
+your agent runs:
 
 | `STREAM_LOG_LEVEL`  | Levels logged                    |
 | ------------------- | -------------------------------- |
