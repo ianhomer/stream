@@ -22,8 +22,8 @@ posts them there.
 - A person can read that file and understand it on its own.
 - In local mode, fixing findings and reviewing again use that file as the source
   of truth for what was found and what is still open.
-- No finding is lost: each is fixed, declined by an owner or left open, across
-  reviews and sessions.
+- No finding is lost: each is fixed, needs no change, is declined by an owner or
+  is left open, across reviews and sessions.
 - Nothing from a local review, neither a finding nor a reply to one, is sent to
   GitHub.
 - Sharing on the pull request works as it does now.
@@ -54,8 +54,7 @@ shows no finding or reply.
   review happened and whether findings are open. Without it, a repository that
   requires it can't merge, and one that requires nothing can merge with findings
   open.
-- Should a pull request opened for local review have auto-merge off? Auto-merge
-  can only be turned on as a pull request is opened.
+- Should a pull request opened for local review have auto-merge off?
 - How does an owner decline a finding or make an exemption? The file can be
   written by the agent, so it can't show that an owner said something.
 - Are findings that others post on the pull request brought into the file, or
