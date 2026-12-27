@@ -30,6 +30,7 @@ RECOMMENDED = {
     "allow_merge_commit": False,
     "squash_merge_commit_title": "PR_TITLE",
     "squash_merge_commit_message": "BLANK",
+    "delete_branch_on_merge": True,
 }
 
 
@@ -39,7 +40,7 @@ class ReportTest(unittest.TestCase):
             "o/r", "main", "url", ALL, RECOMMENDED
         )
         self.assertEqual(code, 0)
-        self.assertEqual(sum(line.startswith("OK") for line in lines), 12)
+        self.assertEqual(sum(line.startswith("OK") for line in lines), 13)
 
     def test_reports_a_missing_lint_check_on_its_own(self):
         contexts = [{"context": "review"}, {"context": "test"}]
@@ -114,14 +115,15 @@ class ReportTest(unittest.TestCase):
             "allow_merge_commit": True,
             "squash_merge_commit_title": "PR_TITLE",
             "squash_merge_commit_message": "COMMIT_MESSAGES",
+            "delete_branch_on_merge": False,
         }
         lines, code = branch_rules.report("o/r", "main", "url", ALL, settings)
         self.assertEqual(code, 0)
-        self.assertEqual(sum(line.startswith("TIP") for line in lines), 4)
+        self.assertEqual(sum(line.startswith("TIP") for line in lines), 5)
 
     def test_settings_not_visible(self):
         lines, _ = branch_rules.report("o/r", "main", "url", ALL, {})
-        self.assertEqual(sum(line.startswith("SKIP") for line in lines), 4)
+        self.assertEqual(sum(line.startswith("SKIP") for line in lines), 5)
 
 
 class FetchTest(unittest.TestCase):
