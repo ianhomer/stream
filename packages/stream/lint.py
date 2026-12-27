@@ -1,9 +1,8 @@
 """The one way to lint this repository. It doesn't run the files it checks, but
-Prettier loads its config, and any plugins that names, from the checkout, so
+rumdl reads its config, which can name commands to run, from the checkout, so
 only lint a checkout that you trust."""
 
 import argparse
-import json
 import os
 import re
 import shutil
@@ -14,25 +13,21 @@ from pathlib import Path
 from stream import changed, run
 
 DESCRIPTION = """Lint the files of the checkout it is run in. With no checks
-named, runs all. syntax: compile the Python files. format: Prettier, for every
-file type it knows, and ruff format for Python."""
+named, runs all. syntax: compile the Python files. format: rumdl, which lints
+and formats Markdown, and ruff format for Python."""
 
 CHECKS = ("syntax", "format")
-PRETTIER = Path("test/node_modules/.bin/prettier")
+RUMDL = Path("test/.venv/bin/rumdl")
 RUFF = Path("test/.venv/bin/ruff")
 PYTHON_SHEBANG = re.compile(rb"#!.*\bpython3?\b")
 # A change to how files are linted can affect any of them
 LINT_CONFIG = (
-    ".node-version",
-    ".prettierignore",
-    ".prettierrc.json",
     ".python-version",
+    ".rumdl.toml",
     "packages/stream/changed.py",
     "packages/stream/lint.py",
     "packages/stream/run.py",
     "ruff.toml",
-    "test/package.json",
-    "test/pnpm-lock.yaml",
     "test/requirements.txt",
     "test/scripts/lint.py",
 )
@@ -78,52 +73,27 @@ def check_syntax(root, files):
     return passed
 
 
-def node_version(node):
-    """What a node says its version is, or nothing if it can't say."""
-    try:
-        return run.output([str(node), "--version"])
-    except run.CommandError:
-        return ""
-
-
-def pinned_node(version, home):
-    """The directory of the node of this version, on PATH or from nvm, or
-    None."""
-    found = shutil.which("node")
-    if found and node_version(found) == f"v{version}":
-        return Path(found).parent
-    # Agents and GUI clients may not have nvm's node on PATH
-    for base in (".nvm/versions/node", ".local/share/nvm"):
-        node = home / base / f"v{version}" / "bin" / "node"
-        if os.access(node, os.X_OK):
-            return node.parent
-    return None
-
-
 def pinned_version(root, name):
     """The version of a lint tool that its manifest pins, or None."""
-    if name == "prettier":
-        manifest = json.loads((root / "test/package.json").read_text())
-        return manifest["devDependencies"].get(name)
     lines = (root / "test/requirements.txt").read_text().splitlines()
     pins = dict(line.split("==", 1) for line in lines if "==" in line)
     # A line that hashes follow ends with a backslash
     return pins[name].split()[0] if name in pins else None
 
 
-def on_path(root, name, env=None):
+def on_path(root, name):
     """The tool on PATH, if it is the pinned version, or None."""
     found = shutil.which(name)
     if not found:
         return None
     try:
-        printed = run.output([found, "--version"], env=env).split()
+        printed = run.output([found, "--version"]).split()
     except run.CommandError:
         return None
     return Path(found) if pinned_version(root, name) in printed else None
 
 
-def find_tool(root, tool, env=None):
+def find_tool(root, tool):
     """The tool that make setup installed, else one of the same version on
     PATH, or None."""
     if os.access(root / tool, os.X_OK):
@@ -134,30 +104,24 @@ def find_tool(root, tool, env=None):
         cwd=root,
     )
     found = Path(common).parent / tool
-    return found if os.access(found, os.X_OK) else on_path(root, tool.name, env)
+    return found if os.access(found, os.X_OK) else on_path(root, tool.name)
 
 
-def check_prettier(root, files, fix):
-    version = (root / ".node-version").read_text().strip()
-    node = pinned_node(version, Path.home())
-    if node is None:
-        print(f"node {version} not found. Install it.", flush=True)
-        return False
-    # First, so that Prettier runs with it and not another
-    env = dict(os.environ)
-    env["PATH"] = f"{node}{os.pathsep}{env.get('PATH', '')}"
-    # With the pinned node, as a prettier on PATH needs one to say its version
-    prettier = find_tool(root, PRETTIER, env)
-    if prettier is None:
-        print("prettier not found. Run: make setup", flush=True)
+def check_rumdl(root, files, fix):
+    pages = [n for n in files if n.endswith(".md")]
+    if not pages:
+        return True
+    rumdl = find_tool(root, RUMDL)
+    if rumdl is None:
+        print("rumdl not found. Run: make setup", flush=True)
         return False
     done = subprocess.run(
-        [str(prettier), "--ignore-unknown", "--write" if fix else "--check"]
-        + ["--log-level", "warn", "--", *files],
+        [str(rumdl), "check", "--no-cache"]
+        + (["--fix"] if fix else [])
+        + ["--", *pages],
         cwd=root,
-        env=env,
     )
-    print("Ran Prettier", flush=True)
+    print("Ran rumdl", flush=True)
     return done.returncode == 0
 
 
@@ -181,7 +145,7 @@ def check_ruff(root, files, fix):
 
 def check_format(root, files, fix):
     # Both run, so that one report has every problem
-    passed = check_prettier(root, files, fix)
+    passed = check_rumdl(root, files, fix)
     return check_ruff(root, files, fix) and passed
 
 

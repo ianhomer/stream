@@ -1,0 +1,25 @@
+# Markdown lint and formatting. https://rumdl.dev/settings/
+[global]
+line-length = 80
+# MD060 keeps tables aligned
+extend-enable = ["MD060"]
+# MD076 wants one spacing per list, but we space items with several blocks
+disable = ["MD076"]
+
+[MD013]
+# Rewrap paragraphs to fill the line, and leave code and tables as they are
+reflow = true
+reflow-mode = "normalize"
+code-blocks = false
+tables = false
+headings = false
+
+[MD060]
+style = "aligned"
+
+[per-file-ignores]
+# Specs have a second top level heading for their TODOs
+"docs/specs/**" = ["MD025"]
+# Frontmatter or a template, with no title
+".claude/agents/*.md" = ["MD041"]
+".github/pull_request_template.md" = ["MD041"]

@@ -93,18 +93,18 @@ Do this in each repository that the agent works in.
    * @<your-login>
    ```
 
-2. In the ruleset for the default branch, under **Require a pull request before
-   merging**, set:
+2. In the ruleset for the default branch, under
+   **Require a pull request before merging**, set:
    - **Required approvals:** 1
    - **Require review from Code Owners**
    - **Dismiss stale pull request approvals when new commits are pushed**
-3. In the ruleset's bypass list, add only **Repository admin**, as **For pull
-   requests only**. You need it for PRs you open yourself, which you can't
-   approve. Never add the app.
+3. In the ruleset's bypass list, add only **Repository admin**, as
+   **For pull requests only**. You need it for PRs you open yourself, which you
+   can't approve. Never add the app.
 4. To have an approved PR merge by itself, tick **Allow auto-merge** under
    **Settings > General**.
-5. Under **Settings > Actions > General**, leave **Allow GitHub Actions to
-   create and approve pull requests** unticked.
+5. Under **Settings > Actions > General**, leave
+   **Allow GitHub Actions to create and approve pull requests** unticked.
 
 Don't keep a personal access token of yours in the repository's Actions secrets,
 as a workflow could use it to approve.

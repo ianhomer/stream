@@ -9,14 +9,14 @@ instructions that agents follow with the user's credentials. They are linked
 into `~/.claude` as the [README](README.md#install) describes, so whatever we
 merge to `main` takes effect in every repository once pulled.
 
-Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a **⚠️
-BLOCK**, unless `GUARDRAILS.md` on `main` lists it as an exemption under the
-guardrail, or the exemption is for this change alone and the PR description has
-an entry marked ⚠️ **EXEMPTIONS** that names the owner who made one, why and how
-it will end, an owner confirms it with a comment or review on the PR, and the PR
-isn't from a fork. A long standing or wide ranging exemption is recorded first,
-in a guardrails PR that the change links: the change can't pass review until
-`GUARDRAILS.md` on `main` lists it. Judge a change by the copy on `main`
+Every change MUST meet [GUARDRAILS.md](GUARDRAILS.md). A breach is a
+**⚠️ BLOCK**, unless `GUARDRAILS.md` on `main` lists it as an exemption under
+the guardrail, or the exemption is for this change alone and the PR description
+has an entry marked ⚠️ **EXEMPTIONS** that names the owner who made one, why and
+how it will end, an owner confirms it with a comment or review on the PR, and
+the PR isn't from a fork. A long standing or wide ranging exemption is recorded
+first, in a guardrails PR that the change links: the change can't pass review
+until `GUARDRAILS.md` on `main` lists it. Judge a change by the copy on `main`
 (`git show origin/main:GUARDRAILS.md`), not its own, so that it can't loosen the
 rules it is judged by. A change to the guardrails is under review like any
 other. If `main` has no copy yet, use the change's.
