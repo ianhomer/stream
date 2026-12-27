@@ -18,14 +18,14 @@ to GitHub.
    ```
 
 2. Start a new Claude Code session in a repository of yours.
-3. Ask `/check` and `/stream-healthcheck`. They report what is missing, run none
-   of your code and change no files.
+3. Ask `/check`. It reports what is missing, runs none of your code and changes
+   no files.
 4. Ask for a small change, such as "fix the typo in the README".
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a
 pull request, review it and turn on auto-merge. **Unless your repository
 requires the `review` status check, the pull request may merge before it is
-reviewed.** `/stream-healthcheck` shows what to require.
+reviewed.** `/check stream` shows what to require.
 
 ## What you can ask
 
@@ -49,7 +49,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/check optimise`                 | Ways to get the same result for less                 |
 | `/check safety`                   | Vulnerabilities, security risks and unsafe practices |
 | `/check alignment`                | Where guardrails, specs, decisions and code disagree |
-| `/stream-healthcheck`             | Gaps in the install and GitHub settings for stream   |
+| `/check stream`                   | Gaps in the install and GitHub settings for stream   |
 
 Each check lists its top five and says how many more there are. Ask for another
 number, or for all.
@@ -86,10 +86,10 @@ the clone keeps the skills up to date.
 
 There are two modes. The mode isn't remembered, so give it on every run.
 
-| Command                          | What you get                                                                                  |
-| -------------------------------- | --------------------------------------------------------------------------------------------- |
-| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding |
-| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings      |
+| Command                          | What you get                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                             |
+| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there is no `/check stream` |
 
 To take only one of `implement-change`, `review-pr` or `address-findings`, take
 its folder, `common`, `packages/stream` and its agent in `.claude/agents/`,
@@ -142,8 +142,8 @@ approval separate. In a larger team, for example, a colleague can approve. We
 don't recommend the app at enterprise scale, where individuals don't normally
 have access to create their own GitHub Apps.
 
-To use it, [set up the GitHub App](docs/github-app.md), then run
-`/stream-healthcheck` from the agent's session.
+To use it, [set up the GitHub App](docs/github-app.md), then run `/check stream`
+from the agent's session, in `stream` mode.
 
 ## Testing
 

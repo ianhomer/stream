@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository (check, stream-healthcheck).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare a PR for each of that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -11,6 +11,9 @@ are only needed, as an owner, to decide and approve something substantial.
 Each of the other skills does one thing, then stops. This one says what comes
 next. Do each step by running the skill it names, without being asked. The user
 can ask you to stop after any step, or to leave one out.
+
+[healthcheck.md](healthcheck.md) is what `check` reads for `check stream`. It
+isn't one of the steps here.
 
 Asking for a change is permission to commit, push and open the PR with
 [auto-merge](#auto-merge) on, without asking again.

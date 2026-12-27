@@ -26,8 +26,7 @@ own folder and `common`.
 - One of the three, with `common` and `packages/stream`, has what it needs.
 - `install.py` links `common` like a skill, so an existing install has to run it
   again.
-- `check`, `stream` and `stream-healthcheck` use `common` too, and have to be
-  taken with it.
+- `check` and `stream` use `common` too, and have to be taken with it.
 
 ## Rejected alternatives
 

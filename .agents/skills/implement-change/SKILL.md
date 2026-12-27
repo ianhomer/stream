@@ -33,8 +33,8 @@ number, not a URL.
 Write any command for the user to run as
 [Commands for the user](../common/commands.md) says.
 
-A fix for a point from `check` or `stream-healthcheck`, or accepting one,
-follows [Remediation](../common/remediation.md).
+A fix for a point from `check`, or accepting one, follows
+[Remediation](../common/remediation.md).
 
 ## Log your steps
 

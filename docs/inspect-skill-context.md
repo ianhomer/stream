@@ -16,14 +16,13 @@ A skill's context is made of:
 The files are in `.agents/skills/`, and the agents in `.claude/agents/`.
 `common/` pages are read only when a step reaches their link.
 
-| Skill                | Its own files                                          | Shared pages in `common/`                                                                                         | Your guides                                      |
-| -------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `stream`             | `SKILL.md`                                             | `owners`, `remediation`                                                                                           | Those of the skills it runs                      |
-| `implement-change`   | `SKILL.md`, `change-implementer`                       | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees` | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
-| `review-pr`          | `SKILL.md`, `pr-reviewer`, `re-review` for a re-review | `commands`, `owners`                                                                                              | `AGENTS.md`, `REVIEW.md` and the rules they name |
-| `address-findings`   | `SKILL.md`, `findings-fixer`                           | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `verify`, `worktrees`                | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
-| `check`              | `SKILL.md`, one page for each ask                      | `commands`, `owners`, `remediation`                                                                               | What the ask judges, such as guardrails or specs |
-| `stream-healthcheck` | `SKILL.md`, and `check/SKILL.md` for its rules         | `commands`, `owners`, `remediation`, and [the GitHub App guide](github-app.md)                                    | Decision records                                 |
+| Skill              | Its own files                                          | Shared pages in `common/`                                                                                            | Your guides                                      |
+| ------------------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `stream`           | `SKILL.md`                                             | `owners`, `remediation`                                                                                              | Those of the skills it runs                      |
+| `implement-change` | `SKILL.md`, `change-implementer`                       | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees`    | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
+| `review-pr`        | `SKILL.md`, `pr-reviewer`, `re-review` for a re-review | `commands`, `owners`                                                                                                 | `AGENTS.md`, `REVIEW.md` and the rules they name |
+| `address-findings` | `SKILL.md`, `findings-fixer`                           | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `verify`, `worktrees`                   | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
+| `check`            | `SKILL.md`, one page for each ask                      | `commands`, `owners`, `remediation`. For `stream`, `stream/healthcheck.md` and [the GitHub App guide](github-app.md) | What the ask judges, such as guardrails or specs |
 
 ## Commands that only read
 
@@ -45,11 +44,11 @@ python3 ~/.claude/skills/common/owners.py --by LOGIN README.md
 python3 ~/.claude/skills/common/who-wrote.py 12       # open PRs only; may add to the step log
 python3 ~/.claude/skills/common/steps.py show
 
-# check and stream-healthcheck
+# check
 python3 ~/.claude/skills/check/status.py
 python3 ~/.claude/skills/check/unfinished.py
-python3 ~/.claude/skills/stream-healthcheck/installed.py
-python3 ~/.claude/skills/stream-healthcheck/branch-rules.py
+python3 ~/.claude/skills/stream/installed.py
+python3 ~/.claude/skills/stream/branch-rules.py
 ```
 
 Some exit with a code other than 0 to report a result, such as `installed.py`

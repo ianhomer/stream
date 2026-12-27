@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety) and the alignment of guardrails, specs, decisions and code. Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, what to change next (next), five small fixes (mini) and what could be more efficient (optimise). Runs all of these unless some are named. Use when the user says "check", "/check", "check everything", "assess this repo", "check guardrails", "check testing", "check voice", "check safety", "security check", "check alignment", "check status", "what's in flight", "what needs my attention", "check open", "is there any unfinished work", "check decisions", "check next", "what should we do next", "check mini" or "check optimise". Checking only reports; it changes nothing. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|safety|alignment|status|open|decisions|next|mini|optimise] [owner/repo]"
+description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety), the alignment of guardrails, specs, decisions and code, and how stream is installed and set up, such as GitHub settings (stream, only where the stream skill is installed). Also reports work in flight (status), unfinished work (open), decisions waiting on an owner, changes worth making (next), small fixes (mini) and efficiencies (optimise). Runs all unless some are named. Use for "check", "/check", "check everything", "assess this repo", "check guardrails/testing/voice/safety/alignment/status/open/decisions/next/mini/optimise", "security check", "what's in flight", "what needs my attention", "is there any unfinished work", "what should we do next", "check stream", "stream healthcheck", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|safety|alignment|stream|status|open|decisions|next|mini|optimise] [owner/repo]"
 ---
 
 # Check
@@ -20,16 +20,21 @@ listed. Read only the files for what you run.
 
 ## Aspects
 
-| Aspect     | Question                                                  | How                            |
-| ---------- | --------------------------------------------------------- | ------------------------------ |
-| guardrails | Does the repository comply with every one?                | [guardrails.md](guardrails.md) |
-| testing    | Is testing set up well?                                   | [testing.md](testing.md)       |
-| voice      | Is the writing in the repository's voice?                 | [voice.md](voice.md)           |
-| safety     | Are there vulnerabilities, risks or unsafe practices?     | [safety.md](safety.md)         |
-| alignment  | Do guardrails, specs, decisions and implementation agree? | [alignment.md](alignment.md)   |
+| Aspect     | Question                                                  | How                                        |
+| ---------- | --------------------------------------------------------- | ------------------------------------------ |
+| guardrails | Does the repository comply with every one?                | [guardrails.md](guardrails.md)             |
+| testing    | Is testing set up well?                                   | [testing.md](testing.md)                   |
+| voice      | Is the writing in the repository's voice?                 | [voice.md](voice.md)                       |
+| safety     | Are there vulnerabilities, risks or unsafe practices?     | [safety.md](safety.md)                     |
+| alignment  | Do guardrails, specs, decisions and implementation agree? | [alignment.md](alignment.md)               |
+| stream     | Is stream installed, and the repository set up for it?    | [healthcheck.md](../stream/healthcheck.md) |
 
-GitHub settings aren't an aspect: the
-[`stream-healthcheck`](../stream-healthcheck/SKILL.md) skill checks them.
+`stream` is defined by the stream skill, so it is available only where `stream`
+is one of your skills. Don't judge by whether its files exist, as `../stream`
+can reach the clone where the skill isn't installed. Where it isn't one of your
+skills, don't read its page: for `check stream`, say that it isn't available as
+the stream skill isn't installed, and leave it out of a plain check without
+comment. Where it is, read the page, and don't run the stream skill.
 
 ## Reports
 
@@ -48,9 +53,10 @@ does.
 A request about open pull requests, such as "check open PRs", is `status`, not
 `open`.
 
-Only `status` can check a repository that isn't checked out here. If the user
-names one as `owner/repo` and asks for anything else, or names nothing to run,
-say that it needs a checkout and run nothing.
+Only `status`, and `stream` for its GitHub settings, can check a repository that
+isn't checked out here. If the user names one as `owner/repo` and asks for
+anything else, or names nothing to run, say that it needs a checkout and run
+nothing.
 
 ## Rules
 
@@ -79,13 +85,13 @@ say that it needs a checkout and run nothing.
   [Owners](../common/owners.md) says who can make one.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or the
-  [healthcheck](../stream-healthcheck/SKILL.md#what-is-checked), such as not
-  requiring signed commits. The record must say which of those rules it
-  replaces, and what the repository does instead. Judge the repository by its
-  own rule, and say so with a link to the record. It isn't an exemption, so it
-  needs no end. A record that doesn't say what it replaces is an exemption, not
-  a rule. The rules of `GUARDRAILS.md` and `VOICE.md` are already the
-  repository's own, so they are changed in those files, not in a record.
+  [healthcheck](../stream/healthcheck.md#what-is-checked), such as not requiring
+  signed commits. The record must say which of those rules it replaces, and what
+  the repository does instead. Judge the repository by its own rule, and say so
+  with a link to the record. It isn't an exemption, so it needs no end. A record
+  that doesn't say what it replaces is an exemption, not a rule. The rules of
+  `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so they are
+  changed in those files, not in a record.
 
 ## Report
 
@@ -102,14 +108,14 @@ End with one offer of what to do next, not one for each.
 Give every point an ID, so that the user can refer to it. It is `C`, the letters
 for the check and a number, such as `CG1`:
 
-| Check      | ID    | Check    | ID    |
-| ---------- | ----- | -------- | ----- |
-| guardrails | `CG1` | status   | `CS1` |
-| testing    | `CT1` | open     | `CU1` |
-| voice      | `CV1` | next     | `CN1` |
-| safety     | `CF1` | mini     | `CM1` |
-| alignment  | `CA1` | optimise | `CO1` |
-| decisions  | `CD1` |          |       |
+| Check      | ID    | Check    | ID     |
+| ---------- | ----- | -------- | ------ |
+| guardrails | `CG1` | status   | `CS1`  |
+| testing    | `CT1` | open     | `CU1`  |
+| voice      | `CV1` | next     | `CN1`  |
+| safety     | `CF1` | mini     | `CM1`  |
+| alignment  | `CA1` | optimise | `CO1`  |
+| decisions  | `CD1` | stream   | `CST1` |
 
 This covers each `FIX`, `TIP`, question for the user, thing not checked and item
 listed. Number them in order within each check. Keep a point's ID for the rest

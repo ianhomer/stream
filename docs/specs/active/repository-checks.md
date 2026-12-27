@@ -18,8 +18,10 @@ tell by eye what is missing.
 - One command reports on any repository. It reports only what is named, or, when
   nothing is named, everything it can: all that these requirements ask of it,
   and the work in flight, unfinished work and decisions waiting on an owner.
-- A separate command reports only on whether these skills are installed and
-  configured, such as the repository's GitHub settings.
+- The same command reports whether these skills are installed and configured,
+  such as the repository's GitHub settings, but only where the `stream` skill is
+  installed. Where it isn't, asking for that says it isn't available, and a
+  check with nothing named leaves it out.
 - It covers the guardrails, testing and voice.
 - It reports whether the guardrails, specs, decisions and implementation agree,
   and whether each gap between them is explicit. It reports the most serious
@@ -51,8 +53,9 @@ tell by eye what is missing.
   there. One recorded for good on the default branch counts as it stands.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
-- A default branch that needs no check or approval to merge is always reported
-  as a failure, whatever the repository records.
+- Where GitHub settings are checked, a default branch that needs no check or
+  approval to merge is always reported as a failure, whatever the repository
+  records.
 - Checking changes nothing.
 - Checking runs no command from the repository it checks, such as its lint or
   tests.
