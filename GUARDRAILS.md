@@ -169,10 +169,10 @@ A check reports, so you can run it at any time without it changing anything.
 removes them, as STR020 records. A change that fixes one MUST remove it from
 this list.
 
-| What `check` does                                     | How it ends                |
-| ----------------------------------------------------- | -------------------------- |
-| Runs `git fetch`, pruning in `check unfinished`       | It stops fetching          |
-| Opens a pull request to fix or record a point you ask | Fixing moves into `stream` |
+| What `check` does                                       | How it ends                |
+| ------------------------------------------------------- | -------------------------- |
+| Runs `git fetch`, pruning in `check unfinished`         | It stops fetching          |
+| Opens a pull request to fix or record a point, if asked | Fixing moves into `stream` |
 
 ## G6. A review runs none of the code and changes none of it
 
