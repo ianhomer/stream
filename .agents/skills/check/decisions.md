@@ -17,8 +17,8 @@ reads.
    - an unticked todo that asks for a decision
 3. **Look on the default branch**, where the repository's `AGENTS.md` says it
    keeps decision records or specs, for any still waiting to be agreed. Don't
-   fetch, even where [Rules](SKILL.md#rules) says to. Read the branch as last
-   fetched, with `git show origin/<default>:<path>`.
+   fetch. Read the branch as last fetched, with
+   `git show origin/<default>:<path>`.
 4. **Check what an owner has already said**, as
    [Owners](../implement-change/owners.md) says, and leave out what is settled.
 5. **Add the questions** that this conversation asked and has no answer to.

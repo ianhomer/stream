@@ -147,6 +147,9 @@ class UnfinishedTest(unittest.TestCase):
             self.git("config", key, value, cwd=other)
         self.git("commit", "--allow-empty", "-m", "elsewhere", cwd=other)
         self.git("push", "origin", f"HEAD:{ref}", cwd=other)
+        # As someone would have before, since the script doesn't
+        if ref.startswith("refs/heads/"):
+            self.git("fetch", "origin")
         return self.git("rev-parse", "HEAD", cwd=other)
 
     def test_commits_only_on_origin_are_unfinished(self):
@@ -154,16 +157,6 @@ class UnfinishedTest(unittest.TestCase):
         self.assertEqual(
             self.section("Branches"), ["- origin/theirs: 1 commit; no PR"]
         )
-
-    def test_a_head_that_only_the_pr_has_is_fetched(self):
-        self.branch("feat")
-        self.git("push", "origin", "feat")
-        other = self.push_from_elsewhere("refs/pull/1/head")
-        self.git("push", "origin", "--delete", "feat")
-        # The PR's head is the other clone's commit, on top of nothing of ours
-        self.pull("feat", other)
-        self.assertIn("(merged) didn't", self.section("Branches")[0])
-        self.assertEqual(self.git("cat-file", "-t", other), "commit")
 
     def test_says_when_it_cannot_tell(self):
         self.branch("feat")
@@ -181,13 +174,15 @@ class UnfinishedTest(unittest.TestCase):
         (self.repo / "new").write_text("new")
         self.assertIn("1 file", self.section("Uncommitted")[0])
 
-    def test_runs_no_hook(self):
-        ran = self.root / "ran"
-        self.git("config", "hook.spy.command", f"touch {ran}")
-        self.git("config", "hook.spy.event", "reference-transaction")
-        self.push_from_elsewhere("refs/heads/theirs")
+    def test_changes_no_ref(self):
+        self.branch("feat")
+        self.git("push", "origin", "feat")
+        self.push_from_elsewhere("refs/pull/1/head")
+        self.git("push", "origin", "--delete", "feat")
+        self.pull("feat", "0" * 40)
+        refs = self.git("for-each-ref")
         self.section("Branches")
-        self.assertFalse(ran.exists())
+        self.assertEqual(self.git("for-each-ref"), refs)
 
     def test_commits_on_the_default_branch_are_unfinished(self):
         self.commit("local")

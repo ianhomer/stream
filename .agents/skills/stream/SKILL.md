@@ -21,7 +21,9 @@ give it the PR's number.
 
 ## Steps
 
-1. **Make the change** with the `implement-change` skill. If the user asked for
+1. **Make the change** with the `implement-change` skill. A fix for a point from
+   a check, or accepting one, follows
+   [Remediation](../implement-change/remediation.md). If the user asked for
    findings to be addressed, start at step 3.
 2. **When the change is done**, turn on [auto-merge](#auto-merge) and **start a
    review** with the `review-pr` skill, passing only the PR number. Review a new

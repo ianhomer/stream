@@ -11,7 +11,7 @@ from stream import pr_setup, run, status
 
 DESCRIPTION = """Print the unfinished work in the current directory's
 repository: uncommitted changes, commits that haven't merged, stashes and open
-PRs. It fetches from origin, and changes nothing else."""
+PRs. It changes nothing, so it reads origin as last fetched."""
 
 # The most PRs to look through for one that a branch was merged by
 PR_LIMIT = 1000
@@ -101,14 +101,8 @@ def uncommitted(trees):
 
 
 def have(pull):
-    """Whether the head of a PR is here, fetching it if need be."""
-    commit = f"{pull['headRefOid']}^{{commit}}"
-    if succeeds("cat-file", "-e", commit):
-        return True
-    # A deleted branch can leave commits that only the PR still has
-    head = f"pull/{pull['number']}/head"
-    succeeds("fetch", "--quiet", "--no-recurse-submodules", "origin", head)
-    return succeeds("cat-file", "-e", commit)
+    """Whether the head of a PR is here."""
+    return succeeds("cat-file", "-e", f"{pull['headRefOid']}^{{commit}}")
 
 
 def verdict(tip, pulls):
@@ -210,14 +204,6 @@ def section(title, lines):
 
 def report():
     """The lines to print."""
-    git(
-        "fetch",
-        "--quiet",
-        "--prune",
-        "--no-recurse-submodules",
-        "origin",
-        limit=run.TRANSFER_LIMIT,
-    )
     name, open_pulls = status.fetch()
     default = run.repeatable(
         ["gh", "repo", "view", "--json", "defaultBranchRef"]
@@ -228,7 +214,10 @@ def report():
     own = [p for p in pulls if not p["isCrossRepository"]]
     stashes = git("stash", "list", "--format=%gd: %gs").splitlines()
 
-    lines = [f"Unfinished work in {name}"]
+    lines = [
+        f"Unfinished work in {name}",
+        "Origin is as last fetched, so it may be out of date.",
+    ]
     lines += section("Uncommitted", uncommitted(worktrees()))
     lines += section("Branches", branches(default, own))
     lines += section("Stashes", [status.printable(x) for x in stashes])

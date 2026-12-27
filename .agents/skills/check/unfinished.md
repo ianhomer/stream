@@ -13,8 +13,8 @@ machine, so it finds work that other sessions left.
    python3 <skill-dir>/unfinished.py
    ```
 
-   It fetches from `origin` and changes nothing else. It exits 2 if it could not
-   check: give the error and don't guess the result.
+   It changes nothing, so it reads `origin` as last fetched. It exits 2 if it
+   could not check: give the error and don't guess the result.
 
 2. **Look for agreed work that is only partly done**, where the repository's
    `AGENTS.md` says it keeps specs or decision records, and their guide marks
@@ -35,6 +35,8 @@ machine, so it finds work that other sessions left.
 
 ## Reading the output
 
+- What is on `origin` may be out of date: say so. A branch that has since been
+  deleted there can still show.
 - A branch whose commits went into another PR, such as one that was
   cherry-picked, still shows. Say so only if you have checked.
 - A worktree or branch can belong to a session that is still running.
