@@ -11,9 +11,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 ## Changes and exemptions
 
 - This file MUST only be changed in a pull request that does nothing else, and
-  whose title says that it changes the guardrails. The one exception is an
-  update that G4 asks for, to its manifest table or its list of exclusions,
-  which goes in the change that causes it.
+  whose title says that it changes the guardrails. The exceptions go in the
+  change that causes them: an update that G4 asks for, to its manifest table or
+  its list of exclusions, and removing an exemption that the change fixes.
+  Adding an exemption is not an exception.
 - A **user** is whoever an agent is working for. An **owner of a file** is
   whoever the repository's `CODEOWNERS`, on the default branch, names for it, or
   a repository admin where it names no one. A user need not be an owner.
@@ -28,9 +29,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
 - An exemption MUST be recorded: in a prominent section of the pull request's
-  description if it is for that change alone, or in an accepted decision record
-  if it is long standing or wide ranging. It says which rule it is from, who
-  made it, why and how it will end.
+  description if it is for that change alone, or in this file, under the
+  guardrail it is from, if it is long standing or wide ranging. A decision
+  record MUST NOT be used. It says which rule it is from, who made it, why and
+  how it will end.
 - An exemption covers only what it names. It doesn't change the guardrail or add
   an exclusion to it.
 
@@ -155,3 +157,35 @@ not excluded.
 We expect these tools to be on a machine already, and they are the only ones
 that don't count as dependencies here: `bash` and the POSIX utilities, `git`,
 `gh`, `make` and `openssl`.
+
+## G5. Checking is read-only
+
+A check reports, so you can run it at any time without it changing anything.
+
+- The `check` skill, and every script it runs, MUST NOT change any state: no
+  file, Git ref, setting or anything on GitHub.
+
+### Exemptions
+
+`check` doesn't meet this guardrail yet. @ianhomer exempts these, as fixing them
+is left to a later change. A change that fixes one MUST remove it from this
+list.
+
+| What `check` does                                       | How it ends                |
+| ------------------------------------------------------- | -------------------------- |
+| Runs `git fetch`, pruning in `check unfinished`         | It stops fetching          |
+| Opens a pull request to fix or record a point, if asked | Fixing moves into `stream` |
+
+## G6. A review runs none of the code and changes none of it
+
+A review reads code that nobody may have seen, and judges it without touching
+it.
+
+- A review MUST NOT run a command from the repository or the pull request it
+  reviews, such as its tests, lint or build, or load its code or config.
+- A review MUST NOT change the repository's files, branches or settings, or the
+  pull request's code or description.
+- A review MAY run the scripts of the installed review skill, never the pull
+  request's copy of them. It MAY also fetch, use a temporary worktree of its
+  own, post its review and replies, comment, reopen threads, set the `review`
+  status and log its steps.
