@@ -39,7 +39,7 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/check status`        | Open pull requests, and what needs you               |
 | `/check unfinished`    | Work left in the checkout or in open pull requests   |
 | `/check what next`     | The five changes most worth making                   |
-| `/check tiny`          | Three small things to fix                            |
+| `/check dinky`         | Three small things to fix                            |
 | `/check alignment`     | Where guardrails, specs, decisions and code disagree |
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
