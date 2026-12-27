@@ -23,13 +23,16 @@ machine, so it finds work that other sessions left.
 3. **Add what only this conversation knows**, as [status](status.md#steps) says.
 
 4. **Report**, without acting on any of it, giving each item an ID, `CU1`
-   onwards, as [Report](SKILL.md#report) says for points:
+   onwards. [Report](SKILL.md#report) says how many to list and how to keep the
+   IDs. List in this order:
    - What could be lost first: uncommitted changes, commits that aren't pushed
      and stashes.
    - Then commits with no PR, or that a PR merged or closed without.
    - Then open PRs and what is needed, as [status](status.md#steps) says.
    - Then work in progress.
-   - What you can do next, and offer to do it.
+
+   Then say what you can do next, and offer to do it. Always give this: it
+   doesn't count towards the five.
 
    Say that nothing is unfinished only if every part is empty and was checked.
 

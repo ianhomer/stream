@@ -117,6 +117,24 @@ of the conversation, including when you run the check again, and don't reuse the
 ID of one that is gone. Where a point is about a guardrail rule, write the
 rule's ID beside it, as in `CG2 (rule G1)`, so that the two aren't confused.
 
+### How many
+
+This is for every check, including those that report as their own page says.
+List the top five of each check run, or the number the user asks for, or all if
+they ask for all. If there are fewer, list only those, and don't pad the list.
+
+- **Order:** as the check's page says. Where it doesn't, `FIX` before `TIP`,
+  then by [priority](#priority), `P1` first.
+- **The rest:** say how many more there are, without listing them, and that the
+  user can ask for them. Say how many are a `FIX`, need the user, hold up a
+  merge or could be lost, such as "3 more decisions, 1 holding up a merge".
+- **Further candidates:** where asked for more, list the next ones not listed
+  yet.
+
+The limit is only on what is listed. Look through everything the check covers,
+and judge `OK`, `FIX` or `NOT CHECKED` on all that you found. Always give what
+you didn't check and every exemption, which don't count towards the five.
+
 ### Priority
 
 Give every point that suggests a change a priority, written after its ID, such
@@ -129,8 +147,8 @@ removes or the benefit it brings, not the work it takes:
 
 This is for every check, `FIX` and `TIP` alike. A point that suggests no change,
 such as an exemption, a thing not checked, a question or an item of `status`,
-`open` or `decisions`, has none. Priority doesn't change the order that a check
-lists its points in.
+`open` or `decisions`, has none. Priority sets the order only where the check's
+page gives none.
 
 ## Fixing a point
 

@@ -95,7 +95,8 @@ approval, one can merge before the user has seen it.
    `safety`, taking the most serious points of `safety` first.
 
    With no check named, run it with nothing named, which runs every check that a
-   plain `check` does. Pool the points that have a
+   plain `check` does, and ask for all of their points, not only the
+   [top five](../check/SKILL.md#how-many). Pool the points that have a
    [priority](../check/SKILL.md#priority), which are those that suggest a
    change, from all of them. Take every `P1` before any `P2`, and every `P2`
    before any `P3`, whichever check raised it, and within a priority in the

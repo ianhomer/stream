@@ -45,8 +45,8 @@ isn't enough to say that something is missing.
 
 ## Report
 
-Report the top five misalignments, most serious first. Rank by the harm they can
-do: a breached guardrail or a safety gap first, then what would mislead the next
+List the most serious misalignments first. Rank by the harm they can do: a
+breached guardrail or a safety gap first, then what would mislead the next
 change, then the rest.
 
 For each, give:
@@ -57,5 +57,4 @@ For each, give:
   record, or make the gap explicit. The user decides.
 
 Each is a `FIX`, or a `TIP` if it is only about a SHOULD or SHOULD NOT. If you
-found more than five, say how many more, without listing them. If you found
-none, report `OK`. Say what you didn't compare.
+found none, report `OK`. Say what you didn't compare.

@@ -1,6 +1,6 @@
 # Decisions
 
-Report every decision that is waiting on an owner. It changes nothing, and only
+Report the decisions that are waiting on an owner. It changes nothing, and only
 reads.
 
 ## Steps
@@ -25,9 +25,10 @@ reads.
 
 ## Report
 
-List each decision, those holding up a merge first, with IDs `CD1` onwards, kept
-as [Report](SKILL.md#report) says for points. For each, give what is to be
-decided, a link, who can decide it and how, such as by a comment on the PR.
+List those holding up a merge first, with IDs `CD1` onwards.
+[Report](SKILL.md#report) says how many to list and how to keep the IDs. For
+each, give what is to be decided, a link, who can decide it and how, such as by
+a comment on the PR.
 
 Say that the default branch was read as last fetched, so it may be out of date.
 Say what you couldn't check. Say that none is waiting only if all of it was

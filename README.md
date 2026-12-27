@@ -51,6 +51,9 @@ reviewed.** `/stream-healthcheck` shows what to require.
 | `/check alignment`                | Where guardrails, specs, decisions and code disagree |
 | `/stream-healthcheck`             | Gaps in the install and GitHub settings for stream   |
 
+Each check lists its top five and says how many more there are. Ask for another
+number, or for all.
+
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
 
