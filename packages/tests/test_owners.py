@@ -167,6 +167,19 @@ class OwnersTest(unittest.TestCase):
             with self.assertRaises(owners.Unreadable):
                 owners.Owners("main")
 
+    def test_only_a_newline_ends_a_line(self):
+        for character in "\r\x0b\x0c\x1c\x85\u2028\u2029":
+            with self.subTest(character=character):
+                with repository(f"* @all\n*.py{character}@ann"):
+                    with self.assertRaisesRegex(owners.Unreadable, "line 2"):
+                        owners.Owners("main")
+
+    def test_reads_windows_line_endings(self):
+        with repository("a @ann\r\nb @bob\r\n"):
+            found = owners.Owners("main")
+            self.assertEqual(found.of("a"), {"ann"})
+            self.assertEqual(found.of("b"), {"bob"})
+
     def test_passes_on_other_faults(self):
         error = run.CommandError(["gh"], 1, "HTTP 403")
         with mock.patch.object(owners.run, "output", side_effect=error):

@@ -39,16 +39,22 @@ def codeowners(default):
     """
     for location in LOCATIONS:
         try:
-            found = lines_of(
-                f"repos/{{owner}}/{{repo}}/contents/{location}?ref={default}",
-                "-H",
-                "Accept: application/vnd.github.raw+json",
+            # Whole, as lines_of also breaks on characters that rules refuses
+            text = run.repeatable(
+                [
+                    "gh",
+                    "api",
+                    "-H",
+                    "Accept: application/vnd.github.raw+json",
+                    f"repos/{{owner}}/{{repo}}/contents/{location}"
+                    f"?ref={default}",
+                ]
             )
         except run.CommandError as error:
             if "HTTP 404" not in str(error):
                 raise
             continue
-        return location, "\n".join(found)
+        return location, text
     return LOCATIONS[0], None
 
 
@@ -63,8 +69,9 @@ def readable(pattern, owners):
         # Escapes, ranges, and a "#" that doesn't start a comment
         and not any(character in pattern for character in "\\[]#")
         and not pattern.startswith("!")
-        # git and its documentation differ on these
+        # git and its documentation differ on this
         and "***" not in pattern
+        # We aren't sure how GitHub reads these
         and "//" not in pattern
         and pattern != "/"
         and all(OWNER.fullmatch(owner) for owner in owners)
@@ -73,7 +80,8 @@ def readable(pattern, owners):
 
 def rules(text):
     """The pattern and owners of each line."""
-    for number, line in enumerate(text.splitlines(), 1):
+    for number, line in enumerate(text.split("\n"), 1):
+        line = line.removesuffix("\r")
         words = re.findall(r"[^ \t]+", line)
         for index, word in enumerate(words):
             if word.startswith("#"):
