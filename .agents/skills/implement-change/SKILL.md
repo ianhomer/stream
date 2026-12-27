@@ -105,7 +105,9 @@ its own.
    unmerged PR, add `--base <that-branch>`. Add `--auto-merge` only if you were
    asked to turn on auto-merge, and never turn it on for a PR that is already
    open. If the branch already has a PR, update its description with
-   `pr.py edit <pr> --file <file>` when it no longer matches. Write it as
+   `pr.py edit <pr> --file <file>` when it no longer matches, but only if it is
+   [yours to change](../common/pr-description.md#whose-you-may-change). If it
+   isn't, tell the user what is out of date. Write it as
    [PR description](../common/pr-description.md) says.
 
 9. **Report** the PR URL, the worktree path, what changed, what was verified and

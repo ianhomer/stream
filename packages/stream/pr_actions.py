@@ -26,6 +26,12 @@ RESOLVE = """mutation($id:ID!){
   resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}"""
 REOPEN = """mutation($id:ID!){
   unresolveReviewThread(input:{threadId:$id}){thread{isResolved}}}"""
+AUTHORED = """query($owner:String!,$repo:String!,$pr:Int!){
+  repository(owner:$owner,name:$repo){
+    pullRequest(number:$pr){viewerDidAuthor}}}"""
+
+NOT_OURS = """the description was left alone: the account signed in didn't \
+open this PR, so only its author may change it. Tell the user what is stale."""
 
 # The commands that change something, and the step that each logs
 STEPS = {
@@ -93,9 +99,19 @@ def create(title, body, base=None):
     )
 
 
+def opened_by_us(number):
+    """Whether the account that is signed in opened the PR."""
+    which = ["-F", "owner={owner}", "-F", "repo={repo}", "-F", f"pr={number}"]
+    found = pr_data.ask(AUTHORED, *which)
+    return found["repository"]["pullRequest"]["viewerDidAuthor"] is True
+
+
 def edit(number, title=None, body=None, base=None):
     if title is None and body is None and base is None:
         raise Refused("give a title, a file or a base to change")
+    # A safeguard: nobody else's description is ever written over
+    if body is not None and not opened_by_us(number):
+        raise Refused(NOT_OURS)
     command = ["gh", "pr", "edit", str(number)]
     if title is not None:
         command += ["--title", title]

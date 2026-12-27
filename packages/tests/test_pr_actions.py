@@ -64,6 +64,11 @@ def merge_settings(squash, default):
     )
 
 
+def authored(by_us):
+    pr = {"viewerDidAuthor": by_us}
+    return json.dumps({"data": {"repository": {"pullRequest": pr}}})
+
+
 def sent(call):
     """The path and payload of a call that posts something."""
     command, data = call
@@ -284,6 +289,29 @@ class ActionsTest(unittest.TestCase):
         )
         code, _, calls = act("edit", "1")
         self.assertEqual((code, calls), (1, []))
+
+    def test_edits_the_description_of_its_own_pr(self):
+        results = [authored(True), URL]
+        code, _, calls = act("edit", "1", text="b", results=results)
+        self.assertEqual(code, 0)
+        self.assertEqual(
+            calls[-1],
+            (["gh", "pr", "edit", "1", "--body-file", "-"], "b"),
+        )
+
+    def test_never_edits_the_description_of_another_identity(self):
+        for args in (("edit", "1"), ("edit", "1", "--title", "t")):
+            with self.subTest(args):
+                results = [authored(False)]
+                code, printed, calls = act(*args, text="b", results=results)
+                self.assertEqual((code, len(calls)), (1, 1))
+                self.assertIn("Tell the user what is stale", printed)
+
+    def test_no_edit_where_the_author_is_not_known(self):
+        fault = run.CommandError(["gh"], 1, "HTTP 401")
+        code, _, calls = act("edit", "1", text="b", results=[fault])
+        self.assertEqual(code, 1)
+        self.assertNotIn("edit", [part for c, _ in calls for part in c])
 
     def test_waits_for_mergeable(self):
         unknown = json.dumps({"state": "OPEN", "mergeable": "UNKNOWN"})

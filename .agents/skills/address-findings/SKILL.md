@@ -131,13 +131,12 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    naming the new PR in each reply. Skip the rest of this step.
 
    Then keep the PR itself up to date, so that it can be understood without this
-   conversation. Read its `body` and `author` (`pr.py view <pr>`) and change
-   only what the fixes made out of date, with `pr.py edit <pr> --file <file>`,
-   keeping to the [PR description](../common/pr-description.md) format. If
-   neither you nor the user opened the PR, don't edit its description, apart
-   from recording an exemption as step 8 says. Say the rest in one PR comment
-   instead (`pr.py comment <pr> --file <file>`). If you can't tell who opened
-   it, ask the user.
+   conversation. Read its `body` (`pr.py view <pr>`) and change only what the
+   fixes made out of date, with `pr.py edit <pr> --file <file>`, keeping to the
+   [PR description](../common/pr-description.md) format. If the description
+   isn't [yours to change](../common/pr-description.md#whose-you-may-change),
+   leave it, and put what is out of date, and what it should say, in your
+   report.
 
 8. **Reply on each finding** in its thread:
 
@@ -159,7 +158,9 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      long standing or wide ranging exemption from a guardrail is recorded by a
      guardrails PR that merges first, as that section says. Until
      `GUARDRAILS.md` on the default branch lists it, don't post that reply: the
-     finding is waiting on that PR, so say so and leave it open.
+     finding is waiting on that PR, so say so and leave it open. Where the
+     description isn't yours to change, give the user the entry to add, don't
+     post that reply until it is there, and leave the finding open.
    - Waiting on the user or an owner: say what is being asked, and of whom.
      Don't claim it is fixed.
    - Not done: say why.
