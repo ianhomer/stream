@@ -1,6 +1,6 @@
 # Optimise
 
-Recommend five ways to get the same result from the repository for less, without
+Recommend ways to get the same result from the repository for less, without
 changing any of the functionality.
 
 ## Steps
@@ -23,10 +23,9 @@ changing any of the functionality.
 
 ## Report
 
-List the top five, or the number asked for, the biggest saving for the effort
-first, with IDs `CO1` onwards, kept as [Report](SKILL.md#report) says for
-points. Where asked for further candidates, list ones not listed yet. For each,
-give:
+List the biggest saving for the effort first, with IDs `CO1` onwards.
+[Report](SKILL.md#report) says how many to list and how to keep the IDs. For
+each, give:
 
 - the change, in one line
 - the evidence, with `file:line`
@@ -34,6 +33,5 @@ give:
   lines or calls, and otherwise said to be an estimate
 - why behaviour is unchanged
 
-If there are fewer than that, list only those. Don't pad the list. Say what you
-didn't look at. These are recommendations, not failures, so don't report `OK` or
-`FIX`.
+Say what you didn't look at. These are recommendations, not failures, so don't
+report `OK` or `FIX`.
