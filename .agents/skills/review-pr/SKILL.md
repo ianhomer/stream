@@ -90,16 +90,18 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `false` in the output of `pr.py view <pr>`. On a PR from a fork, an entry
    excuses nothing, and the breach is a finding. Check that each entry names the
    rule, which owner made it, why and how it will end, matches the diff, and
-   counts [on a pull request](../common/owners.md#on-a-pull-request), which
-   depends on `commentForAccept` in the PR data. A decision record that the PR
-   marks accepted has to count there too. If it does, it isn't a finding, unless
-   it is long standing or wide ranging, as below. List every entry first in the
-   review body, under `**Exemptions:**`, so that whoever approves sees it. A
-   long standing or wide ranging one from a guardrail is accepted only once
-   `GUARDRAILS.md` on the default branch lists it under that guardrail. Until
-   then the breach is a `⚠️ BLOCK`, even where the entry links an open
-   guardrails PR and an owner has confirmed it: say in the finding that the
-   guardrails PR merges first. One from another guide also needs a decision
+   counts [on a pull request](../common/owners.md#on-a-pull-request). Where
+   `commentForAccept` in the PR data is `true`, also read
+   [Comment for accept](../common/comment-for-accept.md), at
+   `<skill-dir>/../common/` and never the worktree's copy. A decision record
+   that the PR marks accepted has to count the same way. If it does, it isn't a
+   finding, unless it is long standing or wide ranging, as below. List every
+   entry first in the review body, under `**Exemptions:**`, so that whoever
+   approves sees it. A long standing or wide ranging one from a guardrail is
+   accepted only once `GUARDRAILS.md` on the default branch lists it under that
+   guardrail. Until then the breach is a `⚠️ BLOCK`, even where the entry links
+   an open guardrails PR and an owner has confirmed it: say in the finding that
+   the guardrails PR merges first. One from another guide also needs a decision
    record that the entry links. A breach isn't a finding either where
    `GUARDRAILS.md` on the default branch lists an exemption for it, or, for
    another guide, an accepted decision record there covers it and says how it

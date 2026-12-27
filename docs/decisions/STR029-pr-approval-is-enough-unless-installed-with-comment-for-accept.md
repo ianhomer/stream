@@ -45,6 +45,12 @@ pass one before the pull request is approved, without proof of who made it,
 though whoever it names still has to be an owner. `pr-data.py` says which
 applies, and takes settings it can't read as on.
 
+What the skills do only with it on is in
+[comment-for-accept.md](../../.agents/skills/common/comment-for-accept.md), in
+the [common folder](STR022-share-through-a-common-folder.md). Their other pages
+only point to it where `commentForAccept` is `true`, so that an agent with it
+off never loads it.
+
 On or off, a pull request's description lists each guardrail, spec and decision
 record that it changes, so that whoever approves it can see what they approve.
 

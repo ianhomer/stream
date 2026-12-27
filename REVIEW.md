@@ -18,7 +18,7 @@ approves each one recorded at the time. One added or changed later needs a new
 approval, or an owner's comment or review. A review may pass an entry before
 approval without proof of who made it, unless the reviewer installed with
 `install.py --comment-for-accept`: then it counts only once an owner
-[confirms it on the PR](.agents/skills/common/owners.md#on-a-pull-request).
+[confirms it on the PR](.agents/skills/common/comment-for-accept.md).
 Opening the PR, or an agent's note, never makes or approves one. A long standing
 or wide ranging exemption is recorded first, in a guardrails PR that the change
 links: the change can't pass review until `GUARDRAILS.md` on `main` lists it.
