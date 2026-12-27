@@ -24,7 +24,7 @@ tell by eye what is missing.
   is explicit. It reports the five most serious misalignments.
 - When asked what next, it recommends the five changes most worth making, and
   why.
-- When asked for something dinky, it lists three small things to fix.
+- When asked for something mini, it lists three small things to fix.
 - Guardrails and voice are judged by the repository's own guides. Testing and
   GitHub settings are judged by the standard that comes with the check, except
   where the repository records a rule of its own in place of one in the
