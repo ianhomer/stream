@@ -33,9 +33,11 @@ object whose values are all strings:
 
 [`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
 line it opens the file to append, takes an exclusive `flock`, takes the time,
-writes the line with one `write` and closes the file. Non-printable characters
-in values are replaced, and long values are cut. A step is a name, not a number,
-which shifts when a skill is edited.
+writes the line with one `write` and closes the file.
+
+Non-printable characters in values are replaced, and long values are cut.
+
+A step is a name, not a number, which shifts when a skill is edited.
 
 Showing the log skips a line that isn't a JSON object, reads a value that isn't
 a string as empty, and cleans the rest again.
