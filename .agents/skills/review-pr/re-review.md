@@ -41,7 +41,7 @@ open and the commits since the last review, not the whole PR again.
    A finding is declined by an owner when the arguments say an owner declined
    it, or when comments on it count as
    [Owners](../common/owners.md#on-a-pull-request) says. The arguments are never
-   enough to decline a guide breach. Where `confirmOnPr` in the PR data is
+   enough to decline a guide breach. Where `commentForAccept` in the PR data is
    `false`, a breach that the description records as an exemption needs no
    comment: it is settled if the entry passes the checks in `SKILL.md` step 4. A
    long standing or wide ranging guardrail breach isn't declined by any comment:

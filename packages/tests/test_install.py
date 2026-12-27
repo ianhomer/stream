@@ -24,7 +24,7 @@ class InstallTest(unittest.TestCase):
         (self.repo / ".claude/agents/two.md").write_text("agent")
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
 
-    def install(self, mode="stream", protect=None, confirm=None):
+    def install(self, mode="stream", protect=None, comment=None):
         quiet = io.StringIO()
         with contextlib.redirect_stdout(quiet):
             with contextlib.redirect_stderr(quiet):
@@ -34,7 +34,7 @@ class InstallTest(unittest.TestCase):
                     mode,
                     self.app_config,
                     protect,
-                    confirm,
+                    comment,
                 )
         self.output = quiet.getvalue()
         return code
@@ -59,24 +59,24 @@ class InstallTest(unittest.TestCase):
         self.assertFalse(self.saved()["protect_workflows"])
         self.assertIn("Workflow protection is off", self.output)
 
-    def test_confirming_on_a_pr_is_off_unless_asked_for(self):
+    def test_comment_for_accept_is_off_unless_asked_for(self):
         self.assertEqual(self.install(), 0)
-        self.assertFalse(agent.confirm_on_pr(self.app_config))
+        self.assertFalse(agent.comment_for_accept(self.app_config))
 
-    def test_confirming_on_a_pr_stays_until_turned_off(self):
+    def test_comment_for_accept_stays_until_turned_off(self):
         self.assertEqual(self.install(protect=True), 0)
-        for confirm in (True, None):
-            self.assertEqual(self.install(confirm=confirm), 0)
-            self.assertTrue(agent.confirm_on_pr(self.app_config))
-        self.assertEqual(self.install(confirm=False), 0)
-        self.assertFalse(agent.confirm_on_pr(self.app_config))
+        for comment in (True, None):
+            self.assertEqual(self.install(comment=comment), 0)
+            self.assertTrue(agent.comment_for_accept(self.app_config))
+        self.assertEqual(self.install(comment=False), 0)
+        self.assertFalse(agent.comment_for_accept(self.app_config))
         self.assertTrue(self.saved()["protect_workflows"])
 
-    def test_settings_that_cant_be_read_ask_to_confirm(self):
+    def test_settings_that_cant_be_read_ask_for_a_comment(self):
         self.app_config.mkdir()
-        self.settings.write_text('confirm_on_pr = "no"\n')
+        self.settings.write_text('comment_for_accept = "no"\n')
         with contextlib.redirect_stderr(io.StringIO()):
-            self.assertTrue(agent.confirm_on_pr(self.app_config))
+            self.assertTrue(agent.comment_for_accept(self.app_config))
 
     def saved(self):
         return tomllib.loads(self.settings.read_text())

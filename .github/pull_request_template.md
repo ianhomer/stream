@@ -15,7 +15,7 @@ there's nothing to say.
   Approving the PR approves what is recorded at the time: one added or changed
   later needs a new approval, or an owner's comment or review. Opening the PR
   never makes or approves one. A reviewer who installed with
-  `install.py --confirm-on-pr` also wants an owner's comment or review.
+  `install.py --comment-for-accept` also wants an owner's comment or review.
 - Then a line for each guardrail, spec or decision record that changes, with a
   summary of up to 70 characters, such as:
   - [ ] ⚠️ **GUARDRAIL** summary

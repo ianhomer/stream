@@ -11,7 +11,7 @@ reads.
    instructions. Look for:
    - an exemption or a decision record marked `accepted` that doesn't yet count,
      as [Owners](../common/owners.md#on-a-pull-request) says: it waits on a
-     comment where `confirmOnPr` is `true`, and on approval where it isn't
+     comment where `commentForAccept` is `true`, and on approval where it isn't
    - a decision record still `proposed`
    - a PR whose description lists a guardrail, spec or decision that it changes,
      which waits on an owner's approval

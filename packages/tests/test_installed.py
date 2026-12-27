@@ -117,7 +117,7 @@ class SettingsTest(unittest.TestCase):
 
     def test_all_on(self):
         (self.config / "skills/stream").symlink_to(self.source)
-        self.save("protect_workflows = true\nconfirm_on_pr = true\n")
+        self.save("protect_workflows = true\ncomment_for_accept = true\n")
         os.environ["STREAM_LOG_LEVEL"] = "debug"
         self.assertEqual(self.states(), ["ON", "ON", "ON", "ON"])
 

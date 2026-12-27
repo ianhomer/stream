@@ -60,16 +60,16 @@ def config(directory):
         raise AgentError(f"{path} isn't valid TOML: {error}") from error
     except OSError as error:
         raise AgentError(f"Can't read {path}: {error}") from error
-    for key in ("protect_workflows", "confirm_on_pr"):
+    for key in ("protect_workflows", "comment_for_accept"):
         if not isinstance(found.get(key, False), bool):
             raise AgentError(f"{key} isn't true or false in {path}")
     return found
 
 
-def confirm_on_pr(directory):
+def comment_for_accept(directory):
     """Whether an owner has to confirm on a PR, as well as approve it."""
     try:
-        return config(directory).get("confirm_on_pr", False)
+        return config(directory).get("comment_for_accept", False)
     except AgentError as error:
         # It may have asked for it, so don't ask for less
         print(error, file=sys.stderr)

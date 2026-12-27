@@ -15,8 +15,8 @@ With --new, if the PR has a review from review-pr, print only what a re-review
 needs: unresolved threads, threads from or commented on since that review, and
 later review bodies. PR comments are all printed. byOwner says whether the author
 owns the thread's file or, for anything else, the PR's files: true for all,
-false for none, or the list of those they own. confirmOnPr says whether your
-settings ask an owner to confirm on the PR."""
+false for none, or the list of those they own. commentForAccept says whether
+your settings ask an owner to confirm on the PR."""
 
 THREAD_COMMENT = """databaseId createdAt viewerDidAuthor author{login}
   pullRequestReview{databaseId} body"""
@@ -270,8 +270,8 @@ def fetch(number, only_new=False):
         # Better to trust nobody than to stop the review
         found = summarise(pr, only_new)
         found["ownersUnknown"] = str(error)
-    confirm = agent.confirm_on_pr(agent.config_dir())
-    return {"defaultBranch": default, "confirmOnPr": confirm, **found}
+    comment = agent.comment_for_accept(agent.config_dir())
+    return {"defaultBranch": default, "commentForAccept": comment, **found}
 
 
 def dumps(data):

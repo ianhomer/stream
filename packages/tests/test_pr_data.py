@@ -180,13 +180,13 @@ class FetchTest(unittest.TestCase):
             mock.patch.object(pr_data.run, "output", return_value=response),
             mock.patch.object(pr_data.owners, "Owners"),
             mock.patch.object(
-                pr_data.agent, "confirm_on_pr", return_value=True
+                pr_data.agent, "comment_for_accept", return_value=True
             ),
         ):
             found = pr_data.fetch(1)
         self.assertEqual(found["defaultBranch"], "trunk")
         self.assertEqual(found["state"], "OPEN")
-        self.assertTrue(found["confirmOnPr"])
+        self.assertTrue(found["commentForAccept"])
 
 
 class OwnersUnknownTest(unittest.TestCase):
@@ -200,7 +200,7 @@ class OwnersUnknownTest(unittest.TestCase):
             mock.patch.object(pr_data, "fetch_all", return_value=repository),
             mock.patch.object(pr_data.owners, "Owners", side_effect=error),
             mock.patch.object(
-                pr_data.agent, "confirm_on_pr", return_value=False
+                pr_data.agent, "comment_for_accept", return_value=False
             ),
         ):
             found = pr_data.fetch(1)

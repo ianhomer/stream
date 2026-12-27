@@ -94,8 +94,8 @@ There are two modes. The mode isn't remembered, so give it on every run.
 
 Approving a pull request approves the exemptions and decisions it records at the
 time. To have your reviews also ask an owner to confirm each with a comment or
-review on the PR, run `./install.py --confirm-on-pr`. It is remembered until
-`--no-confirm-on-pr`.
+review on the PR, run `./install.py --comment-for-accept`. It is remembered
+until `--no-comment-for-accept`.
 
 If the agent [acts as a GitHub App](#require-your-approval), it may change CI
 workflows. To stop that, see

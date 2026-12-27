@@ -23,7 +23,7 @@ PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
 enforces it."""
-CONFIRM_HELP = """Ask an owner to confirm an exemption, an accepted decision or
+COMMENT_HELP = """Ask an owner to confirm an exemption, an accepted decision or
 a declined guide breach with a comment or review on the PR, or stop asking. Off
 unless you turn it on, and remembered until you turn it off. Without it,
 approving the PR is enough."""
@@ -143,21 +143,23 @@ def set_protection(directory, protect, guide):
         )
 
 
-def set_confirmation(directory, confirm):
-    """Turn confirming on a PR on or off, or leave it where confirm is None,
+def set_comment_for_accept(directory, comment):
+    """Turn comment-for-accept on or off, or leave it where comment is None,
     and say which it is where it was given or is on."""
-    on = agent.config(directory).get("confirm_on_pr", False)
-    if confirm is not None and confirm != on:
-        save_setting(directory, "confirm_on_pr", confirm)
-        on = confirm
+    on = agent.config(directory).get("comment_for_accept", False)
+    if comment is not None and comment != on:
+        save_setting(directory, "comment_for_accept", comment)
+        on = comment
     if on:
-        print("Confirming on a PR is on: an owner comments or reviews there.")
-    elif confirm is False:
-        print("Confirming on a PR is off: approving the PR is enough.")
+        print(
+            "comment-for-accept is on: an owner comments or reviews on the PR."
+        )
+    elif comment is False:
+        print("comment-for-accept is off: approving the PR is enough.")
 
 
 def install(
-    repo, config, mode=CHAIN, app_config=None, protect=None, confirm=None
+    repo, config, mode=CHAIN, app_config=None, protect=None, comment=None
 ):
     """Install what mode has of repo into config. Returns the exit code."""
     # A worktree holds unmerged work, and its links break once it is removed
@@ -174,7 +176,7 @@ def install(
     try:
         directory = app_config or agent.config_dir()
         set_protection(directory, protect, repo / "docs" / "github-app.md")
-        set_confirmation(directory, confirm)
+        set_comment_for_accept(directory, comment)
     except (agent.AgentError, OSError) as error:
         print(f"Not installed: {error}", file=sys.stderr)
         return 1
@@ -211,9 +213,9 @@ def main(argv, repo):
         help=PROTECT_HELP,
     )
     parser.add_argument(
-        "--confirm-on-pr",
+        "--comment-for-accept",
         action=argparse.BooleanOptionalAction,
-        help=CONFIRM_HELP,
+        help=COMMENT_HELP,
     )
     args = parser.parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
@@ -222,5 +224,5 @@ def main(argv, repo):
         Path(config).absolute(),
         args.mode,
         protect=args.protect_workflows,
-        confirm=args.confirm_on_pr,
+        comment=args.comment_for_accept,
     )

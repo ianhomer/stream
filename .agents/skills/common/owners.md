@@ -61,8 +61,8 @@ You still MUST NOT make one for them: record only what an owner made or agreed.
 Opening the PR, or a note that says an owner did, such as an agent's, never
 makes or approves one.
 
-`install.py --confirm-on-pr` also asks the owner to confirm it on the PR. It is
-the reviewer's install that counts: `confirmOnPr` in what
+`install.py --comment-for-accept` also asks the owner to confirm it on the PR.
+It is the reviewer's install that counts: `commentForAccept` in what
 [pr-data.py](pr-data.py) prints says whether yours does.
 
 Where it is `false`, a review may pass what the description records before the

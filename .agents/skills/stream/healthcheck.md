@@ -70,12 +70,12 @@ GraphQL query that `installed.py` sends is a `POST`, but it only reads.
 
 `installed.py` prints a line for each, starting with `ON`, `OFF` or `SKIP`:
 
-| Setting           | On means                                      | Set by                             |
-| ----------------- | --------------------------------------------- | ---------------------------------- |
-| Stream mode       | The `stream` skill is installed               | `install.py --mode`                |
-| Protect workflows | You asked to keep the app from changing CI    | `install.py --protect-workflows`   |
-| Confirm on PR     | An owner confirms on the PR, beyond approval  | `install.py --confirm-on-pr`       |
-| Step log          | The skills' steps are logged, in this session | `STREAM_LOG_LEVEL=debug`           |
+| Setting            | On means                                      | Set by                            |
+| ------------------ | --------------------------------------------- | --------------------------------- |
+| Stream mode        | The `stream` skill is installed               | `install.py --mode`               |
+| Protect workflows  | You asked to keep the app from changing CI    | `install.py --protect-workflows`  |
+| Comment for accept | An owner confirms on the PR, beyond approval  | `install.py --comment-for-accept` |
+| Step log           | The skills' steps are logged, in this session | `STREAM_LOG_LEVEL=debug`          |
 
 They are your choice, so `ON` and `OFF` are neither a pass nor a failure: give
 them no ID or priority, and always list them all, whatever the

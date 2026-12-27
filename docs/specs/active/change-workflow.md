@@ -61,8 +61,8 @@ every step by hand.
 - Only an owner can decline a finding, make an exemption or accept a decision.
   Working on your own branch doesn't need one.
 - Approving a pull request is enough to approve the exemptions and decisions it
-  records at the time. You can choose at install to have an owner confirm them
-  on it too.
+  records at the time. Installed with comment-for-accept, an owner also has to
+  confirm them in a comment or review on it.
 - A pull request lists each guardrail, spec and decision that it changes, so
   that whoever approves it can't miss them.
 - A pull request that the owner's rules let through may merge, even while

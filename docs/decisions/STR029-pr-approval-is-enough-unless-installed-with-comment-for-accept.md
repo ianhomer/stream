@@ -10,7 +10,7 @@ tags: [trust, owner, exemptions, approval, review, install]
 supersedes: STR013
 ---
 
-# PR approval is enough, unless you ask owners to confirm
+# PR approval is enough unless installed with comment-for-accept
 
 ## Context
 
@@ -34,8 +34,9 @@ time. One added or changed later needs a new approval, or an owner's comment or
 review. Opening the pull request, or an agent's note, never makes or approves
 one.
 
-Confirming on the pull request is opt in, with `install.py --confirm-on-pr`,
-which is remembered until `--no-confirm-on-pr`. It is `confirm_on_pr` in
+Confirming on the pull request is opt in, with
+`install.py --comment-for-accept`, which is remembered until
+`--no-comment-for-accept`. It is `comment_for_accept` in
 `~/.config/stream-agent/config.toml`, as
 [STR027](STR027-protect-workflows-only-when-asked.md) keeps its setting. With it
 on, each counts only once an owner confirms it with a comment or review on the
