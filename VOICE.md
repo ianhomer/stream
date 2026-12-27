@@ -5,8 +5,10 @@ agents, code comments and the messages scripts print.
 
 ## V1. Succinct and relevant
 
-Content MUST be succinct and relevant. Cut anything the reader can do without,
-such as a preamble that only announces what comes next.
+Content MUST be succinct and relevant.
+
+- Cut what the reader can do without, such as a preamble.
+- Say each thing once. Elsewhere, link to it.
 
 | Instead of                                       | Write                        |
 | ------------------------------------------------ | ---------------------------- |
@@ -14,14 +16,34 @@ such as a preamble that only announces what comes next.
 
 ## V2. Plain and direct
 
-Use plain words and short sentences. Start with the point, or with what to do:
-"To check everything, run each step in turn."
+Use plain words. Start with the point, or with what to do.
 
-## V3. Say why
+- A sentence SHOULD hold one idea, in 25 words or fewer.
+- A paragraph SHOULD hold one point, in three sentences or fewer.
+- Lead with the rule. Put reasons and exceptions after it.
+- Parallel items or conditions SHOULD be a list or table.
 
-Give the reason for anything that isn't obvious, so that the reader can judge a
-case you didn't foresee: "Make each change in its own worktree, so that we can
-work on several at once."
+Instead of:
+
+> An owner approves an exemption in their own agent session, or with a comment
+> or review on the pull request, or by approving it, which covers what its
+> description records at the time, so a later change needs a new approval.
+
+Write:
+
+> An owner can approve an exemption:
+>
+> - in their own agent session
+> - by commenting on or reviewing the pull request
+> - by approving it, if its description already records the exemption
+>
+> A later change needs a new approval.
+
+## V3. Say why, briefly
+
+Where a rule isn't obvious, give its reason in a clause: "Make each change in
+its own worktree, so that we can work on several at once." Leave out reasons for
+what is obvious.
 
 ## V4. You and we
 
