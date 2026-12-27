@@ -143,8 +143,9 @@ and reports what is missing as a `TIP`:
     script runs `git credential fill` without prompts.
   - A later helper may give that token, where the first gives none.
   - The script never prints the token.
-- The default branch requires a code owner's approval, and every file has a code
-  owner who [can be one](../common/owners.md), with no line that can't be read.
+- The default branch requires a code owner's approval.
+- Every file has an `@user` or `@team` owner that isn't a bot, and every line of
+  the owners file can be read. Team members aren't checked.
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they are reported as

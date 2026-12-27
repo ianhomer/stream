@@ -227,7 +227,12 @@ def approval_is_yours(name, rules):
             f"{found}. Change what it can't read on the default branch.",
         )
     if not owns_everything(text):
-        return TIP, title, "Add '* @<your-login>' to .github/CODEOWNERS."
+        return (
+            TIP,
+            title,
+            "Give each line in CODEOWNERS an @user or @team that isn't a bot, "
+            "and have a '*' line.",
+        )
     if required:
         return OK, title, None
     return TIP, title, "Require 1 approval and review from Code Owners."
