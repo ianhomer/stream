@@ -22,15 +22,15 @@ tell by eye what is missing.
   configured, such as the repository's GitHub settings.
 - It covers the guardrails, testing and voice.
 - It reports whether the guardrails, specs, decisions and implementation agree,
-  and whether each gap between them is explicit. It reports the five most
-  serious misalignments.
+  and whether each gap between them is explicit. It reports the most serious
+  misalignments first.
 - It reports the security vulnerabilities, security risks and unsafe practices
   in the repository, the most serious first. It never shows the value of a
   secret.
-- When asked what to do next, it recommends the five changes most worth making,
-  and why.
-- When asked for something mini, it lists five small things to fix.
-- When asked to optimise, it recommends five ways to get the same result more
+- When asked what to do next, it recommends the changes most worth making, and
+  why.
+- When asked for something mini, it lists small things to fix.
+- When asked to optimise, it recommends ways to get the same result more
   efficiently. None changes what anything does or weakens a safeguard.
 - Guardrails and voice are judged by the repository's own guides. Testing and
   GitHub settings are judged by the standard that comes with the check, except
@@ -77,7 +77,7 @@ tell by eye what is missing.
 - Changing GitHub settings, which are the user's to change.
 - Reviewing a particular change.
 - What is reported of the work in flight, unfinished work and decisions, which
-  [change workflow](change-workflow.md) covers.
+  [change workflow](change-workflow.md) covers, apart from how many are listed.
 
 ## Success
 

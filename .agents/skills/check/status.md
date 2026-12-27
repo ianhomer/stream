@@ -25,7 +25,9 @@ to act.
    - What is needed from the user, first.
    - Each open PR, with its link, review, open findings and anything blocking
      it. Say which reviews are underway and which are due.
-   - What you can do next, and offer to do it.
+
+   Then say what you can do next, and offer to do it. Always give this: it
+   doesn't count towards the five.
 
 ## Reading the output
 

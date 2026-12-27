@@ -30,7 +30,9 @@ machine, so it finds work that other sessions left.
    - Then commits with no PR, or that a PR merged or closed without.
    - Then open PRs and what is needed, as [status](status.md#steps) says.
    - Then work in progress.
-   - What you can do next, and offer to do it.
+
+   Then say what you can do next, and offer to do it. Always give this: it
+   doesn't count towards the five.
 
    Say that nothing is unfinished only if every part is empty and was checked.
 
