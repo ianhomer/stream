@@ -71,8 +71,10 @@ skill.
 
 ## Conventions
 
-- Scripts run on Python 3.11 and later, with only the standard library, and work
-  on macOS and Linux.
+- Scripts run on Python 3.11 and later, and work on macOS and Linux.
+- Scripts may use a third-party library that adds value. Read
+  [STR003](docs/decisions/STR003-write-scripts-in-python.md) before adding the
+  first one.
 - Logic goes in a module in `packages/stream/`, with unit tests in
   `packages/tests/`. A script anywhere else only calls it.
 - A skill does one thing and runs no other skill. Only `stream` chains them. See
