@@ -253,7 +253,8 @@ def approval_is_yours(name, rules):
             f"Nobody counts as an owner, as owners.py can't read CODEOWNERS "
             f"{found}. Change what it can't read on the default branch.",
         )
-    found = owners.Owners(None, (location, text))
+    teams = agent.team_owners(agent.config_dir())
+    found = owners.Owners(None, (location, text), teams)
     lines = deciding_rules(found.rules)
     if not owns_everything(lines):
         return (
@@ -267,7 +268,8 @@ def approval_is_yours(name, rules):
         "default branch."
     )
     try:
-        nobody = no_members(lines, found)
+        # Without lookups, GitHub alone judges who is in a team
+        nobody = no_members(lines, found) if teams else []
     except Unlisted as error:
         detail = (
             f"Can't tell who the owners are, as GitHub didn't list {error}. "

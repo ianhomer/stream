@@ -42,6 +42,9 @@ though their commits are yours.
    | Actions         | Read-only      | Read the logs of failed CI runs |
    | Workflows       | Read and write | Push changes to CI workflows    |
 
+   The organisation permission **Members: Read-only** is only needed if you run
+   `./install.py --team-owners`, to count team members as owners.
+
    Never grant **Administration**, which can change the rules in step 2. See
    [Limits](#limits) for the risk of **Workflows**, and
    [protect your workflows](#protect-your-workflows) to stop it.

@@ -62,7 +62,7 @@ def config(directory):
         raise AgentError(
             f"Can't read {path}: {error}. Check its permissions."
         ) from error
-    for key in ("protect_workflows", "comment_for_accept"):
+    for key in ("protect_workflows", "comment_for_accept", "team_owners"):
         if not isinstance(found.get(key, False), bool):
             raise AgentError(
                 f"{key} isn't true or false in {path}. "
@@ -79,6 +79,16 @@ def comment_for_accept(directory):
         # It may have asked for it, so don't ask for less
         print(error, file=sys.stderr)
         return True
+
+
+def team_owners(directory):
+    """Whether to look up who is in a team that CODEOWNERS names."""
+    try:
+        return config(directory).get("team_owners", False)
+    except AgentError as error:
+        # Without the lookup, nobody more is trusted
+        print(error, file=sys.stderr)
+        return False
 
 
 def settings(directory):

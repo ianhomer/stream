@@ -9,7 +9,7 @@ import argparse
 import re
 import sys
 
-from stream import run
+from stream import agent, run
 
 DESCRIPTION = """Print who owns each path, and who gh is signed in as.
 With --by, say instead whether those logins between them own every file
@@ -18,10 +18,17 @@ concerned.
 Only reads. Exit codes:
   0  they do, or without --by, the owners were printed
   1  they don't
-  2  it can't tell, so treat nobody as an owner"""
+  2  it can't tell, so treat nobody as an owner
+
+A team stands for nobody unless install.py --team-owners turned lookups on."""
 
 # Where GitHub looks, in order. It uses the first that's there
 LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
+
+NOT_LOOKED_UP = (
+    "Not looked up, so their members don't count: {}. To count them, run "
+    "install.py --team-owners and give the app Members: Read-only."
+)
 
 # A user, team, app or email address
 OWNER = re.compile(r"@[\w.-]+(/[\w.-]+)?(\[bot\])?|[^@\s#]+@[^@\s#]+")
@@ -159,8 +166,11 @@ def named(lines, path):
 class Owners:
     """The owners of a repository's files. Asks GitHub for each thing once."""
 
-    def __init__(self, default, found=None):
-        """found is what codeowners() gave, for a caller that has asked it."""
+    def __init__(self, default, found=None, teams=False):
+        """found is what codeowners() gave, for a caller that has asked it.
+        teams is whether to look up who is in a team.
+        """
+        self.teams = teams
         self.location, text = found or codeowners(default)
         # Read every line now, so that a bad one stops any answer
         self.rules = list(rules(text or ""))
@@ -176,7 +186,7 @@ class Owners:
                     "-q",
                     ".[].login",
                 )
-            elif not can_own(name):
+            elif not can_own(name) or ("/" in name and not self.teams):
                 logins = []
             elif "/" in name:
                 org, team = name[1:].split("/", 1)
@@ -195,6 +205,19 @@ class Owners:
         """The logins, in lower case, of a path's owners."""
         names = named(self.rules, path) or [None]
         return set().union(*(self.members(name) for name in names))
+
+    def skipped(self, paths):
+        """The teams named for the paths that aren't looked up."""
+        if self.teams:
+            return []
+        return sorted(
+            {
+                name
+                for path in paths
+                for name in named(self.rules, path)
+                if "/" in name and can_own(name)
+            }
+        )
 
     def owns(self, login, paths):
         """Whether a login owns every one of the paths."""
@@ -281,15 +304,20 @@ def main(argv):
         parser.error("give a path, --pr or --no-file")
     try:
         default = lines_of("repos/{owner}/{repo}", "-q", ".default_branch")
-        owners = Owners(default[0])
+        teams = agent.team_owners(agent.config_dir())
+        owners = Owners(default[0], teams=teams)
         paths = concerned(owners, args.paths, args.pr, args.no_file)
+        skipped = owners.skipped(paths)
+        note = [NOT_LOOKED_UP.format(", ".join(skipped))] if skipped else []
         if args.by:
             counts, lines = verdict(owners, args.by, paths)
-            print("\n".join(lines))
+            print("\n".join(lines + note))
             return 0 if counts else 1
         for path in paths:
             logins = ", ".join(sorted(owners.of(path))) or "nobody"
             print(f"{path}: {logins}")
+        for line in note:
+            print(line)
     except (run.CommandError, Unreadable) as error:
         print(f"Can't tell who the owners are: {error}", file=sys.stderr)
         return 2

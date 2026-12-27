@@ -147,7 +147,9 @@ class OwnersTest(unittest.TestCase):
     def test_a_team_stands_for_its_members(self):
         teams = {"orgs/org/teams/core/members": ["Ann"]}
         with repository("* @org/core a@b.com @app[bot]", teams=teams):
-            self.assertEqual(owners.Owners("main").of("a"), {"ann"})
+            found = owners.Owners("main", teams=True)
+            self.assertEqual(found.of("a"), {"ann"})
+            self.assertEqual(found.skipped(["a"]), [])
 
     def test_an_owner_owns_every_path(self):
         with repository("a @ann\nb @bob"):
@@ -187,7 +189,45 @@ class OwnersTest(unittest.TestCase):
                 owners.Owners("main")
 
 
+class TeamLookupOffTest(unittest.TestCase):
+    def owners(self, text):
+        # No teams given, so a call to list one would raise KeyError
+        with repository(text):
+            found = owners.Owners("main")
+            return found, found.of("a")
+
+    def test_a_team_alone_leaves_nobody(self):
+        found, logins = self.owners("* @org/core")
+        self.assertEqual(logins, set())
+        self.assertEqual(found.skipped(["a"]), ["@org/core"])
+
+    def test_users_beside_a_team_still_count(self):
+        self.assertEqual(self.owners("* @org/core @Ann")[1], {"ann"})
+
+    def test_says_how_to_turn_it_on(self):
+        for by, code in ((["--by", "boss"], 1), ([], 0)):
+            out = io.StringIO()
+            with (
+                self.subTest(by=by),
+                repository("* @org/core"),
+                mock.patch.object(
+                    owners.agent, "team_owners", return_value=False
+                ),
+                redirect_stdout(out),
+            ):
+                self.assertEqual(owners.main([*by, "a"]), code)
+            self.assertIn("@org/core", out.getvalue())
+            self.assertIn("install.py --team-owners", out.getvalue())
+
+
 class VerdictTest(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.object(
+            owners.agent, "team_owners", return_value=False
+        )
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     CODEOWNERS = "* @boss\na @ann\nb @bob"
 
     def run_main(self, *argv, **repo):

@@ -8,6 +8,11 @@ of each file concerned. That's whoever `CODEOWNERS` on the default branch names
 for it, or a repository admin where it names no one. What covers no file needs
 an owner of the `CODEOWNERS` file.
 
+A team's members count only where the agent was installed with
+`install.py --team-owners`. Otherwise a team stands for nobody here, though
+GitHub still enforces its approval. Users named beside it count, and a file that
+only a team owns has no owner that can be checked, admins included.
+
 Different owners can each agree their part, and until every part is agreed it
 doesn't count. A user needn't be an owner to work on their own branch.
 

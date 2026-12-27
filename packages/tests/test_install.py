@@ -24,7 +24,7 @@ class InstallTest(unittest.TestCase):
         (self.repo / ".claude/agents/two.md").write_text("agent")
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
 
-    def install(self, mode="stream", protect=None, comment=None):
+    def install(self, mode="stream", protect=None, comment=None, teams=None):
         quiet = io.StringIO()
         with contextlib.redirect_stdout(quiet):
             with contextlib.redirect_stderr(quiet):
@@ -35,6 +35,7 @@ class InstallTest(unittest.TestCase):
                     self.app_config,
                     protect,
                     comment,
+                    teams,
                 )
         self.output = quiet.getvalue()
         return code
@@ -71,6 +72,22 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(self.install(comment=False), 0)
         self.assertFalse(agent.comment_for_accept(self.app_config))
         self.assertTrue(self.saved()["protect_workflows"])
+
+    def test_team_owners_stays_off_until_asked_for(self):
+        self.assertEqual(self.install(), 0)
+        self.assertFalse(agent.team_owners(self.app_config))
+        for teams in (True, None):
+            self.assertEqual(self.install(teams=teams), 0)
+            self.assertTrue(agent.team_owners(self.app_config))
+            self.assertIn("Members: Read-only", self.output)
+        self.assertEqual(self.install(teams=False), 0)
+        self.assertFalse(agent.team_owners(self.app_config))
+
+    def test_settings_that_cant_be_read_look_up_no_team(self):
+        self.app_config.mkdir()
+        self.settings.write_text('team_owners = "yes"\n')
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertFalse(agent.team_owners(self.app_config))
 
     def test_settings_that_cant_be_read_ask_for_a_comment(self):
         self.app_config.mkdir()
