@@ -11,7 +11,7 @@ List five small things in the repository that could be fixed.
 2. **Keep only small ones:** each is fixed in a few lines, with nothing to agree
    first.
 3. **Leave out work in flight** and what has been ruled out, as
-   [what next](what-next.md#steps) says.
+   [next](next.md#steps) says.
 4. **Confirm each one** by reading the files it is about.
 
 ## Report

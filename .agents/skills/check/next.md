@@ -1,4 +1,4 @@
-# What next
+# Next
 
 Recommend the five changes most worth making to the repository.
 
