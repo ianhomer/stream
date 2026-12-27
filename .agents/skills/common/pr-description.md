@@ -5,9 +5,10 @@
 Change the description only of a PR that the account you are signed in as
 opened. Never change another's, the user's included when you are signed in as
 something else, by any means. `pr.py edit` refuses to, so where you don't know
-that you opened it, try that: it is safe. Where another's is out of date or
-lacks something, such as an exemption, leave it, and tell the user what it
-should say, so that they or its author can act.
+that you opened it, try that: it is safe.
+
+Where another's is out of date or lacks something, such as an exemption, leave
+it. Tell the user what it should say, so that they or its author can act.
 
 ## Writing it
 
@@ -20,14 +21,16 @@ It has two parts:
 - **Why:** the problem or request, and what should be true once it is merged.
   The review judges the diff against this. It opens the description, with no
   heading.
-- **Handover:** only what the reader needs to act on or decide, such as a choice
-  you made that they didn't ask for, manual testing you recommend and what it
-  should show, what wasn't verified, and risks. It goes under a `## Handover`
-  heading, as short paragraphs with no subheadings. Leave the section out if
-  there's nothing to say.
+- **Handover:** only what the reader needs to act on or decide, such as:
+  - a choice you made that they didn't ask for
+  - manual testing you recommend, and what it should show
+  - what wasn't verified, and risks
+
+  It goes under a `## Handover` heading, as short paragraphs with no
+  subheadings. Leave the section out if there's nothing to say.
 
 Each thing you add costs the reader attention, so leave out general advice and
-anything that wouldn't change what they do. Apart from the
+anything that wouldn't change what they do. Outside the
 [checklist below](#guardrails-specs-and-decisions), use a todo (`- [ ]`) only
 for a step they must do themselves, such as cleaning up an existing machine, and
 say when and why. Put a command in a `bash` block.
@@ -45,9 +48,10 @@ record, list each in the Handover, after any exemptions, one line each:
 ```
 
 A line is for one guardrail, spec or record, not for a file. An index or README
-of them doesn't count. Leave the boxes for the reader to tick. When a later
-commit changes what belongs there, update the list, keeping the ticks of lines
-that still say the same.
+of them doesn't count.
+
+Leave the boxes for the reader to tick. When a later commit changes what belongs
+there, update the list, keeping the ticks of lines that still say the same.
 
 ## Exemptions
 

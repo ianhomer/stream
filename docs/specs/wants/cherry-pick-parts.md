@@ -10,8 +10,8 @@ tags: [skills, agents, install, portability]
 ## Need
 
 A developer who wants one skill, and not the rest, can't tell what else it
-needs. The skills use each other and the Python modules behind their scripts, so
-a part copied on its own can have broken links and scripts that don't run.
+needs. The skills use each other and Python modules. A part copied on its own
+can have broken links and scripts that don't run.
 
 ## Requirements
 

@@ -6,9 +6,13 @@ import sys
 
 from stream import app_setup, run
 
-DESCRIPTION = """Check the active rulesets on the default branch of the
-repository, by default that of the current directory. Changes nothing. Exits 0
-if all checks pass, 1 if something needs fixing, 2 if it can't check."""
+DESCRIPTION = """Check the active rulesets on the default branch
+of the repository, by default that of the current directory. Changes nothing.
+
+Exit codes:
+  0  all checks pass
+  1  something needs fixing
+  2  it can't check"""
 
 # Rules that hold back a merge by being there
 BLOCKING = (
@@ -197,7 +201,9 @@ def fetch(repo=None):
 
 def main(argv):
     parser = argparse.ArgumentParser(
-        prog="branch-rules.py", description=DESCRIPTION
+        prog="branch-rules.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("repo", nargs="?", metavar="owner/repo")
     args = parser.parse_args(argv)

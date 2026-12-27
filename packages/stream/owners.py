@@ -10,10 +10,14 @@ import sys
 
 from stream import run
 
-DESCRIPTION = """Print who owns each path, and who gh is signed in as. With
---by, say instead whether those logins between them own every file concerned.
-Only reads. Exits 0, 1 if they don't, or 2 if it can't tell, when nobody is to
-be treated as an owner."""
+DESCRIPTION = """Print who owns each path, and who gh is signed in as.
+With --by, say instead whether those logins between them own every file
+concerned.
+
+Only reads. Exit codes:
+  0  they do, or without --by, the owners were printed
+  1  they don't
+  2  it can't tell, so treat nobody as an owner"""
 
 # Where GitHub looks, in order. It uses the first that is there
 LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
@@ -182,7 +186,11 @@ def verdict(owners, logins, paths):
 
 
 def main(argv):
-    parser = argparse.ArgumentParser(prog="owners.py", description=DESCRIPTION)
+    parser = argparse.ArgumentParser(
+        prog="owners.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("paths", nargs="*", metavar="path")
     parser.add_argument(
         "--by",

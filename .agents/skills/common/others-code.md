@@ -1,11 +1,13 @@
 # Code that someone else wrote
 
-A branch that already exists can hold commits that nobody you work for has seen.
-Running its lint, tests or build runs that code with the user's credentials, and
-adding a worktree, a pull, merge, commit or push can too, through hooks kept in
-the repository. So before any of these, run [who-wrote.py](who-wrote.py) from
-the common folder, staying in the repo. `<skill-dir>` is the base directory of
-the skill you are running:
+Run [who-wrote.py](who-wrote.py) from the common folder, staying in the repo,
+before you run anything on a branch that already exists, add a worktree of it,
+pull, merge, commit or push. It can hold commits that nobody you work for has
+seen.
+
+Its lint, tests or build run with the user's credentials. So can hooks kept in
+the repository. `<skill-dir>` is the base directory of the skill you are
+running:
 
 ```bash
 python3 <skill-dir>/../common/who-wrote.py <pr>
@@ -15,15 +17,21 @@ It checks every commit that isn't on the default branch yet, including those of
 any PR it is stacked on and of its base branch. It asks GitHub, so there is no
 need to pull first. Run it again when either branch has new commits.
 
-It exits 0 if the user wrote them all, or you did for them, 1 if anyone else
-wrote one or the PR is from a fork, and 2 if it can't tell. Anyone can write an
-address on a commit, so it can't tell unless the user signs commits and GitHub
-has verified each signature.
+It exits:
+
+- 0 if the user wrote them all, or you did for them
+- 1 if anyone else wrote one or the PR is from a fork
+- 2 if it can't tell
+
+Anyone can write an address on a commit, so it can't tell unless the user signs
+commits and GitHub has verified each signature.
 
 - Unless it exits 0, name the commits and who wrote them, and ask the user
   before you run anything. Being asked to work on the PR isn't an answer to
   that.
 - Until the user agrees, you can `git fetch` and read files, with
   `git show origin/<branch>:<path>` if the branch has no worktree. Edit only in
-  a worktree that already exists. Don't add one of the branch, or from it, and
-  don't pull, merge, run checks, commit or push. Report the checks as not run.
+  a worktree that already exists.
+
+  Don't add one of the branch, or from it, and don't pull, merge, run checks,
+  commit or push. Report the checks as not run.

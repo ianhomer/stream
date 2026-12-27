@@ -146,7 +146,9 @@ def token(directory):
             "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {jwt}",
         },
-    )["token"]
+    ).get("token")
+    if not made:
+        raise AgentError("GitHub's reply had no token")
     # mkstemp's file is readable by this user only
     handle, temporary = tempfile.mkstemp(dir=cache_dir(directory))
     with os.fdopen(handle, "w") as file:

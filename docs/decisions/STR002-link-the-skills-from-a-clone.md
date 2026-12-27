@@ -19,9 +19,9 @@ copied from the README failed when run a second time.
 ## Decision
 
 [`install.py`](../../install.py) links each skill and agent into `~/.claude`, or
-`$CLAUDE_CONFIG_DIR`. It is safe to run again, never replaces what is already
-there and refuses to run from a worktree, which holds unmerged work and whose
-links would break once it is removed.
+`$CLAUDE_CONFIG_DIR`. It is safe to run again and never replaces what is already
+there. It refuses to run from a worktree, which holds unmerged work and whose
+links would break once removed.
 
 ## Consequences
 

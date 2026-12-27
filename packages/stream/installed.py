@@ -8,10 +8,12 @@ from pathlib import Path
 
 from stream import agent, app_setup, install, run, step_log
 
-DESCRIPTION = """Check that the skills and agents of this clone are linked into
-Claude Code's user config, and that what they need is on this machine, and say
-which optional settings are on. Changes nothing. Exits 1 if something needs
-fixing, which a setting that is off doesn't."""
+DESCRIPTION = """Check that this clone's skills and agents are linked
+into Claude Code's user config. Check that this machine has what they need, and
+say which optional settings are on.
+
+Changes nothing, and exits 1 if something needs fixing, which a setting that is
+off doesn't."""
 
 COMMANDS = ("git", "gh")
 
@@ -199,7 +201,9 @@ def check(repo, config):
 
 def main(argv, repo):
     argparse.ArgumentParser(
-        prog="installed.py", description=DESCRIPTION
+        prog="installed.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     ).parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
     config = Path(config).absolute()

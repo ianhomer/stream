@@ -1,7 +1,6 @@
 # Decisions
 
-Report the decisions that are waiting on an owner. It changes nothing, and only
-reads.
+Report the decisions that are waiting on an owner. Change nothing.
 
 ## Steps
 

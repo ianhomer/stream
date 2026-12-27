@@ -37,8 +37,8 @@ exists. A gap that is described wrongly is still a misalignment.
   [Rules](SKILL.md#rules) accept, makes a gap explicit. List an exemption as
   they say. [Owners](../common/owners.md) says who can make one.
 - **Between specs, decisions and implementation:** any statement of it will do,
-  such as a record's consequences or a spec's open questions, even in a source
-  that doesn't bind.
+  even in a source that doesn't bind. Such as a record's consequences or a
+  spec's open questions.
 
 Confirm each misalignment by reading both sides. A search that finds nothing
 isn't enough to say that something is missing.

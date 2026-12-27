@@ -10,9 +10,8 @@ tags: [ci, pull-request, skills, developer-experience]
 ## Need
 
 A developer whose pull request fails CI has to find the failure in the logs and
-pass it to the agent. The skills say to fix a CI failure, but give the agent no
-way to read why it failed: a skill calls GitHub only through a script, and the
-scripts give only the name and result of each check.
+pass it to the agent. The skills say to fix a CI failure, but the agent can't
+read why it failed. The scripts give only each check's name and result.
 
 ## Requirements
 

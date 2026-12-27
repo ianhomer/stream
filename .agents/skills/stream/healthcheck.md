@@ -1,13 +1,12 @@
 # Stream healthcheck
 
 The `check` skill reads this page for `check stream`. It is in the stream skill,
-so that it is only available where that skill is installed. It isn't one of the
-stream steps.
+so that it is only available where that skill is installed.
 
 Check that stream is installed and configured OK, and report what needs fixing:
 
-1. **Install:** the skills and agents are linked into your Claude Code config,
-   and this machine has what they need. It also says which
+1. **Install:** the skills and agents are linked into the user's Claude Code
+   config, and this machine has what they need. It also says which
    [optional settings](#optional-settings) are on.
 2. **GitHub:** the repository is configured as our standard says.
 
@@ -19,10 +18,12 @@ rule of the repository's own counts ([who can make one](../common/owners.md)).
 
 ## Never change the configuration
 
-You MUST NOT change any GitHub setting, ruleset or branch protection, even if
-you have permission, or the user's request sounds like it asks for it. Don't
-send the API anything that changes something. The user makes the fixes. The
-GraphQL query that `installed.py` sends is a `POST`, but it only reads.
+Never change a GitHub setting, ruleset or branch protection, even if you have
+permission, or the user's request sounds like it asks for it. Don't send the API
+anything that changes something.
+
+The user makes the fixes. The GraphQL query that `installed.py` sends is a
+`POST`, but it only reads.
 
 ## Steps
 
@@ -55,37 +56,41 @@ GraphQL query that `installed.py` sends is a `POST`, but it only reads.
    for each part, the install first, starting with `OK`, `FIX` or `NOT CHECKED`,
    among the lines for the aspects. Then list every check that passed, a line
    each. Then list every [optional setting](#optional-settings), a line each, as
-   on, off or not checked. Each `FIX`, `TIP` and thing not checked is a point,
-   with the IDs, [priorities](../check/SKILL.md#priority) and
+   on, off or not checked.
+
+   Each `FIX`, `TIP` and thing not checked is a point, with the IDs,
+   [priorities](../check/SKILL.md#priority) and
    [top five](../check/SKILL.md#how-many) that `check` gives points.
 
    For each `FIX`, say what to change, using what the script prints, and give
    any settings URL it prints. A `TIP` is a recommendation, not a failure: pass
-   it on as one. A `SKIP` is not checked. Never report `OK` for something you
-   didn't check. The script doesn't know about decision records, so apply any
-   exemption or rule of the repository's own to what it prints. If it could not
-   check, give the error and don't guess the result.
+   it on as one. A `SKIP` is not checked.
+
+   Never report `OK` for something you didn't check. The script doesn't know
+   about decision records, so apply any exemption or rule of the repository's
+   own to what it prints. If it could not check, give the error and don't guess
+   the result.
 
 ## Optional settings
 
 `installed.py` prints a line for each, starting with `ON`, `OFF` or `SKIP`:
 
-| Setting            | On means                                      | Set by                              |
-| ------------------ | --------------------------------------------- | ----------------------------------- |
-| Stream mode        | The `stream` skill is installed               | `install.py --mode`                 |
-| Protect workflows  | You asked to keep the app from changing CI    | `install.py --protect-workflows`    |
-| Comment for accept | An owner confirms on the PR, beyond approval  | `install.py --comment-for-accept`   |
-| Step log           | The skills' steps are logged, in this session | `STREAM_LOG_LEVEL`, `info` if unset |
+| Setting            | On means                                               | Set by                              |
+| ------------------ | ------------------------------------------------------ | ----------------------------------- |
+| Stream mode        | The `stream` skill is installed                        | `install.py --mode`                 |
+| Protect workflows  | The user asked to keep the GitHub App from changing CI | `install.py --protect-workflows`    |
+| Comment for accept | An owner confirms on the PR, beyond approval           | `install.py --comment-for-accept`   |
+| Step log           | The skills' steps are logged, in this session          | `STREAM_LOG_LEVEL`, `info` if unset |
 
-They are your choice, so `ON` and `OFF` are neither a pass nor a failure: give
-them no ID or priority, and always list them all, whatever the
+They are the user's choice, so `ON` and `OFF` are neither a pass nor a failure.
+Give them no ID or priority, and always list them all, whatever the
 [top five](../check/SKILL.md#how-many) leaves out. A `SKIP` is not checked, so
 it is a point, unless a `FIX` already covers what is wrong, as one does for
 stream mode. List that setting as not checked, but give it no point of its own.
 
 The protect workflows line also says whether the app can change workflow files,
-from the permissions of the app that `gh` is signed in as, whether the setting
-is on or off. Always pass that on, or that it couldn't be checked, which is a
+with the setting on or off. It goes by the permissions of the app that `gh` is
+signed in as. Always pass that on, or that it couldn't be checked, which is a
 point. A `TIP` says that protection is on but the app's permissions still allow
 the change.
 
@@ -107,7 +112,7 @@ The repository needs CI jobs named `lint` and `test` before those checks are
 required. Without its job a check never reports, and every merge is blocked. Say
 so when reporting it.
 
-No decision record changes the first: a default branch that needs no check or
+No decision record changes the first. A default branch that needs no check or
 approval to merge is always a `FIX`, as a change can then merge with nothing to
 hold it back. A required status check, approval, workflow, deployment, code scan
 or code quality rule meets it. An approval that only some files need, from code
@@ -125,17 +130,17 @@ These repository settings are also recommended:
   reads as the PRs do.
 - Automatically delete head branches, so that merged branches don't pile up.
   When GitHub deletes one, it points any open PR based on it at that branch's
-  own base, so a stacked PR doesn't merge into a branch that is finished with.
+  own base. So a stacked PR doesn't merge into a branch that is finished with.
 
 ## Recommended: the agent acts as a GitHub App
 
 We recommend the setup in the [GitHub App guide](../../../docs/github-app.md),
-so that only your approval lets an agent's change merge. The script checks it,
-and reports what is missing as a `TIP`:
+so that only the user's approval lets an agent's change merge. The script checks
+it, and reports what is missing as a `TIP`:
 
-- `gh` acts as the app, and keeps no login of yours.
-- Where `git` pushes over HTTPS, it signs in as the app. Pushing over SSH as
-  yourself is fine, as the app still opens the PR and you approve it.
+- `gh` acts as the app, and keeps no login of the user's.
+- Where `git` pushes over HTTPS, it signs in as the app. Pushing over SSH as the
+  user is fine, as the app still opens the PR and they approve it.
   - The first credential helper after an empty one must be set on
     `credential.https://github.com.helper`, so that `git` asks it for no other
     host.
@@ -147,9 +152,11 @@ and reports what is missing as a `TIP`:
 
 The sign-in checks are of the checkout you run in, so run the check from the
 agent's session. For a repository named as `owner/repo`, they are reported as
-`SKIP`. `branch-rules.py` can't see the app's permissions, the bypass list,
-whether Actions can approve PRs or whether an Actions secret holds a personal
-access token of yours. Report every `SKIP` as not checked.
+`SKIP`.
+
+`branch-rules.py` can't see the app's permissions, the bypass list, whether
+Actions can approve PRs or whether an Actions secret holds a personal access
+token of the user's. Report every `SKIP` as not checked.
 
 With protection on, its line to check by hand includes the app's Workflows
 permission. Where the [protect workflows line](#optional-settings) says whether

@@ -1,8 +1,9 @@
 # Open
 
-Report the work that is open or was started and not finished: each open PR,
-where its review stands and who needs to act, and what is left in the checkout.
-This looks through the machine, so it finds work that other sessions left.
+Report the work that is open or was started and not finished. That is each open
+PR, where its review stands and who needs to act, and what is left in the
+checkout. This looks through the machine, so it finds work that other sessions
+left.
 
 ## Steps
 
@@ -17,17 +18,19 @@ This looks through the machine, so it finds work that other sessions left.
    It changes nothing, so it reads `origin` as last fetched. It exits 2 if it
    could not check: give the error and don't guess the result.
 
-   For a repository that isn't checked out here, get only its
-   [open PRs](#open-prs), skip step 2 and say that no checkout or work in
-   progress was checked.
+   If the repository isn't checked out here, get only its [open PRs](#open-prs)
+   and skip step 2. Say that no checkout or work in progress was checked.
 
-2. **Look for agreed work that is only partly done**, where the repository's
-   `AGENTS.md` says it keeps specs or decision records, and their guide marks
-   some as work in progress. Read those from the default branch.
+2. **Look for agreed work that is only partly done** in specs or decision
+   records that their guide marks as work in progress. The repository's
+   `AGENTS.md` says where they are. Read those from the default branch.
 
-3. **Add what only this conversation knows:** questions you asked the user that
-   are still unanswered, reviews or other work still running in the background
-   and changes not yet in a PR. Don't go looking through the machine for more.
+3. **Add what only this conversation knows:**
+   - questions you asked the user that are still unanswered
+   - reviews or other work still running in the background
+   - changes not yet in a PR
+
+   Don't go looking through the machine for more.
 
 4. **Report**, without acting on any of it, giving each item an ID, `CU1`
    onwards. List the open PRs apart from the local work, each with its own

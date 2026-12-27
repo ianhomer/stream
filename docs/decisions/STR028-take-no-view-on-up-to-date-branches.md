@@ -12,17 +12,14 @@ tags: [github, ruleset, merge, auto-merge, healthcheck]
 
 ## Context
 
-Whether to require branches to be up to date before merging is each repository
-owner's decision, and the stream flow works either way. Requiring it stops two
-PRs that each pass from breaking the default branch together. It also means a PR
+The healthcheck recommended requiring up to date branches, though that is each
+owner's choice and the stream flow works either way. Requiring it stops two PRs
+that each pass from breaking the default branch together. It also means a PR
 that falls behind has to be updated and reviewed again before it can merge.
-
-The healthcheck recommended the setting, which takes a side on a choice that
-isn't stream's to make.
 
 ## Decision
 
-Stream takes no view on whether a repository requires branches to be up to date
+We take no view on whether a repository requires branches to be up to date
 before merging. The healthcheck neither checks nor recommends it, in this
 repository or any other.
 
@@ -34,7 +31,6 @@ repository or any other.
 
 ## Rejected alternatives
 
-- Recommend the setting, and record an exception in each repository that leaves
-  it off: the choice is the owner's, so there is nothing to make an exception
-  from.
+- Recommend the setting, and record an exception where a repository leaves it
+  off. The choice is the owner's, so there is nothing to make an exception from.
 - Recommend leaving it off: that is a view too.

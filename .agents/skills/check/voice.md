@@ -9,6 +9,7 @@ Check that what the repository says is in its tone of voice.
    people. Read the files, as a search for known phrases misses most breaches.
    Skip generated and third party files, and text quoted as an example of what
    not to write.
-3. Report each breach with the rule, `file:line` and suggested wording. A breach
-   of a MUST or MUST NOT, or of a rule with no key word, is a `FIX`, and of a
-   SHOULD or SHOULD NOT is a `TIP`.
+3. Report each breach with the rule, `file:line` and suggested wording. Mark
+   each:
+   - `FIX`: a breach of a MUST or MUST NOT, or of a rule with no key word
+   - `TIP`: a breach of a SHOULD or SHOULD NOT

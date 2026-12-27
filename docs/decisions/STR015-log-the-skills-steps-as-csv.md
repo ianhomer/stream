@@ -12,10 +12,9 @@ tags: [harness, logging, sandbox]
 
 ## Context
 
-We want to follow how far the skills have got, and later to check that they took
-their steps in order, as the [step log spec](../specs/active/step-log.md) says.
-Several agents and scripts can run at once, and the log must not depend on one
-harness.
+We want to follow the skills' progress, and later check that they took their
+steps in order. See the [step log spec](../specs/active/step-log.md). Several
+agents and scripts can run at once, and the log must not depend on one harness.
 
 ## Decision
 
@@ -32,10 +31,17 @@ time,repo,branch,pr,skill,step,status,note,level
 ```
 
 [`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
-line it opens the file to append, takes an exclusive `flock`, takes the time,
-writes the line with one `write` and closes the file. Commas and control
-characters in values are replaced, so nothing is quoted. New columns go on the
-end. A step is a name, not a number, which shifts when a skill is edited.
+line it:
+
+1. opens the file to append
+2. takes an exclusive `flock`
+3. takes the time
+4. writes the line with one `write`
+5. closes the file
+
+Commas and control characters in values are replaced, so nothing is quoted. New
+columns go on the end. A step is a name, not a number, which shifts when a skill
+is edited.
 
 Scripts log what they change, with no `skill`. An agent logs a step itself, with
 `steps.py`, only where no script runs.

@@ -22,14 +22,14 @@ A review takes every rule it judges by, exemption records included, from the
 default branch on `origin`. [`pr_setup.py`](../../packages/stream/pr_setup.py)
 prints `AGENTS.md` and `REVIEW.md` from there, and the review reads the other
 guides and records from there. Where the default branch has no copy of a guide,
-the PR's copy may add to what is checked, never relax it, and the review says
-that it is the PR's own.
+the PR's copy may add to what is checked, never relax it. The review says that
+it is the PR's own.
 
 ## Consequences
 
 - A change to a rule takes effect only once merged.
-- On a stacked PR, an exemption record added by its unmerged base doesn't count
-  yet, so the breach is a finding unless the PR's description marks it.
+- On a stacked PR, an unmerged base's exemption record doesn't count yet. The
+  breach is a finding unless the PR's description marks it.
 - The script can't know every guide, so reading the others from the default
   branch rests on the reviewer following the skill.
 - The reviewer may still have the checkout's `AGENTS.md` in its context.

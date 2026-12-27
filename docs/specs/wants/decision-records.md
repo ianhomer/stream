@@ -43,8 +43,8 @@ records stop being true, and an agent follows them just as faithfully.
 
 ## Success
 
-An agent new to the repository can tell from its records what to do and why, and
-is not led wrong by an out of date one.
+An agent new to the repository can tell from its records what to do and why. Out
+of date records don't mislead it.
 
 # TODOs
 

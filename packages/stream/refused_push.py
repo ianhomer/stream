@@ -6,9 +6,10 @@ from pathlib import Path
 
 from stream import agent
 
-DESCRIPTION = """Print the path of each page to follow, besides pushing.md,
-when a push is refused: the one for workflow protection where that is on in your
-settings, or they can't be read, and nothing where it is off."""
+DESCRIPTION = """Print the path of any page to follow, besides
+pushing.md, when a push is refused. That is the page on workflow protection,
+where protection is on in your settings or they can't be read. Where it is off,
+print nothing."""
 
 PAGE = (
     Path(__file__).resolve().parents[2]

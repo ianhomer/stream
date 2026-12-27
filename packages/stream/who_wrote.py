@@ -11,10 +11,14 @@ import sys
 from stream import pr_data, run, step_log
 from stream.status import printable
 
-DESCRIPTION = """Say whether the user wrote every commit of a PR, of the PRs it
-is stacked on and of its base branch, leaving out what is on the default branch.
-Only reads. Exits 0 if so, 1 if anyone else wrote one or the PR is from a fork,
-2 if it can't tell, such as when a commit has no verified signature."""
+DESCRIPTION = """Say whether the user wrote every commit of a PR, of
+the PRs it is stacked on and of its base branch. Commits on the default branch
+are left out. Only reads.
+
+Exit codes:
+  0  the user wrote them all
+  1  someone else wrote one, or the PR is from a fork
+  2  it can't tell, such as when a commit has no verified signature"""
 
 QUERY = """
 query($owner:String!,$repo:String!,$pr:Int!){
@@ -48,8 +52,8 @@ def git_config(*args):
 
 
 def fetch_refs(number):
-    """The commits to look at, by what they are, the default branch's, and
-    whether the PR is from a fork.
+    """The tip commits to check, keyed by what each is, the default branch's
+    commit and whether the PR is from a fork.
     """
     response = run.repeatable(
         ["gh", "api", "graphql", "-F", "owner={owner}", "-F", "repo={repo}"]
@@ -137,7 +141,9 @@ def check(number):
 
 def main(argv):
     parser = argparse.ArgumentParser(
-        prog="who-wrote.py", description=DESCRIPTION
+        prog="who-wrote.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("pr", type=pr_data.pr_number)
     args = parser.parse_args(argv)

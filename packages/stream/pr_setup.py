@@ -11,13 +11,20 @@ from pathlib import Path
 
 from stream import pr_actions, pr_data, run, step_log, worktrees
 
-DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
-the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
-default branch. The diff is what changed since the last review-pr review, or
-the whole PR if there is none. With --underway, also mark the head commit as
-under review. Does nothing more if the PR isn't open, and fails if Git config
-has a filter other than Git LFS. With --remove, take away what an earlier run
-made, given the directory that it printed."""
+DESCRIPTION = """Print the PR data and add a worktree of the head
+commit. Then print the diff, lines naming removed files, AGENTS.md and
+REVIEW.md. The two guides are as on the default branch.
+
+The diff is what changed since the last review-pr review, or the whole PR if
+there is none.
+
+With --underway, also mark the head commit as under review.
+
+Does nothing more if the PR isn't open. Fails if Git config has a filter other
+than Git LFS.
+
+With --remove, take away what an earlier run made, given the directory that it
+printed."""
 
 # What the directories that this makes are called
 # No implementation worktree starts with pr-, so these can't be mistaken
@@ -44,9 +51,8 @@ SAFE_CONFIG = {"core.hooksPath": os.devnull, "core.fsmonitor": "false"}
 DIFF = ["git", "diff", "--no-ext-diff", "--no-textconv"]
 
 # Filters can't be turned off, as Git LFS needs them. A filter can run the PR's
-# code in too many ways to refuse each, so these are the only ones that a review
-# starts with: what git lfs install writes, with and without --skip-smudge, and
-# none
+# code in too many ways to refuse each. So a review starts only with none, or
+# with what git lfs install writes, with or without --skip-smudge
 SAFE_FILTERS = {
     "",
     "git-lfs clean -- %f",
@@ -284,7 +290,9 @@ def log_setup(number, status):
 
 def main(argv):
     parser = argparse.ArgumentParser(
-        prog="pr-setup.py", description=DESCRIPTION
+        prog="pr-setup.py",
+        description=DESCRIPTION,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     what = parser.add_mutually_exclusive_group(required=True)
     what.add_argument("pr", nargs="?", type=pr_data.pr_number)
