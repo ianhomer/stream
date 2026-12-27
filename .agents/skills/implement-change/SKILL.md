@@ -1,9 +1,17 @@
 ---
 name: implement-change
-description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews or review comments.
+description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews or review comments. It can't see the conversation, so pass as arguments the whole request and what was said that bears on it, such as choices made, answers, what an owner said and who said it, the open PR that it follows up, and whether to turn on auto-merge.
+context: fork
+agent: change-implementer
 ---
 
 # Implement Change
+
+This runs in a subagent that can't see the conversation or ask the user
+questions. All it has from the conversation is the skill's arguments. Where a
+step below, or one that it links to, says to ask or tell the user, put it in the
+report (step 9), leave what depends on the answer undone, and carry on with the
+rest.
 
 Every change goes through its own branch, worktree and pull request. This helps
 us ship small changes often, and get feedback on each one quickly. Follow the
@@ -103,8 +111,9 @@ its own.
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title, and a description. If the change needs an
    unmerged PR, add `--base <that-branch>`. Add `--auto-merge` only if you were
-   asked to turn on auto-merge, and never turn it on for a PR that is already
-   open. If the branch already has a PR, update its description with
+   asked to turn on auto-merge, and leave it out if anything asked for is not in
+   the PR, such as what waits on an answer. Never turn it on for a PR that is
+   already open. If the branch already has a PR, update its description with
    `pr.py edit <pr> --file <file>` when it no longer matches, but only if it is
    [yours to change](../common/pr-description.md#whose-you-may-change). If it
    isn't, tell the user what is out of date. Write it as
@@ -113,7 +122,7 @@ its own.
    If the change records what an owner said on the PR,
    [acknowledge it](../common/owners.md#acknowledge-it) once it is pushed.
 
-9. **Report** the PR URL, the worktree path, what changed, what was verified and
-   what wasn't. Reviewing and merging the PR aren't part of this skill, so don't
-   claim either. Don't wait for, watch or poll CI checks, as they are enforced
-   at merge time.
+9. **Report** the PR URL, the branch, the worktree path, what changed, what was
+   verified and what wasn't, with any questions. Reviewing and merging the PR
+   aren't part of this skill, so don't claim either. Don't wait for, watch or
+   poll CI checks, as they are enforced at merge time.

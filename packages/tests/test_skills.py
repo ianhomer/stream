@@ -13,7 +13,7 @@ LINK = re.compile(r"\]\(([^)#]*owners\.md)[)#]")
 OWNERS = ROOT / ".agents" / "skills" / "common" / "owners.md"
 # The skills that G7 says stand alone, and their agent definitions
 ALONE = {
-    "implement-change": None,
+    "implement-change": "change-implementer",
     "review-pr": "pr-reviewer",
     "address-findings": "findings-fixer",
 }

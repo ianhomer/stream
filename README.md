@@ -59,10 +59,10 @@ step yourself, [install in standalone mode](#install).
 
 ## Install
 
-`./install.py` links the skills and the `pr-reviewer` and `findings-fixer`
-agents into `~/.claude` (or `$CLAUDE_CONFIG_DIR`), with the `common` folder of
-scripts and pages that the skills share. Run it from a clone on `main`, not from
-a worktree.
+`./install.py` links the skills and the `pr-reviewer`, `findings-fixer` and
+`change-implementer` agents into `~/.claude` (or `$CLAUDE_CONFIG_DIR`), with the
+`common` folder of scripts and pages that the skills share. Run it from a clone
+on `main`, not from a worktree.
 
 It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
