@@ -14,11 +14,13 @@ repository or team already has a review process. A review now always posts its
 findings on the pull request, where they can conflict with that process and add
 to what others have to read.
 
+Keeping findings local is an alternative to sharing them on the pull request,
+not a replacement for it.
+
 ## Requirements
 
 - A local review doesn't conflict with other review processes on the pull
   request, or give others more to read.
-
 - A review has two modes: one shares its findings on the pull request, and one
   keeps them local.
 - Local findings are recorded in a Markdown file, one for each pull request of
