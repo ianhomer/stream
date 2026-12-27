@@ -25,7 +25,8 @@ work on several at once."
 
 ## V4. You and we
 
-Call the reader "you" and the project "we", with contractions such as "don't"
+Call the reader "you" and the project "we", except in a rule that names who it
+binds, such as "An agent MUST NOT". You SHOULD use contractions, such as "don't"
 and "isn't". Give instructions as commands, such as "Don't merge the PR".
 
 ## V5. Exact and honest
@@ -37,8 +38,9 @@ copied, such as `make lint`. Say what isn't tested, enforced or known, as in
 ## V6. Requirement words
 
 Keep MUST, MUST NOT, SHOULD, SHOULD NOT and MAY, in capitals, for rules that a
-change is judged by, as [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119)
-defines them. Elsewhere, say it plainly.
+change is judged by, as [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+[RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) define them. Elsewhere, say
+it plainly.
 
 ## V7. Messages say what to do
 
