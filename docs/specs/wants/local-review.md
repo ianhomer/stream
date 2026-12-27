@@ -21,6 +21,9 @@ findings local is an alternative to sharing them, not a replacement.
   request, or give others more to read.
 - A review has two modes: one shares its findings on the pull request, and one
   keeps them local.
+- The mode is a setting of the local install, so reviews there use one mode or
+  the other, without being told in each request.
+- It is clear which mode is enabled.
 - Local findings are recorded in a Markdown file, one for each pull request of
   each repository.
 - A person can read that file and understand it on its own.
@@ -31,7 +34,8 @@ findings local is an alternative to sharing them, not a replacement.
 - Nothing from a local review, neither a finding nor a reply to one, is sent to
   GitHub.
 - Local mode allows no exemptions: a finding that the change breaks one of the
-  repository's guides is fixed, or the review is moved to shared mode.
+  repository's guides is fixed, or the setting is changed to shared mode and the
+  pull request reviewed again.
 - Sharing on the pull request works as it does now.
 - The review and findings skills each still work on their own, as
   [G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
@@ -51,8 +55,8 @@ shows no finding or reply.
 
 # TODOs
 
-- Which mode is the default, and how is the other chosen: in each request, by a
-  setting for you, or by the repository?
+- Which mode applies where the setting was never chosen? Sharing would keep what
+  happens now.
 - Where is the file kept? Outside the repository, such as beside the step log in
   `~/.local/state/stream`, it can't be committed by mistake and outlasts a
   worktree.
