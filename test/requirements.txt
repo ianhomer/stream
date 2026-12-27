@@ -1,6 +1,14 @@
-# pip only installs a file that matches one of these hashes. ruff has a separate
-# file for each platform, so all are listed for make setup to work on any of
-# them. Replace them all when you change the version.
+# pip only installs a file that matches one of these hashes. rumdl and ruff have
+# a separate file for each platform, so all are listed for make setup to work on
+# any of them. Replace them all when you change a version.
+rumdl==0.4.4 \
+    --hash=sha256:1ad668807d1ea4a81c1b5cbf01b72c9d0f9450e944609a01d9353c6c297c249c \
+    --hash=sha256:3303358c144a11bae1639ef2c1cb1a4ba3a5fe9856774e1e1233ca0ac80c26ec \
+    --hash=sha256:4314c06f033b890f83c35f7c498858bf0ef1ba8ffe421e96283cb69bcc7570f6 \
+    --hash=sha256:557f5e32394e2c09f5e67c55e12c2dc7392baad0bf75aaac860efce15d9b91b8 \
+    --hash=sha256:b5459b4d1bfafd57178bd1d2d2c9b839b13c0d5d4fb199d83008e137539105fd \
+    --hash=sha256:e900aed0e2de2ab91f2589daf9c91b8c8b345d190ff4c0f603c47f68338e7cc0 \
+    --hash=sha256:f3bde9523f3f9cc18e23d5f53cf9e9593d908e0471337ef9844fb313f4929b69
 ruff==0.12.2 \
     --hash=sha256:093ea2b221df1d2b8e7ad92fc6ffdca40a2cb10d8564477a987b44fd4008a7be \
     --hash=sha256:09e4cf27cc10f96b1708100fa851e0daf21767e9709e1649175355280e0d950e \

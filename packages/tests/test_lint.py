@@ -1,6 +1,5 @@
 import contextlib
 import io
-import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,88 +59,42 @@ class RuffTest(unittest.TestCase):
         self.assertFalse(passed)
 
 
-class PinnedNodeTest(unittest.TestCase):
-    def find(self, on_path, installed=()):
-        with tempfile.TemporaryDirectory() as temp:
-            home = Path(temp)
-            for version in installed:
-                node = home / ".nvm/versions/node" / version / "bin/node"
-                node.parent.mkdir(parents=True)
-                node.touch(mode=0o755)
-            path = "/usr/bin/node" if on_path else None
-            with (
-                mock.patch.object(lint.shutil, "which", return_value=path),
-                mock.patch.object(lint.run, "output", return_value=on_path),
-            ):
-                found = lint.pinned_node("2.0.0", home)
-            return found and found.as_posix().removeprefix(home.as_posix())
+class RumdlTest(unittest.TestCase):
+    def check(self, files, found, fix=False):
+        with (
+            mock.patch.object(lint, "find_tool", return_value=found),
+            mock.patch.object(lint.subprocess, "run") as run,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            run.return_value.returncode = 0
+            return lint.check_rumdl(Path(), files, fix), run
 
-    def test_uses_the_node_on_path_of_that_version(self):
-        self.assertEqual(self.find("v2.0.0"), "/usr/bin")
-
-    def test_takes_that_version_from_nvm(self):
-        found = self.find("v3.0.0", ["v2.0.0", "v3.0.0"])
-        self.assertEqual(found, "/.nvm/versions/node/v2.0.0/bin")
-
-    def test_takes_no_other_version(self):
-        self.assertIsNone(self.find("v3.0.0", ["v3.0.0"]))
-
-
-class PrettierTest(unittest.TestCase):
-    def check(self, node):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            (root / ".node-version").write_text("2.0.0\n")
-            with (
-                mock.patch.object(
-                    lint, "find_tool", return_value=Path("prettier")
-                ),
-                mock.patch.object(lint, "pinned_node", return_value=node),
-                mock.patch.object(lint.subprocess, "run") as run,
-                contextlib.redirect_stdout(io.StringIO()),
-            ):
-                run.return_value.returncode = 0
-                return lint.check_prettier(root, ["notes.md"], False), run
-
-    def test_takes_no_file_name_as_an_option(self):
-        _, run = self.check(Path("/pinned/bin"))
-        self.assertEqual(run.call_args.args[0][-2:], ["--", "notes.md"])
-
-    def test_puts_the_pinned_node_first(self):
-        passed, run = self.check(Path("/pinned/bin"))
+    def test_lints_only_markdown(self):
+        passed, run = self.check(["script", "notes.md"], Path("rumdl"))
         self.assertTrue(passed)
-        path = run.call_args.kwargs["env"]["PATH"]
-        self.assertEqual(path.split(os.pathsep)[0], str(Path("/pinned/bin")))
+        command = run.call_args.args[0]
+        self.assertEqual(command[-2:], ["--", "notes.md"])
+        self.assertNotIn("--fix", command)
 
-    def test_looks_for_prettier_with_the_pinned_node(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            (root / ".node-version").write_text("2.0.0\n")
-            with (
-                mock.patch.object(
-                    lint, "pinned_node", return_value=Path("/pinned/bin")
-                ),
-                mock.patch.object(lint, "find_tool", return_value=None) as find,
-                contextlib.redirect_stdout(io.StringIO()),
-            ):
-                lint.check_prettier(root, ["notes.md"], False)
-        path = find.call_args.args[2]["PATH"]
-        self.assertEqual(path.split(os.pathsep)[0], str(Path("/pinned/bin")))
+    def test_writes_when_fixing(self):
+        _, run = self.check(["notes.md"], Path("rumdl"), fix=True)
+        self.assertIn("--fix", run.call_args.args[0])
 
-    def test_does_not_run_without_the_pinned_node(self):
-        passed, run = self.check(None)
-        self.assertFalse(passed)
+    def test_does_not_run_without_markdown_files(self):
+        passed, run = self.check(["script"], None)
+        self.assertTrue(passed)
         run.assert_not_called()
+
+    def test_fails_when_rumdl_is_missing(self):
+        passed, _ = self.check(["notes.md"], None)
+        self.assertFalse(passed)
 
 
 class OnPathTest(unittest.TestCase):
-    def find(self, name, printed, requirements="ruff==4.5.6\n"):
+    def find(self, name, printed, requirements="rumdl==1.2.3\nruff==4.5.6\n"):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "test").mkdir()
-            (root / "test/package.json").write_text(
-                '{"devDependencies": {"prettier": "1.2.3"}}'
-            )
             (root / "test/requirements.txt").write_text(requirements)
             with (
                 mock.patch.object(lint.shutil, "which", return_value=name),
@@ -150,7 +103,7 @@ class OnPathTest(unittest.TestCase):
                 return lint.on_path(root, name)
 
     def test_takes_the_pinned_version(self):
-        self.assertEqual(self.find("prettier", "1.2.3"), Path("prettier"))
+        self.assertEqual(self.find("rumdl", "rumdl 1.2.3"), Path("rumdl"))
         self.assertEqual(self.find("ruff", "ruff 4.5.6"), Path("ruff"))
 
     def test_takes_the_pinned_version_when_hashes_follow(self):
@@ -159,7 +112,7 @@ class OnPathTest(unittest.TestCase):
         self.assertIsNone(self.find("ruff", "ruff 4.5.60", pin))
 
     def test_takes_no_other_version(self):
-        self.assertIsNone(self.find("prettier", "1.2.4"))
+        self.assertIsNone(self.find("rumdl", "rumdl 1.2.4"))
         self.assertIsNone(self.find("ruff", "ruff 4.5.60"))
 
 
@@ -169,7 +122,7 @@ class OnlyChangedTest(unittest.TestCase):
         self.assertEqual(found, ["b"])
 
     def test_all_when_the_config_changes(self):
-        for name in (".prettierrc.json", ".python-version"):
+        for name in (".rumdl.toml", ".python-version"):
             found = lint.only_changed(["a", "b"], [name])
             self.assertEqual(found, ["a", "b"])
 

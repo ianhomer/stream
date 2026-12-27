@@ -26,7 +26,8 @@ the standard library, and run on macOS and Linux with the Python in
 
 - The scripts can be unit tested.
 - The scripts need no Python packages. Lint does: `ruff`, pinned in
-  [`test/requirements.txt`](../../test/requirements.txt).
+  [`test/requirements.txt`](../../test/requirements.txt), and `rumdl`, as
+  [STR026](STR026-lint-markdown-with-rumdl.md) says.
 - You need that Python version on your machine.
 
 ## Rejected alternatives

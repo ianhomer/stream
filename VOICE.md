@@ -49,7 +49,7 @@ fix it, it SHOULD also say how.
 
 | Instead of           | Write                                                             |
 | -------------------- | ----------------------------------------------------------------- |
-| Dependency error.    | `prettier not found. Run: make setup`                             |
+| Dependency error.    | `rumdl not found. Run: make setup`                                |
 | Installation failed. | `Not installed: run this from the main checkout, not a worktree.` |
 
 ## V8. British spelling and sentence case

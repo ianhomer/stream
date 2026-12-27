@@ -14,9 +14,9 @@ if you've not tried a change to one, say so.
 
 You only need to do this once. Run commands from the root of the checkout.
 
-1. Install the Python in [`.python-version`](.python-version), the Node.js in
-   [`.node-version`](.node-version) and `pnpm`. **Changes your machine**
-2. Install Prettier and ruff, in the main checkout. A worktree uses the main
+1. Install the Python in [`.python-version`](.python-version).
+   **Changes your machine**
+2. Install rumdl and ruff, in the main checkout. A worktree uses the main
    checkout's copy. **Changes your machine**\
    `make setup`\
    runs in: 1s once downloaded
@@ -86,13 +86,13 @@ session using the checkout.
 
 ### Lint problems
 
-- **`prettier not found` or `ruff not found`:** lint uses the copy that
+- **`rumdl not found` or `ruff not found`:** lint uses the copy that
   `make setup` installs, or one on `PATH` of the same version. Run `make setup`
   in the main checkout.
-- **`node <version> not found`:** lint only runs the Node.js in
-  [`.node-version`](.node-version), from `PATH` or `nvm`. Install that version.
 - **Python formatting fails:** `make lint-fix` runs `ruff format`.
-- **Markdown formatting fails:** Prettier wraps Markdown, so don't wrap by hand.
+- **Markdown lint fails:** `make lint-fix` fixes most of it. rumdl wraps
+  Markdown, so don't wrap by hand. Its rules are in
+  [`.rumdl.toml`](.rumdl.toml).
 
 ### Tests
 
