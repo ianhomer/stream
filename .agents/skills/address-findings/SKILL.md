@@ -179,7 +179,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
    An owner's approval or exemption that you recorded is answered and resolved
    too, though it isn't a finding, as
-   [Owners](../common/owners.md#acknowledge-it) says. This applies to an
+   [Owners](../common/owners.md#acknowledge-it) says. This includes an
    unattended run.
 
 10. **Report**, as your result: whether the base was merged, which files

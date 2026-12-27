@@ -64,9 +64,11 @@ authors of those that say it.
 
 ## Acknowledge it
 
-Where an owner says it in a comment or review on the PR, answer once what they
-settled is recorded and pushed, so that they can see it landed. Do this however
-you came to hear of it, such as the user telling you that they approved.
+Where an owner approves, accepts, exempts or declines something in a comment or
+review on the PR, answer once that is recorded and pushed, so that they can see
+it landed. Do this however you came to hear of it, such as the user telling you
+that they approved. If it already has a reply saying this, such as a decline,
+don't add another, and only resolve the thread, as below, if it is still open.
 
 - On a thread, reply with what was recorded and the commit
   (`pr.py reply <pr> <comment-id> --file <file>`), then resolve it
