@@ -28,9 +28,10 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
 - An exemption MUST be recorded: in a prominent section of the pull request's
-  description if it is for that change alone, or in an accepted decision record
-  if it is long standing or wide ranging. It says which rule it is from, who
-  made it, why and how it will end.
+  description if it is for that change alone, or in this file, under the
+  guardrail it is from, if it is long standing or wide ranging. A decision
+  record MUST NOT be used. It says which rule it is from, who made it, why and
+  how it will end.
 - An exemption covers only what it names. It doesn't change the guardrail or add
   an exclusion to it.
 
@@ -165,9 +166,9 @@ A check reports, so you can run it at any time without it changing anything.
 
 ### Exemptions
 
-`check` doesn't meet this guardrail yet. These are exempt until a later change
-removes them, as STR020 records. A change that fixes one MUST remove it from
-this list.
+`check` doesn't meet this guardrail yet. @ianhomer exempts these, as fixing them
+is left to a later change. A change that fixes one MUST remove it from this
+list.
 
 | What `check` does                                       | How it ends                |
 | ------------------------------------------------------- | -------------------------- |
