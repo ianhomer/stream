@@ -9,11 +9,15 @@ tags: [review, findings, pull-request, local]
 
 ## Need
 
-A developer may want a pull request reviewed, and its findings fixed, without
-putting the findings on the pull request for others to see. A review now always
-posts them there.
+A developer may want a pull request reviewed, and its findings fixed, where the
+repository or team already has a review process. A review now always posts its
+findings on the pull request, where they can conflict with that process and add
+to what others have to read.
 
 ## Requirements
+
+- A local review doesn't conflict with other review processes on the pull
+  request, or give others more to read.
 
 - A review has two modes: one shares its findings on the pull request, and one
   keeps them local.
