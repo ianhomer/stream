@@ -1,7 +1,7 @@
 ---
 name: check
-description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
-argument-hint: "[guardrails|testing|voice|alignment|status|what next] [owner/repo]"
+description: Check aspects of a repository and report what needs fixing - its guardrails (GUARDRAILS.md is met), testing (tests and lint are set up well), voice (VOICE.md is followed) and, only when named, alignment (guardrails, specs, decisions and implementation agree). Also reports the status of work in flight (open PRs, reviews, findings and actions needed from the user), unfinished work (in the checkout and on GitHub) and what next (the top five recommended changes). Use when the user says "check", "/check", "assess this repo", "check guardrails", "check testing", "check voice", "check alignment", "check status", "what's in flight", "what needs my attention", "check unfinished", "is there any unfinished work", "check what next" or "what should we do next". Checking only reports; a fix or an accepted point is then recorded in a PR. Not for GitHub settings or how stream is set up (stream-healthcheck), reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+argument-hint: "[guardrails|testing|voice|alignment|status|unfinished|what next] [owner/repo]"
 ---
 
 # Check
@@ -32,6 +32,10 @@ GitHub settings aren't an aspect: the
 `status` isn't an aspect: it reports on the work, not the repository. Run it
 only when asked for, by following [status.md](status.md), and report as it says
 instead of as [Report](#report) does.
+
+`unfinished` isn't an aspect either: it reports work that was left unfinished.
+Run it only when asked for, by following [unfinished.md](unfinished.md), and
+report as it says.
 
 `what next` isn't an aspect either: it recommends changes. Run it only when
 asked for, by following [what-next.md](what-next.md), and report as it says.
