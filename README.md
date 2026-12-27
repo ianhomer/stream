@@ -104,8 +104,23 @@ proof.
 
 ## Require your approval
 
-A local agent that uses your GitHub login can act as you. To have merging need
-your approval, [set it up to act as a GitHub App](docs/github-app.md), then run
+A local agent that uses your GitHub login can act as you. Acting as a GitHub App
+instead helps in two ways:
+
+- **The agent can't approve a pull request for you.** Its `gh` acts as the app,
+  and where the repository requires a code owner's approval, the app's doesn't
+  count. This doesn't stop an agent that sets out to act as you (see
+  [Limits](docs/github-app.md#limits)).
+- **You can use the approval flow on your own.** GitHub doesn't let you approve
+  a pull request you opened. The app opens the agent's pull requests, so you can
+  approve them.
+
+The app is a handy way to try this at a small scale, not the only way to keep
+approval separate. In a larger team, for example, a colleague can approve. We
+don't recommend the app at enterprise scale, where individuals don't normally
+have access to create their own GitHub Apps.
+
+To use it, [set up the GitHub App](docs/github-app.md), then run
 `/stream-healthcheck` from the agent's session.
 
 ## Testing
