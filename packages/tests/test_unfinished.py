@@ -98,7 +98,7 @@ class UnfinishedTest(unittest.TestCase):
         )
 
     def test_leaves_out_review_worktrees(self):
-        review = self.root / "pr-1-review"
+        review = self.root / "pr-1-abc-review" / "wt-review"
         self.git("worktree", "add", "--detach", str(review))
         (review / "new").write_text("new")
         self.assertEqual(self.section("Uncommitted"), ["- nothing"])
@@ -133,6 +133,61 @@ class UnfinishedTest(unittest.TestCase):
         self.git("switch", "feat")
         self.commit("late")
         self.assertIn("open PR #1 doesn't", self.section("Branches")[0])
+
+    def push_from_elsewhere(self, ref):
+        """A commit that another clone pushes, which this one doesn't have."""
+        other = self.root / "other"
+        origin = str(self.root / "origin.git")
+        self.git("clone", origin, str(other), cwd=self.root)
+        for key, value in (
+            ("user.name", "Test"),
+            ("user.email", "test@example.com"),
+            ("commit.gpgsign", "false"),
+        ):
+            self.git("config", key, value, cwd=other)
+        self.git("commit", "--allow-empty", "-m", "elsewhere", cwd=other)
+        self.git("push", "origin", f"HEAD:{ref}", cwd=other)
+        return self.git("rev-parse", "HEAD", cwd=other)
+
+    def test_commits_only_on_origin_are_unfinished(self):
+        self.push_from_elsewhere("refs/heads/theirs")
+        self.assertEqual(
+            self.section("Branches"), ["- origin/theirs: 1 commit; no PR"]
+        )
+
+    def test_a_head_that_only_the_pr_has_is_fetched(self):
+        self.branch("feat")
+        self.git("push", "origin", "feat")
+        other = self.push_from_elsewhere("refs/pull/1/head")
+        self.git("push", "origin", "--delete", "feat")
+        # The PR's head is the other clone's commit, on top of nothing of ours
+        self.pull("feat", other)
+        self.assertIn("(merged) didn't", self.section("Branches")[0])
+        self.assertEqual(self.git("cat-file", "-t", other), "commit")
+
+    def test_says_when_it_cannot_tell(self):
+        self.branch("feat")
+        self.pull("feat", "0" * 40)
+        self.assertIn("can't tell", self.section("Branches")[0])
+
+    def test_a_branch_pushed_under_another_name(self):
+        tip = self.branch("here")
+        self.git("push", "-u", "origin", "here:there")
+        self.pull("there", tip, "OPEN")
+        self.assertEqual(self.section("Branches"), ["- nothing"])
+
+    def test_lists_untracked_files_whatever_the_config_says(self):
+        self.git("config", "status.showUntrackedFiles", "no")
+        (self.repo / "new").write_text("new")
+        self.assertIn("1 file", self.section("Uncommitted")[0])
+
+    def test_runs_no_hook(self):
+        ran = self.root / "ran"
+        self.git("config", "hook.spy.command", f"touch {ran}")
+        self.git("config", "hook.spy.event", "reference-transaction")
+        self.push_from_elsewhere("refs/heads/theirs")
+        self.section("Branches")
+        self.assertFalse(ran.exists())
 
     def test_commits_on_the_default_branch_are_unfinished(self):
         self.commit("local")

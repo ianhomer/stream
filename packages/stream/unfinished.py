@@ -2,31 +2,28 @@
 
 import argparse
 import json
-import re
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from stream import run, status
+from stream import pr_setup, run, status
 
 DESCRIPTION = """Print the unfinished work in the current directory's
 repository: uncommitted changes, commits that haven't merged, stashes and open
 PRs. It fetches from origin, and changes nothing else."""
-
-# Neither a hook nor a file system monitor runs, as either could run code from
-# the checkout
-GIT = ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false"]
-
-# The worktrees of reviews, which hold nobody's work
-REVIEW = re.compile(r"pr-\d+-review")
 
 # The most PRs to look through for one that a branch was merged by
 PR_LIMIT = 1000
 PR_FIELDS = "number,state,headRefName,headRefOid,isCrossRepository"
 
 
-def git(*args, cwd=None):
-    return run.output([*GIT, *args], cwd=cwd)
+def git(*args, cwd=None, limit=run.LIMIT):
+    """Run git with no hook or file system monitor, as either could run code
+    from the checkout."""
+    env = dict(os.environ)
+    pr_setup.set_safe_config(env)
+    return run.output(["git", *args], cwd=cwd, env=env, limit=limit)
 
 
 def succeeds(*args):
@@ -67,13 +64,31 @@ def worktrees():
     return found
 
 
+def of_a_review(path):
+    """Whether a worktree is one that a review made, which holds no work."""
+    path = Path(path)
+    parent = path.parent.name
+    return (
+        path.name == pr_setup.WORKTREE
+        and parent.startswith(pr_setup.PREFIX)
+        and parent.endswith(pr_setup.SUFFIX)
+    )
+
+
 def uncommitted(trees):
     """A line for each worktree with changes that aren't committed."""
     lines = []
     for path, head, branch in trees:
-        if REVIEW.fullmatch(Path(path).name):
+        if of_a_review(path):
             continue
-        changed = git("status", "--porcelain", cwd=path).splitlines()
+        # Without a lock, as another session may be using the worktree
+        changed = git(
+            "--no-optional-locks",
+            "status",
+            "--porcelain",
+            "--untracked-files=normal",
+            cwd=path,
+        ).splitlines()
         where = status.printable(f"{path} ({branch or 'detached'})")
         if changed:
             lines.append(f"{where}: {plural(len(changed), 'file')}")
@@ -85,18 +100,31 @@ def uncommitted(trees):
     return lines
 
 
+def have(pull):
+    """Whether the head of a PR is here, fetching it if need be."""
+    commit = f"{pull['headRefOid']}^{{commit}}"
+    if succeeds("cat-file", "-e", commit):
+        return True
+    # A deleted branch can leave commits that only the PR still has
+    succeeds("fetch", "--quiet", "origin", f"pull/{pull['number']}/head")
+    return succeeds("cat-file", "-e", commit)
+
+
 def verdict(tip, pulls):
     """Why a branch with commits of its own is unfinished, or None."""
-    for pull in pulls:
-        if pull["state"] == "OPEN":
-            if contains(pull["headRefOid"], tip):
-                # It is listed with the open PRs
-                return None
-            return f"has commits that open PR #{pull['number']} doesn't"
-    for pull in pulls:
-        if tip == pull["headRefOid"] or contains(pull["headRefOid"], tip):
-            # Merged, or closed by someone who chose to drop it
+    if any(tip == pull["headRefOid"] for pull in pulls):
+        return None
+    unknown = None
+    for pull in sorted(pulls, key=lambda p: p["state"] != "OPEN"):
+        if not have(pull):
+            unknown = pull
+        elif contains(pull["headRefOid"], tip):
+            # On an open PR, merged, or closed by someone who chose to drop it
             return None
+        elif pull["state"] == "OPEN":
+            return f"has commits that open PR #{pull['number']} doesn't"
+    if unknown:
+        return f"can't tell whether PR #{unknown['number']} has its commits"
     if pulls:
         latest = max(pulls, key=lambda pull: pull["number"])
         return (
@@ -106,38 +134,61 @@ def verdict(tip, pulls):
     return "no PR"
 
 
-def branches(default, pulls):
-    """A line for each branch with work that has no PR to finish it."""
-    base = f"refs/remotes/origin/{default}"
+def refs(prefix):
+    """The name, commit and upstream of each ref under a prefix."""
     listed = git(
         "for-each-ref",
-        "--format=%(refname:short) %(objectname) %(upstream:short)",
-        "refs/heads",
+        "--format=%(refname) %(objectname) %(upstream)",
+        prefix,
     )
-    lines = []
     for line in listed.splitlines():
-        name, tip, *upstream = line.split(" ")
+        ref, tip, upstream = line.split(" ")
+        yield ref.removeprefix(prefix), tip, upstream
+
+
+def branches(default, pulls):
+    """A line for each branch, here or on origin, with work that has no PR to
+    finish it."""
+    origin = "refs/remotes/origin/"
+    base = origin + default
+    remote = {name: tip for name, tip, _ in refs(origin)}
+    remote.pop("HEAD", None)
+    lines = []
+    # Those on origin that a local branch has all of
+    covered = {default}
+
+    def add(shown, tip, names, pushed=None):
         ahead = commits(f"{base}..{tip}")
         if not ahead:
-            continue
-        if name == default:
+            return
+        if shown == default:
             why = f"not on origin/{default}"
         else:
-            own = [p for p in pulls if p["headRefName"] == name]
-            why = verdict(tip, own)
-        if not why:
-            continue
-        remote = f"refs/remotes/origin/{name}"
-        if not succeeds("rev-parse", "--verify", "--quiet", remote):
+            why = verdict(tip, [p for p in pulls if p["headRefName"] in names])
+        if why:
+            found = [plural(ahead, "commit"), why, pushed]
+            lines.append(
+                f"{status.printable(shown)}: {'; '.join(filter(None, found))}"
+            )
+
+    for name, tip, upstream in refs("refs/heads/"):
+        # The name it has on origin, which needn't be its own
+        other = name
+        if upstream.startswith(origin) and upstream != base:
+            other = upstream.removeprefix(origin)
+        if other not in remote:
             pushed = "not on origin"
-        elif contains(remote, tip):
+        elif contains(remote[other], tip):
             pushed = "pushed"
         else:
             pushed = "not all pushed"
-        lines.append(
-            f"{status.printable(name)}: "
-            f"{plural(ahead, 'commit')}; {why}; {pushed}"
-        )
+        for each in {name, other} & remote.keys():
+            if contains(tip, remote[each]):
+                covered.add(each)
+        add(name, tip, {name, other}, pushed)
+    for name, tip in remote.items():
+        if name not in covered:
+            add(f"origin/{name}", tip, {name})
     return lines
 
 
@@ -164,6 +215,7 @@ def report():
         "--prune",
         "--no-recurse-submodules",
         "origin",
+        limit=run.TRANSFER_LIMIT,
     )
     name, open_pulls = status.fetch()
     default = run.repeatable(
