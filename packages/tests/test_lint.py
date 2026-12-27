@@ -131,14 +131,14 @@ class PrettierTest(unittest.TestCase):
 
 
 class OnPathTest(unittest.TestCase):
-    def find(self, name, printed):
+    def find(self, name, printed, requirements="ruff==4.5.6\n"):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             (root / "test").mkdir()
             (root / "test/package.json").write_text(
                 '{"devDependencies": {"prettier": "1.2.3"}}'
             )
-            (root / "test/requirements.txt").write_text("ruff==4.5.6\n")
+            (root / "test/requirements.txt").write_text(requirements)
             with (
                 mock.patch.object(lint.shutil, "which", return_value=name),
                 mock.patch.object(lint.run, "output", return_value=printed),
@@ -148,6 +148,11 @@ class OnPathTest(unittest.TestCase):
     def test_takes_the_pinned_version(self):
         self.assertEqual(self.find("prettier", "1.2.3"), Path("prettier"))
         self.assertEqual(self.find("ruff", "ruff 4.5.6"), Path("ruff"))
+
+    def test_takes_the_pinned_version_when_hashes_follow(self):
+        pin = "ruff==4.5.6 \\\n    --hash=sha256:12 \\\n    --hash=sha256:34\n"
+        self.assertEqual(self.find("ruff", "ruff 4.5.6", pin), Path("ruff"))
+        self.assertIsNone(self.find("ruff", "ruff 4.5.60", pin))
 
     def test_takes_no_other_version(self):
         self.assertIsNone(self.find("prettier", "1.2.4"))
