@@ -256,7 +256,12 @@ def approval_is_yours(name, rules):
     found = owners.Owners(None, (location, text))
     lines = deciding_rules(found.rules)
     if not owns_everything(lines):
-        return TIP, title, "Add '* @<your-login>' to .github/CODEOWNERS."
+        return (
+            TIP,
+            title,
+            "Give each line in CODEOWNERS an @user or @team that isn't a bot, "
+            "and have a '*' line.",
+        )
     require = "Require 1 approval and review from Code Owners."
     try:
         nobody = no_members(lines, found)

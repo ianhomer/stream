@@ -143,9 +143,10 @@ and reports what is missing as a `TIP`:
     script runs `git credential fill` without prompts.
   - A later helper may give that token, where the first gives none.
   - The script never prints the token.
-- The default branch requires a code owner's approval, and every file has a code
-  owner who [can be one](../common/owners.md), with no line that can't be read.
-  A team counts only where GitHub lists a member of it. Where it can't list one,
+- The default branch requires a code owner's approval.
+- Every file has an `@user` or `@team` owner that isn't a bot, and every line of
+  the owners file can be read.
+- A team counts only where GitHub lists a member of it. Where it can't list one,
   this is a `SKIP`. Listing needs permission to read the organisation's members,
   which the app in the guide doesn't ask for.
 
