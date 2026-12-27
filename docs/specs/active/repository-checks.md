@@ -25,6 +25,8 @@ tell by eye what is missing.
 - When asked what to do next, it recommends the five changes most worth making,
   and why.
 - When asked for something mini, it lists five small things to fix.
+- When asked to optimise, it recommends five ways to get the same result more
+  efficiently. None changes what anything does or weakens a safeguard.
 - Guardrails and voice are judged by the repository's own guides. Testing and
   GitHub settings are judged by the standard that comes with the check, except
   where the repository records a rule of its own in place of one in the
