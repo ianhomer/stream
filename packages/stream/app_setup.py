@@ -7,11 +7,9 @@ import json
 import os
 from pathlib import Path
 
-from stream import agent, run
+from stream import agent, owners, run
 
 GUIDE = Path(__file__).resolve().parents[2] / "docs" / "github-app.md"
-
-CODEOWNERS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
 OK, TIP, SKIP = "OK  ", "TIP ", "SKIP"
 
@@ -191,17 +189,16 @@ def git_signs_in_as_app():
     return TIP, title, "Set the credential helper, as step 3 of the guide."
 
 
-def owns_everything(codeowners):
-    """Whether every file has an owner who is not a bot."""
+def owns_everything(text):
+    """Whether every file has an owner who can be one. Takes CODEOWNERS with
+    no line that owners.py can't read.
+    """
     covered = False
-    for line in codeowners.splitlines():
-        words = line.split("#")[0].split()
-        if not words:
-            continue
-        owners = [w for w in words[1:] if not w.endswith("[bot]")]
-        if words[0] == "*":
-            covered = bool(owners)
-        elif not owners:
+    for pattern, names in owners.rules(text):
+        named = any(owners.can_own(name) for name in names)
+        if pattern == "*":
+            covered = named
+        elif not named:
             # A later rule with no owner leaves its files to anyone
             covered = False
     return covered
@@ -216,19 +213,20 @@ def approval_is_yours(name, rules):
         and r.get("parameters", {}).get("required_approving_review_count")
         for r in rules
     )
-    for path in CODEOWNERS:
-        try:
-            codeowners = run.repeatable(
-                ["gh", "api", "-H", "Accept: application/vnd.github.raw+json"]
-                + [f"repos/{name}/contents/{path}"]
-            )
-            break
-        except run.CommandError as error:
-            if "HTTP 404" not in str(error):
-                return SKIP, title, str(error)
-    else:
-        codeowners = ""
-    if not owns_everything(codeowners):
+    try:
+        text = owners.codeowners(repo=name)[1] or ""
+    except run.CommandError as error:
+        return SKIP, title, str(error)
+    bad = owners.unreadable(text)
+    if bad:
+        found = "; ".join(f"line {number}: {line!r}" for number, line in bad)
+        return (
+            TIP,
+            title,
+            f"Nobody counts as an owner, as owners.py can't read CODEOWNERS "
+            f"{found}. Change what it can't read on the default branch.",
+        )
+    if not owns_everything(text):
         return TIP, title, "Add '* @<your-login>' to .github/CODEOWNERS."
     if required:
         return OK, title, None

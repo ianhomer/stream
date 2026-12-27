@@ -264,6 +264,26 @@ class ReportTest(unittest.TestCase):
                     titles(lines, "TIP"), ["Requires a code owner's approval"]
                 )
 
+    def test_an_email_address_is_no_owner(self):
+        for text in ("* you@example.com", "* @you\n/docs/ you@example.com"):
+            with self.subTest(text):
+                lines = report(contents=text)
+                self.assertEqual(
+                    titles(lines, "TIP"), ["Requires a code owner's approval"]
+                )
+
+    def test_flags_each_line_that_owners_cant_read(self):
+        lines = report(contents="* @you\n!a @you\n# [b]\n[c] @you")
+        self.assertEqual(
+            titles(lines, "TIP"), ["Requires a code owner's approval"]
+        )
+        found = "\n".join(lines)
+        self.assertIn("line 2: '!a @you'; line 4: '[c] @you'.", found)
+
+    def test_comments_are_read_as_owners_reads_them(self):
+        lines = report(contents="# [a]\n* @you # @app[bot]")
+        self.assertIn("Requires a code owner's approval", titles(lines, "OK"))
+
     def test_needs_codeowners(self):
         lines = report(contents=failure("gh: Not Found (HTTP 404)"))
         self.assertEqual(
