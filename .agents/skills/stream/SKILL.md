@@ -41,8 +41,14 @@ give it the PR's number.
 3. **Address the findings** with the `address-findings` skill.
    - When the result of a review you started arrives, pass it on. If it has
      findings, and you opened the PR, now or earlier, or were asked to address
-     it, run the skill with the PR number and the review's URL, and say that it
-     is unattended. Skip this if the user asked you not to.
+     it, run the skill with the PR number and the URL of each review you started
+     on it, and say that it is unattended. Skip this if the user asked you not
+     to.
+   - The skill runs in a subagent. Wait for its report, and don't change the
+     PR's worktree until then. Ask the user the questions it reports, then run
+     it again with the same arguments, their answers and who gave them.
+   - If it reports a refused push, give the user its steps. Once they have
+     pushed, run it again with the same arguments, saying that the push landed.
    - Leave a review that the user or anyone else started until the user asks.
 4. **Request a re-review** with the `review-pr` skill if step 3 replied to a
    finding or pushed a commit, once every open finding is fixed, declined by an
