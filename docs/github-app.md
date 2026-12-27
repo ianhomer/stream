@@ -237,10 +237,10 @@ commits, they should show as **Verified**. Ask it to run
 - **Workflows.** Unless you protect them, the agent can push a workflow that
   runs before you approve anything. It can read the repository's Actions
   secrets, and ask with `permissions:` for more than the app has, such as
-  `contents`, `packages`, `deployments` or `actions` write for its
-  `GITHUB_TOKEN`, even where the default is read-only. With `id-token: write` it
-  can get cloud credentials over OIDC, where your cloud trusts the branch, and
-  it can run on your self-hosted runners.
+  `packages`, `deployments` or `actions` write for its `GITHUB_TOKEN`, even
+  where the default is read-only. With `id-token: write` it can get cloud
+  credentials over OIDC, where your cloud trusts the branch, and it can run on
+  your self-hosted runners.
 - **Your agent's account.** If the agent signs in to its provider as you, and
   that account is connected to GitHub, the provider's connectors or cloud
   sessions can act there as you. Disconnect GitHub from it, or sign the agent in
