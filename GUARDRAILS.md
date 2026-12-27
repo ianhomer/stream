@@ -199,8 +199,10 @@ to work without the others.
   work on its own, without either of the others installed or run.
 - One of them MUST NOT reference another: not by name, by link or by using its
   files.
-- What they share MUST be in a common folder that belongs to none of them.
-  Cherry-picking one then takes its own folder and that one.
+- What they share MUST be in a common folder that belongs to none of them, or in
+  the Python package in `packages/stream`, which their scripts import.
+  Cherry-picking one then takes its own folder, its agent definition if it has
+  one, the common folder and `packages/stream`.
 
 ### Exemptions
 
@@ -210,6 +212,6 @@ it from this list.
 
 | Skill              | What it references                                  | How it ends                 |
 | ------------------ | --------------------------------------------------- | --------------------------- |
-| `implement-change` | `review-pr`'s scripts, and `address-findings`       | Shared parts move, links go |
+| `implement-change` | `review-pr` and its scripts, and `address-findings` | Shared parts move, links go |
 | `review-pr`        | `implement-change`'s pages                          | Shared parts move, links go |
 | `address-findings` | `implement-change`'s pages and scripts, `review-pr` | Shared parts move, links go |
