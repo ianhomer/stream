@@ -101,7 +101,7 @@ its own.
      [When the PR merged first](../common/pushing.md#when-the-pr-merged-first)
      says.
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
-   commit style for the title and the description below. If the change needs an
+   commit style for the title, and a description. If the change needs an
    unmerged PR, add `--base <that-branch>`. If the branch already has a PR,
    update its description with `pr.py edit <pr> --file <file>` when it no longer
    matches. Write it as [PR description](../common/pr-description.md) says.
