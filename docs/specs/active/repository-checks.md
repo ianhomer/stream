@@ -59,6 +59,8 @@ tell by eye what is missing.
   reported as passing.
 - Each failure and recommendation says where the problem is and what to change.
 - Each point can be referred to by name.
+- Each point that suggests a change has a priority by the size of its impact: P1
+  large, P2 medium or P3 low.
 - A point that is fixed is not raised again. One with an exemption recorded for
   good is listed as an exemption, not a failure, until it is fixed or the rule
   is changed. An exemption never changes the rule itself. Needing no check or

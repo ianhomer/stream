@@ -115,6 +115,21 @@ of the conversation, including when you run the check again, and don't reuse the
 ID of one that is gone. Where a point is about a guardrail rule, write the
 rule's ID beside it, as in `CG2 (rule G1)`, so that the two aren't confused.
 
+### Priority
+
+Give every point that suggests a change a priority, written after its ID, such
+as `CG1 P2`. It rates the impact of making the change, meaning the harm it
+removes or the benefit it brings, not the work it takes:
+
+- `P1`: large impact
+- `P2`: medium impact
+- `P3`: low impact
+
+This is for every check, `FIX` and `TIP` alike. A point that suggests no change,
+such as an exemption, a thing not checked, a question or an item of `status`,
+`open` or `decisions`, has none. Priority doesn't change the order that a check
+lists its points in.
+
 ## Fixing a point
 
 Fixing or accepting a point isn't part of checking, which changes nothing. When
