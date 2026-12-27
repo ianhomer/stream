@@ -155,6 +155,12 @@ def recommend(settings, url):
             "set the default commit message for squash merging to 'Pull "
             "request title'",
         ),
+        (
+            "delete_branch_on_merge",
+            True,
+            "Deletes branches once merged",
+            "tick 'Automatically delete head branches'",
+        ),
     ]
     lines = []
     for keys, value, title, how in wanted:
