@@ -1,0 +1,66 @@
+---
+id: STR029
+status: accepted
+date: 2026-12-27
+scope:
+  - .agents/skills/
+  - install.py
+  - packages/stream/
+tags: [trust, owner, exemptions, approval, review, install]
+supersedes: STR013
+---
+
+# PR approval is enough unless installed with comment-for-accept
+
+## Context
+
+Owners had to accept changes with a comment on the pull request, as well as
+approve it. That was too much friction.
+
+## Decision
+
+An owner only has to accept with a comment if the `comment-for-accept` flag is
+on. Otherwise their approval of the pull request is enough.
+
+This covers the exemptions, accepted decisions and declined guide breaches that
+the description records when they approve. One added or changed later needs a
+new approval, or an owner's comment.
+
+Exemptions, accepted decisions and declined findings still need an owner. An
+agent doesn't make one for them.
+
+- The flag is off by default. Turn it on with `install.py --comment-for-accept`,
+  and off with `--no-comment-for-accept`. The reviewer's install is the one that
+  counts.
+- On or off, the description lists each guardrail, spec and decision record that
+  changes, so the approver can see them.
+- Who counts as an owner doesn't change from
+  [STR013](superseded/STR013-only-an-owners-approval-is-trusted.md), which this
+  supersedes. [owners.md](../../.agents/skills/common/owners.md) has the rules.
+- The extra rules for when the flag is on are only in
+  [comment-for-accept.md](../../.agents/skills/common/comment-for-accept.md),
+  read only then.
+
+## Consequences
+
+- With the flag off, a review may pass an exemption or decision before anyone
+  has approved it. It checks that the person named is an owner, but not that
+  they said it.
+- Nothing checks whether an entry changed after the approval.
+- Where no owner has to approve, it can merge unseen and then count.
+  [`/check stream`](../../.agents/skills/stream/healthcheck.md) gives a `TIP`.
+- Two reviewers can reach different results, as each has their own install.
+- If the settings can't be read, the flag counts as on.
+- If GitHub won't say who the owners are, nobody counts as one. Email addresses
+  in `CODEOWNERS` match no one.
+- In a session, an agent may have to take your word for who you are.
+- `review-pr` ignores an earlier review unless the signed in account or an owner
+  posted it, and reviews the whole PR again.
+
+## Rejected alternatives
+
+- Always ask for a comment: too much friction.
+- Never ask: some want the proof, such as where approval isn't required.
+- A setting per repository: it was asked for per installation.
+- Trust GitHub's `OWNER` label: nobody has it in an organisation's repository.
+- Trust only repository admins: that ignores `CODEOWNERS`.

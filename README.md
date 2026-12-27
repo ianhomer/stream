@@ -92,6 +92,11 @@ There are two modes. The mode isn't remembered, so give it on every run.
 | `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                             |
 | `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there is no `/check stream` |
 
+Approving a pull request approves the exemptions and decisions it records at the
+time. To have your reviews also ask an owner to confirm each with a comment or
+review on the PR, run `./install.py --comment-for-accept`. It is remembered
+until `--no-comment-for-accept`.
+
 If the agent [acts as a GitHub App](#require-your-approval), it may change CI
 workflows. To stop that, see
 [Protect your workflows](docs/github-app.md#protect-your-workflows).

@@ -27,9 +27,27 @@ It has two parts:
   there's nothing to say.
 
 Each thing you add costs the reader attention, so leave out general advice and
-anything that wouldn't change what they do. Use a todo (`- [ ]`) only for a step
-they must do themselves, such as cleaning up an existing machine, and say when
-and why. Put a command in a `bash` block.
+anything that wouldn't change what they do. Apart from the
+[checklist below](#guardrails-specs-and-decisions), use a todo (`- [ ]`) only
+for a step they must do themselves, such as cleaning up an existing machine, and
+say when and why. Put a command in a `bash` block.
+
+## Guardrails, specs and decisions
+
+Approving the PR approves what it changes in the rules, so make that hard to
+miss. Where the PR adds, changes or removes a guardrail, spec or decision
+record, list each in the Handover, after any exemptions, one line each:
+
+```markdown
+- [ ] ⚠️ **GUARDRAIL** <what changes, in 70 characters or fewer>
+- [ ] ⚠️ **spec** <what changes, in 70 characters or fewer>
+- [ ] ⚠️ **decision** <what changes, in 70 characters or fewer>
+```
+
+A line is for one guardrail, spec or record, not for a file. An index or README
+of them doesn't count. Leave the boxes for the reader to tick. When a later
+commit changes what belongs there, update the list, keeping the ticks of lines
+that still say the same.
 
 If an [owner](owners.md) makes an exemption from one of the repository's guides,
 such as a guardrail or its voice, the Handover MUST start with it, marked ⚠️
@@ -54,6 +72,8 @@ The problem or request, and what should be true once this is merged.
 ⚠️ **EXEMPTIONS** The rule, where, which owner made it and why. It ends when what it covers
 is fixed, or the rule is changed, and how. It is for this change alone, or is
 recorded for good, linked here: for a guardrail, in a PR that merges first.
+
+- [ ] ⚠️ **decision** What changes, in 70 characters or fewer
 
 What to check or try, what wasn't verified and what could go wrong.
 

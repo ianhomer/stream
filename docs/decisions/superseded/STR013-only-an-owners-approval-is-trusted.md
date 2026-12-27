@@ -1,6 +1,6 @@
 ---
 id: STR013
-status: accepted
+status: superseded
 date: 2026-12-26
 scope:
   - .agents/skills/
@@ -41,7 +41,7 @@ Whose comments an agent may act on without asking is a separate rule, about
 trusting input rather than approving anything. In a run that the user started,
 it is the account it is signed in as, and an owner of the file concerned. It
 asks the user about anyone else's. A run that nobody started is narrower, as
-[STR008](STR008-fix-the-findings-of-reviews-the-agent-starts.md) says.
+[STR008](../STR008-fix-the-findings-of-reviews-the-agent-starts.md) says.
 
 ## Consequences
 
@@ -55,7 +55,7 @@ asks the user about anyone else's. A run that nobody started is narrower, as
 - `CODEOWNERS` entries that are email addresses match no one.
 - What merges is up to the repository's checks. Where they need no owner's
   approval, a record that no owner saw can merge, and then it counts.
-  [`/check stream`](../../.agents/skills/stream/healthcheck.md) gives a `TIP`
+  [`/check stream`](../../../.agents/skills/stream/healthcheck.md) gives a `TIP`
   where no code owner has to approve.
 - A collaborator who owns no files can't have findings fixed without the user
   agreeing.

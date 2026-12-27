@@ -49,8 +49,13 @@ tell by eye what is missing.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
   default branch before the change that needs it can pass review. That change
   links the pull request that records it.
-- An exemption recorded in a pull request counts only once an owner confirms it
-  there. One recorded for good on the default branch counts as it stands.
+- An owner's approval of a pull request approves each exemption recorded in it
+  at the time. One added or changed later needs a new approval, or an owner's
+  comment or review. Installed with comment-for-accept, an owner also has to
+  confirm each with a comment or review. One recorded for good on the default
+  branch counts as it stands.
+- Opening a pull request, or an agent's note, never makes or approves an
+  exemption.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 - Where GitHub settings are checked, a default branch that needs no check or

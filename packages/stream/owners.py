@@ -1,7 +1,7 @@
 """Who owns files, so that only an owner's approval is trusted.
 
 An owner is whoever CODEOWNERS on the default branch names for a file, or a
-repository admin where it names no one. See STR013.
+repository admin where it names no one. See STR029.
 """
 
 import argparse

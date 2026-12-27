@@ -39,7 +39,9 @@ and don't work it out from `byOwner`.
 Without `--by`, the script prints who owns the paths and who `gh` is signed in
 as. If that is `unknown` or an app, ask the user for their GitHub login, then
 check it. An owner can decline an ordinary finding here, once checked, without
-commenting on the PR. A declined guide breach can't be settled here, as below.
+commenting on the PR. They can decline a guide breach here too. Where
+`commentForAccept` is `true` for the PR, read
+[Comment for accept](comment-for-accept.md) first.
 
 If it doesn't count, don't record the exemption, acceptance or decline. If they
 own only some of the files, record what they agreed, and that it doesn't count
@@ -47,18 +49,31 @@ yet. Either way, say who can.
 
 ## On a pull request
 
-It takes a comment or review from an owner's account. Run the check with the
-authors of those that say it.
+A guide is any of the repository's rules, such as a guardrail or its voice.
+Declining a finding that the PR breaks a guide is an exemption.
 
-- An exemption, an accepted decision or a declined guide breach counts only
-  where the owner makes or agrees it in their own words. A guide is any of the
-  repository's rules, such as a guardrail or its voice. Opening the PR, naming
-  an owner, or a note that says an owner did, such as an agent's, isn't enough,
-  even from an owner's account. That includes a comment starting
-  `**Declined by an owner:**`. Declining a finding that the PR breaks a guide is
-  an exemption.
-- Any other declined finding also counts where the comment says an owner
-  declined it, such as one starting `**Declined by an owner:**`.
+Where `commentForAccept` in what [pr-data.py](pr-data.py) prints is `true`, read
+[Comment for accept](comment-for-accept.md) before you settle or pass any of
+these. Otherwise don't read it.
+
+An owner's approval of the PR approves an exemption, an accepted decision or a
+declined guide breach that its description records, as
+[PR description](pr-description.md) says, so don't ask for more. The approval
+covers only what is recorded at the time. One added or changed later needs a new
+approval, or an owner's comment or review.
+
+You still MUST NOT make one for them: record only what an owner made or agreed.
+Opening the PR, or a note that says an owner did, such as an agent's, never
+makes or approves one.
+
+A review may pass what the description records before the PR is approved,
+without proof of who made it. Still check that whoever it names is an owner,
+with `owners.py --by <login> <path>...`, as [above](#check-it). It doesn't count
+if that fails.
+
+- A declined finding that isn't an exemption takes a comment or review from an
+  owner's account. It also counts where the comment says an owner declined it,
+  such as one starting `**Declined by an owner:**`.
 - An accepted decision record already on the default branch counts as it stands.
   So does an exemption that `GUARDRAILS.md` lists there.
 
