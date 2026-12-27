@@ -9,13 +9,11 @@ tags: [review, findings, pull-request, local]
 
 ## Need
 
-A developer may want a pull request reviewed, and its findings fixed, where the
-repository or team already has a review process. A review now always posts its
-findings on the pull request, where they can conflict with that process and add
-to what others have to read.
-
-Keeping findings local is an alternative to sharing them on the pull request,
-not a replacement for it.
+Sharing a review's findings on the pull request suits many changes. Where the
+repository or team already has a review process, a developer may also want a
+choice: to have the pull request reviewed, and its findings fixed, without them
+conflicting with that process or adding to what others have to read. Keeping
+findings local is an alternative to sharing them, not a replacement.
 
 ## Requirements
 
