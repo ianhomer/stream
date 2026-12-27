@@ -1,7 +1,8 @@
 """Who owns files, so that only an owner's approval is trusted.
 
 An owner is whoever CODEOWNERS on the default branch names for a file, or a
-repository admin where it names no one. See STR029.
+repository admin where it names no one. Where a line of CODEOWNERS can't be
+read, nobody is an owner. See STR029.
 """
 
 import argparse
@@ -22,6 +23,13 @@ Only reads. Exit codes:
 # Where GitHub looks, in order. It uses the first that's there
 LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 
+# A user, team, app or email address
+OWNER = re.compile(r"@[\w.-]+(/[\w.-]+)?(\[bot\])?|[^@\s#]+@[^@\s#]+")
+
+
+class Unreadable(Exception):
+    """CODEOWNERS has a line that we can't be sure how GitHub reads."""
+
 
 def lines_of(path, *options):
     """What a GET of the repository's API gives, a line at a time."""
@@ -35,30 +43,71 @@ def codeowners(default):
     """
     for location in LOCATIONS:
         try:
-            found = lines_of(
-                f"repos/{{owner}}/{{repo}}/contents/{location}?ref={default}",
-                "-H",
-                "Accept: application/vnd.github.raw+json",
+            # Whole, as lines_of also breaks on characters that rules refuses
+            text = run.repeatable(
+                [
+                    "gh",
+                    "api",
+                    "-H",
+                    "Accept: application/vnd.github.raw+json",
+                    f"repos/{{owner}}/{{repo}}/contents/{location}"
+                    f"?ref={default}",
+                ]
             )
         except run.CommandError as error:
             if "HTTP 404" not in str(error):
                 raise
             continue
-        return location, "\n".join(found)
+        return location, text
     return LOCATIONS[0], None
+
+
+def readable(pattern, owners):
+    """Whether we know how GitHub reads a line.
+
+    It skips a line with invalid syntax, and doesn't say what it does with all
+    that gitignore allows. A wrong guess could give a file to the wrong owner.
+    """
+    return (
+        all(word.isprintable() for word in [pattern, *owners])
+        # Escapes, ranges, and a "#" that doesn't start a comment
+        and not any(character in pattern for character in "\\[]#")
+        and not pattern.startswith("!")
+        # git and its documentation differ on this
+        and "***" not in pattern
+        # We aren't sure how GitHub reads these
+        and "//" not in pattern
+        and pattern != "/"
+        and all(OWNER.fullmatch(owner) for owner in owners)
+    )
 
 
 def rules(text):
     """The pattern and owners of each line."""
-    for line in text.splitlines():
-        words = line.split("#")[0].split()
-        if words:
-            yield words[0], words[1:]
+    for number, line in enumerate(text.split("\n"), 1):
+        line = line.removesuffix("\r")
+        words = re.findall(r"[^ \t]+", line)
+        for index, word in enumerate(words):
+            if word.startswith("#"):
+                del words[index:]
+                break
+        if not words:
+            continue
+        if not readable(words[0], words[1:]):
+            raise Unreadable(
+                f"can't read line {number} of CODEOWNERS: {line.strip()!r}. "
+                "Change it on the default branch."
+            )
+        yield words[0], words[1:]
 
 
 def matches(pattern, path):
     """Whether a CODEOWNERS pattern covers a path."""
-    body = pattern.strip("/")
+    # A "**" that is only part of a name is an ordinary "*"
+    body = "/".join(
+        part if part == "**" else re.sub(r"\*+", "*", part)
+        for part in pattern.strip("/").split("/")
+    )
     # A slash anywhere but at the end ties a pattern to the root
     start = "" if "/" in pattern.rstrip("/") else "(?:.*/)?"
     tokens = {"**/": "(?:.*/)?", "**": ".*", "*": "[^/]*", "?": "[^/]"}
@@ -77,10 +126,10 @@ def matches(pattern, path):
     return re.fullmatch(start + middle + end, path) is not None
 
 
-def named(text, path):
+def named(lines, path):
     """The owners that CODEOWNERS names for a path. The last match wins."""
     found = []
-    for pattern, owners in rules(text):
+    for pattern, owners in lines:
         if matches(pattern, path):
             found = owners
     return found
@@ -91,7 +140,8 @@ class Owners:
 
     def __init__(self, default):
         self.location, text = codeowners(default)
-        self.text = text or ""
+        # Read every line now, so that a bad one stops any answer
+        self.rules = list(rules(text or ""))
         self.found = {}
 
     def members(self, name):
@@ -123,7 +173,7 @@ class Owners:
 
     def of(self, path):
         """The logins, in lower case, of a path's owners."""
-        names = named(self.text, path) or [None]
+        names = named(self.rules, path) or [None]
         return set().union(*(self.members(name) for name in names))
 
     def owns(self, login, paths):
@@ -220,7 +270,7 @@ def main(argv):
         for path in paths:
             logins = ", ".join(sorted(owners.of(path))) or "nobody"
             print(f"{path}: {logins}")
-    except run.CommandError as error:
+    except (run.CommandError, Unreadable) as error:
         print(f"Can't tell who the owners are: {error}", file=sys.stderr)
         return 2
     try:

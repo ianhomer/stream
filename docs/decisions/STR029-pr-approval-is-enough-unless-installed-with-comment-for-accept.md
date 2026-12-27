@@ -6,7 +6,7 @@ scope:
   - .agents/skills/
   - install.py
   - packages/stream/
-tags: [trust, owner, exemptions, approval, review, install]
+tags: [trust, owner, codeowners, exemptions, approval, review, install]
 supersedes: STR013
 ---
 
@@ -41,6 +41,23 @@ agent doesn't make one for them.
   [comment-for-accept.md](../../.agents/skills/common/comment-for-accept.md),
   read only then.
 
+### Reading `CODEOWNERS`
+
+[`owners.py`](../../packages/stream/owners.py) matches the patterns itself, as
+GitHub documents them. A `**` that isn't a whole part of a path acts like `*`,
+as in gitignore.
+
+Where it can't be sure how GitHub reads a line, nobody counts as an owner of any
+file. That covers:
+
+- a `\`, `[` or `]` in a pattern, or a pattern that starts with `!`
+- a `#` inside a word, `***`, `//`, or a pattern that is only `/`
+- an owner that isn't a user, team, app or email address
+- a character that can't be printed
+
+GitHub says it skips a line with invalid syntax. We don't skip it, as a wrong
+guess about which lines those are could give a file to another owner.
+
 ## Consequences
 
 - With the flag off, a review may pass an exemption or decision before anyone
@@ -53,6 +70,11 @@ agent doesn't make one for them.
 - If the settings can't be read, the flag counts as on.
 - If GitHub won't say who the owners are, nobody counts as one. Email addresses
   in `CODEOWNERS` match no one.
+- One line that can't be read stops every answer until it is changed on the
+  default branch. That includes a literal path such as `app/[id]/`, or
+  `my\ dir/`.
+- We keep the matcher in step with GitHub by hand. Tests cover its documented
+  examples, and nothing checks against GitHub itself.
 - In a session, an agent may have to take your word for who you are.
 - `review-pr` ignores an earlier review unless the signed in account or an owner
   posted it, and reviews the whole PR again.
@@ -64,3 +86,7 @@ agent doesn't make one for them.
 - A setting per repository: it was asked for per installation.
 - Trust GitHub's `OWNER` label: nobody has it in an organisation's repository.
 - Trust only repository admins: that ignores `CODEOWNERS`.
+- A `CODEOWNERS` library: it would be a new dependency in the approval path, and
+  [STR003](STR003-write-scripts-in-python.md) allows only the standard library.
+- `fnmatch`: its `*` also matches `/`.
+- Skip a line that can't be read: the file could go to an earlier line's owner.
