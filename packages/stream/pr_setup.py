@@ -8,14 +8,14 @@ import tempfile
 import time
 from pathlib import Path
 
-from stream import pr_data, run, step_log, worktrees
+from stream import pr_actions, pr_data, run, step_log, worktrees
 
 DESCRIPTION = """Print the PR data, add a worktree of the head commit and print
 the diff, lines naming removed files, and AGENTS.md and REVIEW.md as on the
 default branch. The diff is what changed since the last review-pr review, or
-the whole PR if there is none. Does nothing more if the PR isn't open. With
---remove, take away what an earlier run made, given the directory that it
-printed."""
+the whole PR if there is none. With --underway, also mark the head commit as
+under review. Does nothing more if the PR isn't open. With --remove, take
+away what an earlier run made, given the directory that it printed."""
 
 # What the directories that this makes are called
 # No implementation worktree starts with pr-, so these can't be mistaken
@@ -150,7 +150,7 @@ def remove_stale(root):
             print(f"Not removed: {directory}: {error}", file=sys.stderr)
 
 
-def setup(number):
+def setup(number, underway=False):
     data = pr_data.fetch(number, only_new=True)
     if data["state"] != "OPEN":
         state = data["state"]
@@ -171,15 +171,16 @@ def setup(number):
     prefix = f"{PREFIX}{number}-"
     directory = Path(tempfile.mkdtemp(prefix=prefix, suffix=SUFFIX, dir=root))
     try:
-        show(directory, data)
+        show(directory, data, number if underway else None)
     except BaseException:
         # Its path may not have been printed, so nobody else can remove it
         remove(directory)
         raise
 
 
-def show(directory, data):
-    """Add a worktree to the directory and print what a review needs."""
+def show(directory, data, underway=None):
+    """Add a worktree to the directory and print what a review needs. underway
+    is the number of a PR to mark as under review."""
     head, base = data["head"], data["base"]
     default = data["defaultBranch"]
     last = (data["lastReview"] or {}).get("commit")
@@ -217,6 +218,12 @@ def show(directory, data):
     print("== Lines naming a file the PR removes or renames")
     print("\n".join(removed_name_lines(worktree, base, head)))
 
+    # Before the guides, which end the output. A failure is printed, and
+    # doesn't stop the review
+    if underway is not None:
+        print()
+        pr_actions.main(["underway", head, "--pr", str(underway)])
+
     for guide in GUIDES:
         print()
         print(f"== {guide} on origin/{default}")
@@ -239,13 +246,18 @@ def main(argv):
     what = parser.add_mutually_exclusive_group(required=True)
     what.add_argument("pr", nargs="?", type=pr_data.pr_number)
     what.add_argument("--remove", type=Path, metavar="directory")
+    parser.add_argument(
+        "--underway",
+        action="store_true",
+        help="mark the head commit of an open PR as under review",
+    )
     args = parser.parse_args(argv)
     try:
         set_safe_config(os.environ)
         if args.remove:
             remove(args.remove)
         else:
-            setup(args.pr)
+            setup(args.pr, args.underway)
     except (run.CommandError, pr_data.TooMuch, ValueError) as error:
         print(error, file=sys.stderr)
         log_setup(args.pr, "failed")

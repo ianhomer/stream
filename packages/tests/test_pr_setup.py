@@ -96,6 +96,74 @@ class UnreviewedCodeTest(unittest.TestCase):
         self.assertEqual(ran.read_text() if ran.exists() else "", "")
 
 
+class UnderwayTest(unittest.TestCase):
+    """Mark the head as under review, with git and GitHub stubbed."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.data = {
+            "state": "OPEN",
+            "head": "a" * 40,
+            "base": "main",
+            "defaultBranch": "main",
+            "lastReview": None,
+        }
+        stubs = (
+            (pr_setup.pr_data, "fetch", {"return_value": self.data}),
+            (pr_setup.worktrees, "prepare", {"return_value": Path(temp.name)}),
+            (pr_setup.run, "repeatable", {}),
+            (pr_setup.run, "output", {"return_value": ""}),
+            (pr_setup.run, "output_bytes", {"return_value": b""}),
+            (pr_setup.pr_actions, "post", {}),
+            (pr_setup.step_log, "record", {}),
+        )
+        mocks = {}
+        for owner, name, options in stubs:
+            patched = mock.patch.object(owner, name, **options)
+            mocks[name] = patched.start()
+            self.addCleanup(patched.stop)
+        self.post, self.record = mocks["post"], mocks["record"]
+
+    def main(self, *args):
+        with (
+            mock.patch("sys.stdout", new_callable=io.StringIO) as out,
+            mock.patch("sys.stderr", new_callable=io.StringIO) as err,
+        ):
+            self.assertEqual(pr_setup.main(list(args)), 0)
+        return out.getvalue(), err.getvalue()
+
+    def test_marks_the_head_before_the_guides(self):
+        printed, _ = self.main("1", "--underway")
+        self.post.assert_called_once()
+        self.assertEqual(self.post.call_args.args[0], "statuses/" + "a" * 40)
+        self.assertEqual(self.post.call_args.args[1]["state"], "pending")
+        line = "review status is pending: Review underway"
+        self.assertLess(printed.index(line), printed.index("== AGENTS.md"))
+        steps = [c.args[:3] for c in self.record.call_args_list]
+        self.assertIn(("review-start", "done", 1), steps)
+
+    def test_a_failure_to_mark_doesnt_stop_the_setup(self):
+        self.post.side_effect = pr_setup.run.CommandError(["gh"], 1, "refused")
+        printed, errors = self.main("1", "--underway")
+        self.assertIn("refused", errors)
+        self.assertIn("== REVIEW.md", printed)
+
+    def test_marks_only_when_asked(self):
+        self.main("1")
+        self.post.assert_not_called()
+
+    def test_leaves_a_closed_pr_unmarked(self):
+        self.data["state"] = "MERGED"
+        self.main("1", "--underway")
+        self.post.assert_not_called()
+
+    def test_remove_marks_nothing(self):
+        with mock.patch.object(pr_setup, "remove"):
+            self.main("--remove", "directory", "--underway")
+        self.post.assert_not_called()
+
+
 class RemoveTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
