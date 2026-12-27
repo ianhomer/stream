@@ -1,9 +1,12 @@
+import contextlib
+import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from stream import installed, run
+from stream import agent, app_setup, installed, run
 
 
 class InstalledTest(unittest.TestCase):
@@ -79,6 +82,103 @@ class InstalledTest(unittest.TestCase):
         (self.repo / ".python-version").write_text("3.0.9\n")
         found = [x for x in self.results("OK") if "python3" in x]
         self.assertTrue(found[0].endswith("needs 3.0 or later"))
+
+
+class SettingsTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        self.repo = root / "repo"
+        self.config = root / "config"
+        self.app_config = root / "app"
+        self.source = self.repo / ".agents/skills/stream"
+        self.source.mkdir(parents=True)
+        (self.config / "skills").mkdir(parents=True)
+        self.app_config.mkdir()
+        patcher = mock.patch.dict(os.environ)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        os.environ.pop("STREAM_LOG_LEVEL", None)
+        permissions = mock.patch.object(app_setup, "app_permissions")
+        self.permissions = permissions.start()
+        self.addCleanup(permissions.stop)
+        self.permissions.return_value = {"contents": "write"}
+
+    def states(self):
+        found = installed.settings(self.repo, self.config, self.app_config)
+        return [state for state, _ in found]
+
+    def save(self, text):
+        (self.app_config / "config.toml").write_text(text)
+
+    def test_all_off_by_default(self):
+        self.assertEqual(self.states(), ["OFF", "OFF", "OFF"])
+
+    def test_all_on(self):
+        (self.config / "skills/stream").symlink_to(self.source)
+        self.save("protect_workflows = true\n")
+        os.environ["STREAM_LOG_LEVEL"] = "debug"
+        self.assertEqual(self.states(), ["ON", "ON", "ON"])
+
+    def test_protection_turned_off(self):
+        self.save("protect_workflows = false\n")
+        self.assertEqual(self.states()[1], "OFF")
+
+    def test_unreadable_settings_are_not_guessed(self):
+        self.save('protect_workflows = "yes"\n')
+        ((state, about),) = installed.workflow_protection(self.app_config)
+        self.assertEqual(state, "SKIP")
+        self.assertIn("isn't true or false", about)
+
+    def protection(self):
+        return installed.workflow_protection(self.app_config)
+
+    def test_off_and_the_app_can_change_workflows(self):
+        self.permissions.return_value = {
+            "contents": "write",
+            "workflows": "write",
+        }
+        ((state, about),) = self.protection()
+        self.assertEqual(state, "OFF")
+        self.assertIn("let it change workflow files", about)
+
+    def test_off_and_the_app_cannot_change_workflows(self):
+        ((state, about),) = self.protection()
+        self.assertEqual(state, "OFF")
+        self.assertIn("The app can't change workflow files", about)
+
+    def test_on_but_the_app_can_change_workflows(self):
+        self.save("protect_workflows = true\n")
+        self.permissions.return_value = {
+            "contents": "write",
+            "workflows": "write",
+        }
+        self.assertEqual([x for x, _ in self.protection()], ["ON", "TIP"])
+
+    def test_permissions_that_cannot_be_read_are_not_guessed(self):
+        self.permissions.side_effect = run.CommandError(["gh"], 1, "refused")
+        ((state, about),) = self.protection()
+        self.assertEqual(state, "OFF")
+        self.assertIn("Couldn't check", about)
+        self.assertIn("refused", about)
+
+    def test_something_else_named_stream_is_not_guessed(self):
+        (self.config / "skills/stream").mkdir()
+        self.assertEqual(self.states()[0], "SKIP")
+
+    def test_a_setting_that_is_off_does_not_fail(self):
+        output = io.StringIO()
+        with (
+            mock.patch.object(installed, "check", return_value=[]),
+            mock.patch.object(
+                agent, "config_dir", return_value=self.app_config
+            ),
+            mock.patch.dict(os.environ, CLAUDE_CONFIG_DIR=str(self.config)),
+            contextlib.redirect_stdout(output),
+        ):
+            self.assertEqual(installed.main([], self.repo), 0)
+        self.assertIn("OFF: protect workflows", output.getvalue())
 
 
 class CloneTest(unittest.TestCase):
