@@ -1,6 +1,6 @@
 ---
 id: STR023
-status: proposed
+status: accepted
 date: 2026-12-27
 scope:
   - .agents/skills/**
