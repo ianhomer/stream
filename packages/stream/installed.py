@@ -14,6 +14,9 @@ nothing. Exits 1 if something needs fixing."""
 
 COMMANDS = ("git", "gh")
 
+# install.py skips what is already there
+REPLACE = "move or delete it, then run install.py"
+
 
 def linked(source, directory):
     """The result of one skill or agent, and what is wrong with it."""
@@ -22,9 +25,10 @@ def linked(source, directory):
         return "OK", f"{target} is installed"
     if target.is_symlink():
         other = os.readlink(target)
-        return "FIX", f"{target} isn't a link to this clone, but to {other}"
+        about = f"{target} isn't a link to this clone, but to {other}"
+        return "FIX", f"{about}: {REPLACE}"
     if target.exists():
-        return "FIX", f"{target} isn't a link to this clone"
+        return "FIX", f"{target} isn't a link to this clone: {REPLACE}"
     # Leaving it out is how you ask for each step yourself
     if (directory.name, source.name) == ("skills", "stream"):
         return "TIP", "the stream skill isn't installed, so ask for each step"
@@ -45,15 +49,21 @@ def left_behind(repo, directory):
 def tools(repo):
     """The results for the programs the skills need."""
     found = [
-        ("OK" if shutil.which(name) else "FIX", f"{name} is on PATH")
+        ("OK", f"{name} is on PATH")
+        if shutil.which(name)
+        else ("FIX", f"{name} isn't on PATH: install it")
         for name in COMMANDS
     ]
     wanted = (repo / ".python-version").read_text().strip()
-    running = "{}.{}".format(*sys.version_info[:2])
-    old = sys.version_info[:2] < tuple(map(int, wanted.split(".")[:2]))
-    found.append(
-        ("FIX" if old else "OK", f"python3 is {running}, needs {wanted}")
+    # Any patch release will do, so only compare and print major and minor
+    needed = tuple(map(int, wanted.split(".")[:2]))
+    about = "python3 is {}.{}, needs {}.{} or later".format(
+        *sys.version_info[:2], *needed
     )
+    if sys.version_info[:2] < needed:
+        found.append(("FIX", f"{about}: install it"))
+    else:
+        found.append(("OK", about))
     return found
 
 
@@ -74,8 +84,9 @@ def clone(repo):
     if branch != "main":
         found.append(("TIP", f"{repo} is on {branch or 'no branch'}, not main"))
     if behind != "0":
+        commits = "commit" if behind == "1" else "commits"
         found.append(
-            ("TIP", f"{repo} is {behind} commits behind origin/main: pull")
+            ("TIP", f"{repo} is {behind} {commits} behind origin/main: pull")
         )
     return found or [("OK", f"{repo} is on main, as last fetched")]
 

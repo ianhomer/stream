@@ -40,7 +40,7 @@ send anything but `GET` requests to the API. The user makes the fixes.
 
    It exits 0 if nothing needs fixing and 1 if something does. Where
    `install.py` needs running, say to run it from the main checkout of the
-   clone, in the mode they installed in, as its README says.
+   clone.
 
 2. **Check GitHub** from the repository being set up, with
    [branch-rules.py](branch-rules.py) in this skill's base directory
