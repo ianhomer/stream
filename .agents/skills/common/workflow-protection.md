@@ -6,13 +6,13 @@ was refused on purpose.
 
 ## Hand the push to the user
 
-The user pushes instead, once they have seen what they are pushing. Do this
+The user pushes instead, once they've seen what they're pushing. Do this
 whichever permission the push was refused for.
 
 1. Push what you can. Put the refused changes in their own commit, after the
    others, without rewriting any that are already pushed.
 2. Open the PR if anything was pushed, without `--auto-merge`, and say in its
-   description what is missing.
+   description what's missing.
 3. Set the branch's upstream, so that a plain `git push` works, whether or not
    the branch is on the remote yet:
 
@@ -41,7 +41,7 @@ whichever permission the push was refused for.
       ```
 
    `<sha>` is the commit to push, the worktree's `HEAD`, so don't commit there
-   until they have pushed. `<pushed>` is `origin/<branch>`, or the base, such as
+   until they've pushed. `<pushed>` is `origin/<branch>`, or the base, such as
    `origin/<default>`, if the branch isn't on the remote yet.
 
    `insteadOf` only rewrites a URL that starts exactly as it says. Copy the
@@ -52,7 +52,7 @@ whichever permission the push was refused for.
    in as you were just refused. Tell them to run it in their own terminal, not
    through your session, which may rewrite SSH to HTTPS.
 
-5. When they say they have pushed, run `git fetch origin` and check that
+5. When they say they've pushed, run `git fetch origin` and check that
    `origin/<branch>` has `<sha>`. If the branch already had a PR, check it as
    [When the PR merged first](pushing.md#when-the-pr-merged-first) says. Then
    carry on from where you left off.

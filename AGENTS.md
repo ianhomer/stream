@@ -1,11 +1,11 @@
 # AGENTS.md
 
-## Project Overview
+## Project overview
 
 Skills and agents for agentic development, which we use across repositories. See
 the [README](README.md#install) for how to install them.
 
-## Repository Structure
+## Repository structure
 
 ```text
 stream/
@@ -46,7 +46,7 @@ Specs of what we want and why are in [docs/specs](docs/specs/README.md). Write a
 spec before building something new, and read the active and work in progress
 ones that cover your change.
 
-## Making Changes
+## Making changes
 
 - Make each change on its own branch and open a pull request. Don't commit to
   `main`.

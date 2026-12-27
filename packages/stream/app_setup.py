@@ -101,7 +101,7 @@ def no_login_kept():
         found = error.output.decode("utf-8", "replace") + str(error)
         if "not logged in" in str(error) or only_from_environment(found):
             return OK, title, None
-        # A login that is stored, but that gh can't use just now
+        # A login that's stored, but that gh can't use just now
         if "Failed to log in" in str(error):
             return TIP, title, LOGOUT
         return SKIP, title, str(error)
@@ -192,7 +192,7 @@ def git_signs_in_as_app():
 
 
 def owns_everything(codeowners):
-    """Whether every file has an owner who is not a bot."""
+    """Whether every file has an owner who isn't a bot."""
     covered = False
     for line in codeowners.splitlines():
         words = line.split("#")[0].split()
@@ -232,7 +232,14 @@ def approval_is_yours(name, rules):
         return TIP, title, "Add '* @<your-login>' to .github/CODEOWNERS."
     if required:
         return OK, title, None
-    return TIP, title, "Require 1 approval and review from Code Owners."
+    return (
+        TIP,
+        title,
+        (
+            "Require 1 approval and review from Code Owners in a ruleset on the "
+            "default branch."
+        ),
+    )
 
 
 def report(name, rules, local):

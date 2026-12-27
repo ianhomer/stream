@@ -46,9 +46,9 @@ def config_file(directory):
 
 
 def config(directory):
-    """The values in config.toml, none if there is no file.
+    """The values in config.toml, none if there's no file.
 
-    A file that can't be understood is an error, so that it is never taken to
+    A file that can't be understood is an error, so that it's never taken to
     turn a setting off.
     """
     path = config_file(directory)
@@ -59,10 +59,15 @@ def config(directory):
     except ValueError as error:
         raise AgentError(f"{path} isn't valid TOML: {error}") from error
     except OSError as error:
-        raise AgentError(f"Can't read {path}: {error}") from error
+        raise AgentError(
+            f"Can't read {path}: {error}. Check its permissions."
+        ) from error
     for key in ("protect_workflows", "comment_for_accept"):
         if not isinstance(found.get(key, False), bool):
-            raise AgentError(f"{key} isn't true or false in {path}")
+            raise AgentError(
+                f"{key} isn't true or false in {path}. "
+                "Set it to true or false, without quotes."
+            )
     return found
 
 
@@ -83,7 +88,10 @@ def settings(directory):
     found = dict(line.split("=", 1) for line in lines if "=" in line)
     for key in ("CLIENT_ID", "INSTALLATION_ID"):
         if not found.get(key):
-            raise AgentError(f"{key} is not set in {path}")
+            raise AgentError(
+                f"{key} isn't set in {path}. "
+                f"Add a {key}= line, as docs/github-app.md says."
+            )
     return found
 
 
@@ -92,7 +100,7 @@ def encode(data):
 
 
 def app_jwt(client_id, key, now):
-    """A token that proves we are the app, signed with its private key."""
+    """A token that proves we're the app, signed with its private key."""
     header = {"alg": "RS256", "typ": "JWT"}
     # Issued a minute ago, in case our clock is ahead of GitHub's
     claims = {"iat": now - 60, "exp": now + 540, "iss": client_id}
@@ -114,7 +122,7 @@ def post(url, headers):
 def cache_dir(directory):
     """Where the token is kept, made if need be.
 
-    It is the only part of the directory that is written to for a token, so a
+    It's the only part of the directory that's written to for a token, so a
     sandbox can keep the rest read-only.
     """
     cache = directory / "cache"
@@ -123,7 +131,7 @@ def cache_dir(directory):
 
 
 def token(directory):
-    """An installation token, cached until it is close to expiring."""
+    """An installation token, cached until it's close to expiring."""
     cache = directory / "cache" / "token"
     try:
         # A sandbox can set the time too, and one ahead of now is never old
@@ -167,7 +175,7 @@ def real_gh(directory):
     )
     found = shutil.which("gh", path=path)
     if not found:
-        raise AgentError("gh is not on PATH")
+        raise AgentError("gh isn't on PATH. Install it.")
     return found
 
 
@@ -179,7 +187,7 @@ def run_gh(args, directory):
 
 
 def write_shim(directory, script):
-    """A gh that runs this script. Returns the directory it is in."""
+    """A gh that runs this script. Returns the directory it's in."""
     shim = directory / "bin"
     shim.mkdir(parents=True, exist_ok=True)
     gh = shim / "gh"
@@ -200,7 +208,11 @@ def write_shim(directory, script):
         if not gh.is_file():
             raise
         # The old shim still comes before any other gh, so keep using it
-        print(f"agent.py: kept the old {gh}: {error}", file=sys.stderr)
+        print(
+            f"agent.py: couldn't update {gh}, so kept the old one. "
+            f"Check {shim} is writable: {error}",
+            file=sys.stderr,
+        )
     return shim
 
 
@@ -226,12 +238,12 @@ def main(argv, script):
         if argv[:1] == ["gh"]:
             run_gh(argv[1:], directory)
         elif argv[:1] == ["credential"]:
-            # git also asks to store and erase, which there is no need for
+            # git also asks to store and erase, which there's no need for
             if argv[1:] == ["get"] and asks_for_github(sys.stdin):
                 print("username=x-access-token")
                 print(f"password={token(directory)}")
         elif argv == ["env"]:
-            # No token is needed here. If the app is not set up, the shim
+            # No token is needed here. If the app isn't set up, the shim
             # still comes first, so gh fails and doesn't use another login
             shim = write_shim(directory, script)
             print(f'export PATH={shlex.quote(str(shim))}:"$PATH"')
@@ -245,5 +257,7 @@ def main(argv, script):
             return 2
     except (AgentError, KeyError, OSError, ValueError, run.CommandError) as e:
         print(f"agent.py: {e}", file=sys.stderr)
+        if isinstance(e, FileNotFoundError):
+            print("See docs/github-app.md for the setup.", file=sys.stderr)
         return 1
     return 0

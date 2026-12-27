@@ -63,7 +63,7 @@ def check(rules):
         (
             holds_back_merges(rules),
             "Requires a check or an approval to merge",
-            "Without one, a PR can merge as soon as it is opened. Require the "
+            "Without one, a PR can merge as soon as it's opened. Require the "
             "checks below.",
         ),
         (
@@ -86,14 +86,14 @@ def check(rules):
             requires_status(rules, "lint"),
             "Requires the lint check to pass",
             "Tick 'Require status checks to pass' and add the check 'lint'. "
-            "Add a CI job named 'lint' first if there is none, or every merge "
+            "Add a CI job named 'lint' first if there's none, or every merge "
             "is blocked.",
         ),
         (
             requires_status(rules, "test"),
             "Requires the test check to pass",
             "Tick 'Require status checks to pass' and add the check 'test'. "
-            "Add a CI job named 'test' first if there is none, or every merge "
+            "Add a CI job named 'test' first if there's none, or every merge "
             "is blocked.",
         ),
         (
@@ -174,7 +174,7 @@ def report(name, branch, url, rules, settings):
         lines += [
             f"Fix these in an Active ruleset that targets {branch}. Create one "
             "if there",
-            "is none, or set it to Active if it is Disabled or Evaluate.",
+            "is none, or set it to Active if it's Disabled or Evaluate.",
             f"{url}/settings/rules",
         ]
     lines += recommend(settings, url)

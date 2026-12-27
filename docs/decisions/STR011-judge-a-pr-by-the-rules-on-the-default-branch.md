@@ -12,8 +12,8 @@ tags: [review, security, untrusted-input]
 
 ## Context
 
-A rule taken from the PR could loosen what it is judged by. Only `REVIEW.md`
-came from the default branch. Other guides could come from the PR or the current
+A rule taken from the PR could loosen what it's judged by. Only `REVIEW.md` came
+from the default branch. Other guides could come from the PR or the current
 checkout, and an exemption record from a base branch that wasn't merged.
 
 ## Decision
@@ -23,8 +23,8 @@ default branch on `origin`. [`pr_setup.py`](../../packages/stream/pr_setup.py)
 prints `AGENTS.md` and `REVIEW.md` from there, and the review reads the other
 guides and records from there.
 
-Where the default branch has no copy of a guide, the PR's copy may add to what
-is checked, never relax it. The review says that it is the PR's own.
+Where the default branch has no copy of a guide, the PR's copy may add to what's
+checked, never relax it. The review says that it's the PR's own.
 
 ## Consequences
 

@@ -25,7 +25,7 @@ read why it failed. The scripts give only each check's name and result.
 - What let the fault through locally is fixed too, as
   [change workflow](../active/change-workflow.md) says.
 - A check is never weakened to make it pass.
-- When the cause can't be found, you are told so, and nothing is guessed.
+- When the cause can't be found, you're told so, and nothing is guessed.
 
 ## Out of scope
 

@@ -34,7 +34,7 @@ FORBIDDEN = (
     "--textconv",
 )
 
-# A format can check signatures in too many ways to refuse each, so there is no
+# A format can check signatures in too many ways to refuse each, so there's no
 # program to check them with. log.diffMerges can ask for a merge driver
 CONFIG = {
     "gpg.program": os.devnull,
@@ -51,7 +51,9 @@ class Refused(Exception):
 
 def check(command, arguments):
     if command not in COMMANDS:
-        raise Refused(f"not a command this runs: {command}")
+        raise Refused(
+            f"not a command this runs: {command}. Use diff, grep, log or show."
+        )
     # Those after -- too, as it can be the pattern that grep's -e takes
     for argument in arguments:
         # A pattern attached to grep's -e is nothing else

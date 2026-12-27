@@ -3,7 +3,7 @@
 Check the whole repository against its guardrails, not only the recent changes.
 
 1. Read `GUARDRAILS.md` at the root of the repository, or the file `AGENTS.md`
-   names for its guardrails. If there is none, report `NOT CHECKED` and suggest
+   names for its guardrails. If there's none, report `NOT CHECKED` and suggest
    adding one.
 2. Go through every rule. For each, search all tracked files it could apply to
    (`git ls-files`, `git grep`), not only the files it names.

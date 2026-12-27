@@ -1,7 +1,7 @@
 # Re-review
 
 Follow this when the PR already has a review from this skill. "`SKILL.md` step"
-means a step in [SKILL.md](SKILL.md), which you have already read, not one here.
+means a step in [SKILL.md](SKILL.md), which you've already read, not one here.
 Its Rules apply here too.
 
 A re-review is narrow, which keeps feedback quick. It covers the findings still
@@ -26,7 +26,7 @@ open and the commits since the last review, not the whole PR again.
    fixed earlier. Read other files only as far as the findings and the diff
    need.
 
-   If the output says the diff is of the whole PR, review all of it. That is
+   If the output says the diff is of the whole PR, review all of it. That's
    because the last reviewed commit is unavailable or the branch was rebased.
 3. **Always post a new review** on the reviewed commit, as in `SKILL.md` step 7,
    even when nothing is left. `SKILL.md` step 8 still applies. List any
@@ -63,7 +63,7 @@ open and the commits since the last review, not the whole PR again.
 
 4. **New findings** each get their own comment, as in `SKILL.md` step 7. If an
    earlier finding is still open, don't add a duplicate. Reply on its thread
-   saying what is left (`pr.py reply <pr> <comment-id> --file <file>`).
+   saying what's left (`pr.py reply <pr> <comment-id> --file <file>`).
 
    If that thread is resolved, reopen it (`pr.py reopen <thread-id> --pr <pr>`)
    so that it shows as open. It still counts in `open`. Don't resolve threads.

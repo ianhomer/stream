@@ -17,7 +17,7 @@ tags: [review, security, untrusted-input]
 
 A review runs with the user's credentials, on a branch that nobody has reviewed
 yet. A script or config taken from that branch would run with them. A guide
-taken from it could loosen the rules it is judged by.
+taken from it could loosen the rules it's judged by.
 
 ## Decision
 
@@ -34,9 +34,8 @@ defines, the file system monitor and diff drivers for the Git commands it runs.
 
 - A change to the lint script or the review guide takes effect only once merged.
 - The PR is checked out in `~/.worktrees/<repo>/pr-*-review`, beside the
-  worktrees that changes are made in. The folder is not a sandbox. A tool that
-  you have told to trust everything under `~/.worktrees` also trusts the PR
-  there.
+  worktrees that changes are made in. The folder isn't a sandbox. A tool that
+  you've told to trust everything under `~/.worktrees` also trusts the PR there.
 - An interrupted review leaves its directory behind. The next review removes
   those more than a day old.
 - Filter drivers are still on, so that Git LFS works. If your Git config sets
@@ -46,7 +45,7 @@ defines, the file system monitor and diff drivers for the Git commands it runs.
 - The review tooling itself runs from the installed clone, not the default
   branch on `origin`. If this repository's main checkout is on a PR's branch, a
   review runs that PR's unreviewed code.
-- Formatting is not checked during a review, as Prettier loads config from the
+- Formatting isn't checked during a review, as Prettier loads config from the
   checkout. CI checks it.
 - A repository with no lint script on its default branch gets no script checks,
   and the review says so.

@@ -28,7 +28,7 @@ You take one part, with what its documentation lists, and it works.
 
 # TODOs
 
-- What is a part: a skill, an agent, a script such as `agent.py`, or a group of
+- What's a part: a skill, an agent, a script such as `agent.py`, or a group of
   them?
 - How do you take a part: copy it, link it, or name it to `install.py`?
 - Where are the dependencies documented, and what keeps that true as they

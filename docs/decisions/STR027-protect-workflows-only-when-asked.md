@@ -27,7 +27,7 @@ The guide grants the app Workflows: Read and write. Protecting workflows is
 opt-in: leave that permission out, and run `install.py --protect-workflows`,
 which is remembered until `--no-protect-workflows`.
 
-It is kept in `~/.config/stream-agent/config.toml`, which later settings can
+It's kept in `~/.config/stream-agent/config.toml`, which later settings can
 join. The standard library can't write TOML, so `install.py` edits only that
 key.
 

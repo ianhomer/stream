@@ -29,7 +29,7 @@ The modules MAY use a third-party library where it adds value. Pin it as
 [G4](../../GUARDRAILS.md#g4-dependencies-are-pinned-and-listed-in-one-place)
 says.
 
-The minimum is the lowest Python version that has not reached end of life, so
+The minimum is the lowest Python version that hasn't reached end of life, so
 that you don't need the newest one.
 
 ## Consequences

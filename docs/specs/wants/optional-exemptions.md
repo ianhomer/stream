@@ -9,8 +9,8 @@ tags: [exemptions, owner, install, feature-flag, skills, review]
 
 ## Need
 
-The exemption process is opinionated: who can make an exemption, how it is
-confirmed, how it ends and where it is recorded. A developer who wants the rest
+The exemption process is opinionated: who can make an exemption, how it's
+confirmed, how it ends and where it's recorded. A developer who wants the rest
 of these skills can't leave the process out. Changing it means finding it in
 several skills.
 
@@ -19,17 +19,17 @@ several skills.
 - How an exemption is made, confirmed, recorded and judged is kept in one place
   of its own, not spread across the skills.
 - You choose at install whether exemptions are allowed, with a feature flag.
-- They are allowed by default, including in the default `stream` mode, and then
+- They're allowed by default, including in the default `stream` mode, and then
   work as they do now.
 - With them turned off, a change that breaks one of the repository's guides is
   fixed, or the guide is changed. No one can exempt it, an owner included.
 - With them turned off, no skill offers, asks for, records or accepts an
   exemption.
 - With them turned off, owners still accept decisions and decline findings that
-  are not breaches of a guide.
+  aren't breaches of a guide.
 - A rule of the repository's own that replaces one in the testing or healthcheck
   standard isn't an exemption, and works either way.
-- It is clear whether exemptions are allowed, such as in what a review or check
+- It's clear whether exemptions are allowed, such as in what a review or check
   reports.
 - A change can't turn them on for its own review.
 - The review and findings skills still each work on their own, as
@@ -45,7 +45,7 @@ several skills.
 ## Success
 
 Installed as usual, nothing changes. With exemptions off, a breach stays open
-until it is fixed or the guide is changed. You're never asked to exempt it.
+until it's fixed or the guide is changed. You're never asked to exempt it.
 
 A change to the exemption process is made in one place.
 
@@ -53,7 +53,7 @@ A change to the exemption process is made in one place.
 
 - With exemptions off, does one already recorded on the default branch, in
   `GUARDRAILS.md` or a decision record, still excuse its point? Recommended: no,
-  and it is reported as a failure that names the record, so that off means off.
+  and it's reported as a failure that names the record, so that off means off.
   The exclusions a guardrail lists are part of the rule, and stay.
 - Is the choice remembered? The install mode isn't
   ([STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md)), so

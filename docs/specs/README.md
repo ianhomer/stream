@@ -2,7 +2,7 @@
 
 What we want and why. Write a spec before building something new.
 
-Create each agreed spec as `active/<id>.md`, unless it is
+Create each agreed spec as `active/<id>.md`, unless it's
 [work in progress](#work-in-progress). `<id>` is a short name for what it
 covers. Its front matter has:
 
@@ -21,12 +21,12 @@ Then give it these sections, under a title that states the aim, written as
 
 ## Work in progress
 
-An agreed spec that is only partly met, and that we have prioritised to
-complete, goes in `wip/<id>.md`, with `status: wip`. It has the same front
-matter and sections, and no open questions.
+An agreed spec that's only partly met, and that we've prioritised to complete,
+goes in `wip/<id>.md`, with `status: wip`. It has the same front matter and
+sections, and no open questions.
 
 It binds a change as an active spec does. Move it to `active/` and set
-`status: active` once it is met.
+`status: active` once it's met.
 
 ## Wants
 

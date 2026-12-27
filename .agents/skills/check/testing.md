@@ -8,7 +8,7 @@ repository, its tests and lint included.
    says how to set up, run everything and run part of it. It marks the steps
    that change the machine.
 2. **Accuracy.** Every command, path and link in the guide exists.
-3. **Commands.** There is one command to test and one to lint.
+3. **Commands.** There's one command to test and one to lint.
 4. **CI.** CI runs both on every pull request or push.
 5. **Coverage.** Find code that no test covers. Report the parts that matter,
    not a list of every file.

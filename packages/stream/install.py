@@ -10,8 +10,8 @@ from pathlib import Path
 from stream import agent, run
 
 DESCRIPTION = """Link the skills and agents of this clone into Claude Code's
-user config, so they are available in every repository. Safe to run again. Never
-replaces anything that is already there."""
+user config, so they're available in every repository. Safe to run again. Never
+replaces anything that's already there."""
 
 # Only the stream mode has this skill, which runs the others in turn
 CHAIN = "stream"
@@ -162,7 +162,7 @@ def install(
     repo, config, mode=CHAIN, app_config=None, protect=None, comment=None
 ):
     """Install what mode has of repo into config. Returns the exit code."""
-    # A worktree holds unmerged work, and its links break once it is removed
+    # A worktree holds unmerged work, and its links break once it's removed
     if in_worktree(repo):
         print(
             "Not installed: run this from the main checkout, not a worktree.",
@@ -171,7 +171,11 @@ def install(
         return 1
     found = sources(repo)
     if not found:
-        print(f"Not installed, nothing to install in: {repo}", file=sys.stderr)
+        print(
+            f"Not installed, nothing to install in: {repo}. "
+            "Run install.py from a clone of stream.",
+            file=sys.stderr,
+        )
         return 1
     try:
         directory = app_config or agent.config_dir()

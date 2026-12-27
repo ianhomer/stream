@@ -85,10 +85,10 @@ Only do this:
 
 1. Note the branch the main checkout is on\
    `git -C <main-checkout> branch --show-current`\
-   If it prints nothing, the checkout is not on a branch. Stop and ask the user.
+   If it prints nothing, the checkout isn't on a branch. Stop and ask the user.
 2. Switch to the branch to try\
    `git -C <main-checkout> switch --detach <branch>`
-3. For a new skill or agent, link it, adding `--mode standalone` if that is how
+3. For a new skill or agent, link it, adding `--mode standalone` if that's how
    you installed\
    `<main-checkout>/install.py`
 4. Start a new session and use the skill.

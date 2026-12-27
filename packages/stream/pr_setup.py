@@ -16,7 +16,7 @@ commit. Then print the diff, lines naming removed files, AGENTS.md and
 REVIEW.md. The two guides are as on the default branch.
 
 The diff is what changed since the last review-pr review, or the whole PR if
-there is none.
+there's none.
 
 With --underway, also mark the head commit as under review.
 
@@ -43,7 +43,7 @@ GUIDES = ("AGENTS.md", "REVIEW.md")
 # Larger diffs are only written to a file, so the output isn't cut off
 MAX_DIFF_BYTES = 15000
 
-# Git runs a relative path in these from the worktree it is working on, which
+# Git runs a relative path in these from the worktree it's working on, which
 # here would run the PR's copy of the program
 SAFE_CONFIG = {"core.hooksPath": os.devnull, "core.fsmonitor": "false"}
 
@@ -176,7 +176,10 @@ def remove(directory):
     # A branch's name can look like ours, but only a worktree has .git in it
     worktree_itself = (directory / ".git").exists()
     if directory.parent != made_here or not ours or worktree_itself:
-        raise ValueError(f"not made by this script: {directory}")
+        raise ValueError(
+            f"not made by this script: {directory}. "
+            "Pass the directory that pr-setup.py printed."
+        )
     worktree = directory / WORKTREE
     if worktree.exists():
         run.output(
@@ -239,7 +242,7 @@ def show(directory, data, underway=None):
         limit=run.TRANSFER_LIMIT,
     )
 
-    # Only what is new since the last review, unless that commit is gone or the
+    # Only what's new since the last review, unless that commit is gone or the
     # branch was rebased
     if last and is_ancestor(last, head):
         since = f"since the last review ({last})"

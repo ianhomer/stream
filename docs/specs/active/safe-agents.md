@@ -26,7 +26,7 @@ change you haven't agreed to, or acting on instructions that aren't yours.
   instructions.
 - A comment on a pull request leads to a change only once you ask. The clear
   findings of a review that the agent started itself are the exception.
-- A review runs none of the code it is reviewing, even to confirm a finding.
+- A review runs none of the code it's reviewing, even to confirm a finding.
 - A review runs no command from the repository it reviews, such as its lint or
   tests.
 - A review judges a change by the rules and recorded exemptions on the default

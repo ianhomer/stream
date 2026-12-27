@@ -12,7 +12,7 @@ from stream import pr_data, run, step_log
 from stream.status import printable
 
 DESCRIPTION = """Say whether the user wrote every commit of a PR, of
-the PRs it is stacked on and of its base branch. Commits on the default branch
+the PRs it's stacked on and of its base branch. Commits on the default branch
 are left out. Only reads.
 
 Exit codes:
@@ -45,7 +45,7 @@ def git_config(*args):
     try:
         return run.output(["git", "config", *args])
     except run.CommandError as error:
-        # What git exits with when there is no such setting
+        # What git exits with when there's no such setting
         if error.code != 1:
             raise
         return ""
@@ -113,7 +113,10 @@ def check(number):
     """The lines to print, and the exit code."""
     email = git_config("user.email")
     if not email:
-        raise CantTell("git has no user.email to compare with")
+        raise CantTell(
+            "git has no user.email to compare with. "
+            "Run: git config user.email <address>"
+        )
     signs = git_config("--type=bool", "commit.gpgsign") == "true"
     tips, default, fork = fetch_refs(number)
     lines, others, unproven = [], fork, False

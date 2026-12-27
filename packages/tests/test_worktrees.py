@@ -57,7 +57,7 @@ class WorktreesTest(unittest.TestCase):
                 os.environ[worktrees.VARIABLE] = value
                 status, out, err = self.run_main()
                 self.assertEqual((status, out), (1, ""))
-                self.assertIn("not an absolute path", err)
+                self.assertIn("isn't an absolute path", err)
 
     def test_does_not_fall_back_when_it_cannot_write(self):
         blocked = self.root / "file"

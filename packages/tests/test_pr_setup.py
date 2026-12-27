@@ -76,7 +76,7 @@ class UnreviewedCodeTest(unittest.TestCase):
         (installed / "git-lfs").write_text("#!/bin/sh\nexec cat\n")
         (installed / "git-lfs").chmod(0o755)
         git("config", "filter.lfs.smudge", "git-lfs smudge -- %f")
-        # Checked out after programs, so they are there for the filter to find
+        # Checked out after programs, so they're there for the filter to find
         Path("z.lfs").write_text("z")
         git("add", "z.lfs")
         git("commit", "-qm", "commit")

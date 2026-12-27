@@ -5,7 +5,7 @@ context: fork
 agent: change-implementer
 ---
 
-# Implement Change
+# Implement change
 
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments.
@@ -87,7 +87,7 @@ its own.
      `git -C <main-checkout> pull --ff-only origin <default>`.
    - If not, run `git -C <main-checkout> fetch origin <default>:<default>`,
      which updates `<default>` without switching to it. Then tell the user that
-     the main checkout doesn't have the latest `<default>`, and what is checked
+     the main checkout doesn't have the latest `<default>`, and what's checked
      out there.
    - If either fails, don't force, stash or merge. Carry on, and tell the user.
 3. **Create a branch and worktree** for an independent change from the latest
@@ -117,7 +117,7 @@ its own.
      further changes as new commits, and don't amend or rebase commits that are
      already pushed. If a push is rejected, merge the remote branch and push
      again.
-   - If it is refused for lack of permission, follow
+   - If it's refused for lack of permission, follow
      [When you can't push](../common/pushing.md#when-you-cant-push). Then carry
      on with step 8 if the branch is on the remote.
    - If the branch already had a PR, check it after the push, as
@@ -128,20 +128,20 @@ its own.
    unmerged PR, add `--base <that-branch>`.
 
    Add `--auto-merge` only if you were asked to turn on auto-merge. Leave it out
-   if anything asked for is not in the PR, such as what waits on an answer.
-   Never turn it on for a PR that is already open.
+   if anything asked for isn't in the PR, such as what waits on an answer. Never
+   turn it on for a PR that's already open.
 
    If the branch already has a PR, update its description with
-   `pr.py edit <pr> --file <file>` when it no longer matches, but only if it is
+   `pr.py edit <pr> --file <file>` when it no longer matches, but only if it's
    [yours to change](../common/pr-description.md#whose-you-may-change). If it
-   isn't, tell the user what is out of date.
+   isn't, tell the user what's out of date.
 
    Write the description as [PR description](../common/pr-description.md) says.
 
    If the change records what an owner said on the PR,
-   [acknowledge it](../common/owners.md#acknowledge-it) once it is pushed.
+   [acknowledge it](../common/owners.md#acknowledge-it) once it's pushed.
 
 9. **Report** the PR URL, the branch, the worktree path, what changed, what was
    verified and what wasn't, with any questions. Reviewing and merging the PR
    aren't part of this skill, so don't claim either. Don't wait for, watch or
-   poll CI checks, as they are enforced at merge time.
+   poll CI checks, as they're enforced at merge time.
