@@ -29,32 +29,36 @@ reviewed.** `/stream-healthcheck` shows what to require.
 
 ## What you can ask
 
-| Ask                    | You get                                              |
-| ---------------------- | ---------------------------------------------------- |
-| For a change           | A branch, a pull request and a review of it          |
-| "review PR 12"         | A review, against the repository's `REVIEW.md`       |
-| "address the findings" | Clear findings fixed, and questions about the rest   |
-| "continue pr 12"       | Where the pull request is up to, then carried on     |
-| "do 5 mini"            | A pull request for each of five small fixes          |
-| "do 2 next"            | A pull request for each of two changes worth making  |
-| "do 3 optimise"        | A pull request for each of three savings             |
-| "do 3 safety"          | A pull request for each of three security fixes      |
-| `/check`               | Gaps in guardrails, testing and voice                |
-| `/stream-healthcheck`  | Gaps in the install and GitHub settings for stream   |
-| `/check status`        | Open pull requests, and what needs you               |
-| `/check open`          | Work left in the checkout or in open pull requests   |
-| `/check decisions`     | Decisions that are waiting on an owner               |
-| `/check next`          | The five changes most worth making                   |
-| `/check mini`          | Five small things to fix                             |
-| `/check optimise`      | Ways to get the same result for less                 |
-| `/check safety`        | Vulnerabilities, security risks and unsafe practices |
-| `/check alignment`     | Where guardrails, specs, decisions and code disagree |
+| Ask                               | You get                                              |
+| --------------------------------- | ---------------------------------------------------- |
+| For a change                      | A branch, a pull request and a review of it          |
+| "review PR 12"                    | A review, against the repository's `REVIEW.md`       |
+| "address the findings"            | Clear findings fixed, and questions about the rest   |
+| "continue pr 12"                  | Where the pull request is up to, then carried on     |
+| "do 5 mini"                       | A pull request for each of five small fixes          |
+| "do 2 next"                       | A pull request for each of two changes worth making  |
+| "do 3 optimise"                   | A pull request for each of three savings             |
+| "do 3 safety"                     | A pull request for each of three security fixes      |
+| `/check`                          | Everything that `/check` can report                  |
+| `/check guardrails testing voice` | Gaps in guardrails, testing and voice                |
+| `/check status`                   | Open pull requests, and what needs you               |
+| `/check open`                     | Work left in the checkout or in open pull requests   |
+| `/check decisions`                | Decisions that are waiting on an owner               |
+| `/check next`                     | The five changes most worth making                   |
+| `/check mini`                     | Five small things to fix                             |
+| `/check optimise`                 | Ways to get the same result for less                 |
+| `/check safety`                   | Vulnerabilities, security risks and unsafe practices |
+| `/check alignment`                | Where guardrails, specs, decisions and code disagree |
+| `/stream-healthcheck`             | Gaps in the install and GitHub settings for stream   |
 
 Each check lists its top five and says how many more there are. Ask for another
 number, or for all.
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
+
+"do 5", with no check named, gets you a pull request for each of the five
+changes with the highest priority from all the checks together.
 
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
 step yourself, [install in standalone mode](#install).
