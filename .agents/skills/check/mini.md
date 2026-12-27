@@ -1,6 +1,6 @@
 # Mini
 
-List three small things in the repository that could be fixed.
+List five small things in the repository that could be fixed.
 
 ## Steps
 
@@ -16,9 +16,9 @@ List three small things in the repository that could be fixed.
 
 ## Report
 
-List three, with IDs `CM1` onwards, kept as [Report](SKILL.md#report) says for
+List five, with IDs `CM1` onwards, kept as [Report](SKILL.md#report) says for
 points. For each, give the fault and its fix in a line or two, with `file:line`.
 
-If there are fewer than three, list only those. Don't pad the list. Say what you
+If there are fewer than five, list only those. Don't pad the list. Say what you
 didn't look at. These are suggestions, not failures, so don't report `OK` or
 `FIX`. Offer to fix them.
