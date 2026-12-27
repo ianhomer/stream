@@ -112,6 +112,14 @@ class UnfinishedTest(unittest.TestCase):
             ["- feat: 1 commit; no PR; not on origin"],
         )
 
+    def test_a_branch_level_with_origin_needs_no_ancestry_check(self):
+        self.branch("feat")
+        self.git("push", "origin", "feat")
+        self.assertEqual(
+            self.section("Branches"), ["- feat: 1 commit; no PR; pushed"]
+        )
+        self.assertFalse([args for args, _ in self.ran if "merge-base" in args])
+
     def test_a_merged_or_open_branch_is_not(self):
         self.pull("merged", self.branch("merged"))
         self.pull("open", self.branch("open"), "OPEN", 2)
