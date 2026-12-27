@@ -11,3 +11,49 @@ such as a preamble that only announces what comes next.
 | Instead of                                       | Write                        |
 | ------------------------------------------------ | ---------------------------- |
 | Some context first. The skills are instructions… | The skills are instructions… |
+
+## V2. Plain and direct
+
+Use plain words and short sentences. Start with the point, or with what to do:
+"To check everything, run each step in turn."
+
+## V3. Say why
+
+Give the reason for anything that isn't obvious, so that the reader can judge a
+case you didn't foresee: "Make each change in its own worktree, so that we can
+work on several at once."
+
+## V4. You and we
+
+Call the reader "you" and the project "we", except in a rule that names who it
+binds, such as "An agent MUST NOT". You SHOULD use contractions, such as "don't"
+and "isn't". Give instructions as commands, such as "Don't merge the PR".
+
+## V5. Exact and honest
+
+Name the actual command, file or setting, in code formatting where it can be
+copied, such as `make lint`. Say what isn't tested, enforced or known, as in
+"Nothing tests what the skills do yet".
+
+## V6. Requirement words
+
+Keep MUST, MUST NOT, SHOULD, SHOULD NOT and MAY, in capitals, for rules that a
+change is judged by, as [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) and
+[RFC 8174](https://www.rfc-editor.org/rfc/rfc8174) define them. Elsewhere, say
+it plainly.
+
+## V7. Messages say what to do
+
+A message that reports a problem MUST say what is wrong. Where the reader can
+fix it, it SHOULD also say how.
+
+| Instead of           | Write                                                             |
+| -------------------- | ----------------------------------------------------------------- |
+| Dependency error.    | `prettier not found. Run: make setup`                             |
+| Installation failed. | `Not installed: run this from the main checkout, not a worktree.` |
+
+## V8. British spelling and sentence case
+
+Use British spelling, such as "behaviour" and "summarise", apart from names and
+quoted text. Headings SHOULD be in sentence case: "Getting started", not
+"Getting Started".
