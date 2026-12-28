@@ -87,7 +87,7 @@ class TeamsTest(unittest.TestCase):
     def test_a_team_stands_for_its_members(self):
         teams = {"orgs/org/teams/core/members": ["Ann"]}
         with repository(teams=teams):
-            self.assertEqual(owners.Teams().members("@org/core"), {"ann"})
+            self.assertEqual(owners.Teams().members("@org/core"), {"Ann"})
 
     def test_an_email_or_a_bot_stands_for_nobody(self):
         for name in ("a@b.com", "@app[bot]"):

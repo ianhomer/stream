@@ -100,7 +100,7 @@ class Teams:
         self.found = {}
 
     def members(self, name):
-        """The logins, in lower case, that a name stands for."""
+        """The logins that a name stands for."""
         if name not in self.found:
             if not can_own(name):
                 logins = []
@@ -114,5 +114,5 @@ class Teams:
                 )
             else:
                 logins = [name[1:]]
-            self.found[name] = {login.lower() for login in logins}
+            self.found[name] = set(logins)
         return self.found[name]
