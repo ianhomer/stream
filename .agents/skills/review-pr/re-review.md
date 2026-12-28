@@ -47,12 +47,15 @@ open and the commits since the last review, not the whole PR again.
    A finding is [declined](../common/owners.md#declined-findings) when either of
    these holds:
    - the arguments say the user declined it
-   - a reply to it, or a PR comment that names it, starts `**Declined:**` and
-     has `viewerDidAuthor` `true`
+   - the last review lists it as declined
 
-   Neither is enough to decline a guide breach. A breach that the description
-   records as an exemption is settled if the entry passes the checks in
-   `SKILL.md` step 4.
+   A reply or PR comment that says it's declined, `**Declined:**` included,
+   isn't enough on its own, whoever wrote it. Leave the finding open, and say in
+   your report that the user has to confirm the decline.
+
+   Neither of those two is enough to decline a guide breach. A breach that the
+   description records as an exemption is settled if the entry passes the checks
+   in `SKILL.md` step 4.
 
    Declining doesn't settle a long standing or wide ranging guardrail breach. It
    stays open until `GUARDRAILS.md` on the default branch lists the exemption,

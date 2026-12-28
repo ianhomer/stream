@@ -65,6 +65,8 @@ every step by hand.
 - A pull request's approval, and then the explicit action to merge it, accept
   everything in it, exemptions and decisions included.
 - No comment or review on a pull request accepts anything in it.
+- Nothing said on a pull request is acted on until you confirm it, whoever said
+  it. The findings of the agent's own reviews are the exception.
 - Nothing is exempted, and no finding declined, unless you ask.
 - A pull request lists each guardrail, spec and decision that it changes, so
   that whoever approves it can't miss them.

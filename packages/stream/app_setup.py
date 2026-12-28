@@ -212,17 +212,17 @@ def owns_everything(rules):
     )
 
 
-def no_members(rules, found):
+def no_members(rules, teams):
     """The names on each line that stands for nobody, such as an empty team.
-    Asks for every name, as ownership checks do, so raises Unlisted if it can't
-    list one, even beside a user.
+    Asks for every name, so raises Unlisted if it can't list one, even beside a
+    user.
     """
     nobody = []
     for _, names in rules:
         logins = set()
         for name in names:
             try:
-                logins |= found.members(name)
+                logins |= teams.members(name)
             except run.CommandError as error:
                 raise Unlisted(f"{name}: {error}") from error
         if not logins:
@@ -252,7 +252,7 @@ def approval_is_yours(name, rules):
         for r in rules
     )
     try:
-        location, text = owners.codeowners(repo=name)
+        _, text = owners.codeowners(repo=name)
     except run.CommandError as error:
         return SKIP, title, str(error)
     text = text or ""
@@ -262,12 +262,11 @@ def approval_is_yours(name, rules):
         return (
             TIP,
             title,
-            f"Nobody counts as an owner, as the agent can't read CODEOWNERS "
+            f"Can't tell who owns each file, as the agent can't read CODEOWNERS "
             f"{found}. Change what it can't read on the default branch.",
         )
-    teams = agent.team_owners(agent.config_dir())
-    found = owners.Owners(None, (location, text), teams)
-    lines = deciding_rules(found.rules)
+    lookup = agent.team_owners(agent.config_dir())
+    lines = deciding_rules(list(owners.rules(text)))
     if not owns_everything(lines):
         return (
             TIP,
@@ -281,7 +280,7 @@ def approval_is_yours(name, rules):
     )
     try:
         # A team is only asked about where lookups are on
-        nobody = no_members(lines, found) if teams else []
+        nobody = no_members(lines, owners.Teams(lookup)) if lookup else []
     except Unlisted as error:
         detail = (
             f"Can't tell who the owners are, as GitHub didn't list {error}. "
@@ -291,7 +290,7 @@ def approval_is_yours(name, rules):
         if required:
             return SKIP, title, detail
         return TIP, title, f"{detail} {require}"
-    unchecked = [] if teams else teams_only(lines)
+    unchecked = [] if lookup else teams_only(lines)
     if unchecked:
         # GitHub assigns no owner for a team that's missing or can't write
         detail = (

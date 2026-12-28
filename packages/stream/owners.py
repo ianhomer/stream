@@ -1,9 +1,5 @@
-"""Who owns files, to tell whose comments on a PR an agent may act on.
-
-An owner is whoever CODEOWNERS on the default branch names for a file, or a
-repository admin where it names no one. Where a line of CODEOWNERS can't be
-read, nobody is an owner. Owning a file never accepts a change to it. See
-STR031.
+"""Read CODEOWNERS, for /check stream to tell whether a code owner's approval
+covers every file. See STR031.
 """
 
 import re
@@ -27,11 +23,10 @@ def lines_of(path, *options):
     return run.repeatable(command).splitlines()
 
 
-def codeowners(default=None, repo="{owner}/{repo}"):
+def codeowners(repo="{owner}/{repo}"):
     """Where the default branch's CODEOWNERS is and its text, or where one
     would go and None. repo is this checkout's unless named.
     """
-    ref = f"?ref={default}" if default else ""
     for location in LOCATIONS:
         try:
             # Whole, as lines_of also breaks on characters that rules refuses
@@ -41,7 +36,7 @@ def codeowners(default=None, repo="{owner}/{repo}"):
                     "api",
                     "-H",
                     "Accept: application/vnd.github.raw+json",
-                    f"repos/{repo}/contents/{location}{ref}",
+                    f"repos/{repo}/contents/{location}",
                 ]
             )
         except run.CommandError as error:
@@ -112,64 +107,18 @@ def rules(text):
         yield words[0], words[1:]
 
 
-def matches(pattern, path):
-    """Whether a CODEOWNERS pattern covers a path."""
-    # A "**" that is only part of a name is an ordinary "*"
-    body = "/".join(
-        part if part == "**" else re.sub(r"\*+", "*", part)
-        for part in pattern.strip("/").split("/")
-    )
-    # A slash anywhere but at the end ties a pattern to the root
-    start = "" if "/" in pattern.rstrip("/") else "(?:.*/)?"
-    tokens = {"**/": "(?:.*/)?", "**": ".*", "*": "[^/]*", "?": "[^/]"}
-    middle = "".join(
-        tokens.get(part) or re.escape(part)
-        for part in re.split(r"(\*\*/|\*\*|\*|\?)", body)
-        if part
-    )
-    if pattern.endswith("/"):
-        end = "/.*"
-    elif pattern == "/*" or body.endswith("/*"):
-        # Only what's directly in the directory
-        end = ""
-    else:
-        end = "(?:/.*)?"
-    return re.fullmatch(start + middle + end, path) is not None
+class Teams:
+    """Who the names in CODEOWNERS stand for. Asks GitHub for each once."""
 
-
-def named(lines, path):
-    """The owners that CODEOWNERS names for a path. The last match wins."""
-    found = []
-    for pattern, owners in lines:
-        if matches(pattern, path):
-            found = owners
-    return found
-
-
-class Owners:
-    """The owners of a repository's files. Asks GitHub for each thing once."""
-
-    def __init__(self, default, found=None, teams=False):
-        """found is what codeowners() gave, for a caller that has asked it.
-        teams is whether to look up who is in a team.
-        """
-        self.teams = teams
-        self.location, text = found or codeowners(default)
-        # Read every line now, so that a bad one stops any answer
-        self.rules = list(rules(text or ""))
+    def __init__(self, lookup=False):
+        """lookup is whether to look up who is in a team."""
+        self.lookup = lookup
         self.found = {}
 
     def members(self, name):
-        """The logins that a name in CODEOWNERS stands for."""
+        """The logins, in lower case, that a name stands for."""
         if name not in self.found:
-            if name is None:
-                logins = lines_of(
-                    "repos/{owner}/{repo}/collaborators?permission=admin",
-                    "--paginate",
-                    "-q",
-                    ".[].login",
-                )
-            elif not can_own(name) or ("/" in name and not self.teams):
+            if not can_own(name) or ("/" in name and not self.lookup):
                 logins = []
             elif "/" in name:
                 org, team = name[1:].split("/", 1)
@@ -183,23 +132,3 @@ class Owners:
                 logins = [name[1:]]
             self.found[name] = {login.lower() for login in logins}
         return self.found[name]
-
-    def of(self, path):
-        """The logins, in lower case, of a path's owners."""
-        names = named(self.rules, path) or [None]
-        return set().union(*(self.members(name) for name in names))
-
-    def owns(self, login, paths):
-        """Whether a login owns every one of the paths."""
-        if not login or not paths:
-            return False
-        return all(login.lower() in self.of(path) for path in paths)
-
-    def share(self, login, paths):
-        """True if a login owns every path, False if none, or else the paths
-        that it does own.
-        """
-        found = [path for path in paths if self.owns(login, [path])]
-        if not found:
-            return False
-        return True if len(found) == len(paths) else found

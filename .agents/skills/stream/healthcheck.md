@@ -82,7 +82,7 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 | ------------------ | ------------------------------------------------------ | ----------------------------------- |
 | Stream mode        | The `stream` skill is installed                        | `install.py --mode`                 |
 | Protect workflows  | The user asked to keep the GitHub App from changing CI | `install.py --protect-workflows`    |
-| Team owners        | Team members are looked up and count as owners         | `install.py --team-owners`          |
+| Team owners        | This check looks up who is in a team                   | `install.py --team-owners`          |
 | Step log           | The skills' steps are logged, in this session          | `STREAM_LOG_LEVEL`, `info` if unset |
 
 They're the user's choice, so `ON` and `OFF` are neither a pass nor a failure.

@@ -8,7 +8,7 @@ import json
 import re
 import sys
 
-from stream import agent, owners, run
+from stream import run
 
 DESCRIPTION = """Print what an agent needs to know about a PR, as
 compact JSON.
@@ -18,13 +18,7 @@ needs:
   - unresolved threads
   - threads from that review, or commented on since it
   - later review bodies
-PR comments are all printed.
-
-byOwner says whether the author owns the thread's file or, for anything else,
-the PR's files:
-  - true for all
-  - false for none
-  - or the list of those they own"""
+PR comments are all printed."""
 
 THREAD_COMMENT = """databaseId createdAt viewerDidAuthor author{login}
   pullRequestReview{databaseId} body"""
@@ -153,12 +147,11 @@ def author_of(node):
     return (node["author"] or {}).get("login")
 
 
-def entry(node, owns, paths):
+def entry(node):
     return {
         "createdAt": node["createdAt"],
         "viewerDidAuthor": node["viewerDidAuthor"],
         "author": author_of(node),
-        "byOwner": owns(author_of(node), paths),
         "body": node["body"],
     }
 
@@ -167,30 +160,21 @@ def commit_of(review):
     return review["commit"] or {}
 
 
-def owns_none(login, paths):
-    return False
-
-
-def last_review(pr, owns=owns_none):
-    """The latest review from review-pr, or None.
-
-    It counts if whoever is signed in posted it, such as a GitHub App, or an
-    owner of every file in the PR.
+def last_review(pr):
+    """The latest review from review-pr that whoever is signed in posted, such
+    as a GitHub App, or None.
     """
-    paths = [f["path"] for f in pr["files"]["nodes"]]
     found = [
         r
         for r in pr["reviews"]["nodes"]
-        if OUR_REVIEW.match(r["body"])
-        and (r["viewerDidAuthor"] or owns(author_of(r), paths) is True)
+        if OUR_REVIEW.match(r["body"]) and r["viewerDidAuthor"]
     ]
     return found[-1] if found else None
 
 
-def summarise(pr, only_new=False, owns=owns_none):
+def summarise(pr, only_new=False):
     """The pullRequest of the response, cut down to what an agent needs."""
-    last = last_review(pr, owns)
-    paths = [f["path"] for f in pr["files"]["nodes"]]
+    last = last_review(pr)
     new = only_new and last is not None
     # The reviewed commit, not the post time, so that nothing said while that
     # run was in progress is missed
@@ -232,7 +216,7 @@ def summarise(pr, only_new=False, owns=owns_none):
         "base": pr["baseRefName"],
         "title": pr["title"],
         "body": pr["body"],
-        "files": paths,
+        "files": [f["path"] for f in pr["files"]["nodes"]],
         "lastReview": previous,
         "reviews": [
             {
@@ -240,7 +224,6 @@ def summarise(pr, only_new=False, owns=owns_none):
                 "submittedAt": r["submittedAt"],
                 "viewerDidAuthor": r["viewerDidAuthor"],
                 "author": author_of(r),
-                "byOwner": owns(author_of(r), paths),
                 "commit": commit_of(r).get("oid"),
                 "body": r["body"],
             }
@@ -260,14 +243,14 @@ def summarise(pr, only_new=False, owns=owns_none):
                     )
                 },
                 "comments": [
-                    {"id": c["databaseId"], **entry(c, owns, [t["path"]])}
+                    {"id": c["databaseId"], **entry(c)}
                     for c in t["comments"]["nodes"]
                 ],
             }
             for t in pr["reviewThreads"]["nodes"]
             if thread_wanted(t)
         ],
-        "comments": [entry(c, owns, paths) for c in pr["comments"]["nodes"]],
+        "comments": [entry(c) for c in pr["comments"]["nodes"]],
     }
 
 
@@ -276,15 +259,7 @@ def fetch(number, only_new=False):
     repository = fetch_all(number)
     default = repository["defaultBranchRef"]["name"]
     pr = repository["pullRequest"]
-    teams = agent.team_owners(agent.config_dir())
-    try:
-        share = owners.Owners(default, teams=teams).share
-        found = summarise(pr, only_new, share)
-    except (run.CommandError, owners.Unreadable) as error:
-        # Better to trust nobody than to stop the review
-        found = summarise(pr, only_new)
-        found["ownersUnknown"] = str(error)
-    return {"defaultBranch": default, **found}
+    return {"defaultBranch": default, **summarise(pr, only_new)}
 
 
 def dumps(data):

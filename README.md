@@ -96,12 +96,13 @@ A pull request's approval, and then the explicit action to merge it, accept
 everything in it, exemptions and decisions included. A comment or review on it
 accepts nothing.
 
-The agent acts unasked only on comments from itself and from owners in
-`CODEOWNERS`. A team there isn't looked up, though GitHub still enforces its
-approval.
+The agent doesn't act on a comment on a pull request until you confirm it in
+your session, whoever wrote it. The exception is the findings of its own
+reviews, which it fixes without asking.
 
-To have a team's members count as owners, run `./install.py --team-owners`,
-adding `--mode standalone` if that's how you installed. It needs the app's
+`/check stream` doesn't look up who is in a team that `CODEOWNERS` names. To
+have it check that each has a member, run `./install.py --team-owners`, adding
+`--mode standalone` if that's how you installed. It needs the app's
 [Members: Read-only permission](docs/github-app.md). It's remembered until
 `--no-team-owners`.
 

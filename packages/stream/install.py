@@ -23,8 +23,8 @@ PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
 enforces it."""
-TEAM_HELP = """Look up who is in a team that CODEOWNERS names, so that its
-members count as owners, or stop looking. Off unless you turn it on, and
+TEAM_HELP = """Have /check stream look up who is in a team that CODEOWNERS
+names, or stop looking. Off unless you turn it on, and
 remembered until you turn it off. The GitHub App then needs the Members:
 Read-only permission. GitHub enforces code owner approval either way."""
 
@@ -152,7 +152,7 @@ def set_team_owners(directory, teams, guide):
         on = teams
     if on:
         print(
-            "team-owners is on: a team's members count as owners. The app "
+            "team-owners is on: /check stream looks up teams. The app "
             f"needs the Members: Read-only permission: {guide}"
         )
     elif teams is False:

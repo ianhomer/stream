@@ -43,7 +43,7 @@ though their commits are yours.
    | Workflows       | Read and write | Push changes to CI workflows    |
 
    The organisation permission **Members: Read-only** is only needed if you run
-   `./install.py --team-owners`, to count team members as owners, adding
+   `./install.py --team-owners`, so that `/check stream` looks up teams, adding
    `--mode standalone` if that's how you installed.
 
    Never grant **Administration**, which can change the rules in step 2. See
@@ -265,10 +265,10 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   Disconnect GitHub from it, or sign the agent in with another account.
 - **Signed commits.** They show as yours. Approval, not the signature, says
   you've seen a change.
-- **The review skills** act unasked only on the app's own comments and those of
-  an [owner](decisions/STR031-approval-and-merge-accept-every-change.md), and an
-  app is never one. So a re-review covers only what's new, and the findings can
-  be addressed. To decline a finding, tell the agent.
+- **Comments.** The skills don't act on one until you confirm it in your
+  session, apart from the findings of the agent's own reviews. Where the agent
+  signs in as you, only the form of a review tells it from your comments. To
+  decline a finding, tell the agent.
 - **Merging.** Once you've approved a PR, the agent can merge it. The `stream`
   skill turns on auto-merge, so your approval merges the PR once its required
   checks pass.
