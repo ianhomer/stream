@@ -8,8 +8,8 @@ agent: findings-fixer
 # Address findings
 
 This runs in a subagent that can't see the conversation or ask the user
-questions. All it has from the conversation is the skill's arguments, and
-comments on the PR still count.
+questions. All it has from the conversation is the skill's arguments. Step 4
+says which comments on the PR to act on.
 
 You can't ask or tell the user. Where a step, or a page it links to, says to,
 put it in the report (step 10). Leave what depends on the answer undone, and
