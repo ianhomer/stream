@@ -76,7 +76,7 @@ def team_owners(directory):
     try:
         return config(directory).get("team_owners", False)
     except AgentError as error:
-        # Without the lookup, nobody more is trusted
+        # Without the lookup, the check says what it didn't check
         print(error, file=sys.stderr)
         return False
 

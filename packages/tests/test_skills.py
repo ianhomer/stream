@@ -5,9 +5,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # A gh command to run, and not the name of the tool
 COMMAND = re.compile(r"\bgh (api|auth|issue|pr|release|repo|run|workflow)\b")
-# How ownership is worked out, which only the owners page says
+# No skill reads who owns a file, as that decides nothing for them
 OWNERSHIP = re.compile(r"byOwner|CODEOWNERS")
-# What needs an owner
+# What the owners page rules on
 APPROVAL = re.compile(r"(?i)\bdeclin|\bexempt")
 LINK = re.compile(r"\]\(([^)#]*owners\.md)[)#]")
 OWNERS = ROOT / ".agents" / "skills" / "common" / "owners.md"
@@ -43,11 +43,10 @@ class SkillsTest(unittest.TestCase):
         self.assertTrue(files)
         self.assertEqual(lines_with(COMMAND, files), [])
 
-    def test_only_the_owners_page_says_who_owns(self):
-        others = [path for path in instructions() if path != OWNERS]
-        self.assertEqual(lines_with(OWNERSHIP, others), [])
+    def test_no_skill_reads_who_owns_a_file(self):
+        self.assertEqual(lines_with(OWNERSHIP, instructions()), [])
 
-    def test_what_needs_an_owner_links_to_the_owners_page(self):
+    def test_declines_and_exemptions_link_to_the_owners_page(self):
         missing = []
         for path in instructions():
             text = path.read_text()
