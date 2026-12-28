@@ -44,8 +44,8 @@ open and the commits since the last review, not the whole PR again.
    its `file:line` and a line on what it is. The next re-review works from this
    list.
 
-   A finding is [declined](../common/owners.md#declined-findings) when either of
-   these holds:
+   A finding is [declined](../common/acceptance.md#declined-findings) when
+   either of these holds:
    - the arguments say the user declined it
    - the last review lists it as declined
 

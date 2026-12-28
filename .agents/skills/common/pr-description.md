@@ -63,7 +63,7 @@ voice. Where the PR makes one, the Handover MUST start with it, marked ⚠️
 **EXEMPTIONS** so that the reviewer can't miss it.
 
 - Make one only where the user asks. Approving and merging the PR
-  [accepts it](owners.md#accepting-a-change).
+  [accepts it](acceptance.md#accepting-a-change).
 - It isn't an end state, so it says how it will end: what it covers is fixed
   later, or the rule is changed. If they didn't say which, ask.
 - If it's long standing or wide ranging, [record it for good](#for-good) too.

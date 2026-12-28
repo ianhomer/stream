@@ -13,24 +13,18 @@ LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
 OWNER = re.compile(r"@[\w.-]+(/[\w.-]+)?(\[bot\])?|[^@\s#]+@[^@\s#]+")
 
 
-class Unreadable(Exception):
-    """CODEOWNERS has a line that we can't be sure how GitHub reads."""
-
-
 def lines_of(path, *options):
     """What a GET of the repository's API gives, a line at a time."""
     command = ["gh", "api", *options, path]
     return run.repeatable(command).splitlines()
 
 
-def codeowners(repo="{owner}/{repo}"):
-    """Where the default branch's CODEOWNERS is and its text, or where one
-    would go and None. repo is this checkout's unless named.
-    """
+def codeowners(repo):
+    """The text of the default branch's CODEOWNERS, or None without one."""
     for location in LOCATIONS:
         try:
-            # Whole, as lines_of also breaks on characters that rules refuses
-            text = run.repeatable(
+            # Whole, as lines_of also breaks on characters that readable refuses
+            return run.repeatable(
                 [
                     "gh",
                     "api",
@@ -42,9 +36,7 @@ def codeowners(repo="{owner}/{repo}"):
         except run.CommandError as error:
             if "HTTP 404" not in str(error):
                 raise
-            continue
-        return location, text
-    return LOCATIONS[0], None
+    return None
 
 
 def readable(pattern, owners):
@@ -97,14 +89,8 @@ def unreadable(text):
 
 
 def rules(text):
-    """The pattern and owners of each line."""
-    for number, line, words in words_of(text):
-        if not readable(words[0], words[1:]):
-            raise Unreadable(
-                f"can't read line {number} of CODEOWNERS: {line.strip()!r}. "
-                "Change it on the default branch."
-            )
-        yield words[0], words[1:]
+    """The pattern and owners of each line. Check for unreadable ones first."""
+    return [(words[0], words[1:]) for _, _, words in words_of(text)]
 
 
 class Teams:

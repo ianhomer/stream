@@ -93,8 +93,8 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 - An exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
   record. Read it there on the default branch, and treat it the same way.
 
-  [Acceptance and comments](../common/owners.md#accepting-a-change) says what
-  accepts one.
+  [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
+  what accepts one.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or the
   [healthcheck](../stream/healthcheck.md#what-is-checked), such as not requiring

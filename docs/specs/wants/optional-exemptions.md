@@ -2,7 +2,7 @@
 id: optional-exemptions
 status: want
 date: 2026-12-27
-tags: [exemptions, owner, install, feature-flag, skills, review]
+tags: [exemptions, install, feature-flag, skills, review]
 ---
 
 # Make exemptions something you can turn off
@@ -10,8 +10,8 @@ tags: [exemptions, owner, install, feature-flag, skills, review]
 ## Need
 
 The exemption process is opinionated: who can make an exemption, how it's
-confirmed, how it ends and where it's recorded. A developer who wants the rest
-of these skills can't leave the process out. Changing it means finding it in
+accepted, how it ends and where it's recorded. A developer who wants the rest of
+these skills can't leave the process out. Changing it means finding it in
 several skills.
 
 ## Requirements

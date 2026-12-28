@@ -13,8 +13,6 @@ def repository(codeowners=None, teams=()):
 
     def answer(command, **options):
         path = command[-1]
-        if command[-2] == ".default_branch":
-            return "main"
         if "/contents/" in path:
             if codeowners is None or "/.github/CODEOWNERS" not in path:
                 raise missing(path)
@@ -30,7 +28,7 @@ class RulesTest(unittest.TestCase):
             "# [a] \\\n\n  *\t@a-b_c @org/team a@b.com @app[bot] #c\n/d/ # @e"
         )
         self.assertEqual(
-            list(owners.rules(text)),
+            owners.rules(text),
             [
                 ("*", ["@a-b_c", "@org/team", "a@b.com", "@app[bot]"]),
                 ("/d/", []),
@@ -56,26 +54,25 @@ class RulesTest(unittest.TestCase):
         ]
         for line in lines:
             with self.subTest(line=line):
-                with self.assertRaisesRegex(owners.Unreadable, "line 2"):
-                    list(owners.rules(f"* @all\n{line}"))
+                found = owners.unreadable(f"* @all\n{line}")
+                self.assertEqual([number for number, _ in found], [2])
 
 
 class CodeownersTest(unittest.TestCase):
-    def test_says_where_one_would_go(self):
+    def test_gives_none_without_one(self):
         with repository():
-            self.assertEqual(owners.codeowners(), (".github/CODEOWNERS", None))
+            self.assertIsNone(owners.codeowners("org/repo"))
 
     def test_only_a_newline_ends_a_line(self):
         for character in "\r\x0b\x0c\x1c\x85\u2028\u2029":
             with self.subTest(character=character):
                 with repository(f"* @all\n*.py{character}@ann"):
-                    _, text = owners.codeowners()
-                    with self.assertRaisesRegex(owners.Unreadable, "line 2"):
-                        list(owners.rules(text))
+                    found = owners.unreadable(owners.codeowners("org/repo"))
+                    self.assertEqual([number for number, _ in found], [2])
 
     def test_reads_windows_line_endings(self):
         self.assertEqual(
-            list(owners.rules("a @ann\r\nb @bob\r\n")),
+            owners.rules("a @ann\r\nb @bob\r\n"),
             [("a", ["@ann"]), ("b", ["@bob"])],
         )
 
@@ -83,7 +80,7 @@ class CodeownersTest(unittest.TestCase):
         error = run.CommandError(["gh"], 1, "HTTP 403")
         with mock.patch.object(owners.run, "output", side_effect=error):
             with self.assertRaises(run.CommandError):
-                owners.codeowners()
+                owners.codeowners("org/repo")
 
 
 class TeamsTest(unittest.TestCase):

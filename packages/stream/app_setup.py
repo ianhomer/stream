@@ -240,10 +240,9 @@ def approval_is_yours(name, rules):
         for r in rules
     )
     try:
-        _, text = owners.codeowners(repo=name)
+        text = owners.codeowners(name) or ""
     except run.CommandError as error:
         return SKIP, title, str(error)
-    text = text or ""
     bad = owners.unreadable(text)
     if bad:
         found = "; ".join(f"line {number}: {line!r}" for number, line in bad)
@@ -253,7 +252,7 @@ def approval_is_yours(name, rules):
             f"Can't tell who owns each file, as the agent can't read CODEOWNERS "
             f"{found}. Change what it can't read on the default branch.",
         )
-    lines = deciding_rules(list(owners.rules(text)))
+    lines = deciding_rules(owners.rules(text))
     if not owns_everything(lines):
         return (
             TIP,

@@ -116,7 +116,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - It matches the diff.
 
    Pass an entry that meets these, though the PR isn't approved yet.
-   [Approving and merging](../common/owners.md#accepting-a-change) is what
+   [Approving and merging](../common/acceptance.md#accepting-a-change) is what
    accepts it, and no comment does. The same goes for a decision record that the
    PR marks accepted.
 

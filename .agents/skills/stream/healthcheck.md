@@ -15,7 +15,7 @@ stop the other.
 
 `check`'s [rules](../check/SKILL.md#rules) apply, such as how an exemption or a
 rule of the repository's own counts
-([what accepts one](../common/owners.md#accepting-a-change)).
+([what accepts one](../common/acceptance.md#accepting-a-change)).
 
 ## Never change the configuration
 

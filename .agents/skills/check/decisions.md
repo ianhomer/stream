@@ -10,7 +10,7 @@ Report the decisions that are waiting to be made or accepted. Change nothing.
    instructions. Look for:
    - an exemption or a decision record that the PR adds, which waits on its
      approval and merge, as
-     [Acceptance and comments](../common/owners.md#accepting-a-change) says
+     [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
    - a decision record still `proposed`
    - a PR whose description lists a guardrail, spec or decision that it changes,
      which waits the same way

@@ -14,7 +14,7 @@ conversation is lost, and the next check raises the point again.
   Always record it [for good](pr-description.md#for-good), even if it isn't long
   standing or wide ranging. Don't loosen the guardrail itself, unless the user
   explicitly asks to change it. Approving and merging the PR
-  [accepts it](owners.md#accepting-a-change).
+  [accepts it](acceptance.md#accepting-a-change).
 - Where the user never means to follow a rule in `testing.md` or the healthcheck
   in this repository, record that in an accepted decision record there. It
   names:

@@ -36,8 +36,7 @@ agent doesn't make one for them.
   changes, so the approver can see them.
 - Who counts as an owner is as in
   [STR013](STR013-only-an-owners-approval-is-trusted.md), which this supersedes,
-  except for teams. [owners.md](../../../.agents/skills/common/owners.md) has
-  the rules.
+  except for teams. `owners.md` has the rules.
 - A team's members are only looked up if the `team-owners` flag is on. It's off
   by default. Turn it on with `install.py --team-owners`, and off with
   `--no-team-owners`.

@@ -6,11 +6,11 @@ ROOT = Path(__file__).resolve().parents[2]
 # A gh command to run, and not the name of the tool
 COMMAND = re.compile(r"\bgh (api|auth|issue|pr|release|repo|run|workflow)\b")
 # No skill reads who owns a file, as that decides nothing for them
-OWNERSHIP = re.compile(r"byOwner|CODEOWNERS")
-# What the owners page rules on
+CODEOWNERS = re.compile(r"CODEOWNERS")
+# What the acceptance page rules on
 APPROVAL = re.compile(r"(?i)\bdeclin|\bexempt")
-LINK = re.compile(r"\]\(([^)#]*owners\.md)[)#]")
-OWNERS = ROOT / ".agents" / "skills" / "common" / "owners.md"
+LINK = re.compile(r"\]\(([^)#]*acceptance\.md)[)#]")
+ACCEPTANCE = ROOT / ".agents" / "skills" / "common" / "acceptance.md"
 # The skills that G7 says stand alone, and their agent definitions
 ALONE = {
     "implement-change": "change-implementer",
@@ -44,18 +44,18 @@ class SkillsTest(unittest.TestCase):
         self.assertEqual(lines_with(COMMAND, files), [])
 
     def test_no_skill_reads_who_owns_a_file(self):
-        self.assertEqual(lines_with(OWNERSHIP, instructions()), [])
+        self.assertEqual(lines_with(CODEOWNERS, instructions()), [])
 
-    def test_declines_and_exemptions_link_to_the_owners_page(self):
+    def test_declines_and_exemptions_link_to_the_acceptance_page(self):
         missing = []
         for path in instructions():
             text = path.read_text()
-            if path == OWNERS or not APPROVAL.search(text):
+            if path == ACCEPTANCE or not APPROVAL.search(text):
                 continue
             targets = [
                 (path.parent / to).resolve() for to in LINK.findall(text)
             ]
-            if OWNERS not in targets:
+            if ACCEPTANCE not in targets:
                 missing.append(str(path.relative_to(ROOT)))
         self.assertEqual(missing, [])
 

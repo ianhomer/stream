@@ -62,12 +62,11 @@ def config(directory):
         raise AgentError(
             f"Can't read {path}: {error}. Check its permissions."
         ) from error
-    for key in ("protect_workflows",):
-        if not isinstance(found.get(key, False), bool):
-            raise AgentError(
-                f"{key} isn't true or false in {path}. "
-                "Set it to true or false, without quotes."
-            )
+    if not isinstance(found.get("protect_workflows", False), bool):
+        raise AgentError(
+            f"protect_workflows isn't true or false in {path}. "
+            "Set it to true or false, without quotes."
+        )
     return found
 
 
