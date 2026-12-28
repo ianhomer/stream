@@ -215,7 +215,6 @@ class ActionsTest(unittest.TestCase):
         fault = run.TimedOut(["gh"], 60)
         for args in (
             ("resolve", "PRRT_a"),
-            ("auto-merge", "1", "off"),
             ("underway", SHA),
         ):
             with self.subTest(args):
@@ -234,13 +233,6 @@ class ActionsTest(unittest.TestCase):
         ):
             with self.subTest(args), self.assertRaises(SystemExit):
                 act(*args)
-
-    def test_turning_auto_merge_off_needs_no_method(self):
-        _, _, calls = act("auto-merge", "1", "off")
-        self.assertEqual(
-            [command for command, _ in calls],
-            [["gh", "pr", "merge", "1", "--disable-auto"]],
-        )
 
     def test_never_merges_or_approves_directly(self):
         for args in (("merge", "1"), ("approve", "1")):

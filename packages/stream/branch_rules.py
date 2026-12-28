@@ -108,12 +108,6 @@ def recommend(settings, url):
     """Lines on settings that are recommended, but don't fail the check."""
     wanted = [
         (
-            "allow_auto_merge",
-            True,
-            "Allows auto-merge",
-            "tick 'Allow auto-merge'",
-        ),
-        (
             "allow_squash_merge",
             True,
             "Allows squash merging",

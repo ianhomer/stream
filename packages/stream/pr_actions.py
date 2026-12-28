@@ -37,7 +37,6 @@ open this PR, so only its author may change it. Tell the user what's stale."""
 STEPS = {
     "create": "open-pr",
     "edit": "edit-pr",
-    "auto-merge": "auto-merge",
     "underway": "review-start",
     "result": "review-result",
     "review": "review-post",
@@ -121,11 +120,6 @@ def edit(number, title=None, body=None, base=None):
         command += ["--body-file", "-"]
     data = None if body is None else body.encode()
     return run.repeatable(command, data=data)
-
-
-def auto_merge_off(number):
-    run.repeatable(["gh", "pr", "merge", str(number), "--disable-auto"])
-    return "auto-merge is off"
 
 
 def checks(number):
@@ -332,8 +326,6 @@ def parse(argv):
     command.add_argument("--title")
     command.add_argument("--base", help="the branch to merge into")
     command.add_argument("--file", type=Path)
-    command = add("auto-merge", "turn auto-merge off", "pr")
-    command.add_argument("switch", choices=("off",))
     add("checks", "print the result of each check", "pr")
     add("underway", "mark a commit as under review", "commit", "of-pr")
     command = add(
@@ -368,8 +360,6 @@ def act(args):
     elif command == "edit":
         body = read_text(args.file) if args.file else None
         yield edit(args.pr, args.title, body, args.base)
-    elif command == "auto-merge":
-        yield auto_merge_off(args.pr)
     elif command == "checks":
         yield checks(args.pr)
     elif command == "underway":
@@ -395,9 +385,7 @@ def log_step(args, status, last):
         return
     number = getattr(args, "pr", None)
     note = ""
-    if args.command == "auto-merge":
-        note = args.switch
-    elif args.command == "underway":
+    if args.command == "underway":
         note = args.commit[:7]
     elif args.command == "result":
         note = f"{args.commit[:7]} open={args.open}"

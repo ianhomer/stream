@@ -218,20 +218,15 @@ it.
    asks for it to be addressed, within the [limit on rounds](#limit-on-rounds),
    which starts again.
 
-5. **Report** what still holds the merge back, such as an approval, a check, a
-   question or auto-merge being off, and who has to act.
+5. **Report** what still holds the merge back, such as an approval, a check or a
+   question, and who has to act. The merge itself is the user's.
 
 ## Merging
 
 The user turns on auto-merge, or merges, on each PR. That's a safeguard.
 
 Never turn on auto-merge or merge a PR, with `gh` or any other way. That holds
-whoever opened it, and even where auto-merge has been turned off since. If asked
-to, say that it's for the user to click.
-
-Where the user has turned it on, don't turn it off to wait for further changes,
-unless they ask you to hold the merge. A PR that the rules let through ships,
-and what misses the merge goes in a new PR.
+whoever opened it. If asked to, say that it's for the user to click.
 
 ## Limit on rounds
 
@@ -245,7 +240,7 @@ Go on only once the user says to, or settles it, which allows three more.
 ## Report
 
 Don't wait for a review before reporting. Say whether it has started, and that
-the user has to turn on auto-merge or merge, unless they already have.
+it's for the user to turn on auto-merge or merge.
 
 Say that, once they do, the PR can merge before its review passes unless the
 repository requires the `review` status. Don't say that a review holds the merge
