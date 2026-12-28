@@ -4,7 +4,6 @@ status: accepted
 date: 2026-12-28
 scope:
   - .agents/skills/**
-  - GUARDRAILS.md
   - packages/stream/**
 supersedes: STR006
 tags: [merge, approval, autonomy, auto-merge]

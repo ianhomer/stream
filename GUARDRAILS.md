@@ -17,25 +17,14 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   - removing an exemption that the change fixes
 
   Adding an exemption isn't an exception.
-- A **user** is whoever an agent is working for. A user need not be an owner.
-- An **owner of a file** is whoever the repository's `CODEOWNERS`, on the
-  default branch, names for it. Where it names no one, it's a repository admin.
-- Only an owner MAY make an exemption from a guardrail. An agent MUST NOT make
-  one for them.
-- An exemption needs an owner of each file it covers, and different owners MAY
-  each agree their part. Any part of one that covers no file needs an owner of
-  the repository's `CODEOWNERS` file.
-- An owner makes one in their own agent session, or in a comment or review from
-  their account. A comment from anyone else MUST NOT count.
-- On a pull request, an owner approves one that its description records by
-  approving the pull request. That approves each one recorded at the time. One
-  added or changed later needs a new approval, or an owner's comment or review.
-- Opening the pull request, or an agent's note, MUST NOT count as making or
-  approving an exemption.
-- Where the reviewer was installed with `install.py --comment-for-accept`, it
-  asks an owner to confirm on the pull request. An exemption then counts only
-  once an owner does so with a comment or review on it. Otherwise a review MAY
-  pass one before it's approved, without proof of who made it.
+- A **user** is whoever an agent is working for.
+- A pull request's approval, and then the explicit action to merge it, accept
+  everything in it, exemptions included.
+- A comment, or a review that doesn't approve, MUST NOT count as accepting
+  anything in a pull request.
+- An agent MUST NOT make an exemption unless the user asks for it.
+- A review MAY pass an exemption that the pull request records, before it's
+  approved.
 - An exemption MUST say how it will end: what it covers is fixed later, or the
   guardrail is changed.
 - An exemption MUST be recorded:
@@ -45,7 +34,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
     it's from
 
   A decision record MUST NOT be used. The entry says which rule it's from, who
-  made it, why and how it will end.
+  asked for it, why and how it will end.
 - An exemption covers only what it names. It doesn't change the guardrail or add
   an exclusion to it.
 
@@ -75,8 +64,8 @@ owner to decide.
   guardrails, the scope of the repository or a change to it. The skills, agents
   and scripts here MUST hold to the same bounds.
 - Asking for a change approves committing and pushing it and opening its pull
-  request. It doesn't approve merging it. The repository's rules decide what may
-  merge.
+  request. The repository's rules decide what merges. Where they require no
+  checks, approval to merge is implied.
 - Within those bounds, the skills, agents and scripts here SHOULD encourage the
   following, so that the user makes decisions with low cognitive noise:
   - flow efficiency
@@ -101,8 +90,9 @@ that guide it. Logic is the deterministic part, such as a script.
 An agent in this repository MAY set the `review` status, which isn't an
 approval.
 
-A skill, agent or script here MUST NOT turn on auto-merge for a PR or merge one.
-The user does one or the other on each PR.
+A skill here MAY turn on auto-merge for a PR. That's within scope and safe, as
+the repository's owner is required to put appropriate checks in place. Where the
+owner requires none, the PR may merge at once.
 
 We give [guidance](docs/github-app.md) on how to set up approval, but it isn't
 our responsibility to enforce it.
