@@ -24,7 +24,7 @@ clone made.
 
 ## Consequences
 
-- In standalone mode no step leads to another, and nothing turns on auto-merge.
+- In standalone mode no step leads to another.
 - The mode isn't remembered, so a later run without it installs `stream`.
 - Switching removes a link, though only one to this clone's `stream`.
 

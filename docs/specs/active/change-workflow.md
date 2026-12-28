@@ -62,6 +62,8 @@ every step by hand.
   GitHub.
 - A decision that needs a person is asked, not guessed.
 - What merges is decided by the repository's owner.
+- Nothing turns on auto-merge or merges for you. You do one or the other on each
+  pull request.
 - A pull request's approval, and then the explicit action to merge it, accept
   everything in it, exemptions and decisions included.
 - No comment or review on a pull request accepts anything in it.

@@ -64,7 +64,6 @@ and the pull request shows no finding or reply.
   review happened and whether findings are open. Without it, a repository that
   requires it can't merge, and one that requires nothing can merge with findings
   open.
-- Should a pull request opened for local review have auto-merge off?
 - Are findings that others post on the pull request brought into the file, or
   handled there as now?
 - Is a finding fixed unasked from the file, when any local process could have
