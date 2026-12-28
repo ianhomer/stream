@@ -49,9 +49,9 @@ agent's account.
 `CODEOWNERS` is read only for `/check stream`, to tell whether a code owner's
 approval covers every file.
 
-- A team's members are only looked up if the `team-owners` flag is on. It's off
-  by default. Turn it on with `install.py --team-owners`, and off with
-  `--no-team-owners`. It needs the app to have `Members: Read-only`.
+- A team's members are looked up with whatever access `gh` already has, to find
+  a team with nobody in it. The app is asked for no permission for this. Where a
+  team can't be listed, the check says so.
 - [`owners.py`](../../packages/stream/owners.py) reads the file itself. Where it
   can't be sure how GitHub reads a line, the check says so. That covers:
   - a `\`, `[` or `]` in a pattern, or a pattern that starts with `!`
@@ -64,14 +64,20 @@ approval covers every file.
 - Who may accept a change is what the repository's rules on GitHub say. Where
   they need no approval, whoever merges accepts it.
 - Nothing checks whether an entry changed after the approval.
-- A `comment_for_accept` line left in your settings is ignored.
-- `install.py` no longer takes `--comment-for-accept` or its `--no-` form.
+- `comment_for_accept` and `team_owners` lines left in your settings are
+  ignored.
+- `install.py` no longer takes `--comment-for-accept`, `--team-owners` or their
+  `--no-` forms.
+- An app without `Members: Read-only` may not be able to list a team, so the
+  check reports that it didn't check it.
 - You're asked about your own comments too, and other people's wait while a run
   is unattended.
 
 ## Rejected alternatives
 
 - Keep the flag, off by default: two ways to accept is more to learn and keep.
+- Keep the `team-owners` setting, and ask for `Members: Read-only`: a setting
+  and a permission to keep, for one line of a check.
 - Keep an owner check for declined findings: a decline would still rest on a
   comment or a login, apart from the approval.
 - Act unasked on comments from owners, or from the account the agent signs in

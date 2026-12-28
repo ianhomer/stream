@@ -90,14 +90,7 @@ class TeamsTest(unittest.TestCase):
     def test_a_team_stands_for_its_members(self):
         teams = {"orgs/org/teams/core/members": ["Ann"]}
         with repository(teams=teams):
-            self.assertEqual(
-                owners.Teams(lookup=True).members("@org/core"), {"ann"}
-            )
-
-    def test_a_team_stands_for_nobody_without_a_lookup(self):
-        # No teams given, so a call to list one would raise KeyError
-        with repository():
-            self.assertEqual(owners.Teams().members("@org/core"), set())
+            self.assertEqual(owners.Teams().members("@org/core"), {"ann"})
 
     def test_an_email_or_a_bot_stands_for_nobody(self):
         for name in ("a@b.com", "@app[bot]"):

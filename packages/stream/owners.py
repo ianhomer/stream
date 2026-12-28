@@ -69,7 +69,7 @@ def readable(pattern, owners):
 
 def can_own(name):
     """Whether a name in CODEOWNERS can stand for anyone here. An email address
-    can't be matched to a comment, and a bot is no owner.
+    can't be matched to a login, and a bot is no owner.
     """
     return name.startswith("@") and not name.endswith("[bot]")
 
@@ -110,15 +110,13 @@ def rules(text):
 class Teams:
     """Who the names in CODEOWNERS stand for. Asks GitHub for each once."""
 
-    def __init__(self, lookup=False):
-        """lookup is whether to look up who is in a team."""
-        self.lookup = lookup
+    def __init__(self):
         self.found = {}
 
     def members(self, name):
         """The logins, in lower case, that a name stands for."""
         if name not in self.found:
-            if not can_own(name) or ("/" in name and not self.lookup):
+            if not can_own(name):
                 logins = []
             elif "/" in name:
                 org, team = name[1:].split("/", 1)

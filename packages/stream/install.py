@@ -23,10 +23,6 @@ PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
 enforces it."""
-TEAM_HELP = """Have /check stream look up who is in a team that CODEOWNERS
-names, or stop looking. Off unless you turn it on, and
-remembered until you turn it off. The GitHub App then needs the Members:
-Read-only permission. GitHub enforces code owner approval either way."""
 
 
 def in_worktree(repo):
@@ -143,29 +139,12 @@ def set_protection(directory, protect, guide):
         )
 
 
-def set_team_owners(directory, teams, guide):
-    """Turn team lookups on or off, or leave them where teams is None.
-    Say which it is if it was given or is on."""
-    on = agent.config(directory).get("team_owners", False)
-    if teams is not None and teams != on:
-        save_setting(directory, "team_owners", teams)
-        on = teams
-    if on:
-        print(
-            "team-owners is on: /check stream looks up teams. The app "
-            f"needs the Members: Read-only permission: {guide}"
-        )
-    elif teams is False:
-        print("team-owners is off: teams aren't looked up.")
-
-
 def install(
     repo,
     config,
     mode=CHAIN,
     app_config=None,
     protect=None,
-    teams=None,
 ):
     """Install what mode has of repo into config. Returns the exit code."""
     # A worktree holds unmerged work, and its links break once it's removed
@@ -187,7 +166,6 @@ def install(
         directory = app_config or agent.config_dir()
         guide = repo / "docs" / "github-app.md"
         set_protection(directory, protect, guide)
-        set_team_owners(directory, teams, guide)
     except (agent.AgentError, OSError) as error:
         print(f"Not installed: {error}", file=sys.stderr)
         return 1
@@ -223,11 +201,6 @@ def main(argv, repo):
         action=argparse.BooleanOptionalAction,
         help=PROTECT_HELP,
     )
-    parser.add_argument(
-        "--team-owners",
-        action=argparse.BooleanOptionalAction,
-        help=TEAM_HELP,
-    )
     args = parser.parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
     return install(
@@ -235,5 +208,4 @@ def main(argv, repo):
         Path(config).absolute(),
         args.mode,
         protect=args.protect_workflows,
-        teams=args.team_owners,
     )
