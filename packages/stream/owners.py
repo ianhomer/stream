@@ -1,35 +1,17 @@
-"""Who owns files, so that only an owner's approval is trusted.
+"""Who owns files, to tell whose comments on a PR an agent may act on.
 
 An owner is whoever CODEOWNERS on the default branch names for a file, or a
 repository admin where it names no one. Where a line of CODEOWNERS can't be
-read, nobody is an owner. See STR029.
+read, nobody is an owner. Owning a file never accepts a change to it. See
+STR031.
 """
 
-import argparse
 import re
-import sys
 
-from stream import agent, run
-
-DESCRIPTION = """Print who owns each path, and who gh is signed in as.
-With --by, say instead whether those logins between them own every file
-concerned.
-
-Only reads. Exit codes:
-  0  they do, or without --by, the owners were printed
-  1  they don't
-  2  it can't tell, so treat nobody as an owner
-
-A team stands for nobody unless install.py --team-owners turned lookups on."""
+from stream import run
 
 # Where GitHub looks, in order. It uses the first that's there
 LOCATIONS = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")
-
-NOT_LOOKED_UP = (
-    "Not looked up, so their members don't count: {}. To count them, run "
-    "install.py --team-owners, with --mode standalone if that's how you "
-    "installed, and give the app Members: Read-only."
-)
 
 # A user, team, app or email address
 OWNER = re.compile(r"@[\w.-]+(/[\w.-]+)?(\[bot\])?|[^@\s#]+@[^@\s#]+")
@@ -207,19 +189,6 @@ class Owners:
         names = named(self.rules, path) or [None]
         return set().union(*(self.members(name) for name in names))
 
-    def skipped(self, paths):
-        """The teams named for the paths that aren't looked up."""
-        if self.teams:
-            return []
-        return sorted(
-            {
-                name
-                for path in paths
-                for name in named(self.rules, path)
-                if "/" in name and can_own(name)
-            }
-        )
-
     def owns(self, login, paths):
         """Whether a login owns every one of the paths."""
         if not login or not paths:
@@ -234,98 +203,3 @@ class Owners:
         if not found:
             return False
         return True if len(found) == len(paths) else found
-
-    def missing(self, logins, paths):
-        """The paths that none of the logins owns."""
-        return [
-            path
-            for path in paths
-            if not any(self.owns(login, [path]) for login in logins)
-        ]
-
-
-def pr_files(number):
-    """The files a PR changes, with the old name of each one it renames."""
-    return lines_of(
-        f"repos/{{owner}}/{{repo}}/pulls/{number}/files",
-        "--paginate",
-        "-q",
-        ".[] | .filename, (.previous_filename // empty)",
-    )
-
-
-def concerned(owners, paths, number=None, no_file=False):
-    """The files that an approval needs an owner of."""
-    found = list(paths)
-    if number is not None:
-        found += pr_files(number)
-    if no_file:
-        # What covers no file needs an owner of CODEOWNERS
-        found.append(owners.location)
-    return list(dict.fromkeys(found))
-
-
-def verdict(owners, logins, paths):
-    """Whether the logins count for the paths, and lines that say why."""
-    if not paths:
-        return False, ["doesn't count: no file to own"]
-    missing = owners.missing(logins, paths)
-    if not missing:
-        return True, ["counts"]
-    lines = ["doesn't count, as none of them owns:"]
-    for path in missing:
-        found = ", ".join(sorted(owners.of(path))) or "nobody"
-        lines.append(f"{path}: owned by {found}")
-    return False, lines
-
-
-def main(argv):
-    parser = argparse.ArgumentParser(
-        prog="owners.py",
-        description=DESCRIPTION,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-    parser.add_argument("paths", nargs="*", metavar="path")
-    parser.add_argument(
-        "--by",
-        action="append",
-        metavar="login",
-        help="who said it; repeat for each",
-    )
-    parser.add_argument(
-        "--pr", type=int, metavar="number", help="add the PR's files"
-    )
-    parser.add_argument(
-        "--no-file",
-        action="store_true",
-        help="it covers something that isn't a file",
-    )
-    args = parser.parse_args(argv)
-    if not (args.paths or args.pr is not None or args.no_file):
-        parser.error("give a path, --pr or --no-file")
-    try:
-        default = lines_of("repos/{owner}/{repo}", "-q", ".default_branch")
-        teams = agent.team_owners(agent.config_dir())
-        owners = Owners(default[0], teams=teams)
-        paths = concerned(owners, args.paths, args.pr, args.no_file)
-        skipped = owners.skipped(paths)
-        note = [NOT_LOOKED_UP.format(", ".join(skipped))] if skipped else []
-        if args.by:
-            counts, lines = verdict(owners, args.by, paths)
-            print("\n".join(lines + note))
-            return 0 if counts else 1
-        for path in paths:
-            logins = ", ".join(sorted(owners.of(path))) or "nobody"
-            print(f"{path}: {logins}")
-        for line in note:
-            print(line)
-    except (run.CommandError, Unreadable) as error:
-        print(f"Can't tell who the owners are: {error}", file=sys.stderr)
-        return 2
-    try:
-        login = run.output(["gh", "api", "user", "-q", ".login"])
-    except run.CommandError:
-        # An app's token has no user
-        login = "unknown"
-    print(f"Signed in as: {login}")
-    return 0

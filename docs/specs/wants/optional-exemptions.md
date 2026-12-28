@@ -16,17 +16,17 @@ several skills.
 
 ## Requirements
 
-- How an exemption is made, confirmed, recorded and judged is kept in one place
+- How an exemption is made, accepted, recorded and judged is kept in one place
   of its own, not spread across the skills.
 - You choose at install whether exemptions are allowed, with a feature flag.
 - They're allowed by default, including in the default `stream` mode, and then
   work as they do now.
 - With them turned off, a change that breaks one of the repository's guides is
-  fixed, or the guide is changed. No one can exempt it, an owner included.
+  fixed, or the guide is changed. No one can exempt it.
 - With them turned off, no skill offers, asks for, records or accepts an
   exemption.
-- With them turned off, owners still accept decisions and decline findings that
-  aren't breaches of a guide.
+- With them turned off, decisions are still accepted, and you can still decline
+  findings that aren't breaches of a guide.
 - A rule of the repository's own that replaces one in the testing or healthcheck
   standard isn't an exemption, and works either way.
 - It's clear whether exemptions are allowed, such as in what a review or check
@@ -38,7 +38,7 @@ several skills.
 
 ## Out of scope
 
-- Changing who counts as an owner, or how an exemption works when allowed.
+- Changing how an exemption works when allowed.
 - Other ways of making exemptions than the one there is now.
 - Removing exemptions that a repository has already recorded.
 
@@ -64,7 +64,7 @@ A change to the exemption process is made in one place.
   people could get different verdicts on the same pull request. Should a
   repository be able to say for itself?
 - [Repository checks](../active/repository-checks.md) and
-  [change workflow](../active/change-workflow.md) say that an owner can make an
+  [change workflow](../active/change-workflow.md) say that you can ask for an
   exemption. They need to say "where exemptions are allowed" once this is built.
 - [Local review](local-review.md) allows no exemptions in local mode. Should it
   use this setting's behaviour, whatever was chosen at install?

@@ -51,7 +51,7 @@ does.
 | Report    | What it gives                        | How                          |
 | --------- | ------------------------------------ | ---------------------------- |
 | open      | Open PRs and unfinished work         | [open.md](open.md)           |
-| decisions | What's waiting on an owner           | [decisions.md](decisions.md) |
+| decisions | What's waiting on a decision         | [decisions.md](decisions.md) |
 | next      | Changes worth making                 | [next.md](next.md)           |
 | mini      | Small things to fix                  | [mini.md](mini.md)           |
 | optimise  | Ways to get the same result for less | [optimise.md](optimise.md)   |
@@ -93,7 +93,7 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 - An exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
   record. Read it there on the default branch, and treat it the same way.
 
-  [Owners](../common/owners.md) says who can make one.
+  [Owners](../common/owners.md#accepting-a-change) says what accepts one.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or the
   [healthcheck](../stream/healthcheck.md#what-is-checked), such as not requiring

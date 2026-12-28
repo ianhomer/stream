@@ -24,7 +24,7 @@ class InstallTest(unittest.TestCase):
         (self.repo / ".claude/agents/two.md").write_text("agent")
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
 
-    def install(self, mode="stream", protect=None, comment=None, teams=None):
+    def install(self, mode="stream", protect=None, teams=None):
         quiet = io.StringIO()
         with contextlib.redirect_stdout(quiet):
             with contextlib.redirect_stderr(quiet):
@@ -34,7 +34,6 @@ class InstallTest(unittest.TestCase):
                     mode,
                     self.app_config,
                     protect,
-                    comment,
                     teams,
                 )
         self.output = quiet.getvalue()
@@ -60,19 +59,6 @@ class InstallTest(unittest.TestCase):
         self.assertFalse(self.saved()["protect_workflows"])
         self.assertIn("Workflow protection is off", self.output)
 
-    def test_comment_for_accept_is_off_unless_asked_for(self):
-        self.assertEqual(self.install(), 0)
-        self.assertFalse(agent.comment_for_accept(self.app_config))
-
-    def test_comment_for_accept_stays_until_turned_off(self):
-        self.assertEqual(self.install(protect=True), 0)
-        for comment in (True, None):
-            self.assertEqual(self.install(comment=comment), 0)
-            self.assertTrue(agent.comment_for_accept(self.app_config))
-        self.assertEqual(self.install(comment=False), 0)
-        self.assertFalse(agent.comment_for_accept(self.app_config))
-        self.assertTrue(self.saved()["protect_workflows"])
-
     def test_team_owners_stays_off_until_asked_for(self):
         self.assertEqual(self.install(), 0)
         self.assertFalse(agent.team_owners(self.app_config))
@@ -89,11 +75,14 @@ class InstallTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertFalse(agent.team_owners(self.app_config))
 
-    def test_settings_that_cant_be_read_ask_for_a_comment(self):
+    def test_a_setting_from_before_is_left_and_ignored(self):
         self.app_config.mkdir()
-        self.settings.write_text('comment_for_accept = "no"\n')
-        with contextlib.redirect_stderr(io.StringIO()):
-            self.assertTrue(agent.comment_for_accept(self.app_config))
+        before = 'comment_for_accept = "no"\n'
+        self.settings.write_text(before)
+        self.assertEqual(self.install(protect=True), 0)
+        self.assertEqual(
+            self.settings.read_text(), f"protect_workflows = true\n{before}"
+        )
 
     def saved(self):
         return tomllib.loads(self.settings.read_text())

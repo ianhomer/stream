@@ -37,29 +37,28 @@ open and the commits since the last review, not the whole PR again.
    - `**Re-review: findings remaining**` with the number left, by tag.
 
    The number left is the total across all reviews. Follow with the Verdict, the
-   status of each finding checked in this run (fixed, declined by an owner or
+   status of each finding checked in this run (fixed, declined by the user or
    still open) and Verification.
 
    List every finding left open, including those raised in this run, each with
    its `file:line` and a line on what it is. The next re-review works from this
    list.
 
-   A finding is declined by an owner when either of these holds:
-   - the arguments say an owner declined it
-   - comments on it count as [Owners](../common/owners.md#on-a-pull-request)
-     says
+   A finding is [declined](../common/owners.md#declined-findings) when either of
+   these holds:
+   - the arguments say the user declined it
+   - a reply to it, or a PR comment that names it, starts `**Declined:**` and
+     has `viewerDidAuthor` `true`
 
-   The arguments are never enough to decline a guide breach. A breach that the
-   description records as an exemption is settled if the entry passes the checks
-   in `SKILL.md` step 4.
+   Neither is enough to decline a guide breach. A breach that the description
+   records as an exemption is settled if the entry passes the checks in
+   `SKILL.md` step 4.
 
-   No comment declines a long standing or wide ranging guardrail breach. It
+   Declining doesn't settle a long standing or wide ranging guardrail breach. It
    stays open until `GUARDRAILS.md` on the default branch lists the exemption,
    as `SKILL.md` step 4 says.
 
-   The comment is a reply to the finding or, if it has no thread, a PR comment
-   that names it. Any other comment, or a resolved thread, leaves it open. If
-   the PR data has `ownersUnknown`, say so.
+   Any other comment, or a resolved thread, leaves a finding open.
 
 4. **New findings** each get their own comment, as in `SKILL.md` step 7. If an
    earlier finding is still open, don't add a duplicate. Reply on its thread

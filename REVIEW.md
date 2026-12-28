@@ -22,15 +22,13 @@ A breach is a **⚠️ BLOCK**, unless either of these excuses it:
 - An exemption for this change alone covers it, where:
   - the PR isn't from a fork
   - the PR description has an entry marked ⚠️ **EXEMPTIONS**
-  - the entry names the owner who made it, why and how it will end
+  - the entry names who asked for it, why and how it will end
 
-[Changes and exemptions](GUARDRAILS.md#changes-and-exemptions) says who makes an
-exemption and what approves it. When you review:
+[Changes and exemptions](GUARDRAILS.md#changes-and-exemptions) says how an
+exemption is made and accepted. When you review:
 
-- Unless you installed with `install.py --comment-for-accept`, you MAY pass an
-  entry before the PR is approved, without proof of who made it.
-- If you did install with it, an entry counts only once an owner
-  [confirms it on the PR](.agents/skills/common/comment-for-accept.md).
+- You MAY pass an entry before the PR is approved. Approving and merging the PR
+  accepts it, and no comment does.
 - A long standing or wide ranging exemption is recorded first, in a guardrails
   PR that the change links. The change can't pass review until `GUARDRAILS.md`
   on `main` lists it.
@@ -99,7 +97,7 @@ make lint  # syntax and formatting
   - **⚠️ BLOCK** Must be fixed before merging (leaks a secret, loses user data,
     runs unreviewed code, wrong intent).
   - **RECOMMEND** Important quality, portability or edge-case concern.
-  - **TINY** Optional polish. It still blocks the merge until it's fixed or an
-    owner explicitly declines it.
+  - **TINY** Optional polish. It still blocks the merge until it's fixed or the
+    user explicitly declines it.
 - **Verification:** what was read and checked, and what wasn't. Don't note that
   tests and lint weren't run, as they're always left to CI.

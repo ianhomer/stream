@@ -24,9 +24,7 @@ byOwner says whether the author owns the thread's file or, for anything else,
 the PR's files:
   - true for all
   - false for none
-  - or the list of those they own
-
-commentForAccept says whether your settings ask an owner to confirm on the PR."""
+  - or the list of those they own"""
 
 THREAD_COMMENT = """databaseId createdAt viewerDidAuthor author{login}
   pullRequestReview{databaseId} body"""
@@ -286,8 +284,7 @@ def fetch(number, only_new=False):
         # Better to trust nobody than to stop the review
         found = summarise(pr, only_new)
         found["ownersUnknown"] = str(error)
-    comment = agent.comment_for_accept(agent.config_dir())
-    return {"defaultBranch": default, "commentForAccept": comment, **found}
+    return {"defaultBranch": default, **found}
 
 
 def dumps(data):

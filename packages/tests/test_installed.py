@@ -113,11 +113,11 @@ class SettingsTest(unittest.TestCase):
         (self.app_config / "config.toml").write_text(text)
 
     def test_only_the_step_log_is_on_by_default(self):
-        self.assertEqual(self.states(), ["OFF", "OFF", "OFF", "OFF", "ON"])
+        self.assertEqual(self.states(), ["OFF", "OFF", "OFF", "ON"])
 
     def test_step_log_off_above_info(self):
         os.environ["STREAM_LOG_LEVEL"] = "warn"
-        self.assertEqual(self.states()[4], "OFF")
+        self.assertEqual(self.states()[3], "OFF")
 
     def test_step_log_names_an_unrecognised_level(self):
         os.environ["STREAM_LOG_LEVEL"] = "warning"
@@ -128,11 +128,9 @@ class SettingsTest(unittest.TestCase):
 
     def test_all_on(self):
         (self.config / "skills/stream").symlink_to(self.source)
-        self.save(
-            "protect_workflows = true\ncomment_for_accept = true\nteam_owners = true\n"
-        )
+        self.save("protect_workflows = true\nteam_owners = true\n")
         os.environ["STREAM_LOG_LEVEL"] = "debug"
-        self.assertEqual(self.states(), ["ON", "ON", "ON", "ON", "ON"])
+        self.assertEqual(self.states(), ["ON", "ON", "ON", "ON"])
 
     def test_protection_turned_off(self):
         self.save("protect_workflows = false\n")

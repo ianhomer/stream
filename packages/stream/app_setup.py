@@ -214,7 +214,7 @@ def owns_everything(rules):
 
 def no_members(rules, found):
     """The names on each line that stands for nobody, such as an empty team.
-    Asks for every name, as owners.py does, so raises Unlisted if it can't
+    Asks for every name, as ownership checks do, so raises Unlisted if it can't
     list one, even beside a user.
     """
     nobody = []
@@ -262,7 +262,7 @@ def approval_is_yours(name, rules):
         return (
             TIP,
             title,
-            f"Nobody counts as an owner, as owners.py can't read CODEOWNERS "
+            f"Nobody counts as an owner, as the agent can't read CODEOWNERS "
             f"{found}. Change what it can't read on the default branch.",
         )
     teams = agent.team_owners(agent.config_dir())

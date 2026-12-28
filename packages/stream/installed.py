@@ -155,17 +155,6 @@ def workflow_protection(app_config):
     return found
 
 
-def comment_for_accept(app_config):
-    """Whether your settings ask an owner to confirm on a PR."""
-    try:
-        on = agent.config(app_config).get("comment_for_accept", False)
-    except agent.AgentError as error:
-        return "SKIP", f"comment for accept: {error}"
-    path = agent.config_file(app_config)
-    state = "ON" if on else "OFF"
-    return state, f"comment for accept: {'set' if on else 'not set'} in {path}"
-
-
 def team_owners(app_config):
     """Whether your settings ask for team members to be looked up."""
     try:
@@ -195,7 +184,6 @@ def settings(repo, config, app_config):
     return [
         stream_mode(repo, config),
         *workflow_protection(app_config),
-        comment_for_accept(app_config),
         team_owners(app_config),
         step_logging(),
     ]

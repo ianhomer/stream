@@ -265,11 +265,10 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   Disconnect GitHub from it, or sign the agent in with another account.
 - **Signed commits.** They show as yours. Approval, not the signature, says
   you've seen a change.
-- **The review skills** only trust an
-  [owner](decisions/STR029-pr-approval-is-enough-unless-installed-with-comment-for-accept.md),
-  and an app is never one. The app's own reviews and findings still count, so a
-  re-review covers only what's new, and the findings can be addressed. To
-  decline a finding, comment on the PR yourself.
+- **The review skills** act unasked only on the app's own comments and those of
+  an [owner](decisions/STR031-approval-and-merge-accept-every-change.md), and an
+  app is never one. So a re-review covers only what's new, and the findings can
+  be addressed. To decline a finding, tell the agent.
 - **Merging.** Once you've approved a PR, the agent can merge it. The `stream`
   skill turns on auto-merge, so your approval merges the PR once its required
   checks pass.

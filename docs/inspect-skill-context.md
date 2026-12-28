@@ -38,9 +38,7 @@ python3 ~/.claude/skills/common/pr.py checks 12
 python3 ~/.claude/skills/common/pr-data.py 12
 python3 ~/.claude/skills/common/pr-data.py --new 12   # what a re-review reads
 
-# Owners, authors and the step log
-python3 ~/.claude/skills/common/owners.py README.md
-python3 ~/.claude/skills/common/owners.py --by LOGIN README.md
+# Authors and the step log
 python3 ~/.claude/skills/common/who-wrote.py 12       # open PRs only; may add to the step log
 python3 ~/.claude/skills/common/steps.py show
 

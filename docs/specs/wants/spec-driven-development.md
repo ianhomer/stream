@@ -17,7 +17,7 @@ that wasn't wanted, or that was ruled out.
 
 - Something new has its spec agreed before it's built. A small change needs
   none.
-- Only an owner agrees a spec.
+- A spec is agreed when the pull request that records it is approved and merged.
 - A change is made with the specs that cover it, and a review says where it goes
   against one.
 - A change is judged by the specs on the default branch, so that it can't loosen

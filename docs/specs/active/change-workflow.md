@@ -32,8 +32,8 @@ every step by hand.
   repository they can read.
 - Each step can be taken on its own, and what drives one step to the next can be
   left out.
-- Where the steps are driven for you, the aim is a ready pull request, asking an
-  owner only to decide and approve what's substantial.
+- Where the steps are driven for you, the aim is a ready pull request, asking
+  you only to decide what's substantial.
 - Where they aren't, no step leads to another: you ask for each.
 - Each pull request does one thing, on its own branch. Only tiny changes may
   share one, including those of a number you ask for.
@@ -49,24 +49,23 @@ every step by hand.
   no review. Whether the review must pass before merging is left to the owner's
   rules.
 - A review counts only for the commits it covered.
-- Findings are fixed, declined by an owner or left open, and none is lost.
+- Findings are fixed, declined by you or left open, and none is lost.
 - A re-review covers only what's new or still open.
 - Rounds of fixes and re-reviews are limited, and then you're asked how to go
   on.
 - You can see the work in flight, and what needs you.
 - You can ask where a pull request is up to and have it carried on. An example
-  is after an owner accepts a decision or makes an exemption.
-- You can see every decision that's waiting on an owner: the top five and how
-  many more, or all if you ask.
+  is after you decline a finding or ask for an exemption.
+- You can see every decision that's waiting to be made or accepted: the top five
+  and how many more, or all if you ask.
 - You can see what was started and not finished, in your checkout as well as on
   GitHub.
 - A decision that needs a person is asked, not guessed.
 - What merges is decided by the repository's owner.
-- Only an owner can decline a finding, make an exemption or accept a decision.
-  Working on your own branch doesn't need one.
-- Approving a pull request is enough to approve the exemptions and decisions it
-  records at the time. Installed with comment-for-accept, an owner also has to
-  confirm them in a comment or review on it.
+- A pull request's approval, and then the explicit action to merge it, accept
+  everything in it, exemptions and decisions included.
+- No comment or review on a pull request accepts anything in it.
+- Nothing is exempted, and no finding declined, unless you ask.
 - A pull request lists each guardrail, spec and decision that it changes, so
   that whoever approves it can't miss them.
 - A pull request that the owner's rules let through may merge, even while

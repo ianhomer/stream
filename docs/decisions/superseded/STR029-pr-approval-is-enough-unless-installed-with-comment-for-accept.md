@@ -1,6 +1,6 @@
 ---
 id: STR029
-status: accepted
+status: superseded
 date: 2026-12-27
 scope:
   - .agents/skills/
@@ -35,9 +35,9 @@ agent doesn't make one for them.
 - On or off, the description lists each guardrail, spec and decision record that
   changes, so the approver can see them.
 - Who counts as an owner is as in
-  [STR013](superseded/STR013-only-an-owners-approval-is-trusted.md), which this
-  supersedes, except for teams.
-  [owners.md](../../.agents/skills/common/owners.md) has the rules.
+  [STR013](STR013-only-an-owners-approval-is-trusted.md), which this supersedes,
+  except for teams. [owners.md](../../../.agents/skills/common/owners.md) has
+  the rules.
 - A team's members are only looked up if the `team-owners` flag is on. It's off
   by default. Turn it on with `install.py --team-owners`, and off with
   `--no-team-owners`.
@@ -46,14 +46,13 @@ agent doesn't make one for them.
   needs the app to have `Members: Read-only`.
 - With the flag off, a team stands for nobody, and admins don't stand in for it.
 - The extra rules for when `comment-for-accept` is on are only in
-  [comment-for-accept.md](../../.agents/skills/common/comment-for-accept.md),
-  read only then.
+  `comment-for-accept.md`, read only then.
 
 ### Reading `CODEOWNERS`
 
-[`owners.py`](../../packages/stream/owners.py) matches the patterns itself, as
-GitHub documents them. A `**` that isn't a whole part of a path acts like `*`,
-as in gitignore.
+[`owners.py`](../../../packages/stream/owners.py) matches the patterns itself,
+as GitHub documents them. A `**` that isn't a whole part of a path acts like
+`*`, as in gitignore.
 
 Where it can't be sure how GitHub reads a line, nobody counts as an owner of any
 file. That covers:
@@ -73,7 +72,8 @@ guess about which lines those are could give a file to another owner.
   but not that they said it.
 - Nothing checks whether an entry changed after the approval.
 - Where no owner has to approve, it can merge unseen and then count.
-  [`/check stream`](../../.agents/skills/stream/healthcheck.md) gives a `TIP`.
+  [`/check stream`](../../../.agents/skills/stream/healthcheck.md) gives a
+  `TIP`.
 - Two reviewers can reach different results, as each has their own install.
 - If the settings can't be read, `comment-for-accept` counts as on and
   `team-owners` as off, so that nobody more is trusted.

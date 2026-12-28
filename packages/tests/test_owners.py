@@ -1,6 +1,4 @@
-import io
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
 from unittest import mock
 
 from stream import owners, run
@@ -10,21 +8,17 @@ def missing(path):
     return run.CommandError(["gh"], 1, f"{path}: Not Found (HTTP 404)")
 
 
-def repository(codeowners=None, admins=("Boss",), teams=(), files=()):
+def repository(codeowners=None, admins=("Boss",), teams=()):
     """A stand-in for GitHub's API."""
 
     def answer(command, **options):
         path = command[-1]
         if command[-2] == ".default_branch":
             return "main"
-        if command[1:3] == ["api", "user"]:
-            return "boss"
         if "/contents/" in path:
             if codeowners is None or "/.github/CODEOWNERS" not in path:
                 raise missing(path)
             return codeowners
-        if "/pulls/" in path:
-            return "\n".join(files)
         if "permission=admin" in path:
             return "\n".join(admins)
         return "\n".join(dict(teams)[path])
@@ -149,7 +143,6 @@ class OwnersTest(unittest.TestCase):
         with repository("* @org/core a@b.com @app[bot]", teams=teams):
             found = owners.Owners("main", teams=True)
             self.assertEqual(found.of("a"), {"ann"})
-            self.assertEqual(found.skipped(["a"]), [])
 
     def test_an_owner_owns_every_path(self):
         with repository("a @ann\nb @bob"):
@@ -193,94 +186,13 @@ class TeamLookupOffTest(unittest.TestCase):
     def owners(self, text):
         # No teams given, so a call to list one would raise KeyError
         with repository(text):
-            found = owners.Owners("main")
-            return found, found.of("a")
+            return owners.Owners("main").of("a")
 
     def test_a_team_alone_leaves_nobody(self):
-        found, logins = self.owners("* @org/core")
-        self.assertEqual(logins, set())
-        self.assertEqual(found.skipped(["a"]), ["@org/core"])
+        self.assertEqual(self.owners("* @org/core"), set())
 
     def test_users_beside_a_team_still_count(self):
-        self.assertEqual(self.owners("* @org/core @Ann")[1], {"ann"})
-
-    def test_says_how_to_turn_it_on(self):
-        for by, code in ((["--by", "boss"], 1), ([], 0)):
-            out = io.StringIO()
-            with (
-                self.subTest(by=by),
-                repository("* @org/core"),
-                mock.patch.object(
-                    owners.agent, "team_owners", return_value=False
-                ),
-                redirect_stdout(out),
-            ):
-                self.assertEqual(owners.main([*by, "a"]), code)
-            self.assertIn("@org/core", out.getvalue())
-            self.assertIn("install.py --team-owners", out.getvalue())
-
-
-class VerdictTest(unittest.TestCase):
-    def setUp(self):
-        patcher = mock.patch.object(
-            owners.agent, "team_owners", return_value=False
-        )
-        patcher.start()
-        self.addCleanup(patcher.stop)
-
-    CODEOWNERS = "* @boss\na @ann\nb @bob"
-
-    def run_main(self, *argv, **repo):
-        out = io.StringIO()
-        with repository(self.CODEOWNERS, **repo), redirect_stdout(out):
-            code = owners.main(list(argv))
-        return code, out.getvalue()
-
-    def test_counts_for_paths(self):
-        cases = [
-            (["ann"], ["a"], 0),
-            (["Ann"], ["a"], 0),
-            (["eve"], ["a"], 1),
-            # Owners can each agree their part
-            (["ann", "bob"], ["a", "b"], 0),
-            (["ann"], ["a", "b"], 1),
-        ]
-        for logins, paths, expected in cases:
-            with self.subTest(logins=logins, paths=paths):
-                by = [arg for login in logins for arg in ("--by", login)]
-                self.assertEqual(self.run_main(*by, *paths)[0], expected)
-
-    def test_names_what_is_missing(self):
-        code, out = self.run_main("--by", "ann", "a", "b")
-        self.assertEqual(code, 1)
-        self.assertIn("b: owned by bob", out)
-        self.assertNotIn("a: owned by", out)
-
-    def test_no_file_needs_an_owner_of_codeowners(self):
-        self.assertEqual(self.run_main("--by", "ann", "--no-file")[0], 1)
-        self.assertEqual(self.run_main("--by", "boss", "--no-file")[0], 0)
-
-    def test_takes_the_files_of_a_pr(self):
-        files = ("a", "b")
-        by = ["--by", "ann", "--pr", "1"]
-        self.assertEqual(self.run_main(*by, files=files)[0], 1)
-        by += ["--by", "bob"]
-        self.assertEqual(self.run_main(*by, files=files)[0], 0)
-
-    def test_a_pr_with_no_files_counts_for_nobody(self):
-        self.assertEqual(self.run_main("--by", "boss", "--pr", "1")[0], 1)
-
-    def test_cannot_tell_from_a_line_it_cannot_read(self):
-        err = io.StringIO()
-        with repository("* @boss\n!a @ann"), redirect_stderr(err):
-            self.assertEqual(owners.main(["--by", "boss", "b"]), 2)
-        self.assertIn("line 2", err.getvalue())
-
-    def test_cannot_tell(self):
-        error = run.CommandError(["gh"], 1, "HTTP 403")
-        with mock.patch.object(owners.run, "output", side_effect=error):
-            with redirect_stderr(io.StringIO()):
-                self.assertEqual(owners.main(["--by", "ann", "a"]), 2)
+        self.assertEqual(self.owners("* @org/core @Ann"), {"ann"})
 
 
 if __name__ == "__main__":
