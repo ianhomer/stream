@@ -62,6 +62,8 @@ every step by hand.
   GitHub.
 - A decision that needs a person is asked, not guessed.
 - What merges is decided by the repository's owner.
+- Nothing turns on auto-merge or merges for you. You do one or the other on each
+  pull request.
 - Only an owner can decline a finding, make an exemption or accept a decision.
   Working on your own branch doesn't need one.
 - Approving a pull request is enough to approve the exemptions and decisions it

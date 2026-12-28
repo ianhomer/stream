@@ -17,7 +17,7 @@ query($owner:String!,$repo:String!){
         orderBy:{field:CREATED_AT,direction:ASC}){
       pageInfo{hasNextPage} nodes{
         number title url isDraft mergeable reviewDecision
-        author{login} autoMergeRequest{enabledAt}
+        author{login}
         reviewThreads(first:100){ pageInfo{hasNextPage} nodes{
           isResolved comments{totalCount} } }
         commits(last:1){ nodes{ commit{ statusCheckRollup{
@@ -140,7 +140,7 @@ def assess(pr, now):
         if ready and decision == "REVIEW_REQUIRED":
             user.append("approve it")
         elif ready and decision != "CHANGES_REQUESTED":
-            if not (running or pr["autoMergeRequest"]):
+            if not running:
                 user.append("merge it")
 
     return {
@@ -178,7 +178,6 @@ def describe(pr, found):
         state.append("merge conflict")
     if found["unknown"]:
         state.append("mergeability not known yet, check again")
-    state.append(f"auto-merge: {'on' if pr['autoMergeRequest'] else 'off'}")
     return [
         f"#{pr['number']} {title}{draft} by {author}",
         f"   {pr['url']}",

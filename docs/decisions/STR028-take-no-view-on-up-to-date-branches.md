@@ -5,7 +5,7 @@ date: 2026-12-27
 scope:
   - .agents/skills/stream/healthcheck.md
   - packages/stream/branch_rules.py
-tags: [github, ruleset, merge, auto-merge, healthcheck]
+tags: [github, ruleset, merge, healthcheck]
 ---
 
 # Take no view on requiring branches to be up to date

@@ -50,8 +50,9 @@ of date records don't mislead it.
 
 - What makes a choice worth recording?
 - How does an owner accept a decision? Should an agent's record stay `proposed`
-  until an owner says otherwise, as a PR
-  [may merge at once](../../decisions/STR006-the-owners-rules-decide-what-merges.md)?
+  until an owner says otherwise, as a repository may
+  [let a PR merge](../../decisions/STR030-leave-auto-merge-and-merging-to-the-user.md)
+  with no approval?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention
   decisions. Does the intent need to widen before this is built?
 - How do we tell that a record says enough to act on? A script can't, so it may

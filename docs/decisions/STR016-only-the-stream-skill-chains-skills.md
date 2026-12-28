@@ -19,11 +19,11 @@ without the ones after it.
 
 Each skill does one thing and runs no other skill. The
 [`stream`](../../.agents/skills/stream/SKILL.md) skill alone says what follows
-what, and holds auto-merge and the limit on rounds.
+what, and holds the limit on rounds.
 
 ## Consequences
 
-- Without `stream`, you ask for each step, and nothing turns on auto-merge.
+- Without `stream`, you ask for each step.
 - With it, asking for a change works as before.
 - `install.py` has to be run again to link it.
 - The agent has to load `stream` before the step it was asked for. That rests on

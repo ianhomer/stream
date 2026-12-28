@@ -34,7 +34,6 @@ def pull_request(*contexts, threads=(), more=False, **fields):
         "mergeable": "MERGEABLE",
         "reviewDecision": None,
         "author": None,
-        "autoMergeRequest": None,
         "reviewThreads": {
             "pageInfo": {"hasNextPage": False},
             "nodes": nodes,
@@ -82,7 +81,7 @@ class AssessTest(unittest.TestCase):
         pr = pull_request(review("SUCCESS"), reviewDecision="REVIEW_REQUIRED")
         self.assertEqual(self.assess(pr)["user"], ["approve it"])
 
-    def test_a_ready_pr_without_auto_merge_waits_for_a_merge(self):
+    def test_a_ready_pr_waits_for_a_merge(self):
         pr = pull_request(review("SUCCESS"))
         self.assertEqual(self.assess(pr)["user"], ["merge it"])
 

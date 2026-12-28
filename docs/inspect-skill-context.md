@@ -64,10 +64,9 @@ The skills also run Git commands that read, such as `git worktree list`,
 
 | Command                                        | What it changes                                      |
 | ---------------------------------------------- | ---------------------------------------------------- |
-| `pr.py create`, `edit`                         | Opens a PR, which `--auto-merge` may merge, or edits |
+| `pr.py create`, `edit`                         | Opens a PR, or edits one                             |
 | `pr.py underway`, `result`, `review`           | Sets the `review` status, and posts a review         |
 | `pr.py comment`, `reply`, `resolve`, `reopen`  | Comments and threads on a PR                         |
-| `pr.py auto-merge 12 off`                      | Turns auto-merge off                                 |
 | `review-pr/pr-setup.py 12`                     | Fetches, and adds a temporary worktree               |
 | `common/worktrees.py`                          | May create the worktree folder                       |
 | `common/steps.py log`                          | Adds to the step log                                 |

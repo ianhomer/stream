@@ -11,8 +11,8 @@ whichever permission the push was refused for.
 
 1. Push what you can. Put the refused changes in their own commit, after the
    others, without rewriting any that are already pushed.
-2. Open the PR if anything was pushed, without `--auto-merge`, and say in its
-   description what's missing.
+2. Open the PR if anything was pushed, and say in its description what's
+   missing.
 3. Set the branch's upstream, so that a plain `git push` works, whether or not
    the branch is on the remote yet:
 

@@ -27,8 +27,7 @@ before the steps below.
    lists them.
 3. [Verify](verify.md), push with `git push -u origin HEAD`, and open the PR
    with `pr.py create --title <title> --file <file>`, adding `--base <base>` if
-   it isn't `<default>`. Add `--auto-merge` only if you were asked to turn on
-   auto-merge for a new PR. In its [description](pr-description.md), link the
+   it isn't `<default>`. In its [description](pr-description.md), link the
    merged PR.
 
 Tell the user, and give both PRs.
