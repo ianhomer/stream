@@ -107,7 +107,7 @@ Do this in each repository that the agent works in.
 3. In the ruleset's bypass list, add only **Repository admin**, as
    **For pull requests only**. You need it for PRs you open yourself, which you
    can't approve. Never add the app.
-4. To have an approved PR merge by itself, tick **Allow auto-merge** under
+4. To be able to turn on auto-merge for a PR, tick **Allow auto-merge** under
    **Settings > General**.
 5. Under **Settings > Actions > General**, leave
    **Allow GitHub Actions to create and approve pull requests** unticked.
@@ -270,9 +270,8 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   and an app is never one. The app's own reviews and findings still count, so a
   re-review covers only what's new, and the findings can be addressed. To
   decline a finding, comment on the PR yourself.
-- **Merging.** Once you've approved a PR, the agent can merge it. The `stream`
-  skill turns on auto-merge, so your approval merges the PR once its required
-  checks pass.
+- **Merging.** Once you've approved a PR, the agent can merge it. The skills
+  don't turn on auto-merge, so turn it on, or merge, on each PR yourself.
 
 ## Undo
 

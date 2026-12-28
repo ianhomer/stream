@@ -23,9 +23,10 @@ signed in to GitHub.
 4. Ask for a small change, such as "fix the typo in the README".
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a
-pull request, review it and turn on auto-merge. **Unless your repository
-requires the `review` status check, the pull request may merge before it's
-reviewed.** `/check stream` shows what to require.
+pull request and review it. It doesn't turn on auto-merge or merge, so you do
+one or the other on each pull request. **Unless your repository requires the
+`review` status check, auto-merge may merge it before it's reviewed.**
+`/check stream` shows what to require.
 
 ## What you can ask
 

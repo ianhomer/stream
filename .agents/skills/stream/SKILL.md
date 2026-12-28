@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, auto-merge, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after an owner accepts a decision or approves an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -16,8 +16,8 @@ The user can ask you to stop after any step, or to leave one out.
 [healthcheck.md](healthcheck.md) is what `check` reads for `check stream`. It
 isn't one of the steps here.
 
-Asking for a change is permission to commit, push and open the PR with
-[auto-merge](#auto-merge) on, without asking again.
+Asking for a change is permission to commit, push and open the PR, without
+asking again. [Merging](#merging) it stays with the user.
 
 In this skill, `pr.py` is `python3 <skill-dir>/../common/pr.py`, where
 `<skill-dir>` is this skill's base directory. Run it from the PR's worktree, and
@@ -29,11 +29,9 @@ If `implement-change` or `address-findings` reports a refused push, tell the
 user why, with any steps it gives for them. Once they've pushed, run it again
 with the same arguments, saying that the push landed.
 
-1. **Make the change** with the `implement-change` skill, telling it to open the
-   PR with [auto-merge](#auto-merge) on where that applies. A fix for a point
-   from a check, or accepting one, follows
-   [Remediation](../common/remediation.md). If the user asked for findings to be
-   addressed, start at step 3.
+1. **Make the change** with the `implement-change` skill. A fix for a point from
+   a check, or accepting one, follows [Remediation](../common/remediation.md).
+   If the user asked for findings to be addressed, start at step 3.
    - The skill runs in a subagent that can't see the conversation, so give it
      the whole request and what was said that bears on it. Include the paths,
      relative to the repository, and what you've already learned about them, so
@@ -69,9 +67,7 @@ with the same arguments, saying that the push landed.
      address it.
 
      Pass the PR number and the URL of each review you started on it, and say
-     that it's unattended. Unless the user asked you not to turn on auto-merge,
-     say too that any new PR it opens gets [auto-merge](#auto-merge). Skip this
-     if the user asked you not to.
+     that it's unattended. Skip this if the user asked you not to.
    - The skill runs in a subagent. Wait for its report, and don't change the
      PR's worktree until then. Ask the user the questions it reports, then run
      it again with the same arguments, their answers and who gave them.
@@ -91,7 +87,7 @@ with the same arguments, saying that the push landed.
    [limit on rounds](#limit-on-rounds).
 
 If a PR merged without your last commits, the new PR for them gets its own
-[auto-merge](#auto-merge) as it's opened, and its own review.
+review.
 
 ## Do picked changes
 
@@ -105,8 +101,6 @@ It's work inside what's already agreed, so that the user has no decision to make
 before reviewing it.
 
 With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
-These PRs get [auto-merge](#auto-merge) as any other does, so where the
-repository requires no approval, one can merge before the user has seen it.
 
 1. **Find them** by running the `check` skill with `mini`, `next`, `optimise` or
    `safety`, taking the most serious points of `safety` first.
@@ -139,8 +133,7 @@ repository requires no approval, one can merge before the user has seen it.
 
    Never widen what qualifies to reach the number. Say if you end up short.
 
-   A pull request can be read, and merge, before anyone has acted on what it
-   shows.
+   A pull request can be read before anyone has acted on what it shows.
 
    A `safety` change is one picked from `safety`. With no check named, it's also
    one that fixes a vulnerability, security risk, unsafe practice or exposed
@@ -211,9 +204,6 @@ it.
    such as a decision they accepted that no finding raised, goes to step 1, as a
    follow-up, before any re-review.
 
-   Never turn on auto-merge from here, whoever opened the PR. If it's off,
-   report that.
-
    Run step 3 unattended from here.
 
    Pass the URL of every review on the PR that the account you're signed in as
@@ -228,35 +218,20 @@ it.
    asks for it to be addressed, within the [limit on rounds](#limit-on-rounds),
    which starts again.
 
-5. **Report** what still holds the merge back, such as an approval, a check or a
-   question, and who has to act.
+5. **Report** what still holds the merge back, such as an approval, a check, a
+   question or auto-merge being off, and who has to act.
 
-## Auto-merge
+## Merging
 
-Turn on auto-merge only as you open a PR, with `pr.py create --auto-merge`. That
-restriction is a safeguard.
+The user turns on auto-merge, or merges, on each PR. That's a safeguard.
 
-The repository's rules decide what a PR needs before it merges. Where they need
-nothing, it may merge at once.
+Never turn on auto-merge or merge a PR, with `gh` or any other way. That holds
+whoever opened it, and even where auto-merge has been turned off since. If asked
+to, say that it's for the user to click.
 
-Leave `--auto-merge` out if:
-
-- the user asked you to
-- the PR's base isn't the default branch
-- the PR is missing work, such as after a refused push
-
-Never turn it on any other way, such as with `gh`. That includes a PR that was
-already open, even one that you opened, and one where it failed or was turned
-off.
-
-Only a person can then turn it on. Tell the user that it's off and why, or that
-it may be on where `pr.py` says so.
-
-Never merge a PR another way.
-
-Don't turn it off to wait for further changes, unless the user asks you to hold
-the merge. A PR that the rules let through ships, and what misses the merge goes
-in a new PR.
+Where the user has turned it on, don't turn it off to wait for further changes,
+unless they ask you to hold the merge. A PR that the rules let through ships,
+and what misses the merge goes in a new PR.
 
 ## Limit on rounds
 
@@ -269,12 +244,12 @@ Go on only once the user says to, or settles it, which allows three more.
 
 ## Report
 
-Don't wait for a review before reporting. Say whether it has started and whether
-auto-merge is on.
+Don't wait for a review before reporting. Say whether it has started, and that
+the user has to turn on auto-merge or merge, unless they already have.
 
-Say that the PR can merge before its review passes unless the repository
-requires the `review` status. Don't say that a review holds the merge back
-unless you know that it does.
+Say that, once they do, the PR can merge before its review passes unless the
+repository requires the `review` status. Don't say that a review holds the merge
+back unless you know that it does.
 
-Don't merge the PR yourself, and never set the `review` commit status yourself.
-Don't wait for, watch or poll CI checks, as they're enforced at merge time.
+Never set the `review` commit status yourself. Don't wait for, watch or poll CI
+checks, as they're enforced at merge time.

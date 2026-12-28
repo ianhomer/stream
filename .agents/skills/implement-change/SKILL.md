@@ -1,6 +1,6 @@
 ---
 name: implement-change
-description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews or review comments. It can't see the conversation, so pass as arguments the whole request and what was said that bears on it, such as choices made, answers, what an owner said and who said it, the open PR that it follows up, and whether to turn on auto-merge.
+description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews or review comments. It can't see the conversation, so pass as arguments the whole request and what was said that bears on it, such as choices made, answers, what an owner said and who said it, and the open PR that it follows up.
 context: fork
 agent: change-implementer
 ---
@@ -127,9 +127,7 @@ its own.
    commit style for the title, and a description. If the change needs an
    unmerged PR, add `--base <that-branch>`.
 
-   Add `--auto-merge` only if you were asked to turn on auto-merge. Leave it out
-   if anything asked for isn't in the PR, such as what waits on an answer. Never
-   turn it on for a PR that's already open.
+   Never turn on auto-merge. The user turns it on, or merges, on each PR.
 
    If the branch already has a PR, update its description with
    `pr.py edit <pr> --file <file>` when it no longer matches, but only if it's

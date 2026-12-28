@@ -30,7 +30,7 @@ A test fails if a skill or agent definition names a `gh` command to run.
 ## Consequences
 
 - A fault is handled in one place, with tests.
-- The scripts can't approve a PR, request changes, or merge one other than by
+- The scripts can't approve a PR, request changes, merge one or turn on
   auto-merge. An agent that ignores the skill can still run `gh`, so the
   repository's rules are what hold a merge back.
 - What's posted once, such as a comment, isn't tried again after a time limit,
