@@ -46,8 +46,7 @@ says. `review-pr` sets a `review` status, which an owner can require.
 
 - Keep turning it off, reporting it and recommending that it's allowed: each is
   code and instruction to maintain for a choice that's the user's.
-- Keep turning it on only where the user asks: a PR that's already open would
-  still need a command that turns it on, or the request would have to come
-  before the PR.
+- Keep turning it on where the user asks. An open PR would still need a command
+  for it, unless they asked before it was opened.
 - Turn it on where the repository's rules require an approval and the `review`
-  status: an agent's change would still merge without a step for that PR.
+  status. An agent's change would still merge without a step for that PR.

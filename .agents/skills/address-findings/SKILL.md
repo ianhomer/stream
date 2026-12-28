@@ -229,7 +229,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
 - Only act on findings in the PR's own changes. Mention anything outside them
   briefly instead.
-- Don't approve, request changes, merge or dismiss reviews.
+- Don't approve, request changes, merge, turn on auto-merge or dismiss reviews.
 - Never set the `review` commit status. Only a review does. New commits don't
   have it, and only a repository that requires the status holds the merge until
   they're reviewed.

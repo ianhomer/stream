@@ -24,9 +24,10 @@ signed in to GitHub.
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a
 pull request and review it. It doesn't turn on auto-merge or merge, so you do
-one or the other on each pull request. **Unless your repository requires the
-`review` status check, auto-merge may merge it before it's reviewed.**
-`/check stream` shows what to require.
+one or the other on each pull request.
+
+**Unless your repository requires the `review` status check, auto-merge may
+merge it before it's reviewed.** `/check stream` shows what to require.
 
 ## What you can ask
 

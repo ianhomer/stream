@@ -268,8 +268,9 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   and an app is never one. The app's own reviews and findings still count, so a
   re-review covers only what's new, and the findings can be addressed. To
   decline a finding, comment on the PR yourself.
-- **Merging.** Once you've approved a PR, the agent can merge it. The skills
-  don't turn on auto-merge, so turn it on, or merge, on each PR yourself.
+- **Merging.** The app's permissions let it merge a PR once you've approved it.
+  The skills don't turn on auto-merge or merge, so do one or the other on each
+  PR yourself.
 
 ## Undo
 
