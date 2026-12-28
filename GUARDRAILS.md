@@ -20,8 +20,8 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 - A **user** is whoever an agent is working for.
 - A pull request's approval, and then the explicit action to merge it, accept
   everything in it, exemptions included.
-- A comment or review on a pull request MUST NOT count as accepting anything in
-  it.
+- A comment, or a review that doesn't approve, MUST NOT count as accepting
+  anything in a pull request.
 - An agent MUST NOT make an exemption unless the user asks for it.
 - A review MAY pass an exemption that the pull request records, before it's
   approved.
