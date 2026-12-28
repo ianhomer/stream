@@ -37,7 +37,6 @@ Keeping findings local is an alternative to sharing them, not a replacement.
   fixed, or the setting is changed to shared mode and the pull request reviewed
   again.
 - Sharing on the pull request works as it does now.
-- A pull request opened for local review has auto-merge off, as every one does.
 - The review and findings skills each still work on their own, as
   [G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
   requires.

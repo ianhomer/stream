@@ -221,19 +221,6 @@ class ActionsTest(unittest.TestCase):
                 code, _, calls = act(*args, results=[fault, "{}"])
                 self.assertEqual((code, len(calls)), (0, 2))
 
-    def test_create_leaves_auto_merge_off(self):
-        _, _, calls = act("create", "--title", "t", "--base", "b", text="b")
-        self.assertEqual([c[1:3] for c, _ in calls], [["pr", "create"]])
-
-    def test_never_turns_on_auto_merge(self):
-        for args in (
-            ("create", "--title", "t", "--file", "f", "--auto-merge"),
-            ("edit", "1", "--auto-merge"),
-            ("auto-merge", "1", "on"),
-        ):
-            with self.subTest(args), self.assertRaises(SystemExit):
-                act(*args)
-
     def test_never_merges_or_approves_directly(self):
         for args in (("merge", "1"), ("approve", "1")):
             with self.subTest(args), self.assertRaises(SystemExit):

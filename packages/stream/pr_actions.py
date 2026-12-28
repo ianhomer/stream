@@ -1,8 +1,7 @@
 """Everything the skills do on GitHub to a PR, other than read its findings.
 
 The skills use this in place of gh. Each call has a time limit, and is tried
-again only where that's safe. It can't approve or merge a PR, or turn on
-auto-merge.
+again only where that's safe. It can't approve or merge a PR.
 """
 
 import argparse
