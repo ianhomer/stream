@@ -64,8 +64,8 @@ owner to decide.
   guardrails, the scope of the repository or a change to it. The skills, agents
   and scripts here MUST hold to the same bounds.
 - Asking for a change approves committing and pushing it and opening its pull
-  request. The repository's rules decide what merges. Where they require no
-  checks, approval to merge is implied.
+  request. It doesn't approve merging it. The repository's rules decide what may
+  merge.
 - Within those bounds, the skills, agents and scripts here SHOULD encourage the
   following, so that the user makes decisions with low cognitive noise:
   - flow efficiency
@@ -90,9 +90,8 @@ that guide it. Logic is the deterministic part, such as a script.
 An agent in this repository MAY set the `review` status, which isn't an
 approval.
 
-A skill here MAY turn on auto-merge for a PR. That's within scope and safe, as
-the repository's owner is required to put appropriate checks in place. Where the
-owner requires none, the PR may merge at once.
+A skill, agent or script here MUST NOT turn on auto-merge for a PR or merge one.
+The user does one or the other on each PR.
 
 We give [guidance](docs/github-app.md) on how to set up approval, but it isn't
 our responsibility to enforce it.
