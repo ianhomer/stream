@@ -42,10 +42,6 @@ though their commits are yours.
    | Actions         | Read-only      | Read the logs of failed CI runs |
    | Workflows       | Read and write | Push changes to CI workflows    |
 
-   The organisation permission **Members: Read-only** is only needed if you run
-   `./install.py --team-owners`, to count team members as owners, adding
-   `--mode standalone` if that's how you installed.
-
    Never grant **Administration**, which can change the rules in step 2. See
    [Limits](#limits) for the risk of **Workflows**, and
    [protect your workflows](#protect-your-workflows) to stop it.
@@ -263,11 +259,10 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   Disconnect GitHub from it, or sign the agent in with another account.
 - **Signed commits.** They show as yours. Approval, not the signature, says
   you've seen a change.
-- **The review skills** only trust an
-  [owner](decisions/STR029-pr-approval-is-enough-unless-installed-with-comment-for-accept.md),
-  and an app is never one. The app's own reviews and findings still count, so a
-  re-review covers only what's new, and the findings can be addressed. To
-  decline a finding, comment on the PR yourself.
+- **Comments.** The skills don't act on one until you confirm it in your
+  session, apart from the findings of the agent's own reviews. Where the agent
+  signs in as you, only the form of a review tells it from your comments. To
+  decline a finding, tell the agent.
 - **Merging.** The app's permissions let it merge a PR once you've approved it.
   The skills don't turn on auto-merge or merge, so do one or the other on each
   PR yourself.

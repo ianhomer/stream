@@ -37,24 +37,18 @@ tell by eye what's missing.
 - Guardrails and voice are judged by the repository's own guides. The check's
   standard judges testing and GitHub settings. A rule that a repository records
   in place of one in the standard applies to that repository alone.
-- Only an owner can make an exemption from any of these, a guardrail included,
-  apart from needing no check or approval to merge, below. An exemption isn't an
-  end state: it says whether what it covers will be fixed later, or the rule
-  will be changed.
+- An exemption from any of these, a guardrail included, is made only where the
+  user asks, apart from needing no check or approval to merge, below. An
+  exemption isn't an end state: it says whether what it covers will be fixed
+  later, or the rule will be changed.
 - An exemption MUST be recorded: in the pull request if it's for that change
   alone. A long standing or wide ranging one from a guardrail goes under it in
   `GUARDRAILS.md`. One from another guide goes in a decision record.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
   default branch before the change that needs it can pass review. That change
   links the pull request that records it.
-- An owner's approval of a pull request approves each exemption recorded in it
-  at the time. One added or changed later needs a new approval, or an owner's
-  comment or review.
-- Installed with comment-for-accept, an owner also has to confirm each exemption
-  with a comment or review. One recorded for good on the default branch counts
-  as it stands.
-- Opening a pull request, or an agent's note, never makes or approves an
-  exemption.
+- A pull request's approval, and then the explicit action to merge it, accept
+  each exemption recorded in it. No comment or review does.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 - Where GitHub settings are checked, a default branch that needs no check or

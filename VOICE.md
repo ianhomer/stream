@@ -28,15 +28,14 @@ Code, quoted text and front matter don't count towards these limits.
 
 Instead of:
 
-> STR013 trusted only an owner, which we keep. It also had the owner confirm an
-> exemption, accepted decision or declined guide breach with a comment or review
-> on the pull request. That was too much friction, as the owner approves the
-> pull request anyway.
+> The harness already names a worktree folder, which we rely on. Our scripts
+> also built that path for themselves, which could disagree with the harness.
+> That was confusing, as the harness knows the path anyway.
 
 Write:
 
-> Owners had to accept changes with a comment on the pull request, as well as
-> approve it. That was too much friction.
+> Scripts guessed the worktree folder, and could disagree with the harness. Ask
+> the harness for it.
 
 ## V3. Say why, briefly
 

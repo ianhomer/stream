@@ -1,6 +1,6 @@
 ---
 name: implement-change
-description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews or review comments. It can't see the conversation, so pass as arguments the whole request and what was said that bears on it, such as choices made, answers, what an owner said and who said it, and the open PR that it follows up.
+description: Make a change to this repository on a new branch and open a pull request. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, even if they don't mention a branch or PR. Not for questions, reviews or review comments. It can't see the conversation, so pass as arguments the whole request and what was said that bears on it, such as choices made, answers, and the open PR that it follows up.
 context: fork
 agent: change-implementer
 ---
@@ -135,9 +135,6 @@ its own.
    isn't, tell the user what's out of date.
 
    Write the description as [PR description](../common/pr-description.md) says.
-
-   If the change records what an owner said on the PR,
-   [acknowledge it](../common/owners.md#acknowledge-it) once it's pushed.
 
 9. **Report** the PR URL, the branch, the worktree path, what changed, what was
    verified and what wasn't, with any questions. Reviewing and merging the PR

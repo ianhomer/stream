@@ -29,8 +29,8 @@ Keeping findings local is an alternative to sharing them, not a replacement.
 - A person can read that file and understand it on its own.
 - In local mode, fixing findings and reviewing again use that file as the source
   of truth for what was found and what's still open.
-- No finding is lost: each is fixed, needs no change, is declined by an owner or
-  is left open, across reviews and sessions.
+- No finding is lost: each is fixed, needs no change, is declined by you or is
+  left open, across reviews and sessions.
 - Nothing from a local review, neither a finding nor a reply to one, is sent to
   GitHub.
 - Local mode allows no exemptions. A finding that the change breaks a guide is
@@ -64,8 +64,6 @@ and the pull request shows no finding or reply.
   review happened and whether findings are open. Without it, a repository that
   requires it can't merge, and one that requires nothing can merge with findings
   open.
-- How does an owner decline a finding that isn't a guide breach? The file can be
-  written by the agent, so it can't show that an owner said something.
 - Are findings that others post on the pull request brought into the file, or
   handled there as now?
 - Is a finding fixed unasked from the file, when any local process could have

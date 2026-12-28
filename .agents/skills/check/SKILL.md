@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety), the alignment of guardrails, specs, decisions and code, and how stream is installed and set up, such as GitHub settings (stream, only where the stream skill is installed). Also reports open PRs and unfinished work (open), decisions waiting on an owner, changes worth making (next), small fixes (mini) and efficiencies (optimise). Runs all unless some are named. Use for "check", "/check", "check everything", "assess this repo", "check status", "check open PRs", "check guardrails/testing/voice/safety/alignment/open/decisions/next/mini/optimise", "security check", "what's in flight", "what needs my attention", "is there any unfinished work", "what should we do next", "check stream", "stream healthcheck", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety), the alignment of guardrails, specs, decisions and code, and how stream is installed and set up, such as GitHub settings (stream, only where the stream skill is installed). Also reports open PRs and unfinished work (open), decisions waiting to be made or accepted, changes worth making (next), small fixes (mini) and efficiencies (optimise). Runs all unless some are named. Use for "check", "/check", "check everything", "assess this repo", "check status", "check open PRs", "check guardrails/testing/voice/safety/alignment/open/decisions/next/mini/optimise", "security check", "what's in flight", "what needs my attention", "is there any unfinished work", "what should we do next", "check stream", "stream healthcheck", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
 argument-hint: "[guardrails|testing|voice|safety|alignment|stream|open|decisions|next|mini|optimise] [owner/repo]"
 ---
 
@@ -51,7 +51,7 @@ does.
 | Report    | What it gives                        | How                          |
 | --------- | ------------------------------------ | ---------------------------- |
 | open      | Open PRs and unfinished work         | [open.md](open.md)           |
-| decisions | What's waiting on an owner           | [decisions.md](decisions.md) |
+| decisions | What's waiting on a decision         | [decisions.md](decisions.md) |
 | next      | Changes worth making                 | [next.md](next.md)           |
 | mini      | Small things to fix                  | [mini.md](mini.md)           |
 | optimise  | Ways to get the same result for less | [optimise.md](optimise.md)   |
@@ -93,7 +93,8 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 - An exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
   record. Read it there on the default branch, and treat it the same way.
 
-  [Owners](../common/owners.md) says who can make one.
+  [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
+  what accepts one.
 - An accepted record can also set the repository's own rule in place of one in
   [testing.md](testing.md) or the
   [healthcheck](../stream/healthcheck.md#what-is-checked), such as not requiring

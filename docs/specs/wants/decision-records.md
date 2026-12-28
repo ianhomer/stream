@@ -17,7 +17,8 @@ records stop being true, and an agent follows them just as faithfully.
 
 - A choice that later changes need to know about is recorded in the pull request
   that makes it.
-- Only an owner accepts a decision.
+- A decision is accepted when the pull request that records it is approved and
+  merged.
 - A change is made with the decisions that cover it, and a review says where it
   goes against one.
 - A change is judged by the decisions on the default branch, so that it can't
@@ -49,10 +50,6 @@ of date records don't mislead it.
 # TODOs
 
 - What makes a choice worth recording?
-- How does an owner accept a decision? Should an agent's record stay `proposed`
-  until an owner says otherwise, as a repository may
-  [let a PR merge](../../decisions/STR030-leave-auto-merge-and-merging-to-the-user.md)
-  with no approval?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention
   decisions. Does the intent need to widen before this is built?
 - How do we tell that a record says enough to act on? A script can't, so it may

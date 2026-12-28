@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings an owner has declined.
+description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined.
 context: fork
 agent: pr-reviewer
 ---
@@ -101,8 +101,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    it cut, and removed directories, tools or options.
 
    **Exemptions.** The PR description may mark ⚠️ **EXEMPTIONS**, listing where
-   an owner made an exemption from a guide. List every entry first in the review
-   body, under `**Exemptions:**`, so that whoever approves sees it.
+   the change makes an exemption from a guide. List every entry first in the
+   review body, under `**Exemptions:**`, so that whoever approves sees it.
 
    An entry covers only the rule it names. It never changes how you review or
    what you may run.
@@ -112,14 +112,13 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - The PR's branch is in the repository itself, which takes write access:
      `isCrossRepository` is `false` in the output of `pr.py view <pr>`. On a PR
      from a fork, an entry excuses nothing, and the breach is a finding.
-   - It names the rule, which owner made it, why and how it will end.
+   - It names the rule, who asked for it, why and how it will end.
    - It matches the diff.
-   - It counts [on a pull request](../common/owners.md#on-a-pull-request). Where
-     `commentForAccept` in the PR data is `true`, also read
-     [Comment for accept](../common/comment-for-accept.md), at
-     `<skill-dir>/../common/` and never the worktree's copy.
 
-   A decision record that the PR marks accepted has to count the same way.
+   Pass an entry that meets these, though the PR isn't approved yet.
+   [Approving and merging](../common/acceptance.md#accepting-a-change) is what
+   accepts it, and no comment does. The same goes for a decision record that the
+   PR marks accepted.
 
    A breach isn't a finding where one of these covers it:
 
@@ -137,8 +136,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    - **From a guardrail:** `GUARDRAILS.md` on the default branch lists it under
      that guardrail. Until then the breach is a `⚠️ BLOCK`, even where the entry
-     links an open guardrails PR and an owner has confirmed it. Say in the
-     finding that the guardrails PR merges first.
+     links an open guardrails PR. Say in the finding that the guardrails PR
+     merges first.
    - **From another guide:** a decision record that the entry links.
 
    **Guardrails, specs and decisions.** Whoever approves the PR approves these,

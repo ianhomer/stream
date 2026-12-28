@@ -16,13 +16,13 @@ A skill's context is made of:
 The files are in `.agents/skills/`, and the agents in `.claude/agents/`.
 `common/` pages are read only when a step reaches their link.
 
-| Skill              | Its own files                                          | Shared pages in `common/`                                                                                            | Your guides                                      |
-| ------------------ | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `stream`           | `SKILL.md`                                             | `owners`, `remediation`                                                                                              | Those of the skills it runs                      |
-| `implement-change` | `SKILL.md`, `change-implementer`                       | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees`    | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
-| `review-pr`        | `SKILL.md`, `pr-reviewer`, `re-review` for a re-review | `commands`, `owners`                                                                                                 | `AGENTS.md`, `REVIEW.md` and the rules they name |
-| `address-findings` | `SKILL.md`, `findings-fixer`                           | `commands`, `logging`, `others-code`, `owners`, `pr-description`, `pushing`, `verify`, `worktrees`                   | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
-| `check`            | `SKILL.md`, one page for each ask                      | `commands`, `owners`, `remediation`. For `stream`, `stream/healthcheck.md` and [the GitHub App guide](github-app.md) | What the ask judges, such as guardrails or specs |
+| Skill              | Its own files                                          | Shared pages in `common/`                                                                                                | Your guides                                      |
+| ------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ |
+| `stream`           | `SKILL.md`                                             | `acceptance`, `remediation`                                                                                              | Those of the skills it runs                      |
+| `implement-change` | `SKILL.md`, `change-implementer`                       | `acceptance`, `commands`, `logging`, `others-code`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees`    | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
+| `review-pr`        | `SKILL.md`, `pr-reviewer`, `re-review` for a re-review | `acceptance`, `commands`                                                                                                 | `AGENTS.md`, `REVIEW.md` and the rules they name |
+| `address-findings` | `SKILL.md`, `findings-fixer`                           | `acceptance`, `commands`, `logging`, `others-code`, `pr-description`, `pushing`, `verify`, `worktrees`                   | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
+| `check`            | `SKILL.md`, one page for each ask                      | `acceptance`, `commands`, `remediation`. For `stream`, `stream/healthcheck.md` and [the GitHub App guide](github-app.md) | What the ask judges, such as guardrails or specs |
 
 ## Commands that only read
 
@@ -38,9 +38,7 @@ python3 ~/.claude/skills/common/pr.py checks 12
 python3 ~/.claude/skills/common/pr-data.py 12
 python3 ~/.claude/skills/common/pr-data.py --new 12   # what a re-review reads
 
-# Owners, authors and the step log
-python3 ~/.claude/skills/common/owners.py README.md
-python3 ~/.claude/skills/common/owners.py --by LOGIN README.md
+# Authors and the step log
 python3 ~/.claude/skills/common/who-wrote.py 12       # open PRs only; may add to the step log
 python3 ~/.claude/skills/common/steps.py show
 

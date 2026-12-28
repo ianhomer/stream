@@ -9,12 +9,13 @@ conversation is lost, and the next check raises the point again.
 
 - To fix a point, change whatever makes the check raise it: the code or docs it
   found fault with, `GUARDRAILS.md`, or the `check` skill's own checks.
-- To accept a point, an [owner](owners.md) makes an exemption from the rule in
-  this repository, as [Exemptions](pr-description.md#exemptions) says. Always
-  record it [for good](pr-description.md#for-good), even if it isn't long
-  standing or wide ranging. Don't loosen the guardrail itself, unless an owner
-  explicitly asks to change it.
-- Where an owner never means to follow a rule in `testing.md` or the healthcheck
+- To accept a point, the user asks for an exemption from the rule in this
+  repository, recorded as [Exemptions](pr-description.md#exemptions) says.
+  Always record it [for good](pr-description.md#for-good), even if it isn't long
+  standing or wide ranging. Don't loosen the guardrail itself, unless the user
+  explicitly asks to change it. Approving and merging the PR
+  [accepts it](acceptance.md#accepting-a-change).
+- Where the user never means to follow a rule in `testing.md` or the healthcheck
   in this repository, record that in an accepted decision record there. It
   names:
   - which rule it replaces

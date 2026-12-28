@@ -44,7 +44,7 @@ merge it before it's reviewed.** `/check stream` shows what to require.
 | `/check`                          | Everything that `/check` can report                  |
 | `/check guardrails testing voice` | Gaps in guardrails, testing and voice                |
 | `/check open`                     | Open pull requests, unfinished work and your actions |
-| `/check decisions`                | Decisions that are waiting on an owner               |
+| `/check decisions`                | Decisions that are waiting to be made or accepted    |
 | `/check next`                     | The five changes most worth making                   |
 | `/check mini`                     | Five small things to fix                             |
 | `/check optimise`                 | Ways to get the same result for less                 |
@@ -94,18 +94,13 @@ There are two modes. The mode isn't remembered, so give it on every run.
 | `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                            |
 | `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there's no `/check stream` |
 
-Approving a pull request approves the exemptions and decisions it records at the
-time. To have your reviews also ask an owner to confirm each with a comment or
-review on the PR, run `./install.py --comment-for-accept`. It's remembered until
-`--no-comment-for-accept`.
+A pull request's approval, and then the explicit action to merge it, accept
+everything in it, exemptions and decisions included. A comment or review on it
+accepts nothing.
 
-A team in `CODEOWNERS` isn't looked up, though GitHub still enforces its
-approval. So a member's comment on a PR doesn't count as an owner's.
-
-To have it count, run `./install.py --team-owners`, adding `--mode standalone`
-if that's how you installed. It needs the app's
-[Members: Read-only permission](docs/github-app.md). It's remembered until
-`--no-team-owners`.
+The agent doesn't act on a comment on a pull request until you confirm it in
+your session, whoever wrote it. The exception is the findings of its own
+reviews, which it fixes without asking.
 
 If the agent [acts as a GitHub App](#require-your-approval), it may change CI
 workflows. To stop that, see

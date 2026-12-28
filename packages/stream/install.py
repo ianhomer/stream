@@ -23,14 +23,6 @@ PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
 enforces it."""
-COMMENT_HELP = """Ask an owner to confirm exemptions, accepted decisions and
-declined guide breaches by comment or review on the PR, or stop asking. Off
-unless you turn it on, and remembered until you turn it off. Without it,
-approving the PR is enough."""
-TEAM_HELP = """Look up who is in a team that CODEOWNERS names, so that its
-members count as owners, or stop looking. Off unless you turn it on, and
-remembered until you turn it off. The GitHub App then needs the Members:
-Read-only permission. GitHub enforces code owner approval either way."""
 
 
 def in_worktree(repo):
@@ -147,45 +139,12 @@ def set_protection(directory, protect, guide):
         )
 
 
-def set_comment_for_accept(directory, comment):
-    """Turn comment-for-accept on or off, or leave it where comment is None.
-    Say which it is if it was given or is on."""
-    on = agent.config(directory).get("comment_for_accept", False)
-    if comment is not None and comment != on:
-        save_setting(directory, "comment_for_accept", comment)
-        on = comment
-    if on:
-        print(
-            "comment-for-accept is on: an owner comments or reviews on the PR."
-        )
-    elif comment is False:
-        print("comment-for-accept is off: approving the PR is enough.")
-
-
-def set_team_owners(directory, teams, guide):
-    """Turn team lookups on or off, or leave them where teams is None.
-    Say which it is if it was given or is on."""
-    on = agent.config(directory).get("team_owners", False)
-    if teams is not None and teams != on:
-        save_setting(directory, "team_owners", teams)
-        on = teams
-    if on:
-        print(
-            "team-owners is on: a team's members count as owners. The app "
-            f"needs the Members: Read-only permission: {guide}"
-        )
-    elif teams is False:
-        print("team-owners is off: teams aren't looked up.")
-
-
 def install(
     repo,
     config,
     mode=CHAIN,
     app_config=None,
     protect=None,
-    comment=None,
-    teams=None,
 ):
     """Install what mode has of repo into config. Returns the exit code."""
     # A worktree holds unmerged work, and its links break once it's removed
@@ -207,8 +166,6 @@ def install(
         directory = app_config or agent.config_dir()
         guide = repo / "docs" / "github-app.md"
         set_protection(directory, protect, guide)
-        set_comment_for_accept(directory, comment)
-        set_team_owners(directory, teams, guide)
     except (agent.AgentError, OSError) as error:
         print(f"Not installed: {error}", file=sys.stderr)
         return 1
@@ -244,16 +201,6 @@ def main(argv, repo):
         action=argparse.BooleanOptionalAction,
         help=PROTECT_HELP,
     )
-    parser.add_argument(
-        "--comment-for-accept",
-        action=argparse.BooleanOptionalAction,
-        help=COMMENT_HELP,
-    )
-    parser.add_argument(
-        "--team-owners",
-        action=argparse.BooleanOptionalAction,
-        help=TEAM_HELP,
-    )
     args = parser.parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
     return install(
@@ -261,6 +208,4 @@ def main(argv, repo):
         Path(config).absolute(),
         args.mode,
         protect=args.protect_workflows,
-        comment=args.comment_for_accept,
-        teams=args.team_owners,
     )

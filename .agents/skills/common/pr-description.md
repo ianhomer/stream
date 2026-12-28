@@ -59,17 +59,18 @@ there, update the list, keeping the ticks of lines that still say the same.
 ## Exemptions
 
 An exemption is from one of the repository's guides, such as a guardrail or its
-voice. If an [owner](owners.md) makes one, the Handover MUST start with it,
-marked ⚠️ **EXEMPTIONS** so that the reviewer can't miss it.
+voice. Where the PR makes one, the Handover MUST start with it, marked ⚠️
+**EXEMPTIONS** so that the reviewer can't miss it.
 
-- Only an owner can make one.
+- Make one only where the user asks. Approving and merging the PR
+  [accepts it](acceptance.md#accepting-a-change).
 - It isn't an end state, so it says how it will end: what it covers is fixed
   later, or the rule is changed. If they didn't say which, ask.
 - If it's long standing or wide ranging, [record it for good](#for-good) too.
 
 ### For good
 
-Record who made it, why and how it will end. Where that goes depends on the
+Record who asked for it, why and how it will end. Where that goes depends on the
 guide.
 
 One from a guardrail:
@@ -84,7 +85,7 @@ One from another guide:
 
 - Write a decision record in this PR, where `AGENTS.md` says they go, and link
   it.
-- Mark the record accepted, as an owner made it.
+- Mark the record accepted. It counts once the PR merges.
 - If `AGENTS.md` doesn't say where records are, ask the user, and add that to
   `AGENTS.md` in this PR.
 
@@ -95,7 +96,7 @@ The problem or request, and what should be true once this is merged.
 
 ## Handover
 
-⚠️ **EXEMPTIONS** The rule, where, which owner made it and why. It ends when what it covers
+⚠️ **EXEMPTIONS** The rule, where, who asked for it and why. It ends when what it covers
 is fixed, or the rule is changed, and how. It is for this change alone, or is
 recorded for good, linked here: for a guardrail, in a PR that merges first.
 
