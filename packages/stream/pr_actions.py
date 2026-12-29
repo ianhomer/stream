@@ -12,7 +12,7 @@ import sys
 import time
 from pathlib import Path
 
-from stream import pr_data, run, status, step_log
+from stream import agent, pr_data, run, status, step_log
 
 DESCRIPTION = """Act on a PR of the current directory's repository. Text comes
 from a file, as quotes in it can break a shell argument."""
@@ -46,6 +46,9 @@ STEPS = {
     "reopen": "reopen",
 }
 
+# The commands that post a review, or set the status for one that's posted
+POSTS_A_REVIEW = ("underway", "result", "review")
+
 # Seconds to wait while GitHub works out whether a PR can be merged
 MERGEABLE_WAITS = (2, 4)
 
@@ -63,6 +66,23 @@ def read_text(path):
     if not text.strip():
         raise Refused(f"nothing in {path}. Write the text to it.")
     return text
+
+
+def refuse_in_manual_mode(command):
+    """Refuse in manual mode, and where the mode can't be read."""
+    try:
+        mode = agent.user_config().get("mode")
+    except agent.AgentError as error:
+        raise Refused(
+            f"{command} refused, as the install mode can't be read: {error}"
+        ) from error
+    if mode == "manual":
+        raise Refused(
+            f"{command} refused: this is manual mode, where a review stays in "
+            "your session, so nothing is posted and no review status is set. "
+            "Give the findings in the session. Only the user changes the mode, "
+            "by running install.py --mode stream."
+        )
 
 
 def post(path, payload, repeat=False):
@@ -521,6 +541,8 @@ def parse(argv):
 def act(args):
     """Do what was asked for. Gives the lines to print, as it goes."""
     command = args.command
+    if command in POSTS_A_REVIEW:
+        refuse_in_manual_mode(command)
     if command == "view":
         yield pr_data.dumps(view(args.pr))
     elif command == "default-branch":

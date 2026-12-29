@@ -85,11 +85,11 @@ checkout's own, run this from the root of the checkout:\
 
 For example, to test `--mode manual`:
 
-1. Install in that mode. **Changes your machine**\
+1. Install in that mode, which is saved. **Changes your machine**\
    `<main-checkout>/install.py --mode manual`
 2. Start a session with the command above.
 3. If you use `stream` mode, put it back. **Changes your machine**\
-   `<main-checkout>/install.py`
+   `<main-checkout>/install.py --mode stream`
 
 ### Trying a skill
 
@@ -106,8 +106,7 @@ Only do this:
    If it prints nothing, the checkout isn't on a branch. Stop and ask the user.
 2. Switch to the branch to try\
    `git -C <main-checkout> switch --detach <branch>`
-3. For a new skill or agent, link it, adding `--mode manual` if that's how you
-   installed\
+3. For a new skill or agent, link it, which keeps your saved mode\
    `<main-checkout>/install.py`
 4. Start a new session and use the skill.
 5. Switch back to the branch from step 1\

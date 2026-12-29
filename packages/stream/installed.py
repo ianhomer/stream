@@ -94,15 +94,30 @@ def clone(repo):
     return found or [("OK", f"{repo} is on main, as last fetched")]
 
 
-def stream_mode(repo, config):
-    """Whether the stream skill is installed, rather than manual mode."""
+def stream_mode(repo, config, mode):
+    """Whether the stream skill is installed, rather than manual mode.
+
+    mode is the saved one, "stream" if none is, or None if it can't be read.
+    """
     source = repo / ".agents" / "skills" / install.CHAIN
     target = config / "skills" / install.CHAIN
     if target.is_symlink() and target.exists() and target.samefile(source):
-        return "ON", f"stream mode: {target} is installed"
+        about = f"stream mode: {target} is installed"
+        if mode != "manual":
+            return "ON", about
+        return "FIX", (
+            f"{about}, but the saved mode is manual, so no review is posted: "
+            "run install.py with the --mode you want"
+        )
     if target.is_symlink() or target.exists():
         return "SKIP", f"stream mode: {target} isn't a link to this clone"
-    return "OFF", f"stream mode: {target} isn't there, as in manual mode"
+    about = f"stream mode: {target} isn't there, as in manual mode"
+    if mode == "stream":
+        about += (
+            ". That mode isn't saved, so pr.py would still post a review: "
+            "run install.py --mode manual"
+        )
+    return "OFF", about
 
 
 def app_changes_workflows():
@@ -118,16 +133,17 @@ def app_changes_workflows():
         return None, str(error)
 
 
-def workflow_protection(app_config):
+def workflow_protection(directory, old=None):
     """Whether your settings ask for workflows to be protected, and whether the
     app's permissions let it change them, which is what enforces it."""
     try:
-        on = agent.config(app_config).get("protect_workflows", False)
+        on = agent.config(directory, old).get("protect_workflows", False)
     except agent.AgentError as error:
         on, state, setting = None, "SKIP", str(error)
     else:
         state = "ON" if on else "OFF"
-        path = agent.config_file(app_config)
+        path, _ = agent.config_source(directory, old)
+        path = path or agent.config_file(directory)
         setting = f"{'set' if on else 'not set'} in {path}"
     can, why = app_changes_workflows()
     if can is None:
@@ -168,11 +184,19 @@ def step_logging():
     return "OFF", f"{about}, so info steps aren't logged"
 
 
-def settings(repo, config, app_config):
+def saved_mode(directory, old=None):
+    try:
+        return agent.config(directory, old).get("mode", agent.MODES[0])
+    except agent.AgentError:
+        # The protect workflows line says what's wrong with the file
+        return None
+
+
+def settings(repo, config, directory, old=None):
     """Which optional settings are on. Neither on nor off is a fault."""
     return [
-        stream_mode(repo, config),
-        *workflow_protection(app_config),
+        stream_mode(repo, config, saved_mode(directory, old)),
+        *workflow_protection(directory, old),
         step_logging(),
     ]
 
@@ -195,7 +219,9 @@ def main(argv, repo):
     ).parse_args(argv)
     config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
     config = Path(config).absolute()
-    results = check(repo, config) + settings(repo, config, agent.config_dir())
+    results = check(repo, config) + settings(
+        repo, config, agent.settings_dir(), agent.config_dir()
+    )
     for result, about in results:
         print(f"{result}: {about}")
     return 1 if any(result == "FIX" for result, _ in results) else 0

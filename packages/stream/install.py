@@ -1,6 +1,7 @@
 """Link the skills and agents of a clone into Claude Code's user config."""
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -18,12 +19,13 @@ CHAIN = "stream"
 # manual is for those who want to take each step themselves. If they only
 # deleted the link, the next install would add it back.
 #
-# The mode isn't remembered, as that needs state kept outside the links. A later
-# run without it installs stream.
-MODES = (CHAIN, "manual")
-MODE_HELP = """stream (the default) installs the stream skill, which takes a
+# The mode is saved in config.toml, so that a later run keeps it, and so that
+# pr.py can post no review in manual mode. The links alone don't tell it, as they
+# can be in any Claude config directory, or lead to another clone.
+MODE_HELP = """stream, the default, installs the stream skill, which takes a
 change to a ready PR. manual leaves it out, and removes its link, so that
-you ask for each step, such as implement, review and address findings."""
+you ask for each step, such as implement, review and address findings, and
+no review is posted to a PR. The mode is remembered until you give another."""
 PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
@@ -81,29 +83,31 @@ def unlink(source, directory):
     return True
 
 
-def with_setting(text, key, on):
-    """The TOML text with the top-level key set to on, and all else as it was.
+def with_setting(text, key, value):
+    """The TOML text with the top-level key set to value, and all else as it was.
     None if that can't be done.
 
     The standard library can't write TOML, so this edits the text.
     """
     found = tomllib.loads(text)
-    value = "true" if on else "false"
+    # JSON writes a boolean, and a plain string such as a mode, as TOML does
+    written = json.dumps(value)
     if key not in found:
         # First, as a key after a [table] would belong to the table
-        edits = [f"{key} = {value}\n{text}"]
+        edits = [f"{key} = {written}\n{text}"]
     else:
         # The line that sets it, up to its value
         lines = re.finditer(
-            rf"""^([ \t]*(["']?){key}\2[ \t]*=[ \t]*)(?:true|false)""",
+            rf"""^([ \t]*(["']?){key}\2[ \t]*=[ \t]*)"""
+            r"""(?:true|false|"[^"\\\n]*"|'[^'\n]*')""",
             text,
             re.MULTILINE,
         )
         # A table or a string can hold a line like it, so try each
         edits = [
-            text[: line.end(1)] + value + text[line.end() :] for line in lines
+            text[: line.end(1)] + written + text[line.end() :] for line in lines
         ]
-    expected = found | {key: on}
+    expected = found | {key: value}
     for edit in edits:
         try:
             if tomllib.loads(edit) == expected:
@@ -113,19 +117,46 @@ def with_setting(text, key, on):
     return None
 
 
-def save_setting(directory, key, on):
+def save_setting(directory, key, value):
     """Set key in the settings file, making it if need be."""
     path = agent.config_file(directory)
     # As bytes, to keep its line endings
     text = path.read_bytes().decode() if path.exists() else ""
-    edited = with_setting(text, key, on)
+    edited = with_setting(text, key, value)
     if edited is None:
-        value = "true" if on else "false"
         raise agent.AgentError(
-            f"Can't change {key} in {path}. Set it to {value} by hand."
+            f"Can't change {key} in {path}. "
+            f"Set it to {json.dumps(value)} by hand."
         )
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     path.write_bytes(edited.encode())
+
+
+def move_settings(directory, old):
+    """Copy the settings from where they were to directory, if not yet there.
+
+    The old file is left, as an older clone still reads it.
+    """
+    path, data = agent.config_source(directory, old)
+    target = agent.config_file(directory)
+    if path is None or path == target:
+        return
+    # Only copy what can be understood
+    agent.config(directory, old)
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    target.write_bytes(data)
+    print(
+        f"Copied your settings from {path} to {target}. "
+        "The old file isn't read now, so change the new one."
+    )
+
+
+def set_mode(directory, mode):
+    """Save mode, or keep the saved one where it's None. The mode to install."""
+    saved = agent.config(directory).get("mode")
+    if mode is not None and mode != saved:
+        save_setting(directory, "mode", mode)
+    return mode or saved or CHAIN
 
 
 def set_protection(directory, protect, guide):
@@ -150,11 +181,16 @@ def set_protection(directory, protect, guide):
 def install(
     repo,
     config,
-    mode=CHAIN,
-    app_config=None,
+    mode=None,
+    settings=None,
     protect=None,
+    old_settings=None,
 ):
-    """Install what mode has of repo into config. Returns the exit code."""
+    """Install what mode has of repo into config. Returns the exit code.
+
+    Without a mode, the saved one is kept. The settings are in the settings
+    directory, and were once in old_settings.
+    """
     # A worktree holds unmerged work, and its links break once it's removed
     if in_worktree(repo):
         print(
@@ -171,9 +207,12 @@ def install(
         )
         return 1
     try:
-        directory = app_config or agent.config_dir()
+        if settings is None:
+            settings, old_settings = agent.settings_dir(), agent.config_dir()
+        move_settings(settings, old_settings)
+        mode = set_mode(settings, mode)
         guide = repo / "docs" / "github-app.md"
-        set_protection(directory, protect, guide)
+        set_protection(settings, protect, guide)
     except (agent.AgentError, OSError) as error:
         print(f"Not installed: {error}", file=sys.stderr)
         return 1
@@ -203,7 +242,7 @@ def install(
 
 def main(argv, repo):
     parser = argparse.ArgumentParser(prog="install.py", description=DESCRIPTION)
-    parser.add_argument("--mode", choices=MODES, default=CHAIN, help=MODE_HELP)
+    parser.add_argument("--mode", choices=agent.MODES, help=MODE_HELP)
     parser.add_argument(
         "--protect-workflows",
         action=argparse.BooleanOptionalAction,
