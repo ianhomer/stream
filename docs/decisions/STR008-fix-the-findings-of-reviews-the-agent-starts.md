@@ -14,7 +14,7 @@ tags: [review, autonomy, security, untrusted-input]
 
 ## Context
 
-[STR004](superseded/STR004-fix-only-the-first-reviews-findings-unasked.md) fixed
+[STR004](archive/STR004-fix-only-the-first-reviews-findings-unasked.md) fixed
 only the first review's findings unasked, so that reviews and fixes didn't loop.
 Checks and approval on the pull request control whether a change merges. An
 agent and a reviewer that disagree could still go round forever.
