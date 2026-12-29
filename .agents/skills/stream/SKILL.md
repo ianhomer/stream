@@ -72,9 +72,13 @@ with the same arguments, saying that the push landed.
      PR's worktree until then. Ask the user the questions it reports, then run
      it again with the same arguments, their answers and who gave them.
    - Leave a review that the user or anyone else started until the user asks.
-4. **Request a re-review** with the `review-pr` skill if step 3 pushed a commit,
-   changed the PR description or replied to a finding that the last review lists
-   as open. First, every open finding must be fixed,
+4. **Request a re-review** with the `review-pr` skill if step 3 did any of
+   these:
+   - pushed a commit
+   - changed the PR description
+   - replied to a finding that the last review left open
+
+   First, every open finding must be fixed,
    [declined](../common/acceptance.md#declined-findings) by the user or need no
    change. Pass the PR number and any findings the user declined.
 
@@ -201,17 +205,17 @@ it.
    [accepts anything](../common/acceptance.md#accepting-a-change).
 4. **Say where it's up to**, then take the first step that applies:
 
-   | The PR                               | Next                                         |
-   | ------------------------------------ | -------------------------------------------- |
-   | Merged or closed                     | Stop                                         |
-   | Has a merge conflict                 | Step 3, to resolve it                        |
-   | Has a review underway                | Wait if you started it, else say so and stop |
-   | Has open findings not yet dealt with | Step 3                                       |
-   | Has what the user decided to record  | Step 3 or 1, passing what they decided       |
-   | Has no review of its latest commit   | Step 2                                       |
-   | Passed, with a thread unresolved     | Step 3                                       |
-   | Passed its review                    | Report, item 5 below                         |
-   | Has findings all dealt with          | Step 4                                       |
+   | The PR                                    | Next                                         |
+   | ----------------------------------------- | -------------------------------------------- |
+   | Merged or closed                          | Stop                                         |
+   | Has a merge conflict                      | Step 3, to resolve it                        |
+   | Has a review underway                     | Wait if you started it, else say so and stop |
+   | Has open findings not yet dealt with      | Step 3                                       |
+   | Has what the user decided to record       | Step 3 or 1, passing what they decided       |
+   | Has no review of its latest commit        | Step 2                                       |
+   | Passed, with a thread of yours unresolved | Step 3                                       |
+   | Passed its review                         | Report, item 5 below                         |
+   | Has findings all dealt with               | Step 4                                       |
 
    What the user decided goes to step 3 where a finding is about it. The rest,
    which no finding raised, goes to step 1, as a follow-up, before any
