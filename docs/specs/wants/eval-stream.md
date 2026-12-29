@@ -48,12 +48,14 @@ Nor can they tell how well the skills do with another
 - The Git repository that a run works on is in that folder too, so that
   everything the run touches is in one place. Its default branch is `main`.
 - The run's own configuration sets the mode to local and the default branch to
-  `main`. So neither is taken from `user/primary/`, and a run can't push to
-  GitHub by accident.
+  `main`. It also sets `stream` or `standalone`, as the eval needs.
+- So none of those settings is taken from `user/primary/`, and the run's skills
+  don't work through GitHub.
 - A run is a separate agent session that uses the run's own install, with the
   harness and model you choose.
-- A run starts without your GitHub credentials, whether for `gh`, HTTPS or SSH.
-  So it can't push or open a pull request, even if it ignores the bounds below.
+- A run isn't given your GitHub credentials, whether for `gh`, HTTPS or SSH. It
+  still runs as you, so only a sandbox would stop it finding them. That's
+  [out of scope](#out-of-scope) for this version.
 - A run is fully autonomous within these bounds:
   - it changes nothing outside its own state folder
   - it sends nothing to a remote
@@ -117,8 +119,8 @@ Nor can they tell how well the skills do with another
 - An agent that judges runs. A later version of this spec will bring one in, for
   the evals that need it.
 - Isolating a run further, such as in a sandbox. A later version of this spec
-  will look at it. Until then, only the run's instructions keep it in its
-  folder.
+  will look at it. Until then, only the run's instructions stop it changing
+  what's outside its folder or finding your credentials.
 - Running evals unasked. A later version of this spec may look at it.
 - Evaluating the skills through GitHub, which is done another way.
 - Choosing a harness or model for you, or changing a skill, because of a result.
@@ -136,3 +138,6 @@ install, its state and your repositories are as they were.
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
   a run, within the bounds above, before this can be agreed.
+- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) lists what the skills
+  help with, and evaluating them isn't on it. It needs adding before this can be
+  agreed.

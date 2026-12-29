@@ -39,18 +39,24 @@ adding to what others read.
 
 ### The record
 
-- Each branch of each repository has one Markdown file, stored locally. It holds
-  all that a pull request would:
+- Each branch of each repository has one current Markdown file, stored locally.
+  It holds all that a pull request would:
   - the description
   - the findings of each review, and the commits it covered
   - the comments, including the replies to findings
 - A person can read that file and understand it on its own.
 - Every step uses that file as the source of truth for what the change is for,
   what was found and what's still open.
-- You and the agent can both write comments in the file. The agent checks with
-  you before acting on one that's unclear or may not be yours.
-- The clear findings of a review that the agent started are fixed without
-  asking, as they are on GitHub.
+- Making a new change always starts a new file, even if its branch name was used
+  before. The old file is kept under a dated name, and nothing in it carries
+  over.
+- A follow-up to the same change keeps using its file.
+- You and the agent can both write comments in the file. The agent can't tell
+  who wrote one, so it confirms with you before acting on any it finds there.
+- The one exception is the clear findings of a review that the agent started,
+  which are fixed without asking, as they are on GitHub.
+- The agent can tell those findings from text added to the file later. If it
+  can't tell that a finding is its own, it confirms with you, as for a comment.
 - The file is cleared only when you ask, even once the branch is merged or
   deleted.
 - No finding is lost: each is fixed, needs no change, is declined by you or is
@@ -97,6 +103,7 @@ adding to what others read.
   even where there's an `origin`. That branch is `main`, unless the install's
   configuration names another for all its repositories. If a repository doesn't
   have it, the work stops and says so.
+- A review in local mode says which commit's guides it judged by.
 - The change, review and findings skills each still work on their own, as
   [G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
   requires.
@@ -133,3 +140,5 @@ and what's still open. Nothing has left your machine.
   [STR014](../../decisions/STR014-the-harness-names-the-worktree-folder.md) and
   [STR015](../../decisions/STR015-log-the-skills-steps-as-json-lines.md). New
   records need to replace them when this is built.
+- [Change workflow](../active/change-workflow.md) says asking for a change is
+  enough to get a pull request. It needs changing to allow for local mode.
