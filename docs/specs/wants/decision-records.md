@@ -67,8 +67,11 @@ records stop being true, and an agent follows them just as faithfully.
 
 - A change is made with the decisions that bind and cover it, fixes for a
   review's findings included.
-- Where a request goes against one, you're told. That part isn't made until you
-  say you still want it, or the decision is replaced.
+- Where a request goes against one, you're told, and asked whether you want a
+  one-off or a reversal. That part isn't made until you answer.
+  - **One-off:** the decision stands, and the change is made. The review's
+    finding is yours to decline.
+  - **Reversal:** the decision is [replaced or dropped](#reversing-a-decision).
 - A change can make an accepted record untrue without reversing it, such as by
   moving a file it names. The same pull request then corrects the facts in it.
 - A `stream` "do N" change can include such a correction. It doesn't qualify
@@ -162,9 +165,9 @@ None.
    - Declining a finding is enough for a conflict with a decision, as it is for
      a spec.
 4. **Making a change:** `implement-change` keeps to the decisions that cover the
-   change, and says where the request goes against one. It records a choice that
-   needs it, corrects a record that the change makes untrue, and reverses one
-   only where you ask. The description says where:
+   change, and asks which you want where the request goes against one. It
+   records a choice that needs it, corrects a record that the change makes
+   untrue, and reverses one only where you ask. The description says where:
    - you asked to reverse a decision
    - it's in doubt whether a choice needs a record
    - you chose to go without a record
