@@ -1,6 +1,6 @@
 ---
 id: harness-and-model-independence
-status: wip
+status: want
 date: 2026-12-26
 tags: [agents, harness, models, install, portability, worktrees, sandbox]
 ---
