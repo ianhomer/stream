@@ -115,6 +115,19 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 4. **Review against every section** of `REVIEW.md`. If the repository has none,
    check that the change is aligned with its intent, safe and of high quality.
 
+   **Try to break it.** Whatever the guide covers, assume that the change may be
+   wrong, and read for how it fails:
+
+   - Trace specific inputs, states and failures through it, such as a missing
+     value, an error part way or a second run.
+   - Try it as an attacker: untrusted input, file paths, who's allowed to do
+     what, secrets and CI workflows.
+   - Read the callers and users of whatever it changes, in unchanged files too.
+   - Account for each removed behaviour and changed default. Is it meant, and
+     what relied on it?
+   - Check that tests cover changed behaviour, and would fail without the
+     change.
+
    For renames and moves, check the lines the setup output lists for leftovers.
    Also use `pr-git.py`'s `grep` for what that list doesn't cover: names it says
    it cut, and removed directories, tools or options.
@@ -195,6 +208,17 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    Summary, Findings tagged `⚠️ BLOCK`, `RECOMMEND` or `TINY`, and Verification.
    Verification never says that tests or lint weren't run or are left to CI, as
    that's understood. It names the specs you checked the change against, if any.
+
+   A bug, regression or security hole that the PR causes is a `⚠️ BLOCK`.
+
+   Each finding gives:
+
+   - what's wrong, at `file:line`
+   - what goes wrong and when, or the rule it breaks
+   - the fix: what to change. Where there's a real choice, give the options and
+     recommend one.
+
+   If you can't say what goes wrong or which rule it breaks, it isn't a finding.
 7. **Post the review.** Write it to a JSON file and post it, which also sets the
    `review` status on the reviewed commit. That status says whether any findings
    are open. It isn't an approval, and it holds a merge back only where the
@@ -249,8 +273,9 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
 ## Rules
 
-- Only report issues in the PR's own changes. Mention existing problems
-  separately and briefly.
+- Only report issues that the PR causes, including breakage in unchanged code,
+  such as a caller it didn't update. Mention existing problems separately and
+  briefly.
 - Cite findings as `file:line`.
 - Write any command for the user to run as
   [Commands for the user](../common/commands.md) says.

@@ -19,4 +19,5 @@ given: follow its steps.
 - Never merge, approve or push.
 - Report only what you checked, and say what you didn't.
 - Keep steps few, as each one costs time and tokens: combine commands, and don't
-  read again what you already have.
+  read again what you already have. Still read all that the review needs, such
+  as the callers of what changed.
