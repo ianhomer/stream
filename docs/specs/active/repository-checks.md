@@ -83,7 +83,8 @@ tell by eye what's missing.
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 - Where GitHub settings are checked, a default branch that needs no check or
   approval to merge always fails, whatever is recorded.
-- Checking changes nothing.
+- Checking changes nothing. The one exception is that a check MAY cache the
+  app's sign-in token.
 - Checking runs no command from the repository it checks, such as its lint or
   tests.
 - One aspect that can't be checked doesn't stop the others.
