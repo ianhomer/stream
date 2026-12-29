@@ -2,6 +2,12 @@
 id: step-log
 status: active
 date: 2026-12-26
+scope:
+  - .agents/skills/**
+  - packages/stream/pr_actions.py
+  - packages/stream/pr_setup.py
+  - packages/stream/step_log.py
+  - packages/stream/who_wrote.py
 tags: [agents, skills, logging, developer-experience]
 ---
 

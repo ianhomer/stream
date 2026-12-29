@@ -2,6 +2,11 @@
 id: optional-exemptions
 status: want
 date: 2026-12-27
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - install.py
+  - packages/stream/install.py
 tags: [exemptions, install, feature-flag, skills, review]
 ---
 
@@ -49,7 +54,7 @@ until it's fixed or the guide is changed. You're never asked to exempt it.
 
 A change to the exemption process is made in one place.
 
-# TODOs
+## Prerequisites
 
 - With exemptions off, does one already recorded on the default branch, in
   `GUARDRAILS.md` or a decision record, still excuse its point? Recommended: no,
@@ -65,6 +70,17 @@ A change to the exemption process is made in one place.
   repository be able to say for itself?
 - [Repository checks](../active/repository-checks.md) and
   [change workflow](../active/change-workflow.md) say that you can ask for an
-  exemption. They need to say "where exemptions are allowed" once this is built.
+  exemption. Agree that they'll say "where exemptions are allowed" once this is
+  built.
 - [Local mode](local-mode.md) allows no exemptions. Should it use this setting's
   behaviour, whatever was chosen at install?
+
+## Work
+
+1. **One place:** how an exemption is made, accepted, recorded and judged moves
+   to one place of its own, and works as it does now.
+2. **The choice:** you choose at install whether exemptions are allowed, which
+   is the default. Reviews and checks say which it is.
+3. **Turned off:** no skill offers, asks for, records or accepts an exemption,
+   and a breach is fixed or the guide is changed. The active specs that mention
+   exemptions allow for that.

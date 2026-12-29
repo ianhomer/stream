@@ -2,6 +2,19 @@
 id: safe-agents
 status: active
 date: 2026-12-25
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - agent.py
+  - packages/stream/agent.py
+  - packages/stream/app_setup.py
+  - packages/stream/branch_rules.py
+  - packages/stream/owners.py
+  - packages/stream/pr_*.py
+  - packages/stream/refused_push.py
+  - packages/stream/who_wrote.py
+  - docs/github-app.md
+  - REVIEW.md
 tags: [agents, approval, security, github]
 ---
 
