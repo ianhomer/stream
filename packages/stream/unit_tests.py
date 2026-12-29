@@ -26,6 +26,11 @@ EVERYTHING = (
 # Tests that read files of the repository, which no import shows, by where
 # those files are
 READS = {
+    "tests.test_context_sizes": (
+        ".agents/skills/",
+        ".claude/agents/",
+        "docs/context-sizes.md",
+    ),
     "tests.test_refused_push": (".agents/skills/common/",),
     "tests.test_skills": (".agents/skills/", ".claude/agents/"),
 }
