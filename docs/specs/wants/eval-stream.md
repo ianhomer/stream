@@ -84,6 +84,12 @@ Nor can they tell how well the skills do with another
 
 ### Results
 
+- Each run has a short results file in `~/.local/state/stream/eval-results/`,
+  named after the run's `<uuid>`. It's outside the run's folder, so it outlasts
+  clean up.
+- The eval skill writes that file, not the run, which changes nothing outside
+  its own folder.
+- A result can be understood once its run has been removed.
 - A result says whether each behaviour happened, and what shows it. It has your
   verdict and reasons, where you gave them.
 - A result says what produced it: the version of the skills and any uncommitted
@@ -100,7 +106,7 @@ Nor can they tell how well the skills do with another
   finished one, or only those you name, and leaves any that's still going.
 - A run that hasn't finished, and shows no recent activity, is listed as
   possibly crashed. It's removed only if you name it.
-- It never touches `user/primary/`.
+- It never touches `user/primary/` or the results.
 
 ## Out of scope
 
@@ -125,7 +131,6 @@ install, its state and your repositories are as they were.
 
 - Agents vary from run to run. How many runs make a result that can be relied
   on?
-- Where are results kept, so that they outlast the clean up of their runs?
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
   a run, within the bounds above, before this can be agreed.
