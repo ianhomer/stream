@@ -22,10 +22,10 @@ something acts on them.
 
 ## Decision
 
-The agent addresses each review it started on a PR that it opened or was asked
-to address, re-reviews included. On "continue pr", it addresses every review by
-`review-pr` that was posted from the agent's account on that PR, whichever
-session started it.
+In `stream` mode, the agent addresses each review it started on a PR that it
+opened or was asked to address, re-reviews included. On "continue pr", it
+addresses every review by `review-pr` that was posted from the agent's account
+on that PR, whichever session started it.
 
 Unattended, it fixes only the clear findings that those reviews raised, and asks
 about those that need a decision. Any other comment or reply is listed and waits
@@ -34,6 +34,9 @@ for the user, whoever wrote it.
 After three rounds of fixes and re-review on a PR, it stops and asks the user to
 continue or settle it. An agent and a reviewer that disagree could otherwise go
 round forever.
+
+In `manual` mode, it fixes findings only when you ask, as
+[G8](../../GUARDRAILS.md#g8-manual-mode-takes-one-operation-at-a-time) says.
 
 ## Consequences
 
