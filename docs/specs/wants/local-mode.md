@@ -54,7 +54,8 @@ adding to what others read.
 
 - One machine can have several installs at once, each isolated from the others.
 - Everything an install stores is in a state folder of its own, the files above
-  and the step log included. It reads and writes no other install's.
+  its configuration and the step log included. It writes to no other install's,
+  and reads only the configuration in `user/primary/`, as below.
 - Every state folder is under `~/.local/state/stream/`, so that nothing in it
   can be committed by mistake and it outlasts a worktree:
 
@@ -67,6 +68,14 @@ adding to what others read.
 - Within a state folder, a repository is known by its local path. Whatever is at
   the same path shares the same files, and a clone at another path has its own.
 - A worktree shares the files of the main checkout it belongs to.
+
+### The configuration
+
+- An install's choices, such as its mode, are in a configuration file in its
+  state folder.
+- A setting that isn't there comes from the configuration file in
+  `user/primary/`. One that's in neither has a default.
+- Installing again keeps the choices already made, unless you give new ones.
 
 ### The mode
 
@@ -110,10 +119,13 @@ file. Your own install and its state are as they were.
   folder?
 - What becomes of a step log already in `~/.local/state/stream/`?
 - Are the folders of finished tests and evals removed, and by what?
-- Which mode does an install use if you don't say? GitHub would keep what
-  happens now. The choice between `stream` and `standalone` isn't
-  [remembered](../../decisions/STR019-install-in-stream-or-standalone-mode.md),
-  so installing again without saying would switch back to GitHub.
+- Which mode applies where neither configuration file says? GitHub would keep
+  what happens now.
+- Can a test or eval take its mode from `user/primary/`? If it's meant to be
+  local but doesn't say so, it could then push to GitHub.
+- Does the choice between `stream` and `standalone` go in the configuration too?
+  [STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md)
+  rejected remembering it, as there was no state to keep it in.
 - Do you write comments in the file yourself, or only through the agent? If you
   do, an agent has to tell your words from its own.
 - Is a finding fixed unasked from the file, when any local process could have
