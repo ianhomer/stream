@@ -92,13 +92,22 @@ One from a guardrail:
   merges first: the change can't pass review until `GUARDRAILS.md` on the
   default branch lists the exemption.
 
-One from another guide:
+One from another guide goes in this PR, linked from its entry. It also says
+which rule it's from and where it applies. It counts once the PR merges.
 
-- Write a decision record in this PR, where `AGENTS.md` says they go, and link
-  it.
-- Mark the record accepted. It counts once the PR merges.
-- If `AGENTS.md` doesn't say where records are, ask the user, and add that to
-  `AGENTS.md` in this PR.
+Where it goes depends on whether the repository
+[keeps decision records](decisions.md#when-this-applies):
+
+- **It keeps them in the repository:** write a decision record, marked accepted,
+  unless its guidance says otherwise.
+- **Everywhere else:** add it to the guide, beside the rule it's from. This
+  includes where records are kept outside the repository, such as in a wiki.
+  - Mark it as an exemption, and leave the rule as it is. An edit that loosens
+    the rule isn't an exemption.
+  - If a rule of a check's standard has no guide in the repository, such as no
+    `TESTING.md`, add it to `AGENTS.md`.
+
+Don't suggest that the repository starts keeping decision records.
 
 ## Example
 

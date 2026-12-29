@@ -16,16 +16,18 @@ conversation is lost, and the next check raises the point again.
   explicitly asks to change it. Approving and merging the PR
   [accepts it](acceptance.md#accepting-a-change).
 - Where the user never means to follow a rule in `testing.md` or the healthcheck
-  in this repository, record that in an accepted decision record there. It
-  names:
+  in this repository, record the repository's own rule there. Put it where an
+  exemption from that rule [would go](pr-description.md#for-good): a decision
+  record, the guide or `AGENTS.md`. It names:
   - which rule it replaces
   - what the repository does instead
   - who chose it and why
 
-  As for an exemption, `AGENTS.md` must say where decision records are. This
-  also ends an exemption from that rule.
-- A default branch that needs no check or approval to merge can't be accepted in
-  a record. Say that only requiring one fixes it.
+  If it goes in a guide or `AGENTS.md`, say so in the PR's Handover, with a
+  link, so that the reviewer can't miss it. This also ends an exemption from
+  that rule.
+- A default branch that needs no check or approval to merge can't be accepted,
+  wherever that's recorded. Say that only requiring one fixes it.
 - To change one of the `check` skill's own checks for every repository, open the
   PR in the repository that holds these skills, and say so. If you can't open a
   PR where the source is, say so.

@@ -54,7 +54,20 @@ tell by eye what's missing.
   later, or the rule will be changed.
 - An exemption MUST be recorded: in the pull request if it's for that change
   alone. A long standing or wide ranging one from a guardrail goes under it in
-  `GUARDRAILS.md`. One from another guide goes in a decision record.
+  `GUARDRAILS.md`.
+- Where a long standing or wide ranging exemption from another guide goes
+  depends on whether the repository keeps decision records in it. The same goes
+  for a rule that it records in place of one in the check's standard.
+  - **Where it does:** in a decision record, unless its guidance says otherwise.
+  - **Everywhere else:** in the guide that it's from. If a rule of the check's
+    standard has no guide in the repository, it goes in `AGENTS.md`.
+- Wherever such an exemption is recorded, it says which rule it's from, where it
+  applies, who asked for it, why and how it will end. A rule recorded in place
+  of one in the standard says which it replaces, what's done instead, who chose
+  it and why.
+- A review or check accepts either on the same conditions, wherever it's
+  recorded. Later reviews and checks count it only from the default branch.
+- Nobody is told to start keeping decision records, even to record an exemption.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
   default branch before the change that needs it can pass review. That change
   links the pull request that records it.

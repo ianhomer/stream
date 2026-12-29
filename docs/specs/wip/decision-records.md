@@ -272,10 +272,6 @@ Trying the skills in three kinds of repository shows that:
 - **W5 Records to fold in:** add what the last three in the table say to the
   records that take them in. Then mark them `superseded`, archive them and
   update what refers to them.
-- **W6 Exemptions without records:** amend repository-checks as
-  [Exemptions](#exemptions) says, together with the pages that follow it:
-  - `pr-description.md` and `remediation.md`, on where one goes
-  - `review-pr`, `check` and the healthcheck, on what they accept
 - **W7 Making a change:** `implement-change` follows the shared rules.
 - **W8 Addressing findings:** `address-findings` does the same in its fixes, and
   leaves a one-off's finding for you to decline.
