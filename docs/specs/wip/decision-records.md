@@ -268,10 +268,6 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W2 Our decision log and archive:** the log links to the defaults, and says
-  only what's our own. Its `supersedes` can name more than one record. Move the
-  six records in `docs/decisions/superseded/` to `docs/decisions/archive/`, and
-  update the links to and from them.
 - **W3 Linting our records:** `make lint` also checks front matter, `scope`
   paths, IDs and folders, as it already checks links. Correct the `scope` of
   [STR003](../../decisions/STR003-write-scripts-in-python.md) too, as its
@@ -295,7 +291,8 @@ Trying the skills in three kinds of repository shows that:
   default branch. Amend it to pass [reversals](#reversals). It needs no new
   record, as the spec holds the rule once STR011 is `not-needed`.
 - **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews the
-  records that a change adds or edits, and lists reversals.
+  records that a change adds or edits, and lists reversals. Remove the log's
+  note that a review doesn't pass one.
 - **W11 Checking and picking changes:** `check` and `stream` go by the
   repository's own guidance on which decisions bind. `/check alignment` and "do
   N" changes follow the defaults above.
