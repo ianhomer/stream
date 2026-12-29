@@ -6,45 +6,55 @@ scope:
   - .agents/skills/implement-change/**
   - .agents/skills/address-findings/**
   - .agents/skills/stream/**
-supersedes: STR004
+supersedes: [STR004, STR021]
 tags: [review, autonomy, security, untrusted-input]
 ---
 
-# Fix the clear findings of every review the agent starts, without being asked
+# Fix unasked the clear findings of the agent's own reviews
 
 ## Context
 
 [STR004](archive/STR004-fix-only-the-first-reviews-findings-unasked.md) fixed
 only the first review's findings unasked, so that reviews and fixes didn't loop.
-Checks and approval on the pull request control whether a change merges. An
-agent and a reviewer that disagree could still go round forever.
-
-Others can still comment on a PR, and nobody has seen those comments before
+A new session asked to continue a PR can't tell which reviews the agent started.
+Others can comment on a PR too, and nobody has seen those comments before
 something acts on them.
 
 ## Decision
 
 The agent addresses each review it started on a PR that it opened or was asked
-to address, re-reviews included. Unattended, it fixes only the clear findings
-that those reviews raised, and asks about those that need a decision. Any other
-comment or reply waits for the user, whoever wrote it.
+to address, re-reviews included. On "continue pr", it addresses every review
+that `review-pr` posted from the agent's account on that PR, whichever session
+started it.
+
+Unattended, it fixes only the clear findings that those reviews raised, and asks
+about those that need a decision. Any other comment or reply is listed and waits
+for the user, whoever wrote it.
 
 After three rounds of fixes and re-review on a PR, it stops and asks the user to
-continue or settle it.
+continue or settle it. An agent and a reviewer that disagree could otherwise go
+round forever.
 
 ## Consequences
 
-- A PR can reach no findings remaining without you driving each round.
+- A PR can reach no findings remaining without you driving each round, and can
+  be carried on from any session.
+- Checks and approval on the PR still control whether a change merges.
 - Each round costs tokens. They stop when a review has no findings, when one
   needs your decision, or after three.
 - A push dismisses an approval where the rules say so, so an approval given
   between rounds may be needed again.
-- A review that you start yourself is left for you to act on.
+- A review that you start yourself is left for you to act on, until you ask to
+  continue the PR.
+- Where the agent signs in as you, only the form of a review tells it from your
+  own comments.
 
 ## Rejected alternatives
 
 - Stop after the first review: you had to ask for each later round, for fixes
   that were just as clear.
 - No limit on rounds: a deadlock would go on, and cost tokens, with nobody told.
-- Also fix comments from owners, members and collaborators: nobody has seen
+- On "continue pr", fix only this session's reviews: a new session would fix
+  nothing until told.
+- Also fix comments from owners, members and collaborators: nobody may have seen
   them.

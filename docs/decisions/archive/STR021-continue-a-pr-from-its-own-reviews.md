@@ -1,6 +1,6 @@
 ---
 id: STR021
-status: accepted
+status: superseded
 date: 2026-12-27
 scope:
   - .agents/skills/stream/**
@@ -12,9 +12,9 @@ tags: [review, autonomy, untrusted-input]
 
 ## Context
 
-[STR008](STR008-fix-the-findings-of-reviews-the-agent-starts.md) fixes unasked
-only the findings of reviews the agent started. A new session asked to continue
-a PR can't tell which those were.
+[STR008](../STR008-fix-the-findings-of-reviews-the-agent-starts.md) fixes
+unasked only the findings of reviews the agent started. A new session asked to
+continue a PR can't tell which those were.
 
 ## Decision
 
