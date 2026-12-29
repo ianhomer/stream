@@ -201,13 +201,7 @@ it.
   - set the `review` status
   - log its steps
 
-<!-- Links elsewhere use the old title of G7 -->
-<!-- rumdl-disable-next-line MD033 -->
-<a id="g7-the-change-review-and-findings-skills-stand-alone"></a>
-
-## G7. Each step stands alone
-
-### Skills in every install
+## G7. The change, review and findings skills stand alone
 
 You can cherry-pick one of these skills into your own installation, so each has
 to work without the others.
@@ -223,9 +217,9 @@ to work without the others.
   Cherry-picking one then takes its own folder, its agent definition if it has
   one, the common folder and `packages/stream`.
 
-### Operations in manual mode
+## G8. Manual mode takes one operation at a time
 
-You use `manual` mode to control each step yourself. These rules apply only when
+You use `manual` mode to control each step yourself. This guardrail applies when
 it's installed, with `./install.py --mode manual`.
 
 - The skills, agents and scripts here MUST only do these operations:
