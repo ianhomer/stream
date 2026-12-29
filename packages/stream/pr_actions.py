@@ -12,7 +12,6 @@ import time
 from pathlib import Path
 
 from stream import pr_data, run, status, step_log
-from stream.unwrap import unwrap
 
 DESCRIPTION = """Act on a PR of the current directory's repository. Text comes
 from a file, as quotes in it can break a shell argument."""
@@ -94,7 +93,7 @@ def create(title, body, base=None):
     return run.output(
         ["gh", "pr", "create", "--base", base or default_branch()]
         + ["--title", title, "--body-file", "-"],
-        data=unwrap(body).encode(),
+        data=body.encode(),
     )
 
 
@@ -118,7 +117,7 @@ def edit(number, title=None, body=None, base=None):
         command += ["--base", base]
     if body is not None:
         command += ["--body-file", "-"]
-    data = None if body is None else unwrap(body).encode()
+    data = None if body is None else body.encode()
     return run.repeatable(command, data=data)
 
 

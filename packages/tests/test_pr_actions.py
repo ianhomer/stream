@@ -234,18 +234,6 @@ class ActionsTest(unittest.TestCase):
         self.assertEqual(command[command.index("--base") + 1], "trunk")
         self.assertEqual(data, "b")
 
-    def test_sends_a_description_without_hand_wrapping(self):
-        first = "A description that was wrapped by hand at about eighty"
-        text = f"{first}\ncharacters.\n"
-        for args, results in (
-            (("create", "--title", "t"), ("main", "url")),
-            (("edit", "7"), (authored(True), "")),
-        ):
-            with self.subTest(args[0]):
-                code, _, calls = act(*args, text=text, results=results)
-                self.assertEqual(code, 0)
-                self.assertEqual(calls[-1][1], f"{first} characters.\n")
-
     def test_edits_only_what_is_given(self):
         _, _, calls = act("edit", "1", "--base", "main", results=[URL])
         self.assertEqual(

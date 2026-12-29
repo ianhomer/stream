@@ -130,7 +130,8 @@ its own.
    Never turn on auto-merge. The user turns it on, or merges, on each PR.
 
    If the branch already has a PR, update its description with
-   `pr.py edit <pr> --file <file>` when it no longer matches, but only if it's
+   `pr.py edit <pr> --file <file>` when it no longer matches, or has hard
+   breaks, but only if it's
    [yours to change](../common/pr-description.md#whose-you-may-change). If it
    isn't, tell the user what's out of date.
 

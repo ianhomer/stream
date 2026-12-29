@@ -149,7 +149,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
    Then keep the PR itself up to date, so that it can be understood without this
    conversation. Read its `body` (`pr.py view <pr>`) and change only what the
-   fixes made out of date, with `pr.py edit <pr> --file <file>`.
+   fixes made out of date, and any hard breaks, with
+   `pr.py edit <pr> --file <file>`.
 
    Keep to the [PR description](../common/pr-description.md) format, its list of
    guardrails, specs and decisions included. If the description isn't
