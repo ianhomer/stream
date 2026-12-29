@@ -11,7 +11,13 @@ records and exemptions. The skills follow this page rather than saying it again.
 - Until the PR merges, what it records is proposed. A review may still pass it,
   so that it can be approved.
 - What's on the default branch counts as it stands.
-- Don't add an exemption or a decision that the user didn't ask for or make.
+- Don't add an exemption that the user didn't ask for, in a decision record or
+  anywhere else. The same goes for a repository's own rule in place of a
+  check's.
+- You can draft any other decision record without being asked. Do so only where
+  `AGENTS.md` on the default branch, or a guide that it points to, says that the
+  repository keeps them in it.
+- End a decision only where the user asks.
 
 ## Declined findings
 
@@ -23,8 +29,8 @@ voice, declining isn't enough. Record an exemption, as
 [PR description](pr-description.md#exemptions) says, so that whoever approves
 sees it.
 
-A spec isn't a guide here. Declining is enough for a conflict with one, unless
-it also breaches a guardrail or another guide.
+A spec or a decision record isn't a guide here. Declining is enough for a
+conflict with one, unless it also breaches a guardrail or another guide.
 
 ## Acting on comments
 
