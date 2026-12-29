@@ -14,7 +14,7 @@ tests cover the scripts, not what an agent does with a skill. Trying a skill by
 hand takes a real pull request, and mixes with the work they have in progress.
 
 Nor can they tell how well the skills do with another
-[harness or model](../wip/harness-and-model-independence.md).
+[harness or model](harness-and-model-independence.md).
 
 ## Requirements
 
