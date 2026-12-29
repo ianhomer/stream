@@ -83,8 +83,8 @@ that covers the change as binding, unless it says it isn't agreed. If
   the spec to fit.
 
   Where the arguments show that the user was told of the conflict and still
-  wants the change, make it, and say in the description which requirement it
-  goes against.
+  wants the change, make it. Say in the description which requirement it goes
+  against.
 - If the user asked to change the spec, do so. List it in the description, as
   [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
   says.
