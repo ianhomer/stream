@@ -10,8 +10,13 @@ tags: [install, skills, autonomy]
 
 # Install in stream or standalone mode
 
-This choice still holds, but never needed a record. Its reason is now in
-[`install.py`](../../../packages/stream/install.py).
+The choice of two modes still holds, but never needed a record. Its reason is
+now in [`install.py`](../../../packages/stream/install.py).
+
+Two things below have changed since. `standalone` is now called `manual`, since
+[PR 273](https://github.com/ianhomer/stream/pull/273). The mode is now saved in
+`~/.config/stream/config.toml`, so a later run keeps it, since
+[PR 275](https://github.com/ianhomer/stream/pull/275).
 
 ## Context
 
