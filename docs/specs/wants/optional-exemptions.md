@@ -66,5 +66,5 @@ A change to the exemption process is made in one place.
 - [Repository checks](../active/repository-checks.md) and
   [change workflow](../active/change-workflow.md) say that you can ask for an
   exemption. They need to say "where exemptions are allowed" once this is built.
-- [Local review](local-review.md) allows no exemptions in local mode. Should it
-  use this setting's behaviour, whatever was chosen at install?
+- [Local mode](local-mode.md) allows no exemptions. Should it use this setting's
+  behaviour, whatever was chosen at install?
