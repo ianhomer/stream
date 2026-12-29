@@ -93,10 +93,12 @@ adding to what others read.
 
 ### The mode
 
-- You choose the mode at install. An install works either through GitHub or
-  locally, for every repository, and no request or repository changes that.
-- The mode is GitHub if you don't choose one.
-- It's clear which mode is enabled.
+- You choose the mode at install, for every repository. It's GitHub if you don't
+  choose one.
+- An install in GitHub mode can also work locally, when you ask for it.
+- An install in local mode can't use a GitHub connection at all, even if you ask
+  or one is there. Its scripts refuse to, so it doesn't rest on the agent.
+- It's clear which mode an install has, and which one a change is using.
 - Working through GitHub stays as it is now.
 - Local mode allows no exemptions. A finding that the change breaks a guide is
   fixed, or the guide is changed.
@@ -132,6 +134,9 @@ and what's still open. Nothing has left your machine.
 
 # TODOs
 
+- In an install in GitHub mode, does asking to work locally cover one step, or
+  the whole change? If it's the change, later steps have to know without being
+  told.
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
   through a pull request, and
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
