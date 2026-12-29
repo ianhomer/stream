@@ -2,6 +2,12 @@
 id: cherry-pick-parts
 status: want
 date: 2026-12-26
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - agent.py
+  - install.py
+  - packages/stream/**
 tags: [skills, agents, install, portability]
 ---
 
@@ -26,7 +32,7 @@ can have broken links and scripts that don't run.
 
 You take one part, with what its documentation lists, and it works.
 
-# TODOs
+## Prerequisites
 
 - What's a part: a skill, an agent, a script such as `agent.py`, or a group of
   them?
@@ -36,3 +42,9 @@ You take one part, with what its documentation lists, and it works.
 - Do the [reusable skills](../active/reusable-skills.md) requirements already
   cover some of this, and should this spec replace that line when agreed?
 - Is publishing each part on its own really out of scope?
+
+## Work
+
+1. **Dependencies:** what each part depends on is documented.
+2. **Taking a part:** you can use one part, with what its documentation lists,
+   without taking the rest.

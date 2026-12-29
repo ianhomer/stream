@@ -1,7 +1,14 @@
 ---
 id: spec-driven-development
-status: want
+status: wip
 date: 2026-12-25
+scope:
+  - docs/specs/**
+  - AGENTS.md
+  - .agents/skills/check/**
+  - .agents/skills/implement-change/**
+  - .agents/skills/review-pr/**
+  - .agents/skills/stream/**
 tags: [specs, process, skills, check]
 ---
 
@@ -82,22 +89,13 @@ that wasn't wanted, or that was ruled out.
 
 A new session builds what was agreed, without being told it again.
 
-## Prerequisites
-
-None.
-
 ## Work
 
-1. **Spec format:** the [specs guide](../README.md) covers the statuses, retired
-   specs and how to find the specs for a part of the repository. The other wants
-   list their prerequisites and work, in place of TODOs.
-2. **Making a change:** `implement-change` finds the specs that bind and cover
-   the change, where `AGENTS.md` says they are, and keeps to them.
-3. **Reviewing a change:** `review-pr` checks it against those specs on the
+1. **Reviewing a change:** `review-pr` checks it against those specs on the
    default branch, and quotes the requirement that it goes against.
-4. **Starting from a request:** `stream` judges whether a request needs a spec,
+2. **Starting from a request:** `stream` judges whether a request needs a spec,
    and opens a pull request for the spec first where it does.
    [Change workflow](../active/change-workflow.md) is updated to allow for that.
-5. **Checking specs:** `/check alignment` goes by which specs bind, not which
+3. **Checking specs:** `/check alignment` goes by which specs bind, not which
    are agreed, and flags vague ones. `/check next` offers the wants that are
    ready to start.

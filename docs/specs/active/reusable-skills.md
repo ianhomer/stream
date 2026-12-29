@@ -2,6 +2,13 @@
 id: reusable-skills
 status: active
 date: 2026-12-25
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - install.py
+  - packages/stream/**
+  - test/requirements.txt
+  - README.md
 tags: [skills, agents, install, portability]
 ---
 
