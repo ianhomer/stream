@@ -5,7 +5,6 @@ date: 2026-12-24
 scope:
   - packages/**
   - "**/*.py"
-  - "**/*.sh"
 tags: [python, testing, dependencies]
 ---
 

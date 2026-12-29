@@ -93,7 +93,7 @@ pull request, and they have to pass before a merge.
 
 ```bash
 make test  # unit tests
-make lint  # syntax and formatting
+make lint  # syntax, formatting and decision records
 ```
 
 ## Review output template

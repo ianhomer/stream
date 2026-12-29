@@ -9,6 +9,7 @@ scope:
   - AGENTS.md
   - TESTING.md
   - .agents/skills/**
+  - packages/stream/decisions.py
   - packages/stream/lint.py
 tags: [decisions, skills, check]
 ---
@@ -268,10 +269,6 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W3 Linting our records:** `make lint` also checks front matter, `scope`
-  paths, IDs and folders, as it already checks links. Correct the `scope` of
-  [STR003](../../decisions/STR003-write-scripts-in-python.md) too, as its
-  `**/*.sh` matches no file.
 - **W4 Records not needed:** for the ten in [the table](#examples-of-the-level)
   that aren't part of another, put any missing reason in its better home. Then
   mark each `not-needed` and archive it. Update what refers to them, such as the

@@ -10,15 +10,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-from stream import changed, run
+from stream import changed, decisions, run
 
 DESCRIPTION = """Lint the files of the checkout it's run in. With no checks
 named, runs all.
 
-  syntax  compile the Python files
-  format  lint and format Markdown with rumdl, and Python with ruff format"""
+  syntax   compile the Python files
+  format   lint and format Markdown with rumdl, and Python with ruff format
+  records  check the front matter, folder and ID of every decision record"""
 
-CHECKS = ("syntax", "format")
+CHECKS = ("syntax", "format", "records")
 RUMDL = Path("test/.venv/bin/rumdl")
 RUFF = Path("test/.venv/bin/ruff")
 PYTHON_SHEBANG = re.compile(rb"#!.*\bpython3?\b")
@@ -36,12 +37,18 @@ LINT_CONFIG = (
 )
 
 
-def list_files(root):
-    """Files of the checkout that are tracked or could be, without links."""
+def list_names(root):
+    """Names in the checkout that are tracked or could be, links included."""
     names = run.output(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
         cwd=root,
     ).split("\0")
+    # A removed file stays listed until that's staged
+    return [n for n in names if n and os.path.lexists(root / n)]
+
+
+def list_files(root, names):
+    """The names that are files to read, without links."""
     return [
         n for n in names if (root / n).is_file() and not (root / n).is_symlink()
     ]
@@ -168,21 +175,25 @@ def main(argv):
 
     # The checkout it's run in, which may not be the one holding this code
     root = Path(run.output(["git", "rev-parse", "--show-toplevel"]))
-    files = list_files(root)
+    tracked = list_names(root)
+    every = files = list_files(root, tracked)
     if args.changed:
         try:
             names = changed.changed_files(root, args.base)
         except run.CommandError as error:
             print(error, file=sys.stderr)
             return 1
-        files = only_changed(files, names)
-        if not files:
+        if not names:
             print("No files to lint in the changes")
             return 0
+        files = only_changed(files, names)
     passed = True
     for name in args.checks or CHECKS:
         if name == "syntax":
             passed = check_syntax(root, files) and passed
+        elif name == "records":
+            # All of them, as removing any file can leave a scope with none
+            passed = decisions.check(root, every, tracked) and passed
         else:
             passed = check_format(root, files, args.fix) and passed
     print("Lint passed" if passed else "Lint FAILED")
