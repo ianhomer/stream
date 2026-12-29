@@ -72,9 +72,9 @@ with the same arguments, saying that the push landed.
      PR's worktree until then. Ask the user the questions it reports, then run
      it again with the same arguments, their answers and who gave them.
    - Leave a review that the user or anyone else started until the user asks.
-4. **Request a re-review** with the `review-pr` skill if step 3 replied to a
-   finding or pushed a commit, even if only the PR description changed. First,
-   every open finding must be fixed,
+4. **Request a re-review** with the `review-pr` skill if step 3 pushed a commit,
+   changed the PR description or replied to a finding that the last review lists
+   as open. First, every open finding must be fixed,
    [declined](../common/acceptance.md#declined-findings) by the user or need no
    change. Pass the PR number and any findings the user declined.
 
@@ -86,6 +86,14 @@ with the same arguments, saying that the push landed.
 
    Then do step 3 again with its result, up to the
    [limit on rounds](#limit-on-rounds).
+
+**Before you report a PR ready**, check with
+`python3 <skill-dir>/../common/pr-data.py <pr>` for unresolved threads from the
+reviews that step 3 covers. A follow-up can fix a finding, or remove what it's
+about, and `review-pr` then passes the PR but leaves the thread unresolved.
+
+Do step 3 for these, even if the last review found nothing. If a thread stays
+open, say why, and don't call the PR ready.
 
 If a PR merged without your last commits, the new PR for them gets its own
 review.
@@ -201,6 +209,7 @@ it.
    | Has open findings not yet dealt with | Step 3                                       |
    | Has what the user decided to record  | Step 3 or 1, passing what they decided       |
    | Has no review of its latest commit   | Step 2                                       |
+   | Passed, with a thread unresolved     | Step 3                                       |
    | Passed its review                    | Report, item 5 below                         |
    | Has findings all dealt with          | Step 4                                       |
 
