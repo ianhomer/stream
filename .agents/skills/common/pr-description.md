@@ -38,6 +38,12 @@ existing machine. Say when and why.
 
 Put a command in a `bash` block.
 
+Don't hard-wrap it: write each paragraph and list item on one line, as GitHub
+shows each newline as a line break. If you find hard breaks in a description
+that you created, and it's [yours to change](#whose-you-may-change), unwrap it
+and update it with `pr.py edit`. Keep the newlines that Markdown needs, such as
+those between list items and in code blocks.
+
 ## Guardrails, specs and decisions
 
 Approving the PR approves what it changes in the rules, so make that hard to
@@ -96,9 +102,7 @@ The problem or request, and what should be true once this is merged.
 
 ## Handover
 
-⚠️ **EXEMPTIONS** The rule, where, who asked for it and why. It ends when what it covers
-is fixed, or the rule is changed, and how. It is for this change alone, or is
-recorded for good, linked here: for a guardrail, in a PR that merges first.
+⚠️ **EXEMPTIONS** The rule, where, who asked for it and why. It ends when what it covers is fixed, or the rule is changed, and how. It is for this change alone, or is recorded for good, linked here: for a guardrail, in a PR that merges first.
 
 - [ ] ⚠️ **decision** What changes, in 70 characters or fewer
 
