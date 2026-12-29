@@ -23,9 +23,9 @@ something acts on them.
 ## Decision
 
 The agent addresses each review it started on a PR that it opened or was asked
-to address, re-reviews included. On "continue pr", it addresses every review
-that `review-pr` posted from the agent's account on that PR, whichever session
-started it.
+to address, re-reviews included. On "continue pr", it addresses every review by
+`review-pr` that was posted from the agent's account on that PR, whichever
+session started it.
 
 Unattended, it fixes only the clear findings that those reviews raised, and asks
 about those that need a decision. Any other comment or reply is listed and waits

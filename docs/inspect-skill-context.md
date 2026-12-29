@@ -18,7 +18,7 @@ The files are in `.agents/skills/`, and the agents in `.claude/agents/`.
 
 | Skill              | Its own files                                                                            | Shared pages in `common/`                                                                                                                                                                                         | Your guides                                      |
 | ------------------ | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `stream`           | `SKILL.md`, `ready`, `spec` for spec work, `picked` for "do N"                           | `acceptance`, `decisions`, `decision-records`, `remediation`                                                                                                                                                      | Those of the skills it runs                      |
+| `stream`           | `SKILL.md`, `review`, `ready`, `spec` for spec work, `picked` for "do N"                 | `acceptance`, `decisions`, `decision-records`, `remediation`                                                                                                                                                      | Those of the skills it runs                      |
 | `implement-change` | `SKILL.md`, `change-implementer`                                                         | `acceptance`, `commands`, `decisions`, `decision-records`, `decisions-in-a-change`, `exemptions`, `fixed-exemptions`, `logging`, `others-code`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees` | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
 | `review-pr`        | `SKILL.md`, `pr-reviewer`, `re-review` for a re-review, `decision-records`, `exemptions` | `acceptance`, `commands`, `decisions`, `decision-records`, `exemptions`, `fixed-exemptions`, `pr-description`                                                                                                     | `AGENTS.md`, `REVIEW.md` and the rules they name |
 | `address-findings` | `SKILL.md`, `findings-fixer`, `decision-records`                                         | `acceptance`, `commands`, `decisions`, `decision-records`, `decisions-in-a-change`, `exemptions`, `fixed-exemptions`, `logging`, `others-code`, `pr-description`, `pushing`, `verify`, `worktrees`                | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
@@ -72,8 +72,7 @@ The skills also run Git commands that read, such as `git worktree list`,
 | `git fetch`, `pull`, `commit`, `merge`, `push` | Your checkout, or the remote                         |
 
 `pr-setup.py` prints much of what a review reads. If you want to see it, run it,
-then take away what it made with the directory that it printed. Leave out
-`--underway`, which sets the `review` status:
+then take away what it made with the directory that it printed:
 
 ```bash
 python3 ~/.claude/skills/review-pr/pr-setup.py 12

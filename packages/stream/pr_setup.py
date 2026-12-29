@@ -9,7 +9,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from stream import pr_actions, pr_data, run, step_log, worktrees
+from stream import pr_data, run, step_log, worktrees
 
 DESCRIPTION = """Print the PR data and add a worktree of the head
 commit. Then print the diff, lines naming removed files, AGENTS.md and
@@ -17,8 +17,6 @@ REVIEW.md. The two guides are as on the default branch.
 
 The diff is what changed since the last review-pr review, or the whole PR if
 there's none.
-
-With --underway, also mark the head commit as under review.
 
 Does nothing more if the PR isn't open. Fails if Git config has a filter other
 than Git LFS.
@@ -201,7 +199,7 @@ def remove_stale(root):
             print(f"Not removed: {directory}: {error}", file=sys.stderr)
 
 
-def setup(number, underway=False):
+def setup(number):
     data = pr_data.fetch(number, only_new=True)
     if data["state"] != "OPEN":
         state = data["state"]
@@ -223,16 +221,15 @@ def setup(number, underway=False):
     prefix = f"{PREFIX}{number}-"
     directory = Path(tempfile.mkdtemp(prefix=prefix, suffix=SUFFIX, dir=root))
     try:
-        show(directory, data, number if underway else None)
+        show(directory, data)
     except BaseException:
         # Its path may not have been printed, so nobody else can remove it
         remove(directory)
         raise
 
 
-def show(directory, data, underway=None):
-    """Add a worktree to the directory and print what a review needs. underway
-    is the number of a PR to mark as under review."""
+def show(directory, data):
+    """Add a worktree to the directory and print what a review needs."""
     head, base = data["head"], data["base"]
     default = data["defaultBranch"]
     last = (data["lastReview"] or {}).get("commit")
@@ -270,12 +267,6 @@ def show(directory, data, underway=None):
     print("== Lines naming a file the PR removes or renames")
     print("\n".join(removed_name_lines(worktree, base, head)))
 
-    # Before the guides, which end the output. A failure is printed, and
-    # doesn't stop the review
-    if underway is not None:
-        print()
-        pr_actions.main(["underway", head, "--pr", str(underway)])
-
     for guide in GUIDES:
         print()
         print(f"== {guide} on origin/{default}")
@@ -300,18 +291,13 @@ def main(argv):
     what = parser.add_mutually_exclusive_group(required=True)
     what.add_argument("pr", nargs="?", type=pr_data.pr_number)
     what.add_argument("--remove", type=Path, metavar="directory")
-    parser.add_argument(
-        "--underway",
-        action="store_true",
-        help="mark the head commit of an open PR as under review",
-    )
     args = parser.parse_args(argv)
     try:
         set_safe_config(os.environ)
         if args.remove:
             remove(args.remove)
         else:
-            setup(args.pr, args.underway)
+            setup(args.pr)
     except (run.CommandError, pr_data.TooMuch, ValueError) as error:
         print(error, file=sys.stderr)
         log_setup(args.pr, "failed")

@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined.
+description: Review a pull request against this repository's REVIEW.md, and give the review in this session, without writing anything to the PR. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined.
 context: fork
 agent: pr-reviewer
 ---
@@ -8,6 +8,10 @@ agent: pr-reviewer
 # Review PR
 
 Review a pull request using the checklist in the repository's `REVIEW.md`.
+
+**Write nothing to the PR or anywhere else on GitHub:** no review, comment,
+reply, reopened or resolved thread, or commit status. That holds even if asked.
+The review is your result (step 7).
 
 This runs in a subagent that can't see the conversation or ask the user
 questions. All it has from the conversation is the skill's arguments.
@@ -20,12 +24,10 @@ the review. So read and check the PR's files in your own worktree (step 1), even
 if the branch already has one.
 
 Review only an open PR, the first time or again. If `pr-setup.py` (step 1) says
-the PR isn't `OPEN`, stop: don't post anything or set the `review` status.
-Report that the PR is merged or closed.
+the PR isn't `OPEN`, stop. Report that the PR is merged or closed.
 
-For anything on GitHub, use [pr.py](../common/pr.py) and the other scripts in
-the [common](../common) folder, not `gh`. They have time limits, and can't
-approve or merge a PR.
+To read from GitHub, use [pr.py](../common/pr.py) `view` and
+[pr-data.py](../common/pr-data.py), not `gh`. They have time limits.
 
 For every Git command in your worktree, use [pr-git.py](pr-git.py), not `git`.
 Your Git config can name a program by a relative path, such as a diff driver,
@@ -47,18 +49,16 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    (`<skill-dir>`), staying in the repo, and pass the number, not a URL:
 
    ```bash
-   python3 <skill-dir>/pr-setup.py <pr> --underway
+   python3 <skill-dir>/pr-setup.py <pr>
    ```
 
-   `--underway` marks the reviewed commit as under review, so that `/check open`
-   can tell. One run gives all of these, so don't fetch or set up any of them
-   again:
+   One run gives all of these, so don't fetch or set up any of them again:
    - the PR data
    - a worktree of the reviewed commit
    - the diff and the lines naming removed files
    - `AGENTS.md` and `REVIEW.md`
 
-   Once the review is posted, or if you stop early, run the script again with
+   Once you have the review, or if you stop early, run the script again with
    `--remove` and the directory it printed. That takes away the worktree and its
    other files.
 
@@ -203,14 +203,11 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      recommend one.
 
    If you can't say what goes wrong or which rule it breaks, it isn't a finding.
-7. **Post the review.** Write it to a JSON file and post it, which also sets the
-   `review` status on the reviewed commit. That status says whether any findings
-   are open. It isn't an approval, and it holds a merge back only where the
-   repository requires it.
 
-   ```bash
-   python3 <skill-dir>/../common/pr.py review <pr> <reviewed-sha> --file <json>
-   ```
+   Where the arguments say the user declined a finding, judge that as
+   [re-review.md](re-review.md) step 3 says.
+7. **Give the review.** Write it to `review.json`, in a new folder that
+   `mktemp -d` makes:
 
    ```json
    {
@@ -238,15 +235,15 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
        the text.
    - `open`: how many findings are left open, `TINY` included, from every review
      on the PR, not only the last one or this run's. They count whoever raised
-     them, whether in a thread, a review body or a PR comment. The status is
-     `success` only when it's 0.
+     them, whether in a thread, a review body or a PR comment.
 
-   Give the user the review URL that it prints. It checks what's already on the
-   PR, so running it again doesn't post twice. If it fails, do what it says.
+   Then return all of this as your result:
 
-8. **Leave other commits alone.** Never set the status of a commit you didn't
-   review. If the head has moved since step 1, still use the reviewed commit and
-   tell the user the new commits need a re-review.
+   - the full review: the body, then each finding with its `file:line`
+   - **Reviewed commit:** its full ID
+   - **Open findings:** the number
+   - **Review file:** the path of `review.json`
+   - **Thread replies:** any from a re-review
 
 ## Rules
 
@@ -256,9 +253,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 - Cite findings as `file:line`.
 - Write any command for the user to run as
   [Commands for the user](../common/commands.md) says.
-- Return the full review as your result as well as posting it.
 - Don't wait for, watch or poll CI checks, on a first review or a re-review.
   They're enforced at merge time, so pending checks don't affect the verdict.
-- Post one review per run. Don't repeat findings already on the PR, as listed by
-  `pr-data.py`. On a re-review, run it without `--new` before posting a new
+- Give one review per run. Don't repeat findings already on the PR, as listed by
+  `pr-data.py`. On a re-review, run it without `--new` before raising a new
   finding, as `--new` leaves out older ones.

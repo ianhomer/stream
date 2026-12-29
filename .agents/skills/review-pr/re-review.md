@@ -44,10 +44,9 @@ open and the commits since the last review, not the whole PR again.
 
    If the output says the diff is of the whole PR, review all of it. That's
    because the last reviewed commit is unavailable or the branch was rebased.
-3. **Always post a new review** on the reviewed commit, as in `SKILL.md` step 7,
-   even when nothing is left. `SKILL.md` step 8 still applies. List any
-   exemptions again, then any reversals, as `SKILL.md` step 7 says, straight
-   after the opening line.
+3. **Always give a new review** of the reviewed commit, as in `SKILL.md` step 7,
+   even when nothing is left. List any exemptions again, then any reversals, as
+   that step says, straight after the opening line.
 
    Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
@@ -79,11 +78,12 @@ open and the commits since the last review, not the whole PR again.
 
    Any other comment, or a resolved thread, leaves a finding open.
 
-4. **New findings** each get their own comment, as in `SKILL.md` step 7. If an
-   earlier finding is still open, don't add a duplicate. Reply on its thread
-   saying what's left and how to fix it
-   (`pr.py reply <pr> <comment-id> --file <file>`).
+4. **New findings** each go in `findings`, as in `SKILL.md` step 7. If an
+   earlier finding is still open, don't add a duplicate. Give a thread reply
+   instead, under **Thread replies** in your result:
 
-   If that thread is resolved, reopen it (`pr.py reopen <thread-id> --pr <pr>`)
-   so that it shows as open. It still counts in `open`. Don't resolve threads.
-5. **Report** the same result back, with the review URL.
+   - the comment ID to reply to
+   - the text: what's left and how to fix it
+   - the thread ID to reopen, if the thread is resolved
+
+   It still counts in `open`.

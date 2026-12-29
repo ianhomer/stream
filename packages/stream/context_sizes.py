@@ -27,7 +27,7 @@ def agent(name):
 # What each case loads is worked out by hand, by reading the skills: see
 # docs/context-sizes.md for the rules. Keep it in step with them.
 
-STREAM = skill("stream", "SKILL")
+STREAM = skill("stream", "SKILL", "review")
 CHECK = skill("check", "SKILL") + skill("common", "decisions")
 # check mini leaves out work in flight as next says, which reads open
 MINI = skill("check", "mini", "next", "open")

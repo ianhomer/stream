@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Also use when the user asks whether a spec is ready, or to get one ready. Load it first, before implement-change or address-findings, which each do one step only. Not for other questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or to review or re-review a PR, such as "review PR 93", or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Also use when the user asks whether a spec is ready, or to get one ready. Load it first, before implement-change, review-pr or address-findings, which each do one step only. Not for other questions, or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -28,6 +28,10 @@ give it the PR's number.
 If `implement-change` or `address-findings` reports a refused push, tell the
 user why, with any steps it gives for them. Once they've pushed, run it again
 with the same arguments, saying that the push landed.
+
+If the user asked for a review of a PR, do step 2 for it, passing any findings
+they've declined, then report. It's their review, so leave its findings until
+they ask.
 
 For "do N", as in "do 5", "do 2 next" or "do 3 safety", follow
 [Do picked changes](picked.md), which takes each change through these steps.
@@ -66,9 +70,11 @@ the arguments. If they haven't, and the change turns out to need either:
    - A new run can't see the one before. So on a rerun, say that it follows up
      that run's work. Give the branch, worktree and any PR URL from its report.
 2. **When the change is done**, **start a review** with the `review-pr` skill,
-   passing only the PR number. Review a new PR, and again after each follow-up,
-   as a review covers only the commits it saw. Each review costs tokens, so
-   don't start one on work you expect to change.
+   passing only the PR number. Run it as [Run a review](review.md) says, read
+   from `<skill-dir>`: it writes nothing to the PR, so you post what it returns.
+   Review a new PR, and again after each follow-up, as a review covers only the
+   commits it saw. Each review costs tokens, so don't start one on work you
+   expect to change.
 
    It's done when:
    - everything asked for on this PR is in it, with no further commits planned,
@@ -96,8 +102,8 @@ the arguments. If they haven't, and the change turns out to need either:
      PR's worktree until then. Ask the user the questions it reports, then run
      it again with the same arguments, their answers and who gave them.
    - Leave a review that the user or anyone else started until the user asks.
-4. **Request a re-review** with the `review-pr` skill if step 3 did any of
-   these:
+4. **Request a re-review** with the `review-pr` skill, again as
+   [Run a review](review.md) says, if step 3 did any of these:
    - pushed a commit
    - changed the PR description
    - replied to a finding that the last review left open
@@ -209,8 +215,8 @@ it.
 
    Run step 3 unattended from here.
 
-   Pass the URL of every review on the PR that the account you're signed in as
-   posted with `review-pr`, from this session or not.
+   Pass the URL of every `review-pr` review on the PR that was posted from the
+   account you're signed in as, from this session or not.
 
    In `pr-data.py`'s `reviews`, each has `viewerDidAuthor` `true` and the
    summary that `review-pr` writes, and its URL is the PR's with
@@ -249,5 +255,5 @@ Say that, once they do, the PR can merge before its review passes unless the
 repository requires the `review` status. Don't say that a review holds the merge
 back unless you know that it does.
 
-Never set the `review` commit status yourself. Don't wait for, watch or poll CI
-checks, as they're enforced at merge time.
+Set the `review` commit status only as [Run a review](review.md) says. Don't
+wait for, watch or poll CI checks, as they're enforced at merge time.
