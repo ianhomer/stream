@@ -90,7 +90,7 @@ adding to what others read.
 - Nothing else is aware of tests or evals. The other skills and their scripts
   know only the mode, and the state folder and configuration they're given.
 - The Git repository that a run works on is in the run's state folder too, so
-  that everything the run touches is in one place.
+  that everything the run touches is in one place. Its default branch is `main`.
 - A run uses local mode only, as its purpose is to test the skills, not GitHub.
 - A run is a separate agent session that uses the run's own install.
 - A run is fully autonomous within these bounds:
@@ -129,7 +129,8 @@ adding to what others read.
 - A review is as safe, and judges a change by the same rules, in either mode.
 - In local mode, a change is judged by the guides on the local default branch,
   even where there's an `origin`. That branch is `main`, unless the install's
-  configuration names another.
+  configuration names another for all its repositories. If a repository doesn't
+  have it, the work stops and says so.
 - The change, review and findings skills each still work on their own, as
   [G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
   requires.
@@ -145,6 +146,7 @@ adding to what others read.
 - What the test and eval skills check, and how they judge a run.
 - Sharing the file between machines or people.
 - Changing what a review checks.
+- Configuration for a single repository.
 - Git hosts other than GitHub, beyond using their repositories locally.
 
 ## Success
@@ -160,8 +162,6 @@ the file. Your own install and its state are as they were.
 # TODOs
 
 - Are the test and eval skills left out of an install unless you ask for them?
-- Is one default branch for each install enough, when some repositories use
-  `main` and others don't?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
   through a pull request, and
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
