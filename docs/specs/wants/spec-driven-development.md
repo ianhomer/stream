@@ -40,8 +40,11 @@ that wasn't wanted, or that was ruled out.
 - A repository's `AGENTS.md` says where its specs are, and the skills look
   there. A review reads that from the default branch too.
 - For any part of the repository, you can find the specs that cover it.
-- Each requirement has a short ID, such as `R3`, so that a review can say which
-  one a change goes against.
+- A spec's ID is a short title in kebab case that says what it covers, such as
+  `spec-driven-development`.
+- Each requirement has an ID of the same kind, such as `user-decides-if-spec`,
+  so that a review can say which one a change goes against. It's never a bare
+  number or code, such as `R3`.
 - An ID is best left as it is, but can change where there's a need. The
   repository is the source of truth, as it stands at the time. So anything
   outside it that names an ID may go out of date.
