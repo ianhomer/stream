@@ -39,8 +39,17 @@ that wasn't wanted, or that was ruled out.
   change goes against.
 - Each spec says enough to act on: what to aim for, and why.
 - A spec's open questions are listed, so you can see what's left to agree.
-- A spec that's been met can be told apart from one still being built.
-- A replaced or retired spec is no longer followed, and is still there to read.
+- A spec's status says where it's up to, and whether it binds a change:
+
+  | Status    | Meaning                          | Binds |
+  | --------- | -------------------------------- | ----- |
+  | `want`    | Not agreed yet                   | No    |
+  | `wip`     | Agreed, and only partly met      | Yes   |
+  | `active`  | Agreed and met                   | Yes   |
+  | `retired` | Replaced, or no longer wanted    | No    |
+
+- A retired spec is kept to read, and says what replaced it or why it was
+  dropped.
 - You can see which specs are vague, out of date or in conflict, with a
   suggestion for putting each right. You decide what to do.
 - A repository without specs works as it does now.
@@ -64,7 +73,5 @@ A new session builds what was agreed, without being told it again.
   first.
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention specs.
   Does the intent need to widen before this is built?
-- Which statuses does a spec need besides `want` and `active`, such as `met` or
-  `retired`?
 - Is finding out of date specs another aspect of `/check`, as in
   [repository checks](../active/repository-checks.md)?
