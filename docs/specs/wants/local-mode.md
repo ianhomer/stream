@@ -127,9 +127,9 @@ adding to what others read.
 - Local mode allows no exemptions. A finding that the change breaks a guide is
   fixed, or the guide is changed.
 - A review is as safe, and judges a change by the same rules, in either mode.
-- Where there's no `origin`, a change is judged by the guides on the local
-  default branch. That's `main`, unless the install's configuration names
-  another.
+- In local mode, a change is judged by the guides on the local default branch,
+  even where there's an `origin`. That branch is `main`, unless the install's
+  configuration names another.
 - The change, review and findings skills each still work on their own, as
   [G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
   requires.
@@ -138,6 +138,8 @@ adding to what others read.
 
 - Turning a local branch into a pull request on GitHub. You can do that
   yourself, but no skill does it or allows for it.
+- Syncing with a remote, such as fetching. The local default branch may be
+  behind `origin`.
 - Merging a branch automatically. A later version of this spec will look at it.
 - Testing the skills through GitHub, which is done another way.
 - What the test and eval skills check, and how they judge a run.
@@ -158,9 +160,6 @@ the file. Your own install and its state are as they were.
 # TODOs
 
 - Are the test and eval skills left out of an install unless you ask for them?
-- Where a repository in local mode does have an `origin`, is a change judged by
-  the local default branch there too? The copy of `origin` may be out of date,
-  as local mode needs no network.
 - Is one default branch for each install enough, when some repositories use
   `main` and others don't?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
