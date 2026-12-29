@@ -63,8 +63,8 @@ A change to the exemption process is made in one place.
 - Is the choice remembered? The install mode isn't
   ([`install.py`](../../../packages/stream/install.py) says why), so a later
   install without the flag would allow exemptions again.
-- Is the choice separate from the mode, so that `standalone` can have them on or
-  off too? Recommended: yes, on by default in both.
+- Is the choice separate from the mode, so that `manual` can have them on or off
+  too? Recommended: yes, on by default in both.
 - Is a choice per install enough? The rules belong to a repository, so two
   people could get different verdicts on the same pull request. Should a
   repository be able to say for itself?

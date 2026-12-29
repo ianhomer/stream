@@ -72,7 +72,7 @@ changes with the highest priority from all the checks together. In any of these,
 tiny changes may share a pull request. Others each get their own.
 
 Each step is a skill of its own, and `stream` runs them in turn. To ask for each
-step yourself, [install in standalone mode](#install).
+step yourself, [install in manual mode](#install).
 
 To see what the skills put into an agent's context, and to run their commands
 yourself, see [Inspect what the skills load](docs/inspect-skill-context.md). We
@@ -96,17 +96,17 @@ It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
 the clone keeps the skills up to date.
 
-In `standalone` mode, a review stays in your session: nothing is posted and no
+In `manual` mode, a review stays in your session: nothing is posted and no
 `review` status is set, so a repository that requires it can't merge. To have
 findings addressed, ask for that in the same session. Another review there
 covers only what's new or still open.
 
 There are two modes. The mode isn't remembered, so give it on every run.
 
-| Command                          | What you get                                                                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `./install.py`                   | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                            |
-| `./install.py --mode standalone` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there's no `/check stream` |
+| Command                      | What you get                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `./install.py`               | `stream` mode: asking for a change gets a ready PR, and you're asked only what needs deciding                            |
+| `./install.py --mode manual` | No `stream` skill: you ask for each step, such as implement, review and address findings, and there's no `/check stream` |
 
 A pull request's approval, and then the explicit action to merge it, accept
 everything in it, exemptions and decisions included. A comment or review on it

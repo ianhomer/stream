@@ -52,7 +52,7 @@ Nor can they tell how well the skills do with another
 - The Git repository that a run works on is in that folder too, so that
   everything the run touches is in one place. Its default branch is `main`.
 - The run's own configuration sets the mode to local and the default branch to
-  `main`. It also sets `stream` or `standalone`, as the eval needs.
+  `main`. It also sets `stream` or `manual`, as the eval needs.
 - So none of those settings is taken from `user/primary/`, and the run's skills
   don't work through GitHub.
 - A run is a separate agent session that uses the run's own install, with the

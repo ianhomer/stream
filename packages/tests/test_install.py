@@ -124,9 +124,14 @@ class InstallTest(unittest.TestCase):
                     install.main(argv, self.repo)
                 self.assertIs(installed.call_args.kwargs["protect"], protect)
 
-    def test_standalone_leaves_out_the_stream_skill(self):
+    def test_mode_is_passed_on(self):
+        with mock.patch.object(install, "install") as installed:
+            install.main(["--mode", "manual"], self.repo)
+        self.assertEqual(installed.call_args.args[2], "manual")
+
+    def test_manual_leaves_out_the_stream_skill(self):
         (self.repo / ".agents/skills/stream").mkdir()
-        self.assertEqual(self.install("standalone"), 0)
+        self.assertEqual(self.install("manual"), 0)
         self.assertTrue((self.config / "skills/one").is_symlink())
         self.assertFalse((self.config / "skills/stream").exists())
 
@@ -135,13 +140,13 @@ class InstallTest(unittest.TestCase):
         link = self.config / "skills/stream"
         self.assertEqual(self.install(), 0)
         self.assertTrue(link.is_symlink())
-        self.assertEqual(self.install("standalone"), 0)
+        self.assertEqual(self.install("manual"), 0)
         self.assertFalse(link.is_symlink())
 
-    def test_standalone_keeps_a_stream_that_is_not_ours(self):
+    def test_manual_keeps_a_stream_that_is_not_ours(self):
         (self.repo / ".agents/skills/stream").mkdir()
         (self.config / "skills/stream").mkdir(parents=True)
-        self.assertEqual(self.install("standalone"), 1)
+        self.assertEqual(self.install("manual"), 1)
         self.assertTrue((self.config / "skills/stream").is_dir())
 
     def test_never_replaces_what_is_there(self):

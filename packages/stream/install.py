@@ -15,15 +15,15 @@ replaces anything that's already there."""
 
 # Only the stream mode has this skill, which runs the others in turn
 CHAIN = "stream"
-# standalone is for those who want to take each step themselves. If they only
+# manual is for those who want to take each step themselves. If they only
 # deleted the link, the next install would add it back.
 #
 # The mode isn't remembered, as that needs state kept outside the links. A later
 # run without it installs stream.
-MODES = (CHAIN, "standalone")
+MODES = (CHAIN, "manual")
 MODE_HELP = """stream (the default) installs the stream skill, which takes a
-change to a ready PR. standalone leaves it out, and removes its link, so that
-you ask for each step."""
+change to a ready PR. manual leaves it out, and removes its link, so that
+you ask for each step, such as implement, review and address findings."""
 PROTECT_HELP = """Keep the agent's GitHub App from changing CI workflows, or
 stop doing so. Off unless you turn it on, and remembered until you turn it off.
 You also have to leave the app's Workflows permission out, as GitHub is what
