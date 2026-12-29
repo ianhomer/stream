@@ -50,8 +50,9 @@ adding to what others read.
 - Making a new change always starts a new file, even if its branch name was used
   before. The old file is kept under a dated name, and nothing in it carries
   over.
-- A review checks that the file belongs to the branch's commits, and asks you if
-  it doesn't. So a branch you made by hand doesn't pick up an old file.
+- Every step that reads or writes the file first checks that it belongs to the
+  branch's commits, and asks you if it doesn't. So a branch you made by hand
+  doesn't pick up an old file.
 - A follow-up to the same change keeps using its file.
 - You and the agent can both write comments in the file. The agent can't tell
   who wrote one, so it confirms with you before acting on any it finds there.
