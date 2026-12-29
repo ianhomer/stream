@@ -83,6 +83,10 @@ adding to what others read.
 
 - One skill tests stream and another runs its evals. Each gives a run an install
   and a state folder of its own.
+- All that's particular to tests and evals is in those two skills, and applies
+  only where they're installed.
+- Nothing else is aware of tests or evals. The other skills and their scripts
+  know only the mode, and the state folder and configuration they're given.
 - The Git repository that a run works on is in the run's state folder too, so
   that everything the run touches is in one place.
 - A run uses local mode only, as its purpose is to test the skills, not GitHub.
@@ -105,7 +109,8 @@ adding to what others read.
   `standalone`, are in a configuration file in its state folder.
 - A setting that isn't there comes from the configuration file in
   `user/primary/`. One that's in neither has a default.
-- The mode of a test or eval is always local, whatever `user/primary/` says.
+- The test and eval skills always set the mode to local in a run's own file, so
+  it's never taken from `user/primary/`.
 - Installing again keeps the choices already made, unless you give new ones.
 
 ### The mode
@@ -145,6 +150,7 @@ the file. Your own install and its state are as they were.
 
 # TODOs
 
+- Are the test and eval skills left out of an install unless you ask for them?
 - How does clean up tell a run that crashed from one that's still going?
 - Is a finding fixed unasked from the file, when any local process could have
   added it?
