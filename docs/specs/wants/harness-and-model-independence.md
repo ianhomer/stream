@@ -2,6 +2,12 @@
 id: harness-and-model-independence
 status: want
 date: 2026-12-26
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - install.py
+  - packages/stream/install.py
+  - packages/stream/worktrees.py
 tags: [agents, harness, models, install, portability, worktrees, sandbox]
 ---
 
@@ -52,3 +58,17 @@ You use the skills with a harness and model of your choice, without changing
 them. A harness is known to work once a change and its review have run end to
 end in it. In a sandbox that allows the folder you chose, they get their
 worktrees there, with no failed attempt and nothing left behind.
+
+## Prerequisites
+
+- Confirm that this spec is agreed, and that the work below is right.
+
+## Work
+
+1. **Installing:** the install works for any harness, with Claude Code first.
+2. **Choosing models:** you can choose the model for each job, the reviewer's
+   included, without changing this repository.
+3. **Reviewing without subagents:** a review can run in the session, under the
+   same safety rules.
+4. **Trying another harness:** a change and its review run end to end in one
+   other than Claude Code, and what stops them is fixed.

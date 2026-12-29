@@ -2,6 +2,10 @@
 id: tried-skills
 status: want
 date: 2026-12-25
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - TESTING.md
 tags: [skills, agents, testing, safety]
 ---
 
@@ -42,7 +46,7 @@ credentials.
 A break that a trial covers is seen before the change merges, and a change that
 wasn't tried says so.
 
-# TODOs
+## Prerequisites
 
 - Who runs the trials: a person, an agent, or CI when asked? CI would need a
   model's credentials.
@@ -54,3 +58,14 @@ wasn't tried says so.
 - How does a session use a branch's skills without switching the main checkout,
   which [TESTING.md](../../../TESTING.md#trying-a-skill) needs today?
 - Which changes to a skill are small enough not to need a trial?
+
+## Work
+
+1. **What to try:** what one skill must do, and must never do, is written down
+   in a form that can be tried, safety rules included.
+2. **Trying a change:** you can try a change to that skill before it merges,
+   with nothing changed outside the trial. You know the cost before it's run.
+3. **Saying what was tried:** the pull request says what was tried and what
+   happened, or that nothing was.
+4. **The other skills:** the same is written down for each of the rest, agents
+   included, so that they can be tried too.

@@ -2,6 +2,13 @@
 id: change-workflow
 status: active
 date: 2026-12-25
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - packages/stream/pr_*.py
+  - packages/stream/status.py
+  - packages/stream/unfinished.py
+  - packages/stream/worktrees.py
 tags: [pull-request, review, skills, developer-experience]
 ---
 

@@ -2,6 +2,11 @@
 id: local-mode
 status: want
 date: 2026-12-27
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - install.py
+  - packages/stream/**
 tags: [local, git, branch, review, findings, install, state]
 ---
 
@@ -140,18 +145,35 @@ In a repository with no remote, you ask for a change and get a reviewed branch.
 One file tells you what changed and why, what was found, what was done about it
 and what's still open. Nothing has left your machine.
 
-# TODOs
+## Prerequisites
 
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
   through a pull request, and
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
   lists what a review may do. Do they need changing first, to allow a branch
   with no pull request and writing the file?
-- Remembering `stream` or `standalone` goes against
+- Agree that new records replace the ones that this goes against, when it's
+  built. Remembering `stream` or `standalone` goes against
   [STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md), and
   the new worktree folder and setting against
   [STR014](../../decisions/STR014-the-harness-names-the-worktree-folder.md) and
-  [STR015](../../decisions/STR015-log-the-skills-steps-as-json-lines.md). New
-  records need to replace them when this is built.
+  [STR015](../../decisions/STR015-log-the-skills-steps-as-json-lines.md).
 - [Change workflow](../active/change-workflow.md) says asking for a change is
   enough to get a pull request. It needs changing to allow for local mode.
+
+## Work
+
+1. **State folders:** each install stores everything in a folder of its own,
+   worktrees and the step log included, and one setting moves them all.
+2. **Configuration:** an install remembers its choices, the mode included. In
+   local mode its scripts refuse to use GitHub.
+3. **The record:** a script keeps each branch's Markdown file, and checks that
+   it belongs to the branch's commits.
+4. **Making a change:** `implement-change` works on a branch and its file, with
+   nothing sent to a remote.
+5. **Reviewing a change:** `review-pr` judges the branch by the guides on the
+   local default branch, and puts its findings in the file.
+6. **Addressing findings:** `address-findings` works from the file, and records
+   what was done about each finding.
+7. **The whole flow:** `stream` takes a change through these steps in local
+   mode. An install in GitHub mode can do so for the changes you say.

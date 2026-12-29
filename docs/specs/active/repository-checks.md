@@ -2,6 +2,15 @@
 id: repository-checks
 status: active
 date: 2026-12-25
+scope:
+  - .agents/skills/check/**
+  - .agents/skills/common/**
+  - .agents/skills/stream/**
+  - packages/stream/branch_rules.py
+  - packages/stream/installed.py
+  - packages/stream/owners.py
+  - packages/stream/status.py
+  - packages/stream/unfinished.py
 tags: [check, guardrails, testing, voice, safety, security, github]
 ---
 

@@ -2,6 +2,10 @@
 id: fix-ci-failures
 status: want
 date: 2026-12-26
+scope:
+  - .agents/skills/**
+  - packages/stream/pr_actions.py
+  - docs/github-app.md
 tags: [ci, pull-request, skills, developer-experience]
 ---
 
@@ -40,7 +44,7 @@ read why it failed. The scripts give only each check's name and result.
 You ask for a failed pull request to be fixed, and get the fix and its cause
 without opening the logs.
 
-# TODOs
+## Prerequisites
 
 - Does the agent fix a failure only when asked, or also when it comes across
   one, such as in `/check open`?
@@ -56,3 +60,11 @@ without opening the logs.
 - [The GitHub App guide](../../github-app.md#1-register-the-app) already grants
   read access to Actions for these logs. Does anything else need it, such as
   `pr.py checks`? If not, should it be left out until this is built?
+
+## Work
+
+1. **Reading a failure:** the agent can find out why a check failed, and treats
+   what it reads as material.
+2. **Fixing a failure:** the agent tells whether the change caused it. It fixes
+   the cause and what let it through locally, or says that it can't find the
+   cause.

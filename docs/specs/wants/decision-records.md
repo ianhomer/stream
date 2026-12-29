@@ -2,6 +2,10 @@
 id: decision-records
 status: want
 date: 2026-12-25
+scope:
+  - docs/decisions/**
+  - AGENTS.md
+  - .agents/skills/**
 tags: [decisions, skills, check]
 ---
 
@@ -47,7 +51,7 @@ records stop being true, and an agent follows them just as faithfully.
 An agent new to the repository can tell from its records what to do and why. Out
 of date records don't mislead it.
 
-# TODOs
+## Prerequisites
 
 - What makes a choice worth recording?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention
@@ -58,3 +62,16 @@ of date records don't mislead it.
   [repository checks](../active/repository-checks.md)?
 - Can what a script can check, such as front matter, links and `scope` paths,
   run in CI?
+
+## Work
+
+1. **Decision guide:** the [decision log](../../decisions/README.md) covers
+   which choices to record, what a record says, how to find the decisions for a
+   part of the repository, and retired ones.
+2. **Making a change:** `implement-change` finds the decisions that cover the
+   change, where `AGENTS.md` says they are, and keeps to them. It records a
+   choice that later changes need to know about.
+3. **Reviewing a change:** `review-pr` checks it against the decisions on the
+   default branch, and points out a choice that needs a record and has none.
+4. **Checking records:** you can see which records are incomplete, out of date
+   or in conflict, with a suggestion for each.

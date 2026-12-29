@@ -2,6 +2,10 @@
 id: eval-stream
 status: want
 date: 2026-12-29
+scope:
+  - .agents/skills/**
+  - install.py
+  - packages/stream/install.py
 tags: [evals, tests, skills, local, isolation, autonomy, harness, model]
 ---
 
@@ -155,7 +159,7 @@ learn whether each step still starts, without answering any questions.
 You run the same evals with two models, and the judge's verdicts tell you which
 does better. Your own install, its state and your repositories are as they were.
 
-# TODOs
+## Prerequisites
 
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
@@ -163,3 +167,19 @@ does better. Your own install, its state and your repositories are as they were.
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) lists what the skills
   help with, and evaluating them isn't on it. It needs adding before this can be
   agreed.
+- [Local mode](local-mode.md) has to be built, as a run works in it.
+
+## Work
+
+1. **An isolated run:** a script gives a run its own install, state folder, copy
+   of the checkout, repository and configuration.
+2. **The eval skill:** it runs one simple eval in a session of its own, decides
+   it by script and writes the results file. An install leaves the skill out
+   unless you ask for it.
+3. **More evals:** you can run one, some or all of the simple evals, as many
+   times as you choose.
+4. **The judge:** a separate session scores a run, and is checked against runs
+   whose verdict is known. Your own verdict counts over it.
+5. **Comparing:** the same evals run with each harness and model you choose, and
+   their results can be compared.
+6. **Clean up:** the skill lists the runs and removes them when you ask.

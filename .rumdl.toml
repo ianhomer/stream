@@ -18,8 +18,6 @@ headings = false
 style = "aligned"
 
 [per-file-ignores]
-# Specs have a second top level heading for their TODOs
-"docs/specs/**" = ["MD025"]
 # Frontmatter or a template, with no title
 ".claude/agents/*.md" = ["MD041"]
 ".github/pull_request_template.md" = ["MD041"]
