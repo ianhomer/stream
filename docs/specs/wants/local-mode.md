@@ -40,6 +40,11 @@ adding to what others read.
   - the description
   - the findings of each review, and the commits it covered
   - the comments, including the replies to findings
+- The files for every repository are kept under `~/.local/state/stream/`, so
+  they can't be committed by mistake and outlast a worktree.
+- A repository is known by its local path. Whatever is at the same path shares
+  the same files, and a clone at another path has its own.
+- A worktree shares the files of the main checkout it belongs to.
 - A person can read that file and understand it on its own.
 - Every step uses that file as the source of truth for what the change is for,
   what was found and what's still open.
@@ -79,9 +84,6 @@ and what's still open. Nothing has left your machine.
   own? Someone may have some repositories on GitHub and others that aren't.
 - Which mode applies where the setting was never chosen? GitHub would keep what
   happens now.
-- Where is the file kept? Outside the repository, such as beside the step log in
-  `~/.local/state/stream`, it can't be committed by mistake and outlasts a
-  worktree.
 - Do you write comments in the file yourself, or only through the agent? If you
   do, an agent has to tell your words from its own.
 - Is a finding fixed unasked from the file, when any local process could have
