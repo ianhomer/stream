@@ -54,12 +54,12 @@ adding to what others read.
   branch's commits, and asks you if it doesn't. So a branch you made by hand
   doesn't pick up an old file.
 - A follow-up to the same change keeps using its file.
-- You and the agent can both write comments in the file. The agent can't tell
-  who wrote one, so it confirms with you before acting on any it finds there.
-- The one exception is the clear findings of a review that the agent started,
-  which are fixed without asking, as they are on GitHub.
-- The agent can tell those findings from text added to the file later. If it
-  can't tell that a finding is its own, it confirms with you, as for a comment.
+- Only the agent writes in the file. You read it, and tell the agent what you
+  think or decide. It records that where it matters, as coming from you.
+- The clear findings of a review that the agent started are fixed without
+  asking, as they are on GitHub.
+- The agent can tell what it wrote from anything added to the file by other
+  means. It confirms with you before acting on what it can't tell is its own.
 - The file is cleared only when you ask, even once the branch is merged or
   deleted.
 - No finding is lost: each is fixed, needs no change, is declined by you or is
