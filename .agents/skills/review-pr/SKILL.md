@@ -103,7 +103,25 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      retires them. One that's only in the PR or its base branch doesn't bind, as
      it isn't agreed yet.
 
-   To list a folder of them, then to search it:
+   **Decisions.** Go by [Decision records](../common/decisions.md), and read it
+   at `<skill-dir>/../common/decisions.md`, never the worktree's copy. Its
+   Safeguards always hold. Otherwise the repository's guidance wins, and the
+   defaults fill only what it leaves unsaid.
+
+   - If the repository keeps no records, as
+     [When this applies](../common/decisions.md#when-this-applies) says, skip
+     this. Raise no finding about a missing record, and don't suggest keeping
+     them.
+   - If it keeps them elsewhere, such as in a wiki, don't judge by them. Say in
+     Verification that you didn't check them.
+   - Otherwise, find the decisions that bind and cover the change, by path and
+     by behaviour, as for specs.
+   - Read them, and the guidance on them, from the default branch only, even if
+     the PR edits, moves or ends them. The PR's own change to one doesn't change
+     what you judge by, except as step 4 says for reversals and fixed
+     exemptions.
+
+   To list a folder of specs or records, then to search it:
 
    ```bash
    python3 <skill-dir>/pr-git.py <worktree> show origin/<default>:<folder>/
@@ -196,6 +214,56 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - a change to the spec that settles it is merged to the default branch, not
      only made in the PR
 
+   **Conflicts with a decision.** Skip this, **Reversals** and
+   **Fixed exemptions** if the repository doesn't keep decision records in it.
+   Its guidance decides what's a finding about a decision, and which tag it
+   gets.
+
+   Where the guidance doesn't say,
+   [Reviewing a change](../common/decisions.md#reviewing-a-change) lists the
+   `RECOMMEND` findings, when a missing record isn't one, and what settles each.
+   For one about a decision that's there, name the record and quote it.
+
+   Whatever the guidance says, such a finding is a `⚠️ BLOCK` if its subject
+   also breaches a guardrail, or is a bug, regression or security hole. For one
+   that also breaches a guardrail or another guide,
+   [declining isn't enough](../common/acceptance.md#declined-findings).
+
+   Also review each record that the change adds or edits. Check that it's:
+
+   - clear enough to follow
+   - true, and a match for what the diff does
+   - in the repository's form
+
+   **Reversals.** Pass a change that goes against a decision, or ends one, only
+   where all the conditions in [Reversals](../common/decisions.md#reversals)
+   hold. **Fixed exemptions**, below, are apart from this. The branch isn't from
+   a fork if `isCrossRepository` is `false`, as for exemptions.
+
+   - A reversal covers that decision alone. It excuses nothing else, such as a
+     breach of a guardrail, guide, spec or another decision.
+   - A one-off, where the decision still stands, isn't a reversal. It's a
+     finding, for the user to decline.
+   - What a new record in the PR says isn't a rule to judge by until it's
+     merged. One that records an exemption still counts as **Exemptions** says.
+
+   List each reversal that passes under `**Reversals:**`, so that whoever
+   approves sees it. Step 7 says where it goes. For each, give:
+
+   - the record, and what the PR does instead
+   - that the description says the user asked, and that you can't tell whether
+     they did
+
+   **Fixed exemptions.** Ending the record of an exemption isn't a finding where
+   all the conditions in
+   [Fixed exemptions](../common/decisions.md#fixed-exemptions) hold. Don't list
+   it as a reversal.
+
+   Take what the exemption covers from the record on the default branch. Check
+   that the diff really fixes all of it, and look in unchanged files for any
+   that's left. If a condition doesn't hold, ending the record is a finding,
+   unless it passes as a reversal.
+
    **Guardrails, specs and decisions.** Whoever approves the PR approves these,
    so check that its description lists each one that the diff adds, changes or
    removes, as
@@ -217,7 +285,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 6. **Report using the review output template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `⚠️ BLOCK`, `RECOMMEND` or `TINY`, and Verification.
    Verification never says that tests or lint weren't run or are left to CI, as
-   that's understood. It names the specs you checked the change against, if any.
+   that's understood. It names the specs and decisions you checked the change
+   against, if any.
 
    A bug, regression or security hole that the PR causes is a `⚠️ BLOCK`. It's a
    `⚠️ BLOCK` where you can name the input or state that triggers it and follow
@@ -255,6 +324,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    - `body`: starts with any Exemptions, then the Verdict, the Summary, the
      number of findings by tag and Verification. Never write a finding into it.
+
+     Put any Reversals straight after the Exemptions or, if there are none,
+     straight after the Verdict. Never start with them, as the scripts tell a
+     review by how it starts.
    - `findings`: one for each, starting with its tag. Give:
      - the `path` and `line` if the line is in the PR diff
      - only the `path` if the file is in the diff but the line isn't

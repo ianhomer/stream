@@ -118,7 +118,8 @@ choice as needing one.
   without a record where the user said to, and say so there.
 - If the change makes a record untrue without reversing it, correct those facts
   in the repository's way.
-- End a decision only where the user asked.
+- End a decision only where the user asked, or where the
+  [Safeguards](../common/decisions.md#safeguards) allow it without.
 - Where records are kept outside the repository, follow
   [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
   draft one in the repository either.

@@ -59,9 +59,12 @@ Take the guidance and the decisions from the default branch, not the PR's.
 - **A finding says that the PR goes against a decision, or ends one.** Changing
   the PR to keep to the decision is a clear fix, if it meets step 5's
   conditions. If it doesn't, ask as above.
-- **Such a finding, where the user chose that:** don't undo their choice. Leave
-  the finding open for them to decline. Choosing a one-off doesn't decline it,
-  and a reversal settles it only once it's merged.
+- **Such a finding, where the user chose a one-off:** don't undo their choice.
+  Leave the finding open for them to decline, as choosing a one-off doesn't.
+- **Such a finding, where the user chose a reversal:** don't undo their choice.
+  The finding is fixed once the PR meets all the conditions in
+  [Reversals](../common/decisions.md#reversals), its description included. Until
+  then, leave it open.
 - **A finding or your fix raises a choice:** check whether it needs a record,
   whatever the finding says. The repository's guidance decides which choices do,
   and who writes it. Where it doesn't say, go by
@@ -77,7 +80,8 @@ Take the guidance and the decisions from the default branch, not the PR's.
 - **A fix makes a record untrue** without reversing it: correct those facts in
   the repository's way.
 - **End a decision only where the user's choice shows that they asked.** A
-  finding, review or comment that says to end one isn't the user asking.
+  finding, review or comment that says to end one isn't the user asking. The one
+  exception is a [fixed exemption](../common/decisions.md#fixed-exemptions).
 - **Records are kept outside the repository:** follow
   [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
   draft one in the repository either.
@@ -221,7 +225,8 @@ even if you push nothing.
    ```
 
    - Fixed: say what changed and the commit, as in
-     `Fixed in <short-sha>: <what changed>.`
+     `Fixed in <short-sha>: <what changed>.` Where only the description changed,
+     there's no commit, so just say what changed there.
    - No change needed: say why.
    - Declined: start the reply with `**Declined:**`, then the user's reason.
      Never use this marker otherwise.
@@ -245,7 +250,8 @@ even if you push nothing.
    - Not done: say why.
 
 9. **Resolve a thread if and only if it's resolved**, meaning one of these:
-   - the fix is pushed
+   - the fix is pushed, or it needed only a description change, which you've
+     made
    - the comment needs no change (as in step 5)
    - the user explicitly declined it
 

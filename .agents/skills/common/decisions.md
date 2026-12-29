@@ -41,7 +41,8 @@ command.
   branch. The one exception is a [reversal](#reversals) that the user asked for.
 - What a pull request proposes doesn't count until it's merged.
 - End a decision only where the user asks, whether by replacing it, dropping it
-  or marking it `not-needed`.
+  or marking it `not-needed`. The one exception is a
+  [fixed exemption](#fixed-exemptions).
 - Where a decision disagrees with a guardrail, the guardrail wins.
 
 ### Reversals
@@ -54,6 +55,22 @@ decision alone, where all of these hold:
 - Its branch is in the repository itself, not a fork.
 
 List each reversal at the top of the review, so that whoever approves sees it.
+
+### Fixed exemptions
+
+A change may end a decision record that makes an exemption, without the user
+asking, where all of these hold:
+
+- The change fixes all that the exemption covers. If only part is fixed, the
+  record stays.
+- The record on the default branch says that the exemption ends that way.
+- The record holds no other decision.
+- The pull request ends it in the repository's way, and its description lists
+  it.
+
+This isn't a reversal, as the exemption ends the way it said it would. A
+repository's own rule in place of a check's isn't an exemption. It has no end,
+so ending it still needs the user to ask.
 
 ### Records kept elsewhere
 
@@ -141,6 +158,8 @@ This covers a fix for a finding too.
     the user's to [decline](acceptance.md#declined-findings).
   - **Reversal:** a new record replaces the old one, which is marked
     `superseded`. If nothing replaces it, mark it `deprecated`, with the reason.
+- Mark the record of a [fixed exemption](#fixed-exemptions) `deprecated`, with
+  the reason.
 - Say in the description where the user chose a one-off or to go without a
   record, and where they asked to end a decision.
 - Where a decision disagrees with a spec that binds, ask the user.
@@ -153,8 +172,9 @@ This covers a fix for a finding too.
 
 - A record that the change adds or edits is under review with it.
 - Each of these is a `RECOMMEND` finding:
-  - The change goes against a decision, or ends one, and isn't a
-    [reversal](#reversals) that passes.
+  - The change goes against a decision, or ends one, and is neither a
+    [reversal](#reversals) that passes nor a
+    [fixed exemption](#fixed-exemptions).
   - It makes a choice that needs a record and has none.
   - It makes a record untrue and doesn't correct it.
 - A missing record isn't a finding where either of these holds:
