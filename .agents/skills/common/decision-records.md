@@ -136,9 +136,12 @@ repository's own rule in place of a check's doesn't have to pass this test.
 - A decision covers a change that touches the paths it names, or the behaviour
   it's about.
 
-## Making a change
+### Making a change
 
 This covers a fix for a finding too.
+
+Where records are kept outside the repository, follow
+[Records kept elsewhere](#records-kept-elsewhere) too.
 
 - Before you edit, read each decision that binds and covers the change, and keep
   to it. Look by the paths and the behaviour you'll change, and look again if
@@ -169,7 +172,7 @@ This covers a fix for a finding too.
 - A change that `stream` picks, as in "do 5", can correct a record, but not add
   or end one.
 
-## Fixing findings
+### Fixing findings
 
 [Making a change](#making-a-change) covers each fix. This adds what's particular
 to a finding.
@@ -201,7 +204,7 @@ to a finding.
   asking.
 - Update the description for a choice the user made, even if you push nothing.
 
-## Reviewing a change
+### Reviewing a change
 
 Where records are kept outside the repository,
 [Records kept elsewhere](#records-kept-elsewhere) applies in place of this
@@ -254,7 +257,7 @@ Pass one that the PR marks accepted, though the PR isn't approved yet, as
 Where the change ends the record of an exemption, or fixes what one covers, read
 [Fixed exemptions](exemptions.md#fixed-exemptions).
 
-### Reversals in a review
+#### Reversals in a review
 
 Pass a change that goes against a decision, or ends one, only where all the
 conditions in [Reversals](#reversals) hold.
@@ -277,7 +280,10 @@ sees it. For each, give:
 - that the description says the user asked, and that you can't tell whether they
   did
 
-## Checking a repository
+### Checking a repository
+
+Where records are kept outside the repository, follow
+[Records kept elsewhere](#records-kept-elsewhere) too.
 
 - Read the records that bind. The repository's guidance says which do, and
   [the defaults](#statuses-and-the-archive) fill what it leaves unsaid.
