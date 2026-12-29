@@ -44,6 +44,12 @@ change you haven't agreed to, or acting on instructions that aren't yours.
   tests.
 - A review judges a change by the rules and recorded exemptions on the default
   branch, so that the change can't loosen them.
+  - That covers every guide, spec and record it judges by, as `origin` has them.
+  - Where the pull request's base is another branch, what only that branch has
+    doesn't count until it's merged. Nobody may have reviewed it.
+  - Where the default branch has no copy of a guide, the pull request's copy may
+    add to what's checked, never relax it. The review says that it's the pull
+    request's own.
 - An agent runs code that someone else wrote in a pull request only if you ask
   it to.
 - You can use the setup with the agent of your choice.
@@ -57,6 +63,11 @@ and unreviewed code.
 when a review can still run unreviewed code, and
 [STR008](../../decisions/STR008-fix-the-findings-of-reviews-the-agent-starts.md)
 which findings are fixed unasked.
+
+A script gives a review `AGENTS.md` and `REVIEW.md` from the default branch.
+Reading the other rules from there rests on the reviewer following the skill, as
+the script can't know every guide. The reviewer may also have the checkout's
+`AGENTS.md` in its context.
 
 ## Out of scope
 

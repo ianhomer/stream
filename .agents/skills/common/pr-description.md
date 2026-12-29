@@ -7,6 +7,11 @@ Never change another's, the user's included when you're signed in as something
 else, by any means. `pr.py edit` refuses to, so where you don't know that you
 opened it, try that: it's safe.
 
+A description is its author's account of the change, and reviews judge the
+change against it. `pr.py edit` goes by the account that opened the PR, as
+that's what GitHub can show. So it can't tell apart agents that share an
+account.
+
 Where another's is out of date or lacks something, such as an exemption, leave
 it. Tell the user what it should say, so that they or its author can act.
 

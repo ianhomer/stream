@@ -1,6 +1,6 @@
 ---
 id: STR015
-status: accepted
+status: not-needed
 date: 2026-12-26
 scope:
   - packages/stream/step_log.py
@@ -10,10 +10,13 @@ tags: [harness, logging, sandbox]
 
 # Log the skills' steps to a JSON Lines file
 
+This choice still holds, but never needed a record. Its reason is now in
+[`step_log.py`](../../../packages/stream/step_log.py).
+
 ## Context
 
 We want to follow the skills' progress, and later check that they took their
-steps in order. See the [step log spec](../specs/active/step-log.md). Several
+steps in order. See the [step log spec](../../specs/active/step-log.md). Several
 agents and scripts can run at once, and the log must not depend on one harness.
 
 ## Decision
@@ -30,7 +33,7 @@ object whose values are all strings:
 {"time": "2026-12-26T10:00:00.000Z", "repo": "app", "branch": "feat/a", "pr": "7", "skill": "", "step": "push", "status": "done", "note": "", "level": "info"}
 ```
 
-[`step_log.py`](../../packages/stream/step_log.py) alone writes it. For each
+[`step_log.py`](../../../packages/stream/step_log.py) alone writes it. For each
 line it:
 
 1. opens the file to append

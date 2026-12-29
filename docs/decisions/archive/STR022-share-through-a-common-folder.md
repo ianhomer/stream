@@ -1,6 +1,6 @@
 ---
 id: STR022
-status: accepted
+status: not-needed
 date: 2026-12-27
 scope:
   - .agents/skills/**
@@ -8,6 +8,10 @@ tags: [skills, portability]
 ---
 
 # Skills share through a common folder beside them
+
+This choice still holds, but never needed a record. Its reason is now in
+[G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
+and [`install.py`](../../../packages/stream/install.py).
 
 ## Context
 

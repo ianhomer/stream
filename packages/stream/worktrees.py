@@ -12,6 +12,8 @@ DESCRIPTION = """Print the folder for this repository's worktrees, once it's
 known to be writable. It's named after the main checkout, in the folder that
 STREAM_WORKTREES_DIR names, or in ~/.worktrees if that's unset or empty."""
 
+# A harness sets this to a folder that its sandbox can write to. An instruction
+# in its own guidance would compete with the skills, and scripts wouldn't see it.
 VARIABLE = "STREAM_WORKTREES_DIR"
 
 
@@ -32,7 +34,11 @@ def folder():
 
 def prepare():
     """Make the folder, and check that a file can be written in it. A sandbox
-    can refuse what the permissions of a folder allow, so try it."""
+    can refuse what the permissions of a folder allow, so try it.
+
+    There's no fallback to another folder, as that would hide a wrong setting.
+    Nor is there a check of the main checkout's .git, which a sandbox also has to
+    let us write to."""
     path = folder()
     try:
         path.mkdir(parents=True, exist_ok=True)

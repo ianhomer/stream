@@ -236,7 +236,7 @@ The other 13 don't need a record of their own:
 | ------ | ---------------------------------- | ------------------------------------------------------ |
 | STR007 | Has a better home                  | G1 and [reusable-skills](../active/reusable-skills.md) |
 | STR011 | Has a better home                  | [safe-agents](../active/safe-agents.md)                |
-| STR022 | Has a better home                  | G7                                                     |
+| STR022 | Has a better home                  | G7 and `install.py`                                    |
 | STR025 | Has a better home                  | [repository-checks](../active/repository-checks.md)    |
 | STR014 | Cheap to undo, or a line is enough | `worktrees.py`                                         |
 | STR015 | Cheap to undo, or a line is enough | `step_log.py`                                          |
@@ -269,11 +269,6 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W4 Records not needed:** for the ten in [the table](#examples-of-the-level)
-  that aren't part of another, put any missing reason in its better home. Then
-  mark each `not-needed` and archive it. Update what refers to them, such as the
-  prerequisites of [local mode](../wants/local-mode.md) and
-  [optional exemptions](../wants/optional-exemptions.md).
 - **W6 Exemptions without records:** amend repository-checks as
   [Exemptions](#exemptions) says, together with the pages that follow it:
   - `pr-description.md` and `remediation.md`, on where one goes
@@ -283,7 +278,7 @@ Trying the skills in three kinds of repository shows that:
   leaves a one-off's finding for you to decline.
 - **W9 Allowing reversals:** safe-agents says that a review judges only by the
   default branch. Amend it to pass [reversals](#reversals). It needs no new
-  record, as the spec holds the rule once STR011 is `not-needed`.
+  record, as the spec holds the rule.
 - **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews the
   records that a change adds or edits, and lists reversals. Remove the log's
   note that a review doesn't pass one.

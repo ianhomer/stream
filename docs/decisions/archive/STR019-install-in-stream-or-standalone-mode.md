@@ -1,6 +1,6 @@
 ---
 id: STR019
-status: accepted
+status: not-needed
 date: 2026-12-27
 scope:
   - install.py
@@ -9,6 +9,9 @@ tags: [install, skills, autonomy]
 ---
 
 # Install in stream or standalone mode
+
+This choice still holds, but never needed a record. Its reason is now in
+[`install.py`](../../../packages/stream/install.py).
 
 ## Context
 

@@ -9,7 +9,7 @@ moves to the [archive](archive). This page adds only what's our own.
 A review here doesn't pass a
 [reversal](../../.agents/skills/common/decisions.md#reversals) yet. It judges
 only by the rules on the default branch, as
-[STR011](STR011-judge-a-pr-by-the-rules-on-the-default-branch.md) says.
+[safe-agents](../specs/active/safe-agents.md) says.
 
 ## Format
 

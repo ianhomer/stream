@@ -15,6 +15,11 @@ replaces anything that's already there."""
 
 # Only the stream mode has this skill, which runs the others in turn
 CHAIN = "stream"
+# standalone is for those who want to take each step themselves. If they only
+# deleted the link, the next install would add it back.
+#
+# The mode isn't remembered, as that needs state kept outside the links. A later
+# run without it installs stream.
 MODES = (CHAIN, "standalone")
 MODE_HELP = """stream (the default) installs the stream skill, which takes a
 change to a ready PR. standalone leaves it out, and removes its link, so that
@@ -39,6 +44,9 @@ def in_worktree(repo):
 
 def sources(repo):
     """What to install, as (source, directory name in the config) pairs."""
+    # This takes in common, which the skills share, as a copy in each would drift
+    # apart. It's beside them, not in .agents/common, as the path there from an
+    # installed skill depends on whether the skill's link is followed first.
     skills = sorted((repo / ".agents" / "skills").glob("[!.]*"))
     agents = sorted((repo / ".claude" / "agents").glob("[!.]*.md"))
     return [(s, "skills") for s in skills] + [(a, "agents") for a in agents]
