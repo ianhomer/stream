@@ -70,9 +70,9 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
    it on as one. A `SKIP` isn't checked.
 
    Never report `OK` for something you didn't check. The script doesn't know
-   about decision records, so apply any exemption or rule of the repository's
-   own to what it prints. If it couldn't check, give the error and don't guess
-   the result.
+   what the repository has recorded, so apply any exemption or rule of its own
+   to what it prints. If it couldn't check, give the error and don't guess the
+   result.
 
 ## Optional settings
 
@@ -117,9 +117,9 @@ The repository needs CI jobs named `lint` and `test` before those checks are
 required. Without its job a check never reports, and every merge is blocked. Say
 so when reporting it.
 
-No decision record changes the first. A default branch that needs no check or
-approval to merge is always a `FIX`. A change can then merge with nothing to
-hold it back.
+Nothing that a repository records changes the first. A default branch that needs
+no check or approval to merge is always a `FIX`. A change can then merge with
+nothing to hold it back.
 
 A required status check, approval, workflow, deployment, code scan or code
 quality rule meets it. An approval that only some files need, from code owners
