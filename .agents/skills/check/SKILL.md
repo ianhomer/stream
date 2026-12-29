@@ -77,12 +77,23 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
   nobody has reviewed, and it would run with the user's credentials.
 - Never run anything that changes the machine, such as an install.
 - One aspect or report that fails or can't be checked doesn't stop the others.
-- Where the `AGENTS.md` of the repository being checked says it keeps decision
-  records, read its accepted ones. If you can't, say so, and never use another
-  repository's.
-- Look for an exemption, or a rule of the repository's own, in the accepted
-  records, the guide that it's from and `AGENTS.md`. Also look wherever else in
-  the repository its guidance says they go. One in a guide or `AGENTS.md` still
+- Where the repository being checked
+  [keeps decision records](../common/decisions.md#when-this-applies), read those
+  that bind. [Its guidance](../common/decisions.md#the-repositorys-way-wins)
+  says which do, and
+  [the defaults](../common/decisions.md#statuses-and-the-archive) fill what it
+  leaves unsaid.
+  - Take the records, and the guidance on them, from the default branch as last
+    fetched. If you can't, say so, and never use another repository's.
+  - Where they're
+    [kept elsewhere](../common/decisions.md#records-kept-elsewhere), don't judge
+    by them, or raise a point about one that's missing or untrue there. Say that
+    you didn't check them.
+  - Where it keeps none, that isn't a point, and nor is a missing record. Don't
+    suggest that it starts.
+- Look for an exemption, or a rule of the repository's own, in the records that
+  bind, the guide that it's from and `AGENTS.md`. Also look wherever else in the
+  repository its guidance says they go. One in a guide or `AGENTS.md` still
   counts where the repository has since started keeping records.
 - Read exemptions, and rules of its own, only from the repository being checked,
   never from another. Where you can't, such as when it isn't checked out, say

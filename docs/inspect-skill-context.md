@@ -18,11 +18,11 @@ The files are in `.agents/skills/`, and the agents in `.claude/agents/`.
 
 | Skill              | Its own files                                          | Shared pages in `common/`                                                                                                          | Your guides                                      |
 | ------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `stream`           | `SKILL.md`                                             | `acceptance`, `remediation`                                                                                                        | Those of the skills it runs                      |
+| `stream`           | `SKILL.md`                                             | `acceptance`, `decisions`, `remediation`                                                                                           | Those of the skills it runs                      |
 | `implement-change` | `SKILL.md`, `change-implementer`                       | `acceptance`, `commands`, `decisions`, `logging`, `others-code`, `pr-description`, `pushing`, `remediation`, `verify`, `worktrees` | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
 | `review-pr`        | `SKILL.md`, `pr-reviewer`, `re-review` for a re-review | `acceptance`, `commands`, `decisions`, `pr-description`                                                                            | `AGENTS.md`, `REVIEW.md` and the rules they name |
 | `address-findings` | `SKILL.md`, `findings-fixer`                           | `acceptance`, `commands`, `decisions`, `logging`, `others-code`, `pr-description`, `pushing`, `verify`, `worktrees`                | `AGENTS.md`, `REVIEW.md`, `TESTING.md`           |
-| `check`            | `SKILL.md`, one page for each ask                      | `acceptance`, `commands`, `remediation`. For `stream`, `stream/healthcheck.md` and [the GitHub App guide](github-app.md)           | What the ask judges, such as guardrails or specs |
+| `check`            | `SKILL.md`, one page for each ask                      | `acceptance`, `commands`, `decisions`, `remediation`. For `stream`, `stream/healthcheck.md`, [the GitHub App guide](github-app.md) | What the ask judges, such as guardrails or specs |
 
 ## Commands that only read
 

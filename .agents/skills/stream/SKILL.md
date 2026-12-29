@@ -240,16 +240,21 @@ With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
    the same change count once.
 
 2. **Keep only those that need no decision.** A change qualifies where the
-   repository's guardrails, accepted decisions and agreed specs already allow
-   it, and it needs none of these:
+   repository's guardrails, agreed specs and
+   [decisions that bind](../common/decisions.md) already allow it, and it needs
+   none of these:
 
    - a choice between reasonable options that they don't settle
-   - a new or changed guardrail, decision or spec
+   - a new or changed guardrail or spec
+   - a decision record added or ended, even one for an exemption that the change
+     fixes
+   - any other change to a decision record, apart from correcting, in the
+     repository's way, facts that the change makes untrue
    - an exemption, a
      [declined finding](../common/acceptance.md#declined-findings) or anything
      else that the user has to ask for
    - a change to a setting, such as on GitHub
-   - anything that a spec not yet agreed, or a proposed decision, would settle
+   - anything that a spec or decision not yet agreed would settle
 
    If in doubt, it doesn't qualify. Where fewer qualify than were asked for, ask
    the check for more candidates, once any pooled points are used up.
@@ -278,6 +283,13 @@ With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
    With every change, give this rule, and for a `safety` change those above, to
    `implement-change` and `address-findings`. Neither sees this conversation,
    and `address-findings` can also edit the PR and reply on it.
+
+   Tell both that this is a picked change: it can correct a decision record, but
+   not add or end one unless the user then asks. If the change turns out to need
+   either:
+
+   - `implement-change` stops and reports it, without opening a PR
+   - `address-findings` leaves the finding open, and reports it as a question
 
 3. **Take them through the [steps](#steps)**, one PR at a time. Give each change
    its own PR, and let only tiny ones share, as

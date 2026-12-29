@@ -304,7 +304,7 @@ Trying the skills in three kinds of repository shows that:
       the records that a change adds or edits, and lists reversals. Remove the
       log's note that a review doesn't pass one.
 
-- [ ] **W11 Checking and picking changes:** `check` and `stream` go by the
+- [x] **W11 Checking and picking changes:** `check` and `stream` go by the
       repository's own guidance on which decisions bind. `/check alignment` and
       "do N" changes follow the defaults above.
 
