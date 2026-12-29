@@ -5,6 +5,7 @@ again only where that's safe. It can't approve or merge a PR.
 """
 
 import argparse
+import functools
 import json
 import re
 import sys
@@ -51,6 +52,10 @@ MERGEABLE_WAITS = (2, 4)
 
 class Refused(Exception):
     """What was asked for isn't something to send to GitHub."""
+
+
+class Incomplete(Exception):
+    """Not all of a review was posted. Its message says what was."""
 
 
 def read_text(path):
@@ -257,8 +262,121 @@ def parse_review(text):
     return body, findings, remaining
 
 
+def same(one, other):
+    """Whether two bodies are the same, however GitHub ends their lines."""
+    return (
+        one.replace("\r\n", "\n").strip() == other.replace("\r\n", "\n").strip()
+    )
+
+
+def reviews_like(pr, commit, body):
+    """Our reviews of a commit that have this body."""
+    return [
+        r
+        for r in pr["reviews"]["nodes"]
+        if r["viewerDidAuthor"]
+        # A draft hasn't been posted, so has no time
+        and r["submittedAt"]
+        and (r["commit"] or {}).get("oid") == commit
+        and same(r["body"], body)
+    ]
+
+
+def part_of_or_after(comment, review):
+    """Whether a comment is one of a review's, or was made once it was in."""
+    of = (comment.get("pullRequestReview") or {}).get("databaseId")
+    return (
+        of == review["databaseId"]
+        or comment["createdAt"] >= review["submittedAt"]
+    )
+
+
+def comments_like(pr, finding, review=None):
+    """The URLs of our comments that already say what a finding does.
+
+    With a review, only its own comments and those made since it count, so
+    that an older one isn't taken for its finding.
+    """
+    path = finding.get("path")
+    if path is None:
+        nodes = pr["comments"]["nodes"]
+    else:
+        nodes = [
+            thread["comments"]["nodes"][0]
+            for thread in pr["reviewThreads"]["nodes"]
+            if thread["path"] == path and thread["comments"]["nodes"]
+        ]
+    return [
+        node["url"]
+        for node in nodes
+        if node["viewerDidAuthor"]
+        and same(node["body"], finding["body"])
+        and (review is None or part_of_or_after(node, review))
+    ]
+
+
+def on_pr(number):
+    return pr_data.fetch_all(number)["pullRequest"]
+
+
+def post_once(send, find):
+    """The URL from send, which posts something.
+
+    Where it may have gone through, find looks for it before it's sent again,
+    so that it isn't posted twice.
+    """
+    try:
+        return send()
+    except run.CommandError as error:
+        if not run.unsure(error):
+            raise
+    time.sleep(run.WAITS[-1])
+    found = find()
+    if found:
+        return found[0]
+    try:
+        return send()
+    except run.CommandError as error:
+        if not run.unsure(error):
+            raise
+        time.sleep(run.WAITS[-1])
+        found = find()
+        if found:
+            return found[0]
+        raise
+
+
+def first_line(text):
+    return status.printable(text.strip().splitlines()[0])[:80]
+
+
+def incomplete(error, url, missing):
+    """What to say when posting a review stops part way."""
+    lines = [str(error)]
+    if url:
+        lines.append(f"Posted: the review, {url}, and what's listed above.")
+    else:
+        lines.append("Posted: nothing that's confirmed.")
+    lines.append("Not posted, or not confirmed:")
+    lines += [f"- {what}" for what in missing]
+    if "HTTP 422" in str(error):
+        lines.append(
+            "GitHub rejected it. Fix the JSON, such as by keeping only the "
+            "path of a finding whose line isn't in the PR diff, or neither "
+            "where the file isn't in it."
+        )
+    lines.append(
+        "Then run the same command again. It looks first, and posts only "
+        "what's missing. Don't change the body or a finding that's posted."
+    )
+    return Incomplete("\n".join(lines))
+
+
 def post_review(number, commit, text):
     """Post a review and its findings, then set the status. Lines to print.
+
+    What a run before this one posted isn't posted again, and the status is
+    only set once all of it is on the PR.
 
     The event is always COMMENT, so this never approves or blocks a PR itself.
     """
@@ -271,12 +389,66 @@ def post_review(number, commit, text):
         "body": body,
         "comments": [{**f, "side": "RIGHT"} for f in inline],
     }
-    url = post(f"pulls/{number}/reviews", payload)["html_url"]
-    yield f"review: {url}"
-    for finding in rest:
-        path = finding.get("path")
-        yield f"finding: {comment(number, finding['body'], path, commit)}"
-    yield result(commit, remaining, url)
+
+    def send_review():
+        return post(f"pulls/{number}/reviews", payload)["html_url"]
+
+    def find_review():
+        return [r["url"] for r in reviews_like(on_pr(number), commit, body)]
+
+    url = None
+    pending = list(findings)
+    try:
+        before = on_pr(number)
+        found = reviews_like(before, commit, body)
+        # The review that a run before this one posted
+        earlier = found[-1] if found else None
+        # URLs of comments that don't count as one of these findings
+        taken = set()
+        if earlier:
+            url = earlier["url"]
+            yield f"review: {url} (already posted)"
+            # Any of its line findings that it lacks is posted on its file
+            rest = findings
+        else:
+            for finding in rest:
+                taken.update(comments_like(before, finding))
+            url = post_once(send_review, find_review)
+            pending = list(rest)
+            yield f"review: {url}"
+
+        def find_comment(finding):
+            return [
+                u
+                for u in comments_like(on_pr(number), finding, earlier)
+                if u not in taken
+            ]
+
+        for finding in rest:
+            there = [
+                u
+                for u in comments_like(before, finding, earlier)
+                if u not in taken
+            ]
+            if there:
+                posted = f"{there[0]} (already posted)"
+            else:
+                path = finding.get("path")
+                posted = post_once(
+                    functools.partial(
+                        comment, number, finding["body"], path, commit
+                    ),
+                    functools.partial(find_comment, finding),
+                )
+            taken.add(posted.split()[0])
+            pending.remove(finding)
+            yield f"finding: {posted}"
+        yield result(commit, remaining, url)
+    except (run.CommandError, pr_data.TooMuch, ValueError) as error:
+        missing = [] if url else ["the review"]
+        missing += [f"finding: {first_line(f['body'])}" for f in pending]
+        missing.append("the review status")
+        raise incomplete(error, url, missing) from error
 
 
 def commit_id(text):
@@ -408,7 +580,13 @@ def main(argv):
         for line in act(args):
             print(line, flush=True)
             last = line
-    except (run.CommandError, Refused, OSError, ValueError) as error:
+    except (
+        run.CommandError,
+        Incomplete,
+        Refused,
+        OSError,
+        ValueError,
+    ) as error:
         print(error, file=sys.stderr)
         if isinstance(error, run.CommandError) and run.unsure(error):
             print(

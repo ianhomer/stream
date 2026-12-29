@@ -12,6 +12,28 @@ SHA = "a" * 40
 URL = "https://example.com/1"
 
 
+def pr_with(reviews=(), threads=(), comments=()):
+    """What the query for all of a PR gives."""
+
+    def listed(nodes):
+        return {"pageInfo": {}, "nodes": list(nodes)}
+
+    pr = {
+        "files": listed([]),
+        "reviews": listed(reviews),
+        "reviewThreads": listed(
+            {"id": "T", "path": path, "comments": listed([node])}
+            for path, node in threads
+        ),
+        "comments": listed(comments),
+    }
+    return json.dumps({"data": {"repository": {"pullRequest": pr}}})
+
+
+def is_lookup(command):
+    return any("reviewThreads(" in part for part in command)
+
+
 def act(*args, text=None, results=None):
     """The exit code, the output and each gh call with what it was sent.
 
@@ -21,6 +43,9 @@ def act(*args, text=None, results=None):
     calls = []
 
     def output(command, cwd=None, data=None, limit=None):
+        # A PR with nothing on it yet. Not kept, as it posts nothing
+        if is_lookup(command):
+            return pr_with()
         calls.append((command, data and data.decode()))
         found = results.pop(0) if len(results) > 1 else results[0]
         if isinstance(found, Exception):
@@ -179,6 +204,216 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn(f"review: {URL}", printed)
         self.assertEqual(len(calls), 2)
+
+
+TIMED_OUT = run.TimedOut(["gh", "api"], run.LIMIT)
+REJECTED = run.CommandError(
+    ["gh"], 1, "gh: Line could not be resolved (HTTP 422)"
+)
+
+
+class GitHub:
+    """Holds what's posted to a PR, and can fail a post.
+
+    faults maps the number of a post, from 1, to the error it gives, and
+    whether it went through all the same.
+    """
+
+    def __init__(self, faults=None):
+        self.faults = faults or {}
+        self.posts = []
+        self.reviews, self.threads, self.comments = [], [], []
+        self.statuses = []
+        self.tries = 0
+
+    def node(self, body, **more):
+        url = f"{URL}#{len(self.posts)}"
+        self.posts.append(url)
+        return {
+            "url": url,
+            "body": body,
+            "viewerDidAuthor": True,
+            "createdAt": "2026-01-01T00:00:00Z",
+            **more,
+        }
+
+    def keep(self, path, payload):
+        if path.startswith("statuses/"):
+            self.statuses.append((path, payload["state"]))
+            return {}
+        node = self.node(payload["body"])
+        if path.endswith("/reviews"):
+            node["databaseId"] = len(self.posts)
+            node["submittedAt"] = "2026-01-01T00:00:00Z"
+            node["commit"] = {"oid": payload["commit_id"]}
+            self.reviews.append(node)
+            for c in payload["comments"]:
+                # Made before the review that holds it was submitted
+                inline = self.node(
+                    c["body"],
+                    createdAt="2025-12-31T23:59:59Z",
+                    pullRequestReview={"databaseId": node["databaseId"]},
+                )
+                self.threads.append((c["path"], inline))
+        elif path.startswith("pulls/"):
+            self.threads.append((payload["path"], node))
+        else:
+            self.comments.append(node)
+        return {"html_url": node["url"]}
+
+    def output(self, command, cwd=None, data=None, limit=None):
+        if is_lookup(command):
+            return pr_with(self.reviews, self.threads, self.comments)
+        path, payload = sent((command, data.decode()))
+        self.tries += 1
+        error, went_through = self.faults.pop(self.tries, (None, True))
+        found = self.keep(path, payload) if went_through else None
+        if error:
+            raise error
+        return json.dumps(found)
+
+    def review(self, text):
+        printed = io.StringIO()
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            mock.patch.object(run, "output", self.output),
+            mock.patch.object(run.time, "sleep"),
+            contextlib.redirect_stdout(printed),
+            contextlib.redirect_stderr(printed),
+        ):
+            file = Path(temp) / "text"
+            file.write_text(text)
+            arguments = ["review", "1", SHA, "--file", str(file)]
+            code = pr_actions.main(arguments)
+        return code, printed.getvalue()
+
+    def counts(self):
+        return len(self.reviews), len(self.threads), len(self.comments)
+
+
+class RecoveryTest(unittest.TestCase):
+    """Posts 1 to 4 are the review, a file finding, a PR one and the status."""
+
+    TEXT = review(
+        findings=[
+            {"path": "a.md", "line": 3, "body": "**TINY** inline"},
+            {"path": "a.md", "body": "**TINY** on the file"},
+            {"body": "**TINY** on the PR"},
+        ],
+        open=3,
+    )
+
+    def assert_complete(self, github):
+        self.assertEqual(github.counts(), (1, 2, 1))
+        self.assertEqual(github.statuses[-1], (f"statuses/{SHA}", "failure"))
+
+    def test_posts_once_what_may_have_gone_through(self):
+        for post in (1, 2, 3, 4):
+            for went_through in (True, False):
+                with self.subTest(post=post, went_through=went_through):
+                    github = GitHub({post: (TIMED_OUT, went_through)})
+                    code, printed = github.review(self.TEXT)
+                    self.assertEqual(code, 0, printed)
+                    self.assert_complete(github)
+
+    def test_a_second_run_posts_only_what_is_missing(self):
+        for post in (1, 2, 3, 4):
+            with self.subTest(post=post):
+                github = GitHub({post: (REJECTED, False)})
+                code, printed = github.review(self.TEXT)
+                self.assertEqual(code, 1)
+                self.assertEqual(github.statuses, [])
+                self.assertIn("run the same command again", printed)
+                code, printed = github.review(self.TEXT)
+                self.assertEqual(code, 0, printed)
+                self.assert_complete(github)
+
+    def test_an_older_comment_is_not_taken_for_a_finding(self):
+        for post, body, path in (
+            (2, "**TINY** on the file", "a.md"),
+            (3, "**TINY** on the PR", None),
+        ):
+            with self.subTest(body):
+                github = GitHub({post: (REJECTED, False)})
+                older = github.node(body, createdAt="2025-01-01T00:00:00Z")
+                if path:
+                    github.threads.append((path, older))
+                else:
+                    github.comments.append(older)
+                code, _ = github.review(self.TEXT)
+                self.assertEqual(code, 1)
+                code, printed = github.review(self.TEXT)
+                self.assertEqual(code, 0, printed)
+                self.assertNotIn(f"{older['url']} (already posted)", printed)
+                threads = 3 if path else 2
+                comments = 1 if path else 2
+                self.assertEqual(github.counts(), (1, threads, comments))
+
+    def test_says_what_was_and_was_not_posted(self):
+        github = GitHub({3: (REJECTED, False)})
+        code, printed = github.review(self.TEXT)
+        self.assertEqual(code, 1)
+        self.assertIn(f"Posted: the review, {URL}#0", printed)
+        self.assertIn("- finding: **TINY** on the PR", printed)
+        self.assertIn("- the review status", printed)
+        self.assertNotIn("- finding: **TINY** on the file", printed)
+        self.assertNotIn("- the review\n", printed)
+
+    def test_a_rejected_review_posts_nothing(self):
+        github = GitHub({1: (REJECTED, False)})
+        code, printed = github.review(self.TEXT)
+        self.assertEqual(code, 1)
+        self.assertEqual(github.tries, 1)
+        self.assertEqual(github.counts(), (0, 0, 0))
+        self.assertIn("Posted: nothing", printed)
+        self.assertIn("Fix the JSON", printed)
+
+    def test_gives_up_when_it_keeps_failing(self):
+        github = GitHub({1: (TIMED_OUT, False), 2: (TIMED_OUT, False)})
+        code, printed = github.review(self.TEXT)
+        self.assertEqual(code, 1)
+        self.assertEqual(github.tries, 2)
+        self.assertEqual(github.statuses, [])
+        self.assertIn("- the review\n", printed)
+
+    def test_posts_nothing_where_it_cannot_look(self):
+        github = GitHub()
+        github.output = mock.Mock(side_effect=TIMED_OUT)
+        code, printed = github.review(self.TEXT)
+        self.assertEqual(code, 1)
+        self.assertIn("Posted: nothing", printed)
+        for call in github.output.call_args_list:
+            self.assertTrue(is_lookup(call.args[0]))
+
+    def test_a_review_of_another_commit_or_author_does_not_count(self):
+        for name, change in {
+            "commit": {"commit": {"oid": "b" * 40}},
+            "author": {"viewerDidAuthor": False},
+            "draft": {"submittedAt": None},
+        }.items():
+            with self.subTest(name):
+                github = GitHub()
+                github.review(review())
+                github.reviews[0].update(change)
+                code, _ = github.review(review())
+                self.assertEqual(code, 0)
+                self.assertEqual(len(github.reviews), 2)
+
+    def test_a_line_finding_that_a_posted_review_lacks_is_posted(self):
+        github = GitHub()
+        github.review(review())
+        finding = {"path": "a.md", "line": 3, "body": "**TINY** new"}
+        code, printed = github.review(review(findings=[finding], open=1))
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(github.counts(), (1, 1, 0))
+
+    def test_posts_each_of_two_findings_that_say_the_same(self):
+        finding = {"body": "**TINY** same"}
+        text = review(findings=[finding, finding], open=2)
+        github = GitHub({3: (TIMED_OUT, False)})
+        code, printed = github.review(text)
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(github.counts(), (1, 0, 2))
 
 
 class ActionsTest(unittest.TestCase):
