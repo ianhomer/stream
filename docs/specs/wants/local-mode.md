@@ -2,7 +2,7 @@
 id: local-mode
 status: want
 date: 2026-12-27
-tags: [local, git, branch, review, findings, install, evals]
+tags: [local, git, branch, review, findings, install, state]
 ---
 
 # Take a change from request to reviewed without GitHub
@@ -13,9 +13,8 @@ The change, review and findings skills all work through a pull request on
 GitHub. A developer can't use them in a Git repository that isn't on GitHub, or
 before they're ready to share a branch.
 
-Someone who works on the skills needs to run the whole flow in evals and in
-local testing. Through GitHub, each run needs a real repository, an account and
-a network, and leaves a pull request behind.
+Someone who works on the skills needs to run the whole flow without GitHub, to
+[test](test-stream.md) and [evaluate](eval-stream.md) them.
 
 Where a branch does have a pull request, its team may already have a review
 process. A developer may want findings fixed without conflicting with it, or
@@ -64,14 +63,9 @@ adding to what others read.
   its configuration and the step log included. It writes to no other install's,
   and reads only the configuration in `user/primary/`, as below.
 - Every state folder is under `~/.local/state/stream/`, so that nothing in it
-  can be committed by mistake and it outlasts a worktree:
-
-  | Folder          | For                                       |
-  | --------------- | ----------------------------------------- |
-  | `user/primary/` | The install you work in, which is default |
-  | `tests/<uuid>/` | One test of the skills                    |
-  | `evals/<uuid>/` | One eval run                              |
-
+  can be committed by mistake and it outlasts a worktree.
+- The install you work in is the default, and its state folder is
+  `user/primary/`. Another install is given its own when it's made.
 - One setting moves the whole of `~/.local/state/stream/`, such as to where a
   sandbox can write. It replaces those for worktrees and the step log.
 - Worktrees and step logs from before this stay where they are.
@@ -81,40 +75,12 @@ adding to what others read.
   repositories of the same name don't share a folder for them.
 - A worktree shares the files of the main checkout it belongs to.
 
-### Tests and evals
-
-- One skill tests stream and another runs its evals. Each gives a run an install
-  and a state folder of its own.
-- All that's particular to tests and evals is in those two skills, and applies
-  only where they're installed.
-- Nothing else is aware of tests or evals. The other skills and their scripts
-  know only the mode, and the state folder and configuration they're given.
-- The Git repository that a run works on is in the run's state folder too, so
-  that everything the run touches is in one place. Its default branch is `main`.
-- A run uses local mode only, as its purpose is to test the skills, not GitHub.
-- A run is a separate agent session that uses the run's own install.
-- A run is fully autonomous within these bounds:
-  - it changes nothing outside its own state folder
-  - it sends nothing to a remote
-  - it merges nothing
-  - rounds of fixes and reviews are limited, as they are now
-  - what needs a decision from a person is left open and recorded, not guessed
-- Each has a clean up procedure, which removes the state folders of its own
-  runs. It runs only when you ask, so a finished run is there to look into.
-- Clean up lists the runs, with the age and result of each. It then removes
-  every finished one, or only those you name, and leaves any that's still going.
-- A run that hasn't finished, and shows no recent activity, is listed as
-  possibly crashed. It's removed only if you name it.
-- Clean up never touches `user/primary/`.
-
 ### The configuration
 
 - An install's choices, such as its mode and whether it's `stream` or
   `standalone`, are in a configuration file in its state folder.
 - A setting that isn't there comes from the configuration file in
   `user/primary/`. One that's in neither has a default.
-- The test and eval skills always set the mode to local, and the default branch
-  to `main`, in a run's own file. So neither is taken from `user/primary/`.
 - Installing again keeps the choices already made, unless you give new ones.
 
 ### The mode
@@ -142,8 +108,7 @@ adding to what others read.
 - Syncing with a remote, such as fetching. The local default branch may be
   behind `origin`.
 - Merging a branch automatically. A later version of this spec will look at it.
-- Testing the skills through GitHub, which is done another way.
-- What the test and eval skills check, and how they judge a run.
+- How the skills are tested and evaluated, which have specs of their own.
 - Sharing the file between machines or people.
 - Changing what a review checks.
 - Configuration for a single repository.
@@ -155,21 +120,13 @@ In a repository with no remote, you ask for a change and get a reviewed branch.
 One file tells you what changed and why, what was found, what was done about it
 and what's still open. Nothing has left your machine.
 
-An eval installs the skills in local mode with a state of its own, runs the same
-flow on a repository in that state, and judges the result from the branch and
-the file. Your own install and its state are as they were.
-
 # TODOs
 
-- Are the test and eval skills left out of an install unless you ask for them?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
   through a pull request, and
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
   lists what a review may do. Do they need changing first, to allow a branch
   with no pull request and writing the file?
-- [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
-  says that an agent MUST NOT attempt to run fully autonomously. It has to allow
-  a test or eval run, within the bounds above, before this can be agreed.
 - Remembering `stream` or `standalone` goes against
   [STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md), and
   the new worktree folder and setting against
