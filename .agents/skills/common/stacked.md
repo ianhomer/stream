@@ -32,9 +32,13 @@ If the base's PR was closed without merging, ask the user what to do.
 
 If `<base>` is `<default>`, GitHub may have pointed a stacked PR there when it
 deleted the merged branch. Run `pr.py list --base <default> --state merged`, and
-leave out any from a fork. If `git rev-list origin/<default>..HEAD` lists the
-`headRefOid` of one, the PR still carries its commits, so do steps 2 and 3, with
-`<default>` as the new base.
+leave out any from a fork. The PR still carries the commits of one if both of
+these hold, so then do steps 2 and 3, with `<default>` as the new base:
+
+- `git rev-list origin/<default>..HEAD` lists its `headRefOid`
+- `git merge-base --is-ancestor <merge-commit> HEAD` fails, where
+  `<merge-commit>` is the `oid` of its `mergeCommit`. Once this succeeds, the
+  branch already has the merge.
 
 ## After you push to a branch with PRs on it
 

@@ -21,7 +21,10 @@ VIEW = (
     "author,isCrossRepository,title,body"
 )
 
-LISTED = "number,url,state,headRefName,headRefOid,baseRefName,isCrossRepository"
+LISTED = (
+    "number,url,state,headRefName,headRefOid,baseRefName,isCrossRepository,"
+    "mergeCommit"
+)
 
 RESOLVE = """mutation($id:ID!){
   resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}"""

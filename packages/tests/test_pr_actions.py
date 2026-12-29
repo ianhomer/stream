@@ -246,12 +246,13 @@ class ActionsTest(unittest.TestCase):
         command = calls[0][0]
         self.assertEqual(command[3:7], ["--head", "b", "--state", "all"])
 
-    def test_lists_the_merged_prs_with_their_heads(self):
+    def test_lists_the_merged_prs_with_their_heads_and_merges(self):
         args = ("list", "--base", "main", "--state", "merged")
         _, _, calls = act(*args, results=["[]"])
         command = calls[0][0]
         self.assertEqual(command[command.index("--state") + 1], "merged")
         self.assertIn("headRefOid", command[-1].split(","))
+        self.assertIn("mergeCommit", command[-1].split(","))
 
     def test_lists_only_for_one_branch(self):
         for args in (("list",), ("list", "--base", "a", "--head", "b")):
