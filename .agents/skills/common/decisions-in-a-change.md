@@ -29,24 +29,11 @@ Where records are kept outside the repository, follow
 - Where the change makes a record untrue without reversing it, such as by moving
   a file it names, correct those facts in the repository's way.
 - End a decision only where the user asked, or where the
-  [Safeguards](decision-records.md#safeguards) allow it without.
+  [Safeguards](decision-records.md#safeguards) allow it without. Approving the
+  PR [accepts that](acceptance.md#accepting-a-change).
 - Where the change fixes what a record exempts, read
   [Fixed exemptions](exemptions.md#fixed-exemptions).
-- [In a PR description](#in-a-pr-description) says what to say there.
+- [In a PR description](decision-records.md#in-a-pr-description) says what to
+  say there.
 - A change that `stream` picks, as in "do 5", can correct a record, but not add
   or end one.
-
-## In a PR description
-
-[PR description](pr-description.md#guardrails-specs-and-decisions) says how to
-list a record that the PR adds, changes or removes. Where the repository keeps
-records, also say in the Handover which of these apply:
-
-- **One-off:** the change goes against a decision that still stands, and the
-  user chose that. Name the record.
-- **Ended decision:** the user asked to end it, or it's a
-  [fixed exemption](exemptions.md#fixed-exemptions). Name the record, and say
-  which. Approving the PR [accepts it](acceptance.md#accepting-a-change).
-- **No record:** a choice has none, as the user chose to go without, records are
-  kept elsewhere, or it's unclear whether it needs one. Name the choice, and say
-  which.

@@ -3,8 +3,10 @@
 Why things are the way they are, one decision per file.
 
 The [shared defaults](../../.agents/skills/common/decision-records.md#defaults)
-say which choices need a record, how records guide a change or review, and when
-one moves to the [archive](archive). This page adds only what's our own.
+say which choices need a record and when one moves to the [archive](archive).
+The pages for [a change](../../.agents/skills/common/decisions-in-a-change.md)
+and [a review](../../.agents/skills/common/decisions-in-a-review.md) say how
+records guide each. This page adds only what's our own.
 
 ## Format
 

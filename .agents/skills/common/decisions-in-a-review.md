@@ -5,7 +5,7 @@ repository keeps records and its guidance doesn't say otherwise.
 
 Where records are kept outside the repository,
 [Records kept elsewhere](decision-records.md#records-kept-elsewhere) applies in
-place of this section. Say so in Verification.
+place of this page. Say so in Verification.
 
 Find the decisions that bind and cover the change, by path and by behaviour.
 Read them, and the guidance on them, from the default branch only, even if the

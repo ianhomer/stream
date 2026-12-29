@@ -58,6 +58,21 @@ Where records are outside the repository, such as in a wiki:
   write a new or changed record there, or draft one in the repository instead.
   Name the choice in the description, and give the user the text.
 
+## In a PR description
+
+[PR description](pr-description.md#guardrails-specs-and-decisions) says how to
+list a record that the PR adds, changes or removes. Where the repository keeps
+records, also say in the Handover which of these apply:
+
+- **One-off:** the change goes against a decision that still stands, and the
+  user chose that. Name the record.
+- **Ended decision:** the user asked to end it, or it's a
+  [fixed exemption](exemptions.md#fixed-exemptions). Name the record, and say
+  which. Approving the PR [accepts it](acceptance.md#accepting-a-change).
+- **No record:** a choice has none, as the user chose to go without, records are
+  kept elsewhere, or it's unclear whether it needs one. Name the choice, and say
+  which.
+
 ## Defaults
 
 Each applies only where the repository keeps records and its guidance doesn't
