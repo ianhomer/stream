@@ -91,6 +91,25 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    A change that the PR makes to a rule is under review like any other.
 
+   **Specs.** If `AGENTS.md` on the default branch says where specs are, find
+   the ones that bind and cover the change. If it doesn't, skip this.
+
+   - Follow the guide there on how to find specs and which ones bind. Without
+     one, a spec that covers the change binds unless it says it isn't agreed.
+   - Look by the paths that the PR changes, added files included.
+   - Look by the behaviour it changes too, as a spec can cover that without
+     naming its paths.
+   - Read specs from the default branch only, even if the PR edits, moves or
+     retires them. One that's only in the PR or its base branch doesn't bind, as
+     it isn't agreed yet.
+
+   To list a folder of them, then to search it:
+
+   ```bash
+   python3 <skill-dir>/pr-git.py <worktree> show origin/<default>:<folder>/
+   python3 <skill-dir>/pr-git.py <worktree> grep -n <pattern> origin/<default> -- <folder>
+   ```
+
 3. **Read the change.** The diff is in the output, or in the file it names if
    it's too big to print.
 4. **Review against every section** of `REVIEW.md`. If the repository has none,
@@ -140,6 +159,20 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      merges first.
    - **From another guide:** a decision record that the entry links.
 
+   **Conflicts with a spec.** Where the change goes against a requirement of a
+   spec that binds, that's a `RECOMMEND` finding. It's a `⚠️ BLOCK` only if it
+   breaches a guardrail too. Name the spec and quote the requirement.
+
+   Doing only part of what a spec wants isn't against it. Don't set out to prove
+   that the code meets the spec.
+
+   The finding stays open until one of these:
+
+   - the change is fixed
+   - the user declines it
+   - a change to the spec that settles it is merged to the default branch, not
+     only made in the PR
+
    **Guardrails, specs and decisions.** Whoever approves the PR approves these,
    so check that its description lists each one that the diff adds, changes or
    removes, as
@@ -161,7 +194,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 6. **Report using the review output template** from `REVIEW.md`: Verdict,
    Summary, Findings tagged `⚠️ BLOCK`, `RECOMMEND` or `TINY`, and Verification.
    Verification never says that tests or lint weren't run or are left to CI, as
-   that's understood.
+   that's understood. It names the specs you checked the change against, if any.
 7. **Post the review.** Write it to a JSON file and post it, which also sets the
    `review` status on the reviewed commit. That status says whether any findings
    are open. It isn't an approval, and it holds a merge back only where the
