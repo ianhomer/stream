@@ -207,6 +207,10 @@ removing its work list and changing its status. Closing edits the whole list, so
 make it a small change of its own, from the default branch. Never stack it on an
 item's PR, or open it while one is unmerged.
 
+Your run may end before every item's PR has merged. If so, say in your report on
+the last item that the spec still needs closing after they do. Also say how to
+ask for that: "close the `<name>` spec".
+
 ## Do picked changes
 
 "do 5 mini", "do 2 next", "do 3 optimise" or "do 3 safety" asks for changes
@@ -312,6 +316,7 @@ it.
 
    | The PR                                    | Next                                         |
    | ----------------------------------------- | -------------------------------------------- |
+   | Merged, and its spec is ready to close    | Offer to [close it](#build-a-spec), and stop |
    | Merged or closed                          | Stop                                         |
    | Has a merge conflict                      | Step 3, to resolve it                        |
    | Has a review underway                     | Wait if you started it, else say so and stop |
