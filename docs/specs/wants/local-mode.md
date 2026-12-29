@@ -102,8 +102,8 @@ adding to what others read.
 - A change keeps its mode through all its steps, in later sessions too, unless
   you say otherwise. Choosing a mode for one change doesn't switch any other
   that's under way.
-- An install in local mode can't use a GitHub connection at all, even if you ask
-  or one is there. Its scripts refuse to. Only its instructions stop the agent
+- An install in local mode never uses a GitHub connection, even if you ask or
+  one is there. Its scripts refuse to. Only its instructions stop the agent
   running `gh` or `git push` itself.
 - It's clear which mode an install has, and which one a change is using.
 - Working through GitHub stays as it is now.
