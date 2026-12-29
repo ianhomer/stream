@@ -162,8 +162,11 @@ Review it as [Is a spec ready](ready.md) says, each time the user asks, then:
    as a follow-up, to write in the clear fixes and their answers, and list any
    question still open as a prerequisite.
 
-   A `wip` or `active` spec takes no prerequisites, whatever step 1 says. Leave
-   what an open question is about as it is, and report the question.
+   A spec whose work has started takes no prerequisites, whatever step 1 says,
+   unless the repository's guide says otherwise. Before `implement-change`
+   writes a gap's fix into one, here or when asked to get it ready, ask the user
+   about that gap and the fix. Leave what they haven't settled as it is, and
+   report it.
 3. Take its PR through the other steps, like any other.
 4. Report what the user needs to settle. Say that merging the PR agrees the
    spec, once no prerequisites are left.
