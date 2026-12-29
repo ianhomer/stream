@@ -86,6 +86,9 @@ adding to what others read.
   state folder.
 - A setting that isn't there comes from the configuration file in
   `user/primary/`. One that's in neither has a default.
+- The mode of a test or eval is never taken from `user/primary/` or a default,
+  as it could then push to GitHub by accident. With no mode of its own, it isn't
+  installed, and nothing runs.
 - Installing again keeps the choices already made, unless you give new ones.
 
 ### The mode
@@ -137,8 +140,6 @@ file. Your own install and its state are as they were.
   only `stream` runs other skills?
 - Which mode applies where neither configuration file says? GitHub would keep
   what happens now.
-- Can a test or eval take its mode from `user/primary/`? If it's meant to be
-  local but doesn't say so, it could then push to GitHub.
 - Does the choice between `stream` and `standalone` go in the configuration too?
   [STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md)
   rejected remembering it, as there was no state to keep it in.
