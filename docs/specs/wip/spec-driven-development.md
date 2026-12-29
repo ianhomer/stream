@@ -91,13 +91,11 @@ A new session builds what was agreed, without being told it again.
 
 ## Work
 
-1. **Making a change:** `implement-change` finds the specs that bind and cover
-   the change, where `AGENTS.md` says they are, and keeps to them.
-2. **Reviewing a change:** `review-pr` checks it against those specs on the
+1. **Reviewing a change:** `review-pr` checks it against those specs on the
    default branch, and quotes the requirement that it goes against.
-3. **Starting from a request:** `stream` judges whether a request needs a spec,
+2. **Starting from a request:** `stream` judges whether a request needs a spec,
    and opens a pull request for the spec first where it does.
    [Change workflow](../active/change-workflow.md) is updated to allow for that.
-4. **Checking specs:** `/check alignment` goes by which specs bind, not which
+3. **Checking specs:** `/check alignment` goes by which specs bind, not which
    are agreed, and flags vague ones. `/check next` offers the wants that are
    ready to start.

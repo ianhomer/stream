@@ -67,6 +67,24 @@ its own.
   PR, branch from that PR's branch, use it as the `--base`, and say so in the
   description.
 
+## Specs
+
+If the repository's `AGENTS.md` says where its specs are, follow the guide there
+on how to find them and which ones bind. If it doesn't, skip this section.
+
+- Before you edit, read each spec that binds and covers the change, and keep to
+  it. Look for both of these, and look again if the change grows:
+  - the paths you'll change, including files you'll add
+  - the behaviour you'll change, as a spec can cover it without naming its paths
+- If the request goes against one that binds, leave that part undone. Ask about
+  it in the report, naming the spec and quoting the requirement. Don't change
+  the spec to fit.
+- If the user asked to change the spec, do so. List it in the description, as
+  [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
+  says.
+- If the change completes an item of a spec's work, update the spec in the same
+  PR, as the guide says.
+
 ## Steps
 
 1. **Check the starting point.** Run `git worktree list`, and remove the
@@ -104,8 +122,9 @@ its own.
    [Code that someone else wrote](../common/others-code.md) says, then use
    `origin/<that-branch>` in place of `origin/<default>`.
 
-4. **Make the change.** Keep it to what was asked. Mention other problems you
-   notice rather than fixing them.
+4. **Make the change.** First find the [specs](#specs) that it has to keep to.
+   Keep it to what was asked. Mention other problems you notice rather than
+   fixing them.
 5. **Verify** the change, as [Verify](../common/verify.md) says.
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
