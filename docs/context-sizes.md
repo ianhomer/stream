@@ -21,9 +21,10 @@ Nothing checks that you did, so the figures can be out of date.
   a character outside ASCII, such as `⚠️`, takes several bytes.
 - **Tokens (est.):** bytes divided by 4, rounded. It's an estimate, not a
   tokeniser's count, so use it to compare, not to bill.
-- **A case:** the sum of the whole files it loads, each counted once. That's the
-  skill's `SKILL.md`, front matter included, the agent definition for a skill
-  that runs in a subagent, and the pages the case has the agent follow.
+- **A case:** the sum of the whole files it loads, each counted once:
+  - the skill's `SKILL.md`, front matter included
+  - the agent definition, for a skill that runs in a subagent
+  - the pages that the case has the agent follow
 - **One context:** `stream` counts only its own. The other skills it runs load
   theirs in subagents, which their own rows count. `check` is the exception, as
   it runs in the same context, so `"do 5 mini"` counts it.

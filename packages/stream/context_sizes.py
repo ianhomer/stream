@@ -298,5 +298,12 @@ def main(argv, root=ROOT, cases=CASES):
     except (OSError, ValueError) as error:
         print(f"Can't update {DOC}: {error}", file=sys.stderr)
         return 1
+    except KeyError as error:
+        print(
+            f"Can't update {DOC}: {error.args[0]} is listed in a case but "
+            "is gone. Update CASES in packages/stream/context_sizes.py",
+            file=sys.stderr,
+        )
+        return 1
     print(f"Updated {DOC}")
     return 0

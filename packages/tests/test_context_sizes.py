@@ -84,6 +84,16 @@ class RenderTest(unittest.TestCase):
             self.assertEqual(context_sizes.main([], self.root, []), 1)
         self.assertIn(context_sizes.START, errors.getvalue())
 
+    def test_says_which_listed_page_is_gone(self):
+        text = f"{context_sizes.START}\n{context_sizes.END}\n"
+        self.write(str(context_sizes.DOC), text)
+        case = ("a", "Ordinary", (".agents/skills/a/gone.md",))
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors):
+            self.assertEqual(context_sizes.main([], self.root, [case]), 1)
+        self.assertIn(".agents/skills/a/gone.md", errors.getvalue())
+        self.assertIn("CASES", errors.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
