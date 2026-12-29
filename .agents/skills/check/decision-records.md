@@ -3,10 +3,6 @@
 These are [defaults](../common/decision-records.md#defaults). Each applies only
 where the repository keeps records and its guidance doesn't say otherwise.
 
-Where records are kept outside the repository, follow
-[Records kept elsewhere](../common/decision-records.md#records-kept-elsewhere)
-too.
-
 - Read the records that bind. The repository's guidance says which do, and
   [the defaults](../common/decision-records.md#statuses-and-the-archive) fill
   what it leaves unsaid.

@@ -7,9 +7,6 @@ For making a change, a fix for a finding included.
 These are [defaults](decision-records.md#defaults). Each applies only where the
 repository keeps records and its guidance doesn't say otherwise.
 
-Where records are kept outside the repository, follow
-[Records kept elsewhere](decision-records.md#records-kept-elsewhere) too.
-
 - Before you edit, read each decision that binds and covers the change, and keep
   to it. Look by the paths and the behaviour you'll change, and look again if
   the change grows.

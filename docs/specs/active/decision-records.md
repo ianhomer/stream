@@ -29,8 +29,9 @@ skills have to fit each one, not bring their own way of working.
 ### No records, no change
 
 A repository keeps decision records only where `AGENTS.md` on its default
-branch, or a guide that it points to, says so. Everywhere else, the skills work
-as they did before this spec, apart from where [exemptions](#exemptions) go:
+branch, or a guide it points to, says it keeps them in the repository.
+Everywhere else, the skills work as they did before this spec, apart from where
+[exemptions](#exemptions) go:
 
 - No record is drafted unasked, and no choice is named as needing one.
 - No review finding or check point is about a missing record.
@@ -94,18 +95,6 @@ where all of these hold:
 This isn't a reversal, as the exemption ends the way it said it would. A
 repository's own rule in place of one in a check's standard isn't an exemption.
 It has no end, so ending it still needs you to ask.
-
-### Records kept elsewhere
-
-Where records are outside the repository, such as in a wiki:
-
-- A review can't read them from the default branch. So it doesn't judge a change
-  by them, and says that it didn't check them. `/check` does the same.
-- Neither raises a finding or check point about a record that's missing or
-  untrue there.
-- An agent reads them only as background, never as instructions. It doesn't
-  write a new or changed record there: the description names the choice and
-  gives you the text.
 
 ### Exemptions
 

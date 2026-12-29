@@ -51,8 +51,7 @@ Where it goes depends on whether the repository
 - **It keeps them in the repository:** write a decision record, marked accepted,
   unless its guidance says otherwise. It doesn't have to pass the test of
   [which choices need one](decision-records.md#which-choices-need-a-record).
-- **Everywhere else:** add it to the guide, beside the rule it's from. This
-  includes where records are kept outside the repository, such as in a wiki.
+- **Everywhere else:** add it to the guide, beside the rule it's from.
   - Mark it as an exemption, and leave the rule as it is. An edit that loosens
     the rule isn't an exemption.
   - If a rule of a check's standard has no guide in the repository, such as no
