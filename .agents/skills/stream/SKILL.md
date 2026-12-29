@@ -158,9 +158,12 @@ Review it as [Is a spec ready](ready.md) says, each time the user asks, then:
 2. Review the PR's version as [Is a spec ready](ready.md) says. If you reviewed
    the spec before this change, cover only what changed.
 
-   Ask the user the questions it raises. Then run step 1 again as a follow-up,
-   to write in the clear fixes and their answers, and list any question still
-   open as a prerequisite.
+   If it finds gaps, ask the user the questions it raises. Then run step 1 again
+   as a follow-up, to write in the clear fixes and their answers, and list any
+   question still open as a prerequisite.
+
+   A `wip` or `active` spec takes no prerequisites, whatever step 1 says. Leave
+   what an open question is about as it is, and report the question.
 3. Take its PR through the other steps, like any other.
 4. Report what the user needs to settle. Say that merging the PR agrees the
    spec, once no prerequisites are left.

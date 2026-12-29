@@ -36,9 +36,11 @@ that wasn't wanted, or that was ruled out.
   size of the change, or go without one.
 - A spec is agreed, and ready to start, once it has no outstanding prerequisites
   and the pull request that says so is approved and merged.
-- Asking whether a spec is ready, or to get it ready, gets it reviewed for
-  whether it's robust and complete for its need. Each gap is settled in the
-  spec, or is a prerequisite until it is. Only asking changes nothing.
+- Where the `stream` skill is installed, asking whether a spec is ready, or to
+  get it ready, gets it reviewed for whether it's robust and complete for its
+  need. In a want, each gap is settled in the spec, or is a prerequisite until
+  it is. In a `wip` or `active` spec, you're asked about each gap, and the spec
+  stays as it is until you settle it. Only asking changes nothing.
 - A change is made with the specs that cover it, and a review says where it goes
   against one that binds. That's a **RECOMMEND** finding, so it's open until one
   of these:
