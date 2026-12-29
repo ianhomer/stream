@@ -77,10 +77,12 @@ A change to the exemption process is made in one place.
 
 ## Work
 
-- **W1 One place:** how an exemption is made, accepted, recorded and judged
-  moves to one place of its own, and works as it does now.
-- **W2 The choice:** you choose at install whether exemptions are allowed, which
-  is the default. Reviews and checks say which it is.
-- **W3 Turned off:** no skill offers, asks for, records or accepts an exemption,
-  and a breach is fixed or the guide is changed. The active specs that mention
-  exemptions allow for that.
+- [ ] **W1 One place:** how an exemption is made, accepted, recorded and judged
+      moves to one place of its own, and works as it does now.
+
+- [ ] **W2 The choice:** you choose at install whether exemptions are allowed,
+      which is the default. Reviews and checks say which it is.
+
+- [ ] **W3 Turned off:** no skill offers, asks for, records or accepts an
+      exemption, and a breach is fixed or the guide is changed. The active specs
+      that mention exemptions allow for that.

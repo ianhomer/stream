@@ -65,10 +65,14 @@ worktrees there, with no failed attempt and nothing left behind.
 
 ## Work
 
-- **W1 Installing:** the install works for any harness, with Claude Code first.
-- **W2 Choosing models:** you can choose the model for each job, the reviewer's
-  included, without changing this repository.
-- **W3 Reviewing without subagents:** a review can run in the session, under the
-  same safety rules.
-- **W4 Trying another harness:** a change and its review run end to end in one
-  other than Claude Code, and what stops them is fixed.
+- [ ] **W1 Installing:** the install works for any harness, with Claude Code
+      first.
+
+- [ ] **W2 Choosing models:** you can choose the model for each job, the
+      reviewer's included, without changing this repository.
+
+- [ ] **W3 Reviewing without subagents:** a review can run in the session, under
+      the same safety rules.
+
+- [ ] **W4 Trying another harness:** a change and its review run end to end in
+      one other than Claude Code, and what stops them is fixed.

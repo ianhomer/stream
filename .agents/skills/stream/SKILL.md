@@ -182,18 +182,30 @@ A spec is agreed once the version on the default branch has no prerequisites
 left, unless the repository's guide says otherwise. If it isn't agreed, say
 what's left and don't build it, unless the user chooses to go without.
 
-Take the work it lists, or the part asked for, one item at a time, in sequence.
-Each item is its own change and PR, through all the steps before the next
-starts. With the first, have `implement-change` mark the spec as started, as the
-repository's guide says.
+Take the work it lists as not done, or the part asked for, one item at a time,
+in sequence. Each item is its own change and PR, through all the steps before
+the next starts. With the first, have `implement-change` mark the spec as
+started, as the repository's guide says.
 
-Don't wait for an item to merge before you start the next:
+Each item's PR marks its own item as done, in the format that the repository's
+guide sets, and changes nothing else in the work list. Whether the next item can
+start before that PR merges depends on the list:
 
-- If it needs an earlier unmerged item, stack it on that PR. Give
-  `implement-change` the PR's number and branch.
-- If not, branch it from the default branch.
-- Once an earlier item merges, take the default branch into the later PRs, as
-  each edits the spec's work list.
+- **Done items stay, with a blank line between items:** don't wait for the
+  merge, as the PRs don't conflict over the list.
+  - If the next item needs an earlier unmerged one, stack it on that PR. Give
+    `implement-change` the PR's number and branch.
+  - If not, branch it from the default branch.
+  - Take the default branch into a later PR only where the two conflict, such as
+    over other files.
+- **Done items are removed, or items are on touching lines:** PRs side by side
+  would conflict. Branch each item from the default branch, once the PR before
+  has merged. Until then, report that the next item waits for that merge.
+
+Once every item's PR has merged, close the spec as the guide says, such as by
+removing its work list and changing its status. Closing edits the whole list, so
+make it a small change of its own, from the default branch. Never stack it on an
+item's PR, or open it while one is unmerged.
 
 ## Do picked changes
 

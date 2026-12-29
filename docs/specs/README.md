@@ -55,9 +55,9 @@ A want ends with two more sections:
   bullet each, such as a question to settle or a change to make elsewhere. Once
   one is done, write any answer into the spec and remove the bullet. When none
   are left, write "None."
-- **Work:** the changes that build it, listed in the order to do them, each with
-  its own [ID](#work-item-ids). Each is likely to be one task, and one change to
-  the repository.
+- **Work:** the changes that build it, as a [task list](#work-items) in the
+  order to do them. Each is likely to be one task, and one change to the
+  repository.
 
 It's agreed, and ready to start, once a merged version has both sections and no
 prerequisites left. Nothing is built from it before then.
@@ -67,28 +67,39 @@ In a want, settle each in the spec, or list it as a prerequisite until it's
 settled. In a `wip` or `active` spec, you're asked about each one, and the spec
 stays as it is until you settle it.
 
-## Work item IDs
+## Work items
 
-Give each work item an ID, `W1`, `W2`, `W3` and so on, in a bulleted list, not a
-numbered one:
+List work items as unticked tasks, with a blank line between them:
 
 ```markdown
-- **W1 Short name:** what the change does.
+- [ ] **W1 Short name:** what the change does.
+
+- [ ] **W2 Short name:** what the change does.
 ```
+
+The change that completes an item ticks its box, `- [x]`, and changes nothing
+else in the list. Ticked items stay until the spec is met. With the blank lines,
+that lets PRs built side by side merge without a conflict.
+
+### Work item IDs
+
+Give each work item an ID, `W1`, `W2`, `W3` and so on.
 
 An ID is unique within its file, and doesn't change. The item's details can, but
 not its general purpose: for a different purpose, add a new item.
 
 A new item takes the next number, wherever it goes in the list. Never reuse an
-ID, even once its item is removed. The highest one used may no longer be in the
-file, so check the file's git history, from before any move too.
+ID, even once its item is removed. Some specs have had items removed, so check
+the file's git history for the highest, from before any move too.
 
 ## Work in progress
 
 When work on a want starts, make it `wip` and remove its Prerequisites section.
-Its Work section lists what's still to do, so remove each item in the change
-that completes it. Once the spec is met, remove the section and make it
-`active`.
+[Tick each item](#work-items) in the change that completes it.
+
+Once every item's change has merged, and the spec is met, remove the Work
+section and make it `active`. Do that in a small change of its own, from the
+default branch, as it would conflict with any item's change still open.
 
 ## Retired
 
