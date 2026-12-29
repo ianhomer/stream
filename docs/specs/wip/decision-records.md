@@ -271,17 +271,22 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W7 Making a change:** `implement-change` follows the shared rules.
-- **W8 Addressing findings:** `address-findings` does the same in its fixes, and
-  leaves a one-off's finding for you to decline.
-- **W9 Allowing reversals:** safe-agents says that a review judges only by the
-  default branch. Amend it to pass [reversals](#reversals). It needs no new
-  record, as the spec holds the rule.
-- **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews the
-  records that a change adds or edits, and lists reversals. Remove the log's
-  note that a review doesn't pass one.
-- **W11 Checking and picking changes:** `check` and `stream` go by the
-  repository's own guidance on which decisions bind. `/check alignment` and "do
-  N" changes follow the defaults above.
-- **W12 Trying it:** [TESTING.md](../../../TESTING.md) says how to try the
-  skills in each kind of repository that [Success](#success) lists.
+- [ ] **W7 Making a change:** `implement-change` follows the shared rules.
+
+- [ ] **W8 Addressing findings:** `address-findings` does the same in its fixes,
+      and leaves a one-off's finding for you to decline.
+
+- [ ] **W9 Allowing reversals:** safe-agents says that a review judges only by
+      the default branch. Amend it to pass [reversals](#reversals). It needs no
+      new record, as the spec holds the rule.
+
+- [ ] **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews
+      the records that a change adds or edits, and lists reversals. Remove the
+      log's note that a review doesn't pass one.
+
+- [ ] **W11 Checking and picking changes:** `check` and `stream` go by the
+      repository's own guidance on which decisions bind. `/check alignment` and
+      "do N" changes follow the defaults above.
+
+- [ ] **W12 Trying it:** [TESTING.md](../../../TESTING.md) says how to try the
+      skills in each kind of repository that [Success](#success) lists.
