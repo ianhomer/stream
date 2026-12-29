@@ -11,6 +11,8 @@ Recommend the changes most worth making to the repository.
    safety gaps, unmet requirements, faults, fixes that keep coming back and
    friction for users.
 
+   Include each spec that's [ready to start](#ready-specs).
+
    Use the points from any check already run in this conversation. Don't run the
    other checks just for this.
 3. **Leave out work in flight.** Find the open PRs as [open](open.md#open-prs)
@@ -21,8 +23,17 @@ Recommend the changes most worth making to the repository.
 
    Also leave out what the user has
    [declined](../common/acceptance.md#declined-findings), and what a guardrail
-   or a spec rules out.
+   or a spec that binds rules out.
 4. **Confirm each one** by reading the files it's about.
+
+## Ready specs
+
+A spec is ready to start when it's agreed and no work on it has begun, as the
+repository's guide to specs says. Without a guide, it's agreed once nothing in
+it is left to settle first.
+
+Judge it by the default branch as last fetched, with
+`git show origin/<default>:<path>`, not by the checkout.
 
 ## Report
 
@@ -34,6 +45,10 @@ to keep the IDs. For each, give:
 - why it's worth making now, with `file:line` or a link as evidence
 - its size: small, medium or large
 - what has to be agreed first, such as a spec or a decision
+
+For a ready spec, say that it's ready, and give the first item of its work as
+the change. For one that isn't, say what has to be settled first, and don't
+offer it as ready. If any ready specs aren't listed, say how many.
 
 Say what you didn't look at. These are recommendations, not failures, so don't
 report `OK` or `FIX`.
