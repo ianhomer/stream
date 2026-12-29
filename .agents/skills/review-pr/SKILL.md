@@ -241,19 +241,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      them, whether in a thread, a review body or a PR comment. The status is
      `success` only when it's 0.
 
-   Give the user the review URL that it prints. If it fails, what it printed is
-   posted:
-   - If it printed no `review:` line and says it may have gone through, look for
-     the review with `pr-data.py <pr>` first. If it isn't there, run the same
-     command again.
-   - If it printed no `review:` line and GitHub rejected it, such as for a line
-     outside the diff, fix the JSON and run it again.
-   - If the review is posted but some of its findings or the status aren't,
-     don't run it again. Post the rest one at a time with
-     `pr.py comment <pr> --file <file>`, adding
-     `--path <file> --commit <reviewed-sha>` for one about a file in the diff,
-     and then set the status with
-     `pr.py result <reviewed-sha> --open <n> --url <review-url> --pr <pr>`.
+   Give the user the review URL that it prints. It checks what's already on the
+   PR, so running it again doesn't post twice. If it fails, do what it says.
 
 8. **Leave other commits alone.** Never set the status of a commit you didn't
    review. If the head has moved since step 1, still use the reviewed commit and

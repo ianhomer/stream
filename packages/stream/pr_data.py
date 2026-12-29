@@ -20,14 +20,14 @@ needs:
   - later review bodies
 PR comments are all printed."""
 
-THREAD_COMMENT = """databaseId createdAt viewerDidAuthor author{login}
+THREAD_COMMENT = """databaseId url createdAt viewerDidAuthor author{login}
   pullRequestReview{databaseId} body"""
 
 # What to ask for of each list, and whether to start from its end
 LISTS = {
     "files": ("path", False),
     "reviews": (
-        """databaseId submittedAt viewerDidAuthor
+        """databaseId url submittedAt viewerDidAuthor
         author{login} commit{oid committedDate} body""",
         True,
     ),
@@ -37,7 +37,7 @@ LISTS = {
           nodes{{ {THREAD_COMMENT} }} }}""",
         False,
     ),
-    "comments": ("createdAt viewerDidAuthor author{login} body", True),
+    "comments": ("url createdAt viewerDidAuthor author{login} body", True),
 }
 
 # At 100 a page, about 5,000 of each, far more than a reviewable PR has
