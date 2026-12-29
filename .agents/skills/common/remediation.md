@@ -20,6 +20,8 @@ conversation is lost, and the next check raises the point again.
   - what the repository does instead
   - who chose it and why
 
+  Recording it ends an exemption from the rule it replaces.
+
   If it goes in a guide or `AGENTS.md`, say so in the PR's Handover, with a
   link, so that the reviewer can't miss it.
 - A default branch that needs no check or approval to merge can't be accepted,

@@ -1,8 +1,8 @@
 # Exemptions
 
 An exemption is from one of the repository's guides, such as a guardrail or its
-voice: how one is made, accepted, recorded, judged and ended. The skills follow
-this page rather than saying it again.
+voice. This page says how one is made, accepted, recorded, judged and ended. The
+skills follow this page rather than saying it again.
 
 ## Making one
 
@@ -16,6 +16,8 @@ this page rather than saying it again.
   user explicitly asks to change it.
 - If it's long standing or wide ranging, [record it for good](#for-good) too.
   Always do so for one that accepts a point from `check`.
+- One for this change alone goes only in the description. Don't draft a decision
+  record for it unless the user asks.
 - Where the PR makes one, the [description's](pr-description.md#writing-it)
   Handover MUST start with it, marked ⚠️ **EXEMPTIONS** so that the reviewer
   can't miss it:
@@ -23,9 +25,6 @@ this page rather than saying it again.
   ```markdown
   ⚠️ **EXEMPTIONS** The rule, where, who asked for it and why. It ends when what it covers is fixed, or the rule is changed, and how. It is for this change alone, or is recorded for good, linked here: for a guardrail, in a PR that merges first.
   ```
-
-Recording the repository's own rule in place of one in a `check` standard ends
-an exemption from that rule.
 
 ## For good
 
