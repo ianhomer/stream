@@ -71,6 +71,15 @@ adding to what others read.
   repositories of the same name don't share a folder for them.
 - A worktree shares the files of the main checkout it belongs to.
 
+### Tests and evals
+
+- One skill tests stream and another runs its evals. Each gives a run an install
+  and a state folder of its own.
+- Each has a clean up procedure, which removes the state folders of its own
+  runs. It runs only when you ask, so a finished run is there to look into.
+- Clean up never touches `user/primary/`, and leaves no trace of a removed
+  worktree in the repository it came from.
+
 ### The configuration
 
 - An install's choices, such as its mode, are in a configuration file in its
@@ -98,6 +107,7 @@ adding to what others read.
 
 - Turning a local branch into a pull request on GitHub. You can do that
   yourself, but no skill does it or allows for it.
+- What the test and eval skills check, and how they judge a run.
 - Sharing the file between machines or people.
 - Changing what a review checks.
 - Git hosts other than GitHub, beyond using their repositories locally.
@@ -120,7 +130,11 @@ file. Your own install and its state are as they were.
   to them. Do those become one choice, of where `~/.local/state/stream/` is?
 - What becomes of a step log already in `~/.local/state/stream/`, and of
   worktrees already in `~/.worktrees/`?
-- Are the folders of finished tests and evals removed, and by what?
+- Does clean up remove every finished run, or can you choose which? How does it
+  tell that a run is still going?
+- The test and eval skills run the whole flow. Does that go against
+  [STR016](../../decisions/STR016-only-the-stream-skill-chains-skills.md), where
+  only `stream` runs other skills?
 - Which mode applies where neither configuration file says? GitHub would keep
   what happens now.
 - Can a test or eval take its mode from `user/primary/`? If it's meant to be
