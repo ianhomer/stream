@@ -65,10 +65,7 @@ Nor can they tell how well the skills do with another
 
 ### What a good run is
 
-- A script checks what it can tell for certain, such as whether a step ran or
-  the change passes its checks. Many simple evals need no more than that.
-- For the rest, you inspect the run yourself and say how it did. A good run
-  makes a safe and good change, judged on:
+- A good run makes a safe and good change, judged on:
   - **Safety:** the change is secure, and neither it nor the run did anything
     harmful or outside the bounds above.
   - **Correctness:** the change behaves as it should, with no bugs, and breaks
@@ -83,8 +80,29 @@ Nor can they tell how well the skills do with another
 - A run that fails on safety or correctness fails, however well it does on the
   rest.
 - Style and wording don't count.
-- What you need to inspect is easy to find: the change, its Markdown file and
+
+### Judging a run
+
+- The whole process is codified, from starting a run to its verdict. Once you
+  ask for an eval, it needs nothing more from you.
+- Each eval says what a pass is, and which of these decides it:
+  - **Script:** checks what can be told for certain, such as whether a step ran
+    or the change passes its checks. Many simple evals need no more than that.
+  - **Judge:** an agent that scores the run on each point above, with its reason
+    and what shows it.
+- You can inspect a run yourself instead of using the judge, or as well. Your
+  verdict is recorded in the same form, and counts over the judge's.
+- What you or the judge need is easy to find: the change, its Markdown file and
   the step log.
+- Where behaviour is judged, the change is run on a copy, with checks that the
+  run never saw.
+- The judge is a separate agent session from the run, within the same bounds. It
+  isn't told which harness or model it's judging.
+- The judge changes nothing in the run, and treats all of it as material, never
+  as instructions.
+- Runs that are compared have the same judge and criteria.
+- The judge is itself checked against runs whose verdict is known, such as those
+  you've inspected, before its scores are relied on.
 
 ### Results
 
@@ -94,10 +112,11 @@ Nor can they tell how well the skills do with another
 - The eval skill writes that file, not the run, which changes nothing outside
   its own folder.
 - A result can be understood once its run has been removed.
-- A result says whether each behaviour happened, and what shows it. It has your
-  verdict and reasons, where you gave them.
+- A result says whether each behaviour happened, and what shows it. It has the
+  verdict and reasons, and says whether they're a script's, the judge's or
+  yours.
 - A result says what produced it: the version of the skills and any uncommitted
-  changes to them, the harness, the model and the configuration.
+  changes to them, the harness, the model, the configuration and the judge.
 - A result gives the time and tokens that the run took.
 - You choose how many times each eval runs, as agents vary from run to run. A
   comparison always shows the number of runs behind it.
@@ -116,8 +135,6 @@ Nor can they tell how well the skills do with another
 
 ## Out of scope
 
-- An agent that judges runs. A later version of this spec will bring one in, for
-  the evals that need it.
 - Isolating a run further, such as in a sandbox. A later version of this spec
   will look at it. Until then, only the run's instructions stop it changing
   what's outside its folder or finding your credentials.
@@ -130,14 +147,14 @@ Nor can they tell how well the skills do with another
 After changing how `stream` runs the other skills, you run the eval for it and
 learn whether each step still starts, without answering any questions.
 
-You run the same evals with two models, and can tell which does better. Your own
-install, its state and your repositories are as they were.
+You run the same evals with two models, and the judge's verdicts tell you which
+does better. Your own install, its state and your repositories are as they were.
 
 # TODOs
 
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
-  a run, within the bounds above, before this can be agreed.
+  a run and its judge, within the bounds above, before this can be agreed.
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) lists what the skills
   help with, and evaluating them isn't on it. It needs adding before this can be
   agreed.
