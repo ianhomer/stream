@@ -1,0 +1,101 @@
+# Spec work
+
+What to do with a spec, once [Spec first](SKILL.md#spec-first) says which of
+these applies. A step here is one of the
+[stream skill's steps](SKILL.md#steps).
+
+## Check that a spec is ready
+
+Review it as [Is a spec ready](ready.md) says, each time the user asks, then:
+
+- **Asked whether it's ready:** report the verdict and the gaps, and offer to
+  put them right. It's a question, so change nothing.
+- **Asked to get it ready:** ask the user the questions it raises, and those
+  that its prerequisites list. Then [write the spec](#write-the-spec), giving
+  `implement-change` the gaps, the fixes and their answers.
+
+  Offer a separate PR for a prerequisite that's a change elsewhere. If there's
+  nothing to put right in the spec, report that instead of opening a PR.
+
+## Write the spec
+
+1. Run step 1 for the spec only. Tell `implement-change` to:
+   - build none of it
+   - follow the repository's guide to specs
+   - list what's still open as prerequisites, not guess the answers
+2. Review the PR's version as [Is a spec ready](ready.md) says. If you reviewed
+   the spec before this change, cover only what changed.
+
+   If it finds gaps, ask the user the questions it raises. Then run step 1 again
+   as a follow-up, to write in the clear fixes and their answers, and list any
+   question still open as a prerequisite.
+
+   A spec whose work has started takes no prerequisites, whatever step 1 says,
+   unless the repository's guide says otherwise. Before `implement-change`
+   writes a gap's fix into one, here or when asked to get it ready, ask the user
+   about that gap and the fix. Leave what they haven't settled as it is, and
+   report it.
+3. Take its PR through the other steps, like any other.
+4. Report what the user needs to settle. Say that merging the PR agrees the
+   spec, once no prerequisites are left.
+
+If a later answer or finding changes what the spec asks for, review that part
+again before you say that nothing is left to settle.
+
+Don't start building until the spec is agreed.
+
+## Build a spec
+
+A spec is agreed once the version on the default branch has no prerequisites
+left, unless the repository's guide says otherwise. If it isn't agreed, say
+what's left and don't build it, unless the user chooses to go without.
+
+Take the work it lists as not done, or the part asked for, one item at a time,
+in sequence. Each item is its own change and PR, through all the steps before
+the next starts. With the first, have `implement-change` mark the spec as
+started, as the repository's guide says.
+
+Each item's PR marks its own item as done, in the format that the repository's
+guide sets. It changes nothing else in the work list, unless it also
+[makes the spec active](#make-a-spec-active). Whether the next item can start
+before that PR merges depends on the list:
+
+- **Done items stay, with a blank line between items:** don't wait for the
+  merge, as the PRs don't conflict over the list.
+  - If the next item needs an earlier unmerged one, stack it on that PR. Give
+    `implement-change` the PR's number and branch.
+  - If not, branch it from the default branch.
+  - Take the default branch into a later PR only where the two conflict, such as
+    over other files.
+- **Done items are removed, or items are on touching lines:** PRs side by side
+  would conflict. Branch each item from the default branch, once the PR before
+  has merged. Until then, report that the next item waits for that merge.
+
+## Make a spec active
+
+Make a spec `active` once all its work is done and its requirements are met, as
+the repository's guide says. That may mean removing its work list and changing
+its status. The user may call this closing the spec.
+
+- **The user drops an item:** it counts as done, unless the guide says
+  otherwise. Tell `implement-change` which, and how to change any requirement
+  that only it would have met. If the user hasn't said how, ask.
+- **A requirement isn't met, though the work is done:** ask the user whether to
+  add a work item or change the requirement.
+
+Until the user has answered, leave the spec `wip`.
+
+Making it `active` edits the whole list, so it conflicts with any item's PR
+still open:
+
+- **Every other item is done on the default branch, or dropped:** have the last
+  item's PR make the spec `active` too. The guide must allow that, and the
+  requirements must be met.
+- **If not:** do it in a small change of its own, from the default branch, once
+  every item's PR has merged. Never stack it on an item's PR.
+
+Your run may end before the spec is `active`. If so, say in your report on the
+last item that it still needs that once every item's PR has merged.
+
+Also say how to ask for it: "make the `<name>` spec active". Name any dropped
+items, as in "make the `<name>` spec active, dropping W3".

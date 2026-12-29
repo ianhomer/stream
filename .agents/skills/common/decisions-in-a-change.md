@@ -32,7 +32,7 @@ Where records are kept outside the repository, follow
   [Safeguards](decision-records.md#safeguards) allow it without. Approving the
   PR [accepts that](acceptance.md#accepting-a-change).
 - Where the change fixes what a record exempts, read
-  [Fixed exemptions](exemptions.md#fixed-exemptions).
+  [Fixed exemptions](fixed-exemptions.md).
 - [In a PR description](decision-records.md#in-a-pr-description) says what to
   say there.
 - A change that `stream` picks, as in "do 5", can correct a record, but not add

@@ -11,14 +11,14 @@ Find the decisions that bind and cover the change, by path and by behaviour.
 Read them, and the guidance on them, from the default branch only, even if the
 PR edits, moves or ends them. The PR's own change to one doesn't change what you
 judge by, except as [Reversals](#reversals-in-a-review) and
-[fixed exemptions](../common/exemptions.md#fixed-exemptions) allow.
+[fixed exemptions](../common/fixed-exemptions.md) allow.
 
 The repository's guidance decides what's a finding about a decision, and which
 tag it gets. Where it doesn't say, each of these is a `RECOMMEND` finding:
 
 - The change goes against a decision, or ends one, and is neither a
   [reversal](../common/decision-records.md#reversals) that passes nor a
-  [fixed exemption](../common/exemptions.md#fixed-exemptions).
+  [fixed exemption](../common/fixed-exemptions.md).
 - It makes a choice that needs a record and has none.
 - It makes a record untrue and doesn't correct it.
 
@@ -52,15 +52,15 @@ Pass one that the PR marks accepted, though the PR isn't approved yet, as
 [Accepting a change](../common/acceptance.md#accepting-a-change) says.
 
 Where the change ends the record of an exemption, or fixes what one covers, read
-[Fixed exemptions](../common/exemptions.md#fixed-exemptions).
+[Fixed exemptions](../common/fixed-exemptions.md).
 
 ## Reversals in a review
 
 Pass a change that goes against a decision, or ends one, only where all the
 conditions in [Reversals](../common/decision-records.md#reversals) hold.
-[Fixed exemptions](../common/exemptions.md#fixed-exemptions) are apart from
-this. The branch isn't from a fork if `isCrossRepository` is `false` in the
-output of `pr.py view <pr>`.
+[Fixed exemptions](../common/fixed-exemptions.md) are apart from this. The
+branch isn't from a fork if `isCrossRepository` is `false` in the output of
+`pr.py view <pr>`.
 
 - A reversal covers that decision alone. It excuses nothing else, such as a
   breach of a guardrail, guide, spec or another decision.
@@ -68,7 +68,7 @@ output of `pr.py view <pr>`.
   reversal.
 - What a new record in the PR says isn't a rule to judge by until it's merged.
   One that records an exemption still counts as
-  [In a review](../common/exemptions.md#in-a-review) says.
+  [Exemptions in a review](exemptions.md) says.
 
 List each reversal that passes under `**Reversals:**`, so that whoever approves
 sees it. For each, give:

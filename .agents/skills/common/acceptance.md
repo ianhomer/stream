@@ -17,7 +17,7 @@ records and exemptions. The skills follow this page rather than saying it again.
 - You can draft any other decision record without being asked, but only where
   the repository [keeps them in it](decisions.md#when-this-applies).
 - End a decision only where the user asks, or where it's a
-  [fixed exemption](exemptions.md#fixed-exemptions).
+  [fixed exemption](fixed-exemptions.md).
 
 ## Declined findings
 
