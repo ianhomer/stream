@@ -236,7 +236,7 @@ The other 13 don't need a record of their own:
 | ------ | ---------------------------------- | ------------------------------------------------------ |
 | STR007 | Has a better home                  | G1 and [reusable-skills](../active/reusable-skills.md) |
 | STR011 | Has a better home                  | [safe-agents](../active/safe-agents.md)                |
-| STR022 | Has a better home                  | G7                                                     |
+| STR022 | Has a better home                  | G7 and `install.py`                                    |
 | STR025 | Has a better home                  | [repository-checks](../active/repository-checks.md)    |
 | STR014 | Cheap to undo, or a line is enough | `worktrees.py`                                         |
 | STR015 | Cheap to undo, or a line is enough | `step_log.py`                                          |
@@ -269,9 +269,6 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W4 Records not needed:** STR022 is the last of the ten in
-  [the table](#examples-of-the-level) that aren't part of another. Put its
-  missing reason in its better home, then mark it `not-needed` and archive it.
 - **W5 Records to fold in:** add what the last three in the table say to the
   records that take them in. Then mark them `superseded`, archive them and
   update what refers to them.

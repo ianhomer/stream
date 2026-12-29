@@ -44,6 +44,9 @@ def in_worktree(repo):
 
 def sources(repo):
     """What to install, as (source, directory name in the config) pairs."""
+    # This takes in common, which the skills share, as a copy in each would drift
+    # apart. It's beside them, not in .agents/common, as the path there from an
+    # installed skill depends on whether the skill's link is followed first.
     skills = sorted((repo / ".agents" / "skills").glob("[!.]*"))
     agents = sorted((repo / ".claude" / "agents").glob("[!.]*.md"))
     return [(s, "skills") for s in skills] + [(a, "agents") for a in agents]
