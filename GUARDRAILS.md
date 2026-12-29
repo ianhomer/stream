@@ -178,7 +178,8 @@ count as dependencies here.
 A check reports, so you can run it at any time without it changing anything.
 
 - The `check` skill, and every script it runs, MUST NOT change any state: no
-  file, Git ref, setting or anything on GitHub.
+  file, Git ref, setting or anything on GitHub. The one exception is that a
+  check MAY cache the app's sign-in token.
 
 ## G6. A review runs none of the code and changes none of it
 
@@ -216,3 +217,27 @@ to work without the others.
 
   Cherry-picking one then takes its own folder, its agent definition if it has
   one, the common folder and `packages/stream`.
+
+## G8. Manual mode takes one operation at a time
+
+You use `manual` mode, installed with `./install.py --mode manual`, to control
+each step yourself. This guardrail binds the skills and agents that it installs,
+and the scripts they run for these operations. It doesn't cover installing or
+setting up the GitHub App.
+
+- They MUST only do these operations:
+  - a check, which has no side effects and writes nothing, except that it may
+    cache the app's token
+  - implementing a change
+  - fixing findings
+  - reviewing a PR, sharing the findings only in the local session
+- They MUST NOT hand over from one of these operations to another. For example,
+  fixing findings MUST NOT start a review, and a review MUST NOT start fixing
+  its findings.
+- They MUST NOT post a review to a PR.
+
+This guards normal use, and isn't a security barrier. Once manual mode is saved,
+`pr.py` refuses `review`, `underway` and `result`, but `comment` and `reply`
+work, as fixing findings needs them. It doesn't stop an agent that sets out to
+get round it, such as by calling `gh`, editing the config or running
+`./install.py --mode stream`.
