@@ -19,6 +19,13 @@ that wasn't wanted, or that was ruled out.
   addition or change to what a user can rely on.
 - These need no spec of their own: a fix, a refactor, docs, or work that fits
   within the specs there are.
+- The agent judges from the request whether it needs a spec:
+  - **Probably not:** a few sentences bound it well, with a few quick questions
+    at most. Asking for it gets a pull request for the change, as now.
+  - **Probably:** it's bigger than that, or is likely to be delivered in steps.
+    Asking for it gets a pull request for the spec first.
+  - **In doubt:** the agent asks you.
+- You can always ask for a spec, whatever the size of the change.
 - A spec is agreed when the pull request that records it is approved and merged.
 - A change is made with the specs that cover it, and a review says where it goes
   against one.
@@ -51,9 +58,9 @@ A new session builds what was agreed, without being told it again.
 
 # TODOs
 
-- How does agreeing a spec first fit with
-  [change workflow](../active/change-workflow.md), where asking for a change is
-  enough to get a pull request?
+- [Change workflow](../active/change-workflow.md) says that asking for a change
+  is enough to get a pull request for it. It needs to allow for the spec coming
+  first.
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention specs.
   Does the intent need to widen before this is built?
 - Which statuses does a spec need besides `want` and `active`, such as `met` or
