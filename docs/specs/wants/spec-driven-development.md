@@ -35,8 +35,11 @@ that wasn't wanted, or that was ruled out.
 - A repository's `AGENTS.md` says where its specs are, and the skills look
   there. A review reads that from the default branch too.
 - For any part of the repository, you can find the specs that cover it.
-- A requirement can be referred to by name, so that a review can say which one a
-  change goes against.
+- Each requirement has a short ID, such as `R3`, so that a review can say which
+  one a change goes against.
+- An ID is best left as it is, but can change where there's a need. The
+  repository is the source of truth, as it stands at the time. So anything
+  outside it that names an ID may go out of date.
 - Each spec says enough to act on: what to aim for, and why.
 - A spec's open questions are listed, so you can see what's left to agree.
 - A spec's status says where it's up to, and whether it binds a change:
