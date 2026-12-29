@@ -14,12 +14,11 @@ records and exemptions. The skills follow this page rather than saying it again.
 - Don't add an exemption that the user didn't ask for, in a decision record or
   anywhere else. The same goes for a repository's own rule in place of a
   check's.
-- You can draft any other decision record without being asked. Do so only where
-  `AGENTS.md` on the default branch, or a guide that it points to, says that the
-  repository keeps them in it.
-- Follow that guidance on who writes a record and which choices need one. Where
-  it doesn't say which need one, draft one only if undoing the choice is likely
-  and costly, and its reason has no better home. In doubt, don't.
+- You can draft any other decision record without being asked, but only where
+  the repository [keeps them in it](decisions.md#when-this-applies).
+- [Its guidance](decisions.md#the-repositorys-way-wins) decides who writes a
+  record and which choices need one. Where it doesn't say, go by
+  [the defaults](decisions.md#which-choices-need-a-record). In doubt, don't.
 - End a decision only where the user asks.
 
 ## Declined findings

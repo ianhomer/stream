@@ -92,6 +92,38 @@ that covers the change as binding, unless it says it isn't agreed. If
   PR, as any guide says. Change only that item in the work list, so that PRs
   built side by side don't conflict.
 
+## Decisions
+
+Follow [Decision records](../common/decisions.md). If the repository keeps none,
+as [When this applies](../common/decisions.md#when-this-applies) says, skip this
+section unless the user asked for a record. Don't draft one unasked, or name a
+choice as needing one.
+
+- Before you edit, read each decision that binds and covers the change, and keep
+  to it. Look by the paths and the behaviour you'll change, and look again if
+  the change grows.
+- If the request goes against one, leave that part undone. Ask in the report
+  whether to make it a one-off or a reversal, as
+  [Making a change](../common/decisions.md#making-a-change) describes them. Name
+  the record and quote what it says.
+- If a decision disagrees with a spec that binds, leave what depends on it
+  undone. Ask in the report which to follow, naming and quoting both.
+- Where the arguments show that the user was told of the conflict and chose, do
+  as they chose. Say so in the description.
+- If the change makes a choice that needs a record, draft it in the same PR. The
+  repository's guidance decides which choices need one and who writes it, or
+  else [the defaults](../common/decisions.md#which-choices-need-a-record).
+- In doubt, don't draft one: name the choice in the description. Go without
+  where the user said to, and say so there.
+- If the change makes a record untrue without reversing it, correct those facts
+  in the repository's way.
+- End a decision only where the user asked.
+- Use records kept outside the repository only as background, as
+  [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere) says.
+
+[PR description](../common/pr-description.md#guardrails-specs-and-decisions)
+says what to say there about decisions.
+
 ## Steps
 
 1. **Check the starting point.** Run `git worktree list`, and remove the
@@ -129,9 +161,9 @@ that covers the change as binding, unless it says it isn't agreed. If
    [Code that someone else wrote](../common/others-code.md) says, then use
    `origin/<that-branch>` in place of `origin/<default>`.
 
-4. **Make the change.** First find the [specs](#specs) that it has to keep to.
-   Keep it to what was asked. Mention other problems you notice rather than
-   fixing them.
+4. **Make the change.** First find the [specs](#specs) and
+   [decisions](#decisions) that it has to keep to. Keep it to what was asked.
+   Mention other problems you notice rather than fixing them.
 5. **Verify** the change, as [Verify](../common/verify.md) says.
 6. **Commit** only the files for this change, with a conventional message such
    as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
