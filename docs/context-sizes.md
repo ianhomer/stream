@@ -73,12 +73,12 @@ otherwise.
 | `implement-change` | A refused push                                |    10 | 23,295 |         5,824 |
 | `implement-change` | Records kept                                  |     9 | 27,067 |         6,767 |
 | `implement-change` | Records kept, fixing what one exempts         |    10 | 28,402 |         7,100 |
-| `review-pr`        | Ordinary review                               |     4 | 16,105 |         4,026 |
-| `review-pr`        | Ordinary re-review                            |     5 | 20,675 |         5,169 |
-| `review-pr`        | A PR that changes a guardrail, spec or record |     5 | 19,965 |         4,991 |
-| `review-pr`        | A guide breach with no exemption entry        |     5 | 18,850 |         4,712 |
-| `review-pr`        | A PR that makes an exemption                  |     6 | 23,431 |         5,858 |
-| `review-pr`        | Records kept                                  |     6 | 25,402 |         6,350 |
+| `review-pr`        | Ordinary review                               |     4 | 16,207 |         4,052 |
+| `review-pr`        | Ordinary re-review                            |     5 | 20,777 |         5,194 |
+| `review-pr`        | A PR that changes a guardrail, spec or record |     5 | 20,067 |         5,017 |
+| `review-pr`        | A guide breach with no exemption entry        |     5 | 18,952 |         4,738 |
+| `review-pr`        | A PR that makes an exemption                  |     6 | 23,533 |         5,883 |
+| `review-pr`        | Records kept                                  |     6 | 25,504 |         6,376 |
 | `address-findings` | Ordinary run                                  |    10 | 27,479 |         6,870 |
 | `address-findings` | Declining a guide breach                      |    11 | 32,060 |         8,015 |
 | `address-findings` | Records kept                                  |    13 | 37,625 |         9,406 |
@@ -93,9 +93,9 @@ otherwise.
 
 | What                                    | Files |   Bytes | Tokens (est.) |
 | --------------------------------------- | ----: | ------: | ------------: |
-| Skill Markdown, in `.agents/skills/`    |    40 | 147,968 |        36,992 |
+| Skill Markdown, in `.agents/skills/`    |    40 | 148,070 |        37,018 |
 | Agent definitions, in `.claude/agents/` |     3 |   2,553 |           638 |
-| Both                                    |    43 | 150,521 |        37,630 |
+| Both                                    |    43 | 150,623 |        37,656 |
 
 ## Each file
 
@@ -131,7 +131,7 @@ otherwise.
 | `.agents/skills/common/workflow-protection.md`        |  2,273 |           568 |
 | `.agents/skills/common/worktrees.md`                  |  1,647 |           412 |
 | `.agents/skills/implement-change/SKILL.md`            |  8,989 |         2,247 |
-| `.agents/skills/review-pr/SKILL.md`                   | 13,587 |         3,397 |
+| `.agents/skills/review-pr/SKILL.md`                   | 13,689 |         3,422 |
 | `.agents/skills/review-pr/decision-records.md`        |  3,185 |           796 |
 | `.agents/skills/review-pr/exemptions.md`              |  2,745 |           686 |
 | `.agents/skills/review-pr/re-review.md`               |  4,570 |         1,142 |

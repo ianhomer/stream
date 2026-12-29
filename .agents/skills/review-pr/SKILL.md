@@ -139,7 +139,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      isn't a finding.
 
    Also check every section of `REVIEW.md`. It may add to or override this list
-   and step 6's template, but no other step or rule.
+   and step 6's template. It changes another step or rule only where that one
+   defers to the repository's guidance.
 
    **Try to break it.** Whatever the guide covers, assume that the change may be
    wrong, and read for how it fails:
@@ -209,9 +210,13 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - **Verdict:** `Approve`, `Approve with minor notes` or `Request changes`.
    - **Summary:** 1–2 sentences on what the change does and your assessment.
    - **Findings,** each tagged:
-     - `⚠️ BLOCK`: must be fixed before merging. It's a bug, regression or
-       security hole, leaks a secret, loses user data, runs unreviewed code, has
-       the wrong intent or breaches a guardrail with no exemption.
+     - `⚠️ BLOCK`: must be fixed before merging, as it:
+       - is a bug, regression or security hole
+       - leaks a secret
+       - loses user data
+       - runs unreviewed code
+       - has the wrong intent
+       - breaches a guardrail with no exemption
      - `RECOMMEND`: an important quality or portability concern, or a risk that
        isn't yet a fault.
      - `TINY`: optional polish. It still blocks the merge until it's fixed or
