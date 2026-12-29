@@ -95,6 +95,8 @@ Nor can they tell how well the skills do with another
 - A result says what produced it: the version of the skills and any uncommitted
   changes to them, the harness, the model and the configuration.
 - A result gives the time and tokens that the run took.
+- You choose how many times each eval runs, as agents vary from run to run. A
+  comparison always shows the number of runs behind it.
 - Results can be compared, across harnesses and models, and before and after a
   change to a skill.
 
@@ -129,8 +131,8 @@ install, its state and your repositories are as they were.
 
 # TODOs
 
-- Agents vary from run to run. How many runs make a result that can be relied
-  on?
+- Does a run start without your GitHub credentials, so that it can't push even
+  if it ignores its bounds?
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
   a run, within the bounds above, before this can be agreed.
