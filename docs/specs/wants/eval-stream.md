@@ -26,7 +26,8 @@ Nor can they tell how well the skills do with another
     as whether `stream` starts a review once a change is made.
   - **Comparing harnesses and models:** the same evals run with each, to see how
     well the skills do.
-- You can run one eval, some or all of them.
+- Evals run only when you ask, for one, some or all of them. An agent that's
+  verifying a change doesn't start them itself.
 - Simple evals are quick enough to run while you work on a change.
 - Evals aren't part of `make test` or CI, as
   [G3](../../../GUARDRAILS.md#g3-tests-are-isolated) says a test can't call a
@@ -75,6 +76,7 @@ Nor can they tell how well the skills do with another
 
 ## Out of scope
 
+- Running evals unasked. A later version of this spec may look at it.
 - Evaluating the skills through GitHub, which is done another way.
 - Choosing a harness or model for you, or changing a skill, because of a result.
 
@@ -94,8 +96,6 @@ install, its state and your repositories are as they were.
 - Where are results kept, so that they outlast the clean up of their runs?
 - Which version of the skills does a run use: a copy in its state folder, or
   your checkout? A copy can't change while the run goes on.
-- Can an agent that's verifying a change run evals unasked? They take time and
-  tokens.
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
   a run, within the bounds above, before this can be agreed.
