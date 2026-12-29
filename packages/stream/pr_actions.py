@@ -21,7 +21,7 @@ VIEW = (
     "author,isCrossRepository,title,body"
 )
 
-LISTED = "number,url,state,headRefName,baseRefName,isCrossRepository"
+LISTED = "number,url,state,headRefName,headRefOid,baseRefName,isCrossRepository"
 
 RESOLVE = """mutation($id:ID!){
   resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}"""
@@ -333,7 +333,10 @@ def parse(argv):
     command.add_argument("--base", help="the branch they merge into")
     command.add_argument("--head", help="the branch they're from")
     command.add_argument(
-        "--state", choices=["open", "all"], default="open", help="default: open"
+        "--state",
+        choices=["open", "merged", "all"],
+        default="open",
+        help="default: open",
     )
     add("default-branch", "print the repository's default branch")
     command = add("create", "open a PR for the current branch", "file")

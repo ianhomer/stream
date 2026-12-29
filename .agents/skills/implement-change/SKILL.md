@@ -78,13 +78,11 @@ its own.
         [Code that someone else wrote](../common/others-code.md) says.
      3. Use its branch's worktree, adding one if it has none
         (`git worktree add <dir> <branch>`).
-     4. Run `git fetch origin` there. If the
-        [branch was rewritten](../common/stacked.md#when-a-branch-was-rewritten-on-github),
-        do as that says. If not, run `git pull --no-rebase` to pick up remote
-        commits.
-     5. If its base isn't `<default>`, do what
-        [Before you work on a stacked PR](../common/stacked.md#before-you-work-on-a-stacked-pr)
-        says.
+     4. [Pull the branch](../common/stacked.md#pulling-a-branch) there to pick
+        up remote commits.
+     5. Do what
+        [Before you work on a PR](../common/stacked.md#before-you-work-on-a-pr)
+        says, as it may be stacked.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `<default>`** in the main checkout, for a new change or a follow-up,
@@ -121,8 +119,8 @@ its own.
    asking.
    - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
      further changes as new commits, and don't amend or rebase commits that are
-     already pushed. If a push is rejected, merge the remote branch and push
-     again.
+     already pushed. If a push is rejected,
+     [pull the branch](../common/stacked.md#pulling-a-branch) and push again.
    - If it's refused for lack of permission, follow
      [When you can't push](../common/pushing.md#when-you-cant-push). Then carry
      on with step 8 if the branch is on the remote.
@@ -133,8 +131,8 @@ its own.
      [update the PRs stacked on it](../common/stacked.md#after-you-push-to-a-branch-with-prs-on-it).
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title, and a description. If the change needs an
-   unmerged PR, add `--base <that-branch>`, and say in the description which PR
-   to merge first: that one.
+   unmerged PR, add `--base <that-branch>`, and say in the description to merge
+   that PR first.
 
    Never turn on auto-merge. The user turns it on, or merges, on each PR.
 

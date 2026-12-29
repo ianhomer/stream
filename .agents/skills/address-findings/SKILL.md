@@ -48,13 +48,11 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      `git worktree add <worktrees>/<type>-<short-name> <branch>`, where
      `<worktrees>` is what `python3 <skill-dir>/../common/worktrees.py` prints.
      If it fails, tell the user why, and stop.
-   - Run `git fetch origin` there. If the
-     [branch was rewritten](../common/stacked.md#when-a-branch-was-rewritten-on-github),
-     do as that says. If not, run `git pull --no-rebase`. Then make, verify and
-     commit all changes there.
-   - If `baseRefName` isn't the default branch, do what
-     [Before you work on a stacked PR](../common/stacked.md#before-you-work-on-a-stacked-pr)
-     says.
+   - [Pull the branch](../common/stacked.md#pulling-a-branch) there. Then make,
+     verify and commit all changes there.
+   - Do what
+     [Before you work on a PR](../common/stacked.md#before-you-work-on-a-pr)
+     says, as it may be stacked.
    - Never commit to or push the default branch.
 3. **Resolve any conflicts first**, before changing anything for a finding. Look
    at `mergeable` and `baseRefName` in `pr.py view <pr>`. If it's `CONFLICTING`,
@@ -67,8 +65,10 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
      If you can't, don't push. Run `git merge --abort` if the merge isn't
      committed, and ask the user.
-   - Commit the merge and `git push`. If the remote branch has moved, merge it
-     and push again.
+   - Commit the merge and `git push`. If the remote branch has moved,
+     [pull it](../common/stacked.md#pulling-a-branch) and push again. After the
+     push,
+     [update the PRs stacked on it](../common/stacked.md#after-you-push-to-a-branch-with-prs-on-it).
 
      If a hook rejects the push, don't skip the hook. Stop and tell the user.
 4. **Collect the open findings** with [pr-data.py](../common/pr-data.py), which
@@ -135,8 +135,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    if they're unrelated, with a conventional message that names the findings
    addressed. Then `git push`.
 
-   If the push is rejected, merge the remote branch and push again, unless the
-   [branch was rewritten](../common/stacked.md#when-a-branch-was-rewritten-on-github).
+   If the push is rejected,
+   [pull the branch](../common/stacked.md#pulling-a-branch) and push again.
    Never force-push.
 
    After the push,
