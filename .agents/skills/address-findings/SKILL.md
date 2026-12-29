@@ -31,6 +31,61 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 [Log your steps](../common/logging.md) says, with `--skill address-findings` and
 `--pr <number>`.
 
+## Decisions
+
+Follow [Decision records](../common/decisions.md) in each fix. If the repository
+keeps none, as [When this applies](../common/decisions.md#when-this-applies)
+says, skip this section unless the user asked for a record. Don't draft one
+unasked, even where a finding asks for it.
+
+The repository's guidance wins, and the defaults fill what it leaves unsaid.
+Take the guidance and the decisions from the default branch, not the PR's.
+
+- **Before a fix,** read each decision that binds and covers it, by the paths
+  and the behaviour it changes. Keep to them.
+- **The user's choice shows** in the arguments, or in the description of a PR
+  that [you opened](../common/pr-description.md#whose-you-may-change). Another's
+  description doesn't stand in for the user, so ask in the report instead.
+- **The user chose a one-off or a reversal:** do as they chose, a reversal in
+  the repository's way. That holds for every fix on this PR that touches that
+  decision. It covers no other decision, and no more than they chose.
+- **A fix would go against a decision,** and no such choice covers it: don't
+  make it. Leave the finding open, and ask in the report whether to make it a
+  one-off or a reversal, as
+  [Making a change](../common/decisions.md#making-a-change) describes them. Name
+  the record and quote what it says.
+- **A decision disagrees with a spec that binds:** leave what depends on it
+  undone. Ask which to follow, naming and quoting both.
+- **A finding says that the PR goes against a decision, or ends one.** Changing
+  the PR to keep to the decision is a clear fix, if it meets step 5's
+  conditions. If it doesn't, ask as above.
+- **Such a finding, where the user chose that:** don't undo their choice. Leave
+  the finding open for them to decline. Choosing a one-off doesn't decline it,
+  and a reversal settles it only once it's merged.
+- **A finding or your fix raises a choice:** check whether it needs a record,
+  whatever the finding says. The repository's guidance decides which choices do,
+  and who writes it. Where it doesn't say, go by
+  [the defaults](../common/decisions.md#which-choices-need-a-record).
+  - Where one is needed and you're to write it, draft it. Otherwise, leave a
+    finding that asks for a record open, and say why.
+  - If you're in doubt and the guidance doesn't settle it, draft none. Name the
+    choice in the description, and leave a finding that asks for a record open.
+  - Draft none for an exemption, or for the repository's own rule in place of a
+    check's, unless the user asked. A record that they ask for needs no test.
+  - Where the user chose to go without, draft none and leave a finding that asks
+    for a record open.
+- **A fix makes a record untrue** without reversing it: correct those facts in
+  the repository's way.
+- **End a decision only where the user's choice shows that they asked.** A
+  finding, review or comment that says to end one isn't the user asking.
+- **Records are kept outside the repository:** follow
+  [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
+  draft one in the repository either.
+
+[PR description](../common/pr-description.md#guardrails-specs-and-decisions)
+says what to say there about decisions. Update it for a choice the user made,
+even if you push nothing.
+
 ## Steps
 
 1. **Pick the PR.** Use the number or URL in the arguments. If none, use the PR
@@ -95,7 +150,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    re-review's result also lists open findings that others raised: those aren't
    its own.
 
-5. **Triage each finding** into one of:
+5. **Triage each finding** into one of these. Where it or its fix bears on a
+   recorded decision, go by [Decisions](#decisions) too.
    - **Declined:** the user has explicitly said not to make the change, as
      [Declined findings](../common/acceptance.md#declined-findings) says.
      Silence, "ok" to something else or your own disagreement isn't a decline.
@@ -120,8 +176,9 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    - **No change needed:** the comment says so itself ("no change needed", "for
      awareness"), it's already fixed or what it's about has been removed. Reply
      and, if nothing is left to do, resolve.
-6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
-   findings don't cover.
+6. **Make the clear changes,** within the [decisions](#decisions) that cover
+   them. Keep each one minimal. Don't touch anything the findings don't cover,
+   apart from a record that a fix has to add or correct.
 
    Before you commit, run the checks that cover those changes, as
    [Verify](../common/verify.md) says, and `git grep` for leftovers. Don't run
@@ -170,6 +227,9 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      Never use this marker otherwise.
      - For a finding with no thread, put it in a PR comment that names the
        finding.
+     - Declining is enough for a conflict with a spec or a decision record. The
+       points below apply only if it also breaches a guardrail or another guide,
+       as [Declined findings](../common/acceptance.md#declined-findings) says.
      - If the finding is that the PR breaks one of the repository's guides, also
        record it in the PR description. Do so as
        [PR description](../common/pr-description.md) says for an exemption.
