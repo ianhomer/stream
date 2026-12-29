@@ -83,10 +83,12 @@ adding to what others read.
 
 - One skill tests stream and another runs its evals. Each gives a run an install
   and a state folder of its own.
+- The Git repository that a run works on is in the run's state folder too, so
+  that everything the run touches is in one place.
 - A run uses local mode only, as its purpose is to test the skills, not GitHub.
 - A run is a separate agent session that uses the run's own install.
 - A run is fully autonomous within these bounds:
-  - it changes only its own state folder and repositories made for it
+  - it changes nothing outside its own state folder
   - it sends nothing to a remote
   - it merges nothing
   - rounds of fixes and reviews are limited, as they are now
@@ -95,8 +97,7 @@ adding to what others read.
   runs. It runs only when you ask, so a finished run is there to look into.
 - Clean up lists the runs, with the age and result of each. It then removes
   every finished one, or only those you name, and leaves any that's still going.
-- Clean up never touches `user/primary/`, and leaves no trace of a removed
-  worktree in the repository it came from.
+- Clean up never touches `user/primary/`.
 
 ### The configuration
 
@@ -139,8 +140,8 @@ One file tells you what changed and why, what was found, what was done about it
 and what's still open. Nothing has left your machine.
 
 An eval installs the skills in local mode with a state of its own, runs the same
-flow on a repository it made, and judges the result from the branch and the
-file. Your own install and its state are as they were.
+flow on a repository in that state, and judges the result from the branch and
+the file. Your own install and its state are as they were.
 
 # TODOs
 
