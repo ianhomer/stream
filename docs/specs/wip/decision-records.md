@@ -105,7 +105,9 @@ for a repository's own rule in place of one in a check's standard.
   `TESTING.md`, it goes in `AGENTS.md`.
 
 Wherever it goes, it says what a record would have to, and a review or check
-accepts it on the same conditions.
+accepts it on the same conditions. If a repository starts keeping records later,
+what's already in its guides or `AGENTS.md` still counts, and only new ones go
+in records.
 
 ## Defaults
 
@@ -269,10 +271,6 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W6 Exemptions without records:** amend repository-checks as
-  [Exemptions](#exemptions) says, together with the pages that follow it:
-  - `pr-description.md` and `remediation.md`, on where one goes
-  - `review-pr`, `check` and the healthcheck, on what they accept
 - **W7 Making a change:** `implement-change` follows the shared rules.
 - **W8 Addressing findings:** `address-findings` does the same in its fixes, and
   leaves a one-off's finding for you to decline.

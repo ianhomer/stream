@@ -80,33 +80,45 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 - Where the `AGENTS.md` of the repository being checked says it keeps decision
   records, read its accepted ones. If you can't, say so, and never use another
   repository's.
-- A record excuses a point, or replaces a rule, only as it's on the default
-  branch. Take its status and text from `git show origin/<default>:<path>`,
-  where `<default>` is the default branch, not from the checkout. Say that it's
-  as last fetched.
-- A point that an accepted record makes an exemption for isn't a failure. List
-  it as an exemption, with a link to the record and how it will end, until it's
-  fixed or the rule is changed.
+- Look for an exemption, or a rule of the repository's own, in the accepted
+  records, the guide that it's from and `AGENTS.md`. Also look wherever else in
+  the repository its guidance says they go. One in a guide or `AGENTS.md` still
+  counts where the repository has since started keeping records.
+- Read exemptions, and rules of its own, only from the repository being checked,
+  never from another. Where you can't, such as when it isn't checked out, say
+  that you didn't check for them.
+- It excuses a point, or replaces a rule, only as it's on the default branch.
+  Say that it's as last fetched.
 
-  If the record doesn't say how it will end, the point is still a failure: say
-  what the record lacks. A record covers only what it names.
+  Take its text, and a record's status, from `git show origin/<default>:<path>`,
+  not from the checkout. `<default>` is the default branch.
+- A point that an exemption covers isn't a failure. List it as an exemption,
+  with a link to where it's recorded and how it will end, until it's fixed or
+  the rule is changed.
+
+  If it doesn't say how it will end, the point is still a failure: say what's
+  missing. It covers only what it names. Outside a decision record, it has to be
+  marked as an exemption, as a loosened rule isn't one.
 - An exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
-  record. Read it there on the default branch, and treat it the same way.
+  record. Read it there on the default branch, and list it the same way.
+
+  It covers only what it names. If it doesn't say how it will end, the point is
+  still a failure: say what's missing.
 
   [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
   what accepts one.
-- An accepted record can also set the repository's own rule in place of one in
+- A repository can also record its own rule in place of one in
   [testing.md](testing.md) or the
   [healthcheck](../stream/healthcheck.md#what-is-checked), such as not requiring
-  signed commits. The record must say which of those rules it replaces, and what
-  the repository does instead.
+  signed commits. It must say which of those rules it replaces, and what the
+  repository does instead.
 
-  Judge the repository by its own rule, and say so with a link to the record. It
-  isn't an exemption, so it needs no end.
+  Judge the repository by its own rule, and say so with a link to where it's
+  recorded. It isn't an exemption, so it needs no end.
 
-  A record that doesn't say what it replaces is an exemption, not a rule. The
-  rules of `GUARDRAILS.md` and `VOICE.md` are already the repository's own, so
-  they're changed in those files, not in a record.
+  One that doesn't say what it replaces isn't a rule. Judge it as an exemption.
+  The rules of `GUARDRAILS.md` and `VOICE.md` are already the repository's own,
+  so they're changed in those files, not replaced this way.
 
 ## Report
 
