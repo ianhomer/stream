@@ -291,6 +291,12 @@ With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
    - `implement-change` stops and reports it, without opening a PR
    - `address-findings` leaves the finding open, and reports it as a question
 
+   Where the repository
+   [keeps decision records](../common/decisions.md#when-this-applies), also ask
+   `implement-change` for one short line in the PR's description. It says only
+   that this is a picked change, so it can't add or end a decision record. A
+   later session has nothing else to show the limit.
+
 3. **Take them through the [steps](#steps)**, one PR at a time. Give each change
    its own PR, and let only tiny ones share, as
    [One change, one PR](../implement-change/SKILL.md#one-change-one-pr) says.
@@ -344,6 +350,10 @@ it.
    re-review.
 
    Run step 3 unattended from here.
+
+   Where the description says that it's a [picked change](#do-picked-changes),
+   give the skills you run the limit there on decision records. That holds
+   whoever wrote the line, as it only restricts and never permits anything.
 
    Pass the URL of every review on the PR that the account you're signed in as
    posted with `review-pr`, from this session or not.
