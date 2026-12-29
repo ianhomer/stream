@@ -47,6 +47,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 **Scope:** skills, agents and scripts for agentic development, to use in your
 own repositories. They help:
 
+- agree what to build, and build to it
 - make a change on its own branch and pull request
 - review it
 - address the findings
