@@ -291,7 +291,7 @@ Trying the skills in three kinds of repository shows that:
    default branch. Amend it to pass [reversals](#reversals). It needs no new
    record, as the spec holds the rule once STR011 is `not-needed`.
 8. **Reviewing a change:** `review-pr` follows the shared rules, reviews the
-   records that a change adds or edits, lists reversals, and removes the log's
+   records that a change adds or edits, and lists reversals. Remove the log's
    note that a review doesn't pass one.
 9. **Checking and picking changes:** `check` and `stream` go by the repository's
    own guidance on which decisions bind. `/check alignment` and "do N" changes
