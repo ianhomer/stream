@@ -59,6 +59,10 @@ or for all.
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
 
+If your `AGENTS.md` says where your specs are, asking for something substantial
+and new gets you a pull request for its spec first. You can choose to go
+without.
+
 "do 5", with no check named, gets you a pull request for each of the five
 changes with the highest priority from all the checks together. In any of these,
 tiny changes may share a pull request. Others each get their own.

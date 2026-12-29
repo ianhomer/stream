@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -32,6 +32,7 @@ with the same arguments, saying that the push landed.
 1. **Make the change** with the `implement-change` skill. A fix for a point from
    a check, or accepting one, follows [Remediation](../common/remediation.md).
    If the user asked for findings to be addressed, start at step 3.
+   - First judge whether it needs a [spec first](#spec-first).
    - The skill runs in a subagent that can't see the conversation, so give it
      the whole request and what was said that bears on it. Include the paths,
      relative to the repository, and what you've already learned about them, so
@@ -101,6 +102,49 @@ open, say why, and don't call the PR ready.
 
 If a PR merged without your last commits, the new PR for them gets its own
 review.
+
+## Spec first
+
+Something new has its spec agreed before it's built. That's a substantial
+addition or change to what a user can rely on.
+
+This applies where the repository's `AGENTS.md` says where its specs are.
+Elsewhere, make the change without one, unless the user asks for a spec. Then
+ask where it should go, if nothing says.
+
+Look for a spec that already covers the request, agreed or not. Then take the
+first row that fits:
+
+| The request                                                             | Next                                   |
+| ----------------------------------------------------------------------- | -------------------------------------- |
+| Asks for a spec, or to go without one                                   | Do as the user says, whatever the size |
+| Is to build what a spec sets out                                        | [Build it](#build-a-spec)              |
+| Is a fix, a refactor, docs or work that fits within the specs there are | Make the change                        |
+| Is likely to be delivered in steps, or needs more than the row below    | [Write the spec](#write-the-spec)      |
+| Is bounded well by a few sentences, with a few quick questions at most  | Make the change                        |
+| Leaves you in doubt                                                     | Ask the user whether to write a spec   |
+
+### Write the spec
+
+1. Run step 1 for the spec only. Tell `implement-change` to:
+   - build none of it
+   - follow the repository's guide to specs
+   - list what's still open as prerequisites, not guess the answers
+2. Take its PR through the other steps, like any other.
+3. Report what the user needs to settle. Say that merging the PR agrees the
+   spec, once no prerequisites are left.
+
+Don't start building until the spec is agreed.
+
+### Build a spec
+
+A spec is agreed once the version on the default branch has no prerequisites
+left, unless the repository's guide says otherwise. If it isn't agreed, say
+what's left and don't build it, unless the user chooses to go without.
+
+Take the work it lists, or the part asked for, in sequence. Each item is its own
+change and PR, through all the steps. With the first, have `implement-change`
+mark the spec as started, as the repository's guide says.
 
 ## Do picked changes
 
