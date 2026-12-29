@@ -4,6 +4,7 @@ status: want
 date: 2026-12-25
 scope:
   - docs/decisions/**
+  - docs/specs/active/safe-agents.md
   - AGENTS.md
   - .agents/skills/**
   - packages/stream/lint.py
@@ -38,24 +39,28 @@ records stop being true, and an agent follows them just as faithfully.
 ### Making a record
 
 - The pull request that makes a choice also records it. An agent drafts the
-  record without being asked, and lists it prominently in the description.
+  record without being asked, marks it `accepted`, and lists it prominently in
+  the description.
 - Where an agent can't tell whether a choice needs a record, it writes none. The
   description names the choice, so that you can ask for one.
 - Where you go without a record that a choice needs, the description says so.
-- Approving and merging that pull request accepts the decision.
+- Approving and merging that pull request accepts the decision, which doesn't
+  count until then.
 
 ### Which decisions bind
 
-- Only an accepted decision on the default branch binds. One that's `proposed`,
-  `deprecated` or `superseded` doesn't, and is still there to read.
+- A repository's `AGENTS.md` says where its decisions are. Its own guide to them
+  says how to find them, and which bind.
+- Here, and wherever a guide doesn't say, only an accepted decision binds, not
+  one that's `proposed`, `deprecated` or `superseded`. A record that gives no
+  status counts as accepted.
+- Whatever a guide says, only a decision on the default branch binds. A review
+  reads the decisions, and where they are, from there.
+- Without a guide, a record is matched to a change by what it's about.
 - Where a decision disagrees with a guardrail, the guardrail wins. Where it
   disagrees with a spec that binds, you're asked.
 - For any part of the repository, you can find the decisions that cover it, by
   path or by behaviour.
-- A repository's `AGENTS.md` says where its decisions are. Its own guide to them
-  says how to find them, and which bind.
-- Without a guide, a record binds unless it says that it isn't accepted. It's
-  matched to a change by what it's about.
 - A repository without decision records works as it does now.
 
 ### Keeping to decisions
@@ -64,15 +69,34 @@ records stop being true, and an agent follows them just as faithfully.
   review's findings included.
 - Where a request goes against one, you're told. That part isn't made until you
   say you still want it, or the decision is replaced.
-- Only you can reverse a decision. The pull request that does so adds a new
-  record that supersedes the old one, and its description says that you asked.
 - A change can make an accepted record untrue without reversing it, such as by
   moving a file it names. The same pull request then corrects the facts in it.
+- A `stream` "do N" change can include such a correction. It doesn't qualify
+  where it needs a new record or reverses a decision.
+
+### Reversing a decision
+
+- Only you can reverse a decision, by replacing or dropping it. The pull request
+  that does so says in its description that you asked.
+- To replace one, it adds a new record that supersedes the old one, and marks
+  the old one `superseded`.
+- To drop one with nothing in its place, it marks it `deprecated`, and says why
+  in the record.
 
 ### Reviewing a change
 
 - A review judges a change by the decisions that bind, so that it can't loosen
-  them. The one exception is a [reversal](#reversing-a-decision).
+  them. The one exception is a reversal, where all of these hold:
+  - the pull request supersedes or deprecates the decision, as
+    [above](#reversing-a-decision)
+  - its description says that you asked
+  - its branch is in the repository itself, not a fork
+- This covers only the decision being reversed. The review lists each reversal
+  at the top, so that whoever approves sees it, and only their approval and
+  merge accept it.
+- The exception changes a rule that [safe-agents](../active/safe-agents.md) and
+  [STR011](../../decisions/STR011-judge-a-pr-by-the-rules-on-the-default-branch.md)
+  set, that a review judges by the default branch.
 - A record that the change adds or edits is under review with it.
 - Each of these is a **RECOMMEND** finding:
   - the change goes against a decision
@@ -82,20 +106,9 @@ records stop being true, and an agent follows them just as faithfully.
   - the review can't tell whether the choice needs one
   - the description says that you chose to go without one, and the branch is in
     the repository itself, not a fork
-- The finding is open until it's fixed, you decline it, or a change to the
+- A finding is open until it's fixed, you decline it, or a change to the
   decision that settles it is merged. Declining isn't enough where the change
   also breaches a guardrail or another guide.
-
-### Reversing a decision
-
-- Going against a decision isn't a finding where all of these hold:
-  - the pull request adds the record that supersedes that decision
-  - its description says that you asked for the reversal
-  - its branch is in the repository itself, not a fork
-- This covers only the decision that the new record supersedes, not any other.
-- The review lists each reversal at the top, so that whoever approves sees it.
-- The new record is still under review. Only approving and merging the pull
-  request accepts it.
 
 ### Checking records
 
@@ -150,18 +163,23 @@ None.
      a spec.
 4. **Making a change:** `implement-change` keeps to the decisions that cover the
    change, and says where the request goes against one. It records a choice that
-   needs it, and corrects a record that the change makes untrue. The description
-   says where:
+   needs it, corrects a record that the change makes untrue, and reverses one
+   only where you ask. The description says where:
    - you asked to reverse a decision
    - it's in doubt whether a choice needs a record
    - you chose to go without a record
 5. **Addressing findings:** `address-findings` does the same in its fixes, and
    updates the description to match.
-6. **Reviewing a change:** `review-pr` finds the decisions that cover the
-   change, and raises the three findings above. It lists reversals at the top,
-   and raises no finding for:
-   - a reversal that meets the conditions above
-   - a choice where it's in doubt whether it needs a record
-   - a choice that the description says you left without a record
-7. **Checking records:** `/check alignment` also finds vague and incomplete
+6. **Allowing reversals:** amend [safe-agents](../active/safe-agents.md) to let
+   a reversal pass review on the [conditions above](#reviewing-a-change), and
+   supersede
+   [STR011](../../decisions/STR011-judge-a-pr-by-the-rules-on-the-default-branch.md)
+   with a record that says the same.
+7. **Reviewing a change:** `review-pr` finds the decisions that cover the
+   change, reviews the records it adds or edits, and raises the three findings
+   above. It lets reversals and missing records pass only as set out above, and
+   lists reversals at the top.
+8. **Picking changes:** `stream` lets a "do N" change correct a record's facts,
+   and passes over one that needs a new record or reverses a decision.
+9. **Checking records:** `/check alignment` also finds vague and incomplete
    records. It reports a choice as unrecorded only where it needs a record.
