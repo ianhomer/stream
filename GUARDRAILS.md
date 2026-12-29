@@ -216,3 +216,18 @@ to work without the others.
 
   Cherry-picking one then takes its own folder, its agent definition if it has
   one, the common folder and `packages/stream`.
+
+## G8. Manual mode takes one operation at a time
+
+You use `manual` mode to control each step yourself. This guardrail applies when
+it's installed, with `./install.py --mode manual`.
+
+- The skills, agents and scripts here MUST only do these operations:
+  - a check, which has no side effects and writes nothing
+  - implementing a change
+  - fixing findings
+  - reviewing a PR, sharing the findings only in the local session
+- They MUST NOT hand over from one of these operations to another. For example,
+  fixing findings MUST NOT start a review, and a review MUST NOT start fixing
+  its findings.
+- They MUST NOT post a review to a PR.
