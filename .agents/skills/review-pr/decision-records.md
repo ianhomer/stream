@@ -67,8 +67,8 @@ branch isn't from a fork if `isCrossRepository` is `false` in the output of
 - A [one-off](../common/decision-records.md#going-against-a-decision) isn't a
   reversal.
 - What a new record in the PR says isn't a rule to judge by until it's merged.
-  One that records an exemption still counts as [In a review](exemptions.md)
-  says.
+  One that records an exemption still counts as
+  [Exemptions in a review](exemptions.md) says.
 
 List each reversal that passes under `**Reversals:**`, so that whoever approves
 sees it. For each, give:

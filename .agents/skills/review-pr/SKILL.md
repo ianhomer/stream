@@ -165,8 +165,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      only made in the PR
 
    **Guardrails, specs and decisions.** Whoever approves the PR approves these.
-   Where the diff adds, changes or removes one, or the description says that it
-   does, check that the description lists each one that the diff does, as
+   Check them where the diff adds, changes or removes one, or the description
+   says that it does.
+
+   The description lists each one that the diff adds, changes or removes, as
    [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
    says. A line that's missing or wrong is a `RECOMMEND` finding. An unticked
    box isn't a finding.

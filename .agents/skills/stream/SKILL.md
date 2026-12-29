@@ -160,11 +160,13 @@ Then take the first row that fits:
 | Is bounded well by a few sentences, with a few quick questions at most  | Make the change                                             |
 | Leaves you in doubt                                                     | Ask the user whether to write a spec                        |
 
-Read [Spec work](spec.md) before you take a row that links to it, and before you
-carry on a PR that writes or builds a spec, such as to address its findings or
-continue it. Read it too where a merged PR built a spec's item, to tell whether
-the spec can be made `active`. Take it from `<skill-dir>`, never a worktree's
-copy.
+Read [Spec work](spec.md), from `<skill-dir>` and never a worktree's copy:
+
+- before you take a row that links to it
+- before you carry on a PR that writes or builds a spec, such as to address its
+  findings or continue it
+- where a merged PR built a spec's item, to tell whether the spec can be made
+  `active`
 
 ## Continue a PR
 

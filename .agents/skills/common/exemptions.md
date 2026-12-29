@@ -3,6 +3,7 @@
 An exemption is from one of the repository's guides, such as a guardrail or its
 voice. This page says how one is made, accepted and recorded, and how a check
 judges one. The skills follow this page rather than saying it again.
+
 [Fixed exemptions](fixed-exemptions.md) says when a change may end the record of
 one.
 
