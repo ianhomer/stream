@@ -22,8 +22,9 @@ left.
    and skip step 2. Say that no checkout or work in progress was checked.
 
 2. **Look for agreed work that's only partly done** in specs or decision records
-   that their guide marks as work in progress. The repository's `AGENTS.md` says
-   where they are. Read those from the default branch.
+   that their guide marks as work in progress. The repository's `AGENTS.md`, or
+   a guide that it points to, says where they are. Read those from the default
+   branch.
 
    An item marked as done, such as a ticked one, isn't work left. If every item
    is, what's left is to close the spec or record.

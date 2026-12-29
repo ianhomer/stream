@@ -29,6 +29,22 @@ If `implement-change` or `address-findings` reports a refused push, tell the
 user why, with any steps it gives for them. Once they've pushed, run it again
 with the same arguments, saying that the push landed.
 
+A [picked change](#do-picked-changes) has a limit on decision records, in every
+run of `implement-change` or `address-findings` on it, from any session. Before
+you run either on a PR, read its description (`pr.py view <pr>`).
+
+The limit applies where this session picked the change, or the description says
+that it was picked. Such a line counts whoever wrote it, as it only restricts
+and never permits anything.
+
+Tell the skill that this is a picked change: it can correct a decision record,
+but not add or end one unless the user asks. If the user has asked, say so in
+the arguments. If they haven't, and the change turns out to need either:
+
+- `implement-change` stops and reports it, without opening a PR or pushing to
+  one
+- `address-findings` leaves the finding open, and reports it as a question
+
 1. **Make the change** with the `implement-change` skill. A fix for a point from
    a check, or accepting one, follows [Remediation](../common/remediation.md).
    If the user asked for findings to be addressed, start at step 3.
@@ -240,16 +256,21 @@ With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
    the same change count once.
 
 2. **Keep only those that need no decision.** A change qualifies where the
-   repository's guardrails, accepted decisions and agreed specs already allow
-   it, and it needs none of these:
+   repository's guardrails, agreed specs and
+   [decisions that bind](../common/decisions.md) already allow it, and it needs
+   none of these:
 
    - a choice between reasonable options that they don't settle
-   - a new or changed guardrail, decision or spec
+   - a new or changed guardrail or spec
+   - a decision record added or ended, even one for an exemption that the change
+     fixes
+   - any other change to a decision record, apart from correcting, in the
+     repository's way, facts that the change makes untrue
    - an exemption, a
      [declined finding](../common/acceptance.md#declined-findings) or anything
      else that the user has to ask for
    - a change to a setting, such as on GitHub
-   - anything that a spec not yet agreed, or a proposed decision, would settle
+   - anything that a spec or decision not yet agreed would settle
 
    If in doubt, it doesn't qualify. Where fewer qualify than were asked for, ask
    the check for more candidates, once any pooled points are used up.
@@ -278,6 +299,14 @@ With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
    With every change, give this rule, and for a `safety` change those above, to
    `implement-change` and `address-findings`. Neither sees this conversation,
    and `address-findings` can also edit the PR and reply on it.
+
+   Give them the limit on decision records too, as the [steps](#steps) set out.
+
+   Where the repository
+   [keeps decision records](../common/decisions.md#when-this-applies), also ask
+   `implement-change` for one short line in the PR's description. It says only
+   that this is a picked change, so it adds or ends no decision record unless
+   the user asks. A later session has nothing else to show the limit.
 
 3. **Take them through the [steps](#steps)**, one PR at a time. Give each change
    its own PR, and let only tiny ones share, as

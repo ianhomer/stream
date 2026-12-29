@@ -11,16 +11,17 @@ Report the decisions that are waiting to be made or accepted. Change nothing.
    - an exemption or a decision record that the PR adds, which waits on its
      approval and merge, as
      [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
-   - a decision record still `proposed`
+   - a decision record still waiting to be agreed, by the status that the
+     repository uses for that, or else `proposed`
    - a PR whose description lists a guardrail, spec or decision that it changes,
      which waits the same way
    - a thread or comment that asks for a decision, such as a finding to decline
      or a question
    - any other unticked todo that asks for a decision
-3. **Look on the default branch**, where the repository's `AGENTS.md` says it
-   keeps decision records or specs, for any still waiting to be agreed. Don't
-   fetch. Read the branch as last fetched, with
-   `git show origin/<default>:<path>`.
+3. **Look on the default branch** for any decision record or spec still waiting
+   to be agreed. The repository's `AGENTS.md`, or a guide that it points to,
+   says whether it keeps them. Don't fetch: read the branch as last fetched,
+   with `git show origin/<default>:<path>`.
 4. **Leave out what's settled**, such as what's been merged or what the user has
    decided in this conversation.
 5. **Add the questions** that this conversation asked and has no answer to.
