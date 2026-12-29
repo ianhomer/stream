@@ -1,6 +1,6 @@
 ---
 id: STR028
-status: accepted
+status: not-needed
 date: 2026-12-27
 scope:
   - .agents/skills/stream/healthcheck.md
@@ -9,6 +9,9 @@ tags: [github, ruleset, merge, healthcheck]
 ---
 
 # Take no view on requiring branches to be up to date
+
+This choice still holds, but never needed a record. Its reason is now in the
+[healthcheck](../../../.agents/skills/stream/healthcheck.md#what-is-checked).
 
 ## Context
 

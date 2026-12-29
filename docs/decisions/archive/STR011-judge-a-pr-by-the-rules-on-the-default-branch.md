@@ -1,6 +1,6 @@
 ---
 id: STR011
-status: accepted
+status: not-needed
 date: 2026-12-26
 scope:
   - packages/stream/pr_setup.py
@@ -9,6 +9,9 @@ tags: [review, security, untrusted-input]
 ---
 
 # Judge a PR by the rules on the default branch
+
+This choice still holds, but never needed a record. Its rule and reason are now
+in [safe-agents](../../specs/active/safe-agents.md).
 
 ## Context
 
@@ -19,9 +22,10 @@ checkout, and an exemption record from a base branch that wasn't merged.
 ## Decision
 
 A review takes every rule it judges by, exemption records included, from the
-default branch on `origin`. [`pr_setup.py`](../../packages/stream/pr_setup.py)
-prints `AGENTS.md` and `REVIEW.md` from there, and the review reads the other
-guides and records from there.
+default branch on `origin`.
+[`pr_setup.py`](../../../packages/stream/pr_setup.py) prints `AGENTS.md` and
+`REVIEW.md` from there, and the review reads the other guides and records from
+there.
 
 Where the default branch has no copy of a guide, the PR's copy may add to what's
 checked, never relax it. The review says that it's the PR's own.

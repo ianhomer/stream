@@ -138,6 +138,13 @@ These repository settings are also recommended:
   When GitHub deletes one, it points any open PR based on it at that branch's
   own base. So a stacked PR doesn't merge into a branch that's finished with.
 
+We take no view on requiring branches to be up to date before merging, so don't
+check or recommend it, on or off. It's the owner's choice, and the stream flow
+works either way:
+
+- **On:** two PRs that each pass can't break the default branch together.
+- **Off:** a PR that falls behind doesn't have to be updated and reviewed again.
+
 ## Recommended: the agent acts as a GitHub App
 
 We recommend the setup in the [GitHub App guide](../../../docs/github-app.md),

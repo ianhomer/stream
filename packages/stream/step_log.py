@@ -22,10 +22,16 @@ LEVEL = "STREAM_LOG_LEVEL"
 LEVELS = ("debug", "info", "warn", "error")
 DEFAULT_LEVEL = "info"
 
+# We keep our own log, as a harness's transcripts work for that harness alone and
+# only imply the steps
 VARIABLE = "STREAM_LOG_DIR"
+# JSON names each value. With CSV, readers would have to know the column order,
+# and values would need quoting.
 NAME = "steps.jsonl"
 
-# The keys of each line, all with string values
+# The keys of each line, all with string values. A step is a name, as a number
+# shifts when a skill is edited. There's no session, as the repository, branch
+# and PR are enough to group lines.
 FIELDS = (
     "time",
     "repo",
@@ -104,7 +110,10 @@ def now():
 
 
 def append(path, values):
-    """Add a line. The time is taken under the lock, so lines are in order."""
+    """Add a line. The time is taken under the lock, so lines are in order.
+
+    Append mode alone doesn't guarantee that lines don't mix, so it takes a lock.
+    That's only reliable on a local disk."""
     fd = open_log(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT)
     try:
         lock(fd)

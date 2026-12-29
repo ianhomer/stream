@@ -53,9 +53,9 @@ found in the PR's worktree.
 - The PR is checked out in a `pr-*-review` folder beside the worktrees that
   changes are made in: in `~/.worktrees/<repo>/`, or in the folder that
   `STREAM_WORKTREES_DIR` chooses
-  ([STR014](STR014-the-harness-names-the-worktree-folder.md)). The folder isn't
-  a sandbox. A tool that you've told to trust everything under it also trusts
-  the PR there.
+  ([`worktrees.py`](../../packages/stream/worktrees.py)). The folder isn't a
+  sandbox. A tool that you've told to trust everything under it also trusts the
+  PR there.
 - An interrupted review leaves its directory behind. The next review removes
   those more than a day old.
 - A review doesn't start with any other filter, such as `git-crypt`'s, even a

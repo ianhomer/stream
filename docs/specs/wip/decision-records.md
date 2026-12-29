@@ -269,11 +269,9 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W4 Records not needed:** for the ten in [the table](#examples-of-the-level)
-  that aren't part of another, put any missing reason in its better home. Then
-  mark each `not-needed` and archive it. Update what refers to them, such as the
-  prerequisites of [local mode](../wants/local-mode.md) and
-  [optional exemptions](../wants/optional-exemptions.md).
+- **W4 Records not needed:** STR022 is the last of the ten in
+  [the table](#examples-of-the-level) that aren't part of another. Put its
+  missing reason in its better home, then mark it `not-needed` and archive it.
 - **W5 Records to fold in:** add what the last three in the table say to the
   records that take them in. Then mark them `superseded`, archive them and
   update what refers to them.
@@ -286,7 +284,7 @@ Trying the skills in three kinds of repository shows that:
   leaves a one-off's finding for you to decline.
 - **W9 Allowing reversals:** safe-agents says that a review judges only by the
   default branch. Amend it to pass [reversals](#reversals). It needs no new
-  record, as the spec holds the rule once STR011 is `not-needed`.
+  record, as the spec holds the rule.
 - **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews the
   records that a change adds or edits, and lists reversals. Remove the log's
   note that a review doesn't pass one.

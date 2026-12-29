@@ -15,6 +15,11 @@ replaces anything that's already there."""
 
 # Only the stream mode has this skill, which runs the others in turn
 CHAIN = "stream"
+# standalone is for those who want to take each step themselves. If they only
+# deleted the link, the next install would add it back.
+#
+# The mode isn't remembered, as that needs state kept outside the links. A later
+# run without it installs stream.
 MODES = (CHAIN, "standalone")
 MODE_HELP = """stream (the default) installs the stream skill, which takes a
 change to a ready PR. standalone leaves it out, and removes its link, so that

@@ -1,6 +1,6 @@
 ---
 id: STR023
-status: accepted
+status: not-needed
 date: 2026-12-27
 scope:
   - .agents/skills/**
@@ -9,6 +9,9 @@ tags: [pull-request, description, identity, safeguard]
 ---
 
 # Change only the description of a PR that we opened
+
+This choice still holds, but never needed a record. Its reason is now in
+[PR description](../../../.agents/skills/common/pr-description.md#whose-you-may-change).
 
 ## Context
 

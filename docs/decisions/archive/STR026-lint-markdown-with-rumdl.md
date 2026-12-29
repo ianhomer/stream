@@ -1,6 +1,6 @@
 ---
 id: STR026
-status: accepted
+status: not-needed
 date: 2026-12-27
 scope:
   - .rumdl.toml
@@ -11,6 +11,9 @@ tags: [lint, markdown, dependencies]
 
 # Lint Markdown with rumdl, without Node.js
 
+This choice still holds, but never needed a record. Its reason is now in
+[`.rumdl.toml`](../../../.rumdl.toml).
+
 ## Context
 
 Prettier formatted the Markdown, and the few JSON and YAML files. It didn't lint
@@ -20,7 +23,7 @@ the Markdown, and it was the only thing that needed Node.js and `pnpm`.
 
 `rumdl` lints and formats the Markdown, and Prettier, Node.js and `pnpm` are
 gone. `rumdl` is installed from PyPI as ruff is: `make setup` installs the
-version that [`test/requirements.txt`](../../test/requirements.txt) pins, and
+version that [`test/requirements.txt`](../../../test/requirements.txt) pins, and
 checks it against the hashes there.
 
 ## Consequences

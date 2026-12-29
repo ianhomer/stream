@@ -61,8 +61,8 @@ A change to the exemption process is made in one place.
   and it's reported as a failure that names the record, so that off means off.
   The exclusions a guardrail lists are part of the rule, and stay.
 - Is the choice remembered? The install mode isn't
-  ([STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md)), so
-  a later install without the flag would allow exemptions again.
+  ([`install.py`](../../../packages/stream/install.py) says why), so a later
+  install without the flag would allow exemptions again.
 - Is the choice separate from the mode, so that `standalone` can have them on or
   off too? Recommended: yes, on by default in both.
 - Is a choice per install enough? The rules belong to a repository, so two

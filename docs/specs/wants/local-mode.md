@@ -152,12 +152,13 @@ and what's still open. Nothing has left your machine.
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
   lists what a review may do. Do they need changing first, to allow a branch
   with no pull request and writing the file?
-- Agree that new records replace the ones that this goes against, when it's
-  built. Remembering `stream` or `standalone` goes against
-  [STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md), and
-  the new worktree folder and setting against
-  [STR014](../../decisions/STR014-the-harness-names-the-worktree-folder.md) and
-  [STR015](../../decisions/STR015-log-the-skills-steps-as-json-lines.md).
+- Agree that this changes choices we've made, when it's built. The reasons for
+  them are beside the code:
+  - Remembering `stream` or `standalone` goes against
+    [`install.py`](../../../packages/stream/install.py).
+  - The new worktree folder, and one setting for all state, go against
+    [`worktrees.py`](../../../packages/stream/worktrees.py) and
+    [`step_log.py`](../../../packages/stream/step_log.py).
 - [Change workflow](../active/change-workflow.md) says asking for a change is
   enough to get a pull request. It needs changing to allow for local mode.
 

@@ -5,10 +5,12 @@ date: 2026-12-25
 scope:
   - .agents/skills/**
   - .claude/agents/**
+  - agent.py
   - install.py
   - packages/stream/**
   - test/requirements.txt
   - README.md
+  - docs/github-app.md
 tags: [skills, agents, install, portability]
 ---
 
@@ -33,7 +35,8 @@ next, and the copies drift apart.
   installing it again. Installing again adds new ones.
 - They work on macOS and Linux, and what your machine needs first is listed.
 - You can cherry-pick a part, with what it depends on.
-- They avoid tying you to one agent harness, where they can.
+- They avoid tying you to one agent harness, where they can. So the GitHub App
+  setup starts no agent: you start your own.
 - Dependencies are few and pinned.
 
 ## Out of scope
