@@ -127,5 +127,39 @@ class OnlyChangedTest(unittest.TestCase):
             self.assertEqual(found, ["a", "b"])
 
 
+class MainTest(unittest.TestCase):
+    def main(self, names, *args):
+        files = ["kept.py"]
+        with (
+            mock.patch.object(lint.run, "output", return_value="/repo"),
+            mock.patch.object(lint, "list_files", return_value=files),
+            mock.patch.object(
+                lint.changed, "changed_files", return_value=names
+            ),
+            mock.patch.object(lint, "check_syntax", return_value=True),
+            mock.patch.object(lint, "check_format", return_value=True),
+            mock.patch.object(
+                lint.decisions, "check", return_value=False
+            ) as check,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            return lint.main(list(args)), check
+
+    def test_fails_when_a_record_does(self):
+        code, check = self.main([])
+        self.assertEqual(code, 1)
+        check.assert_called_once_with(Path("/repo"), ["kept.py"])
+
+    def test_checks_every_record_when_a_file_is_removed(self):
+        code, check = self.main(["removed.py"], "--changed")
+        self.assertEqual(code, 1)
+        check.assert_called_once_with(Path("/repo"), ["kept.py"])
+
+    def test_checks_nothing_without_changes(self):
+        code, check = self.main([], "--changed")
+        self.assertEqual(code, 0)
+        check.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

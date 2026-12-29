@@ -9,6 +9,7 @@ scope:
   - AGENTS.md
   - TESTING.md
   - .agents/skills/**
+  - packages/stream/decisions.py
   - packages/stream/lint.py
 tags: [decisions, skills, check]
 ---
@@ -268,33 +269,29 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-1. **Linting our records:** `make lint` also checks front matter, `scope` paths,
-   IDs and folders, as it already checks links. Correct the `scope` of
-   [STR003](../../decisions/STR003-write-scripts-in-python.md) too, as its
-   `**/*.sh` matches no file.
-2. **Records not needed:** for the ten in [the table](#examples-of-the-level)
+1. **Records not needed:** for the ten in [the table](#examples-of-the-level)
    that aren't part of another, put any missing reason in its better home. Then
    mark each `not-needed` and archive it. Update what refers to them, such as
    the prerequisites of [local mode](../wants/local-mode.md) and
    [optional exemptions](../wants/optional-exemptions.md).
-3. **Records to fold in:** add what the last three in the table say to the
+2. **Records to fold in:** add what the last three in the table say to the
    records that take them in. Then mark them `superseded`, archive them and
    update what refers to them.
-4. **Exemptions without records:** amend repository-checks as
+3. **Exemptions without records:** amend repository-checks as
    [Exemptions](#exemptions) says, together with the pages that follow it:
    - `pr-description.md` and `remediation.md`, on where one goes
    - `review-pr`, `check` and the healthcheck, on what they accept
-5. **Making a change:** `implement-change` follows the shared rules.
-6. **Addressing findings:** `address-findings` does the same in its fixes, and
+4. **Making a change:** `implement-change` follows the shared rules.
+5. **Addressing findings:** `address-findings` does the same in its fixes, and
    leaves a one-off's finding for you to decline.
-7. **Allowing reversals:** safe-agents says that a review judges only by the
+6. **Allowing reversals:** safe-agents says that a review judges only by the
    default branch. Amend it to pass [reversals](#reversals). It needs no new
    record, as the spec holds the rule once STR011 is `not-needed`.
-8. **Reviewing a change:** `review-pr` follows the shared rules, reviews the
+7. **Reviewing a change:** `review-pr` follows the shared rules, reviews the
    records that a change adds or edits, and lists reversals. Remove the log's
    note that a review doesn't pass one.
-9. **Checking and picking changes:** `check` and `stream` go by the repository's
+8. **Checking and picking changes:** `check` and `stream` go by the repository's
    own guidance on which decisions bind. `/check alignment` and "do N" changes
    follow the defaults above.
-10. **Trying it:** [TESTING.md](../../../TESTING.md) says how to try the skills
-    in each kind of repository that [Success](#success) lists.
+9. **Trying it:** [TESTING.md](../../../TESTING.md) says how to try the skills
+   in each kind of repository that [Success](#success) lists.

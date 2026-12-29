@@ -61,7 +61,7 @@ Read [TESTING.md](TESTING.md) before testing a change.
 
 ```bash
 make test  # unit tests
-make lint  # syntax and formatting
+make lint  # syntax, formatting and decision records
 ```
 
 ## Review

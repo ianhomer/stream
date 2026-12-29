@@ -3,8 +3,8 @@
 This repository holds skills, agents and the Python behind their scripts. We
 test it in two ways:
 
-- [`lint.py`](test/scripts/lint.py) checks Python syntax and formatting, and
-  Markdown.
+- [`lint.py`](test/scripts/lint.py) checks Python syntax and formatting,
+  Markdown and [decision records](docs/decisions/README.md).
 - `unittest` tests in `packages/tests/` cover the modules in `packages/stream/`.
   They also check what the skill files in `.agents/skills/` and the agent files
   in `.claude/agents/` say.
@@ -46,8 +46,8 @@ For quicker feedback, run the ones that match your change.
    `make lint-fix`\
    runs in: 1s
 2. One check only\
-   `python3 test/scripts/lint.py syntax` or
-   `python3 test/scripts/lint.py format`\
+   `python3 test/scripts/lint.py syntax`, or `format` or `records` in place of
+   `syntax`\
    runs in: 1s
 3. One test file only\
    `PYTHONPATH=packages python3 -m unittest tests.test_lint`\
