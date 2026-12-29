@@ -48,7 +48,7 @@ Where a repository keeps records, its own guidance decides:
 
 The [defaults](#defaults) fill only what the guidance leaves unsaid, one point
 at a time. The records already there set the form too, such as their layout and
-status names, and nobody moves or re-marks them to fit our defaults.
+status names. Nobody moves or re-marks them to fit our defaults.
 
 For example, a guide may say that an accepted record is never edited. An agent
 then does what the guide says instead. If it says no more than that, the pull
@@ -263,8 +263,8 @@ Trying the skills in three kinds of repository shows that:
 - **With its own way:** records are written, corrected, replaced and kept in
   that way.
 - **With records but little guidance:** a new session keeps to a decision
-  without being told it, only choices that pass the test get a record, and a
-  change that makes a record untrue corrects it.
+  without being told it. Only choices that pass the test get a record. A change
+  that makes a record untrue corrects it.
 
 ## Prerequisites
 
