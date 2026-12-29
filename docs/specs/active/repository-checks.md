@@ -28,9 +28,9 @@ tell by eye what's missing.
 - One command reports on any repository. It reports only what's named. With
   nothing named, it reports everything these requirements ask of it, work in
   flight, unfinished work and waiting decisions included.
-- The same command reports whether these skills are installed and configured, so
-  that you have only one to remember. That includes the repository's GitHub
-  settings. It does so only where the `stream` skill is installed. Where it
+- The same command reports whether these skills are installed and configured,
+  the repository's GitHub settings included, so that you have only one to
+  remember. It does so only where the `stream` skill is installed. Where it
   isn't, asking for that says it isn't available, and a check with nothing named
   leaves it out.
 - It covers the guardrails, testing and voice.
