@@ -39,6 +39,9 @@ records stop being true, and an agent follows them just as faithfully.
 
 - The pull request that makes a choice also records it. An agent drafts the
   record without being asked, and lists it prominently in the description.
+- Where an agent can't tell whether a choice needs a record, it writes none. The
+  description names the choice, so that you can ask for one.
+- Where you go without a record that a choice needs, the description says so.
 - Approving and merging that pull request accepts the decision.
 
 ### Which decisions bind
@@ -61,21 +64,38 @@ records stop being true, and an agent follows them just as faithfully.
   review's findings included.
 - Where a request goes against one, you're told. That part isn't made until you
   say you still want it, or the decision is replaced.
-- Only you can reverse a decision. A new record then supersedes the old one.
+- Only you can reverse a decision. The pull request that does so adds a new
+  record that supersedes the old one, and its description says that you asked.
 - A change can make an accepted record untrue without reversing it, such as by
   moving a file it names. The same pull request then corrects the facts in it.
 
 ### Reviewing a change
 
 - A review judges a change by the decisions that bind, so that it can't loosen
-  them. A record that the change adds or edits is under review with it.
+  them. The one exception is a [reversal](#reversing-a-decision).
+- A record that the change adds or edits is under review with it.
 - Each of these is a **RECOMMEND** finding:
   - the change goes against a decision
   - it makes a choice that needs a record and has none
   - it makes a record untrue and doesn't correct it
+- A missing record isn't a finding where either of these holds:
+  - the review can't tell whether the choice needs one
+  - the description says that you chose to go without one, and the branch is in
+    the repository itself, not a fork
 - The finding is open until it's fixed, you decline it, or a change to the
   decision that settles it is merged. Declining isn't enough where the change
   also breaches a guardrail or another guide.
+
+### Reversing a decision
+
+- Going against a decision isn't a finding where all of these hold:
+  - the pull request adds the record that supersedes that decision
+  - its description says that you asked for the reversal
+  - its branch is in the repository itself, not a fork
+- This covers only the decision that the new record supersedes, not any other.
+- The review lists each reversal at the top, so that whoever approves sees it.
+- The new record is still under review. Only approving and merging the pull
+  request accepts it.
 
 ### Checking records
 
@@ -130,9 +150,18 @@ None.
      a spec.
 4. **Making a change:** `implement-change` keeps to the decisions that cover the
    change, and says where the request goes against one. It records a choice that
-   needs it, and corrects a record that the change makes untrue.
-5. **Addressing findings:** `address-findings` does the same in its fixes.
+   needs it, and corrects a record that the change makes untrue. The description
+   says where:
+   - you asked to reverse a decision
+   - it's in doubt whether a choice needs a record
+   - you chose to go without a record
+5. **Addressing findings:** `address-findings` does the same in its fixes, and
+   updates the description to match.
 6. **Reviewing a change:** `review-pr` finds the decisions that cover the
-   change, and raises the three findings above.
+   change, and raises the three findings above. It lists reversals at the top,
+   and raises no finding for:
+   - a reversal that meets the conditions above
+   - a choice where it's in doubt whether it needs a record
+   - a choice that the description says you left without a record
 7. **Checking records:** `/check alignment` also finds vague and incomplete
    records. It reports a choice as unrecorded only where it needs a record.
