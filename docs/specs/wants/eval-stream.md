@@ -56,11 +56,28 @@ Nor can they tell how well the skills do with another
   - rounds of fixes and reviews are limited, as they are now
   - what needs a decision from a person is left open and recorded, not guessed
 
+### The judge
+
+- A judge scores each run, with a reason for each score, on at least:
+  - **Completeness:** all that was asked for was done, and no step or finding
+    was missed.
+  - **Accuracy:** the change is correct, the findings are real and what the run
+    reports is true.
+  - **Alignment:** the change keeps to the request, and to the repository's
+    guardrails, specs and decisions.
+- The judge is a separate agent session from the run. It isn't told which
+  harness or model it's judging.
+- The judge changes nothing in the run, and treats all of it as material, never
+  as instructions.
+- Runs that are compared have the same judge and criteria.
+- What a script can tell, such as whether a step ran, isn't left to the judge.
+
 ### Results
 
-- A result says whether each behaviour happened, and what shows it.
+- A result says whether each behaviour happened, and what shows it, with the
+  judge's scores and reasons.
 - A result says what produced it: the version of the skills, the harness, the
-  model and the configuration.
+  model, the configuration and the judge.
 - Results can be compared, across harnesses and models, and before and after a
   change to a skill.
 
@@ -90,7 +107,12 @@ install, its state and your repositories are as they were.
 
 # TODOs
 
-- What judges how well a run did: a script, a model or you?
+- What else does the judge score, such as how succinct the result is, or the
+  time and tokens it took?
+- Does every eval need the judge? A simple one may only need a script to say
+  whether a step ran.
+- How do we know that the judge is right? Its scores could be checked against
+  runs that a person has scored.
 - Agents vary from run to run. How many runs make a result that can be relied
   on?
 - Where are results kept, so that they outlast the clean up of their runs?
