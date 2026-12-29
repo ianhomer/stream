@@ -53,7 +53,7 @@ adding to what others read.
 ### The state
 
 - One machine can have several installs at once, each isolated from the others.
-- Everything an install stores is in a state folder of its own, the files above
+- Everything an install stores is in a state folder of its own, the files above,
   its configuration and the step log included. It writes to no other install's,
   and reads only the configuration in `user/primary/`, as below.
 - Every state folder is under `~/.local/state/stream/`, so that nothing in it
