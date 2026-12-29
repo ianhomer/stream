@@ -22,3 +22,6 @@ Then give it these sections, under a title that states the decision, written as
 - **Decision:** what we do.
 - **Consequences:** what follows from it, good and bad.
 - **Rejected alternatives:** what else we considered, and why not.
+
+Where a record lists work items, give them IDs as
+[specs do](../specs/README.md#work-item-ids), unique within the record.
