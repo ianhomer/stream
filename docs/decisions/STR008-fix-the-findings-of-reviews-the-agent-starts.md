@@ -10,7 +10,7 @@ supersedes: [STR004, STR021]
 tags: [review, autonomy, security, untrusted-input]
 ---
 
-# Fix unasked the clear findings of reviews the agent starts, or posted on a PR it's asked to continue
+# Fix unasked the clear findings of the agent's own reviews
 
 ## Context
 
