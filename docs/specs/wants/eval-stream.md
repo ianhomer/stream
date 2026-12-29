@@ -52,6 +52,8 @@ Nor can they tell how well the skills do with another
   GitHub by accident.
 - A run is a separate agent session that uses the run's own install, with the
   harness and model you choose.
+- A run starts without your GitHub credentials, whether for `gh`, HTTPS or SSH.
+  So it can't push or open a pull request, even if it ignores the bounds below.
 - A run is fully autonomous within these bounds:
   - it changes nothing outside its own state folder
   - it sends nothing to a remote
@@ -115,8 +117,8 @@ Nor can they tell how well the skills do with another
 - An agent that judges runs. A later version of this spec will bring one in, for
   the evals that need it.
 - Isolating a run further, such as in a sandbox. A later version of this spec
-  will look at it. Until then, nothing but the run's instructions keeps it in
-  its folder.
+  will look at it. Until then, only the run's instructions keep it in its
+  folder.
 - Running evals unasked. A later version of this spec may look at it.
 - Evaluating the skills through GitHub, which is done another way.
 - Choosing a harness or model for you, or changing a skill, because of a result.
@@ -131,8 +133,6 @@ install, its state and your repositories are as they were.
 
 # TODOs
 
-- Does a run start without your GitHub credentials, so that it can't push even
-  if it ignores its bounds?
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
   a run, within the bounds above, before this can be agreed.
