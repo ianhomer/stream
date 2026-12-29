@@ -50,8 +50,10 @@ that wasn't wanted, or that was ruled out.
 
 - A retired spec is kept to read, and says what replaced it or why it was
   dropped.
-- You can see which specs are vague, out of date or in conflict, with a
-  suggestion for putting each right. You decide what to do.
+- `/check alignment` shows which agreed specs are vague, out of date or in
+  conflict, with a suggestion for putting each right. You decide what to do.
+- A spec is vague where two people could build different things from it, or
+  couldn't agree on whether it's met.
 - A repository without specs works as it does now.
 
 ## Out of scope
@@ -73,5 +75,3 @@ A new session builds what was agreed, without being told it again.
   first.
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention specs.
   Does the intent need to widen before this is built?
-- Is finding out of date specs another aspect of `/check`, as in
-  [repository checks](../active/repository-checks.md)?
