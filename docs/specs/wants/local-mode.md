@@ -164,17 +164,23 @@ and what's still open. Nothing has left your machine.
 
 ## Work
 
-- **W1 State folders:** each install stores everything in a folder of its own,
-  worktrees and the step log included, and one setting moves them all.
-- **W2 Configuration:** an install remembers its choices, the mode included. In
-  local mode its scripts refuse to use GitHub.
-- **W3 The record:** a script keeps each branch's Markdown file, and checks that
-  it belongs to the branch's commits.
-- **W4 Making a change:** `implement-change` works on a branch and its file,
-  with nothing sent to a remote.
-- **W5 Reviewing a change:** `review-pr` judges the branch by the guides on the
-  local default branch, and puts its findings in the file.
-- **W6 Addressing findings:** `address-findings` works from the file, and
-  records what was done about each finding.
-- **W7 The whole flow:** `stream` takes a change through these steps in local
-  mode. An install in GitHub mode can do so for the changes you say.
+- [ ] **W1 State folders:** each install stores everything in a folder of its
+      own, worktrees and the step log included, and one setting moves them all.
+
+- [ ] **W2 Configuration:** an install remembers its choices, the mode included.
+      In local mode its scripts refuse to use GitHub.
+
+- [ ] **W3 The record:** a script keeps each branch's Markdown file, and checks
+      that it belongs to the branch's commits.
+
+- [ ] **W4 Making a change:** `implement-change` works on a branch and its file,
+      with nothing sent to a remote.
+
+- [ ] **W5 Reviewing a change:** `review-pr` judges the branch by the guides on
+      the local default branch, and puts its findings in the file.
+
+- [ ] **W6 Addressing findings:** `address-findings` works from the file, and
+      records what was done about each finding.
+
+- [ ] **W7 The whole flow:** `stream` takes a change through these steps in
+      local mode. An install in GitHub mode can do so for the changes you say.

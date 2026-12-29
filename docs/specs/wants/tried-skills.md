@@ -61,11 +61,15 @@ wasn't tried says so.
 
 ## Work
 
-- **W1 What to try:** what one skill must do, and must never do, is written down
-  in a form that can be tried, safety rules included.
-- **W2 Trying a change:** you can try a change to that skill before it merges,
-  with nothing changed outside the trial. You know the cost before it's run.
-- **W3 Saying what was tried:** the pull request says what was tried and what
-  happened, or that nothing was.
-- **W4 The other skills:** the same is written down for each of the rest, agents
-  included, so that they can be tried too.
+- [ ] **W1 What to try:** what one skill must do, and must never do, is written
+      down in a form that can be tried, safety rules included.
+
+- [ ] **W2 Trying a change:** you can try a change to that skill before it
+      merges, with nothing changed outside the trial. You know the cost before
+      it's run.
+
+- [ ] **W3 Saying what was tried:** the pull request says what was tried and
+      what happened, or that nothing was.
+
+- [ ] **W4 The other skills:** the same is written down for each of the rest,
+      agents included, so that they can be tried too.

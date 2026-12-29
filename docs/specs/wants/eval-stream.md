@@ -171,15 +171,20 @@ does better. Your own install, its state and your repositories are as they were.
 
 ## Work
 
-- **W1 An isolated run:** a script gives a run its own install, state folder,
-  copy of the checkout, repository and configuration.
-- **W2 The eval skill:** it runs one simple eval in a session of its own,
-  decides it by script and writes the results file. An install leaves the skill
-  out unless you ask for it.
-- **W3 More evals:** you can run one, some or all of the simple evals, as many
-  times as you choose.
-- **W4 The judge:** a separate session scores a run, and is checked against runs
-  whose verdict is known. Your own verdict counts over it.
-- **W5 Comparing:** the same evals run with each harness and model you choose,
-  and their results can be compared.
-- **W6 Clean up:** the skill lists the runs and removes them when you ask.
+- [ ] **W1 An isolated run:** a script gives a run its own install, state
+      folder, copy of the checkout, repository and configuration.
+
+- [ ] **W2 The eval skill:** it runs one simple eval in a session of its own,
+      decides it by script and writes the results file. An install leaves the
+      skill out unless you ask for it.
+
+- [ ] **W3 More evals:** you can run one, some or all of the simple evals, as
+      many times as you choose.
+
+- [ ] **W4 The judge:** a separate session scores a run, and is checked against
+      runs whose verdict is known. Your own verdict counts over it.
+
+- [ ] **W5 Comparing:** the same evals run with each harness and model you
+      choose, and their results can be compared.
+
+- [ ] **W6 Clean up:** the skill lists the runs and removes them when you ask.

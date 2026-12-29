@@ -89,7 +89,8 @@ that covers the change as binding, unless it says it isn't agreed. If
   [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
   says.
 - If the change completes an item of a spec's work, update the spec in the same
-  PR, as any guide says.
+  PR, as any guide says. Change only that item in the work list, so that PRs
+  built side by side don't conflict.
 
 ## Steps
 

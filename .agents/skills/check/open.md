@@ -25,6 +25,9 @@ left.
    that their guide marks as work in progress. The repository's `AGENTS.md` says
    where they are. Read those from the default branch.
 
+   An item marked as done, such as a ticked one, isn't work left. If every item
+   is, what's left is to close the spec or record.
+
 3. **Add what only this conversation knows:**
    - questions you asked the user that are still unanswered
    - reviews or other work still running in the background
