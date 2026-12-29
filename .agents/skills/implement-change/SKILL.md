@@ -103,38 +103,9 @@ that covers the change as binding, unless it says it isn't agreed. If
 
 ## Decisions
 
-Follow [Decision records](../common/decisions.md). If the repository keeps none,
-as [When this applies](../common/decisions.md#when-this-applies) says, skip this
-section unless the user asked for a record. Don't draft one unasked, or name a
-choice as needing one.
-
-- Before you edit, read each decision that binds and covers the change, and keep
-  to it. Look by the paths and the behaviour you'll change, and look again if
-  the change grows.
-- If the request goes against one, leave that part undone. Ask in the report
-  whether to make it a one-off or a reversal, as
-  [Making a change](../common/decisions.md#making-a-change) describes them. Name
-  the record and quote what it says.
-- If a decision disagrees with a spec that binds, leave what depends on it
-  undone. Ask in the report which to follow, naming and quoting both.
-- Where the arguments show that the user was told of the conflict and chose, do
-  as they chose. Say so in the description.
-- If the change makes a choice that needs a record, draft it in the same PR. The
-  repository's guidance decides which choices need one and who writes it, or
-  else [the defaults](../common/decisions.md#which-choices-need-a-record), which
-  say not to draft one in doubt.
-- Where you're in doubt and draft none, name the choice in the description. Go
-  without a record where the user said to, and say so there.
-- If the change makes a record untrue without reversing it, correct those facts
-  in the repository's way.
-- End a decision only where the user asked, or where the
-  [Safeguards](../common/decisions.md#safeguards) allow it without.
-- Where records are kept outside the repository, follow
-  [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
-  draft one in the repository either.
-
-[PR description](../common/pr-description.md#guardrails-specs-and-decisions)
-says what to say there about decisions.
+Read [Decision records](../common/decisions.md) before you edit. Where it has
+you read the rest, follow
+[Decisions in a change](../common/decisions-in-a-change.md).
 
 ## Steps
 

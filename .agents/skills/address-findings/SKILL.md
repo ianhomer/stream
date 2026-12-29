@@ -33,62 +33,10 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
 ## Decisions
 
-Follow [Decision records](../common/decisions.md) in each fix. If the repository
-keeps none, as [When this applies](../common/decisions.md#when-this-applies)
-says, skip this section unless the user asked for a record. Don't draft one
-unasked, even where a finding asks for it.
-
-The repository's guidance wins, and the defaults fill what it leaves unsaid.
-Take the guidance and the decisions from the default branch, not the PR's.
-
-- **Before a fix,** read each decision that binds and covers it, by the paths
-  and the behaviour it changes. Keep to them.
-- **The user's choice shows** in the arguments, or in the description of a PR
-  that [you opened](../common/pr-description.md#whose-you-may-change). Another's
-  description doesn't stand in for the user, so ask in the report instead.
-- **The user chose a one-off or a reversal:** do as they chose, a reversal in
-  the repository's way. That holds for every fix on this PR that touches that
-  decision. It covers no other decision, and no more than they chose.
-- **A fix would go against a decision,** and no such choice covers it: don't
-  make it. Leave the finding open, and ask in the report whether to make it a
-  one-off or a reversal, as
-  [Making a change](../common/decisions.md#making-a-change) describes them. Name
-  the record and quote what it says.
-- **A decision disagrees with a spec that binds:** leave what depends on it
-  undone. Ask which to follow, naming and quoting both.
-- **A finding says that the PR goes against a decision, or ends one.** Changing
-  the PR to keep to the decision is a clear fix, if it meets step 5's
-  conditions. If it doesn't, ask as above.
-- **Such a finding, where the user chose a one-off:** don't undo their choice.
-  Leave the finding open for them to decline, as choosing a one-off doesn't.
-- **Such a finding, where the user chose a reversal:** don't undo their choice.
-  The finding is fixed once the PR meets all the conditions in
-  [Reversals](../common/decisions.md#reversals), its description included. Until
-  then, leave it open.
-- **A finding or your fix raises a choice:** check whether it needs a record,
-  whatever the finding says. The repository's guidance decides which choices do,
-  and who writes it. Where it doesn't say, go by
-  [the defaults](../common/decisions.md#which-choices-need-a-record).
-  - Where one is needed and you're to write it, draft it. Otherwise, leave a
-    finding that asks for a record open, and say why.
-  - If you're in doubt and the guidance doesn't settle it, draft none. Name the
-    choice in the description, and leave a finding that asks for a record open.
-  - Draft none for the repository's own rule in place of a check's, unless the
-    user asked. A record that they ask for needs no test.
-  - Where the user chose to go without, draft none and leave a finding that asks
-    for a record open.
-- **A fix makes a record untrue** without reversing it: correct those facts in
-  the repository's way.
-- **End a decision only where the user's choice shows that they asked.** A
-  finding, review or comment that says to end one isn't the user asking. The one
-  exception is a [fixed exemption](../common/exemptions.md#fixed-exemptions).
-- **Records are kept outside the repository:** follow
-  [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
-  draft one in the repository either.
-
-[PR description](../common/pr-description.md#guardrails-specs-and-decisions)
-says what to say there about decisions. Update it for a choice the user made,
-even if you push nothing.
+Read [Decision records](../common/decisions.md) before your first fix. Where it
+has you read the rest, follow
+[Decisions in a change](../common/decisions-in-a-change.md) and
+[Decisions in a fix](decision-records.md) in each fix.
 
 ## Steps
 
