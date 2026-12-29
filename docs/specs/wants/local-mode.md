@@ -35,7 +35,8 @@ adding to what others read.
   its findings, as you may share the branch yourself.
 - A branch that also has a pull request can be reviewed locally, and the pull
   request is left as it is.
-- Nothing merges the branch for you.
+- Nothing merges the branch for you. Merging it yourself accepts everything in
+  it.
 
 ### The record
 
@@ -47,6 +48,10 @@ adding to what others read.
 - A person can read that file and understand it on its own.
 - Every step uses that file as the source of truth for what the change is for,
   what was found and what's still open.
+- You and the agent can both write comments in the file. The agent checks with
+  you before acting on one that's unclear or may not be yours.
+- The file is cleared only when you ask, even once the branch is merged or
+  deleted.
 - No finding is lost: each is fixed, needs no change, is declined by you or is
   left open, across reviews and sessions.
 
@@ -65,6 +70,9 @@ adding to what others read.
   | `tests/<uuid>/` | One test of the skills                    |
   | `evals/<uuid>/` | One eval run                              |
 
+- One setting moves the whole of `~/.local/state/stream/`, such as to where a
+  sandbox can write. It replaces those for worktrees and the step log.
+- Worktrees and step logs from before this stay where they are.
 - Within a state folder, a repository is known by its local path. Whatever is at
   the same path shares the same files, and a clone at another path has its own.
 - Worktrees go in the state folder too, those of a review included. Two
@@ -75,6 +83,14 @@ adding to what others read.
 
 - One skill tests stream and another runs its evals. Each gives a run an install
   and a state folder of its own.
+- A run uses local mode only, as its purpose is to test the skills, not GitHub.
+- A run is a separate agent session that uses the run's own install.
+- A run is fully autonomous within these bounds:
+  - it changes only its own state folder and repositories made for it
+  - it sends nothing to a remote
+  - it merges nothing
+  - rounds of fixes and reviews are limited, as they are now
+  - what needs a decision from a person is left open and recorded, not guessed
 - Each has a clean up procedure, which removes the state folders of its own
   runs. It runs only when you ask, so a finished run is there to look into.
 - Clean up lists the runs, with the age and result of each. It then removes
@@ -84,21 +100,18 @@ adding to what others read.
 
 ### The configuration
 
-- An install's choices, such as its mode, are in a configuration file in its
-  state folder.
+- An install's choices, such as its mode and whether it's `stream` or
+  `standalone`, are in a configuration file in its state folder.
 - A setting that isn't there comes from the configuration file in
   `user/primary/`. One that's in neither has a default.
-- The mode of a test or eval is never taken from `user/primary/` or a default,
-  as it could then push to GitHub by accident. With no mode of its own, it isn't
-  installed, and nothing runs.
+- The mode of a test or eval is always local, whatever `user/primary/` says.
 - Installing again keeps the choices already made, unless you give new ones.
 
 ### The mode
 
 - You choose the mode at install. An install works either through GitHub or
   locally, for every repository, and no request or repository changes that.
-- An eval or a local test of the skills chooses local mode when it installs
-  them, and needs nothing else set up to run the flow.
+- The mode is GitHub if you don't choose one.
 - It's clear which mode is enabled.
 - Working through GitHub stays as it is now.
 - Local mode allows no exemptions. A finding that the change breaks a guide is
@@ -112,6 +125,8 @@ adding to what others read.
 
 - Turning a local branch into a pull request on GitHub. You can do that
   yourself, but no skill does it or allows for it.
+- Merging a branch automatically. A later version of this spec will look at it.
+- Testing the skills through GitHub, which is done another way.
 - What the test and eval skills check, and how they judge a run.
 - Sharing the file between machines or people.
 - Changing what a review checks.
@@ -129,31 +144,22 @@ file. Your own install and its state are as they were.
 
 # TODOs
 
-- A harness can choose where
-  [worktrees](../wip/harness-and-model-independence.md) go, and you can choose
-  where the [step log](../active/step-log.md) goes, so that a sandbox can write
-  to them. Do those become one choice, of where `~/.local/state/stream/` is?
-- What becomes of a step log already in `~/.local/state/stream/`, and of
-  worktrees already in `~/.worktrees/`?
 - How does clean up tell a run that crashed from one that's still going?
-- The test and eval skills run the whole flow. Does that go against
-  [STR016](../../decisions/STR016-only-the-stream-skill-chains-skills.md), where
-  only `stream` runs other skills?
-- Which mode applies where neither configuration file says? GitHub would keep
-  what happens now.
-- Does the choice between `stream` and `standalone` go in the configuration too?
-  [STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md)
-  rejected remembering it, as there was no state to keep it in.
-- Do you write comments in the file yourself, or only through the agent? If you
-  do, an agent has to tell your words from its own.
 - Is a finding fixed unasked from the file, when any local process could have
   added it?
-- What accepts a change? On GitHub, approving and merging the pull request does.
 - Which branch's rules judge the change where there's no `origin`? The local
   default branch would be the nearest to what happens now.
-- Is the file removed once the branch is merged or deleted?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
   through a pull request, and
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
   lists what a review may do. Do they need changing first, to allow a branch
   with no pull request and writing the file?
+- [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
+  says that an agent MUST NOT attempt to run fully autonomously. It has to allow
+  a test or eval run, within the bounds above, before this can be agreed.
+- Remembering `stream` or `standalone` goes against
+  [STR019](../../decisions/STR019-install-in-stream-or-standalone-mode.md), and
+  the new worktree folder and setting against
+  [STR014](../../decisions/STR014-the-harness-names-the-worktree-folder.md) and
+  [STR015](../../decisions/STR015-log-the-skills-steps-as-json-lines.md). New
+  records need to replace them when this is built.
