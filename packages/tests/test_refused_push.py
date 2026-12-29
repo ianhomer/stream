@@ -19,7 +19,10 @@ class RefusedPushTest(unittest.TestCase):
             agent.config_file(self.directory).write_text(text)
         out, error = io.StringIO(), io.StringIO()
         with (
-            mock.patch.object(agent, "config_dir", lambda: self.directory),
+            mock.patch.object(agent, "settings_dir", lambda: self.directory),
+            mock.patch.object(
+                agent, "config_dir", lambda: self.directory / "old"
+            ),
             contextlib.redirect_stdout(out),
             contextlib.redirect_stderr(error),
         ):

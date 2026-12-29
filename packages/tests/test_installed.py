@@ -115,6 +115,31 @@ class SettingsTest(unittest.TestCase):
     def test_only_the_step_log_is_on_by_default(self):
         self.assertEqual(self.states(), ["OFF", "OFF", "ON"])
 
+    def mode(self):
+        return installed.settings(self.repo, self.config, self.app_config)[0]
+
+    def test_a_manual_mode_that_isnt_saved_is_pointed_out(self):
+        state, about = self.mode()
+        self.assertEqual(state, "OFF")
+        self.assertIn("run install.py --mode manual", about)
+        self.save('mode = "manual"\n')
+        state, about = self.mode()
+        self.assertEqual(state, "OFF")
+        self.assertNotIn("run install.py", about)
+
+    def test_stream_installed_in_saved_manual_mode_needs_fixing(self):
+        (self.config / "skills/stream").symlink_to(self.source)
+        self.save('mode = "manual"\n')
+        self.assertEqual(self.mode()[0], "FIX")
+
+    def test_protection_is_read_from_the_old_file(self):
+        old = self.app_config / "old"
+        old.mkdir()
+        (old / "config.toml").write_text("protect_workflows = true\n")
+        ((state, about),) = installed.workflow_protection(self.app_config, old)
+        self.assertEqual(state, "ON")
+        self.assertIn(str(old), about)
+
     def test_step_log_off_above_info(self):
         os.environ["STREAM_LOG_LEVEL"] = "warn"
         self.assertEqual(self.states()[2], "OFF")
@@ -183,7 +208,10 @@ class SettingsTest(unittest.TestCase):
         with (
             mock.patch.object(installed, "check", return_value=[]),
             mock.patch.object(
-                agent, "config_dir", return_value=self.app_config
+                agent, "settings_dir", return_value=self.app_config
+            ),
+            mock.patch.object(
+                agent, "config_dir", return_value=self.app_config / "old"
             ),
             mock.patch.dict(os.environ, CLAUDE_CONFIG_DIR=str(self.config)),
             contextlib.redirect_stdout(output),

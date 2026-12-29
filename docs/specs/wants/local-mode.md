@@ -154,8 +154,6 @@ and what's still open. Nothing has left your machine.
   with no pull request and writing the file?
 - Agree that this changes choices we've made, when it's built. The reasons for
   them are beside the code:
-  - Remembering `stream` or `manual` goes against
-    [`install.py`](../../../packages/stream/install.py).
   - The new worktree folder, and one setting for all state, go against
     [`worktrees.py`](../../../packages/stream/worktrees.py) and
     [`step_log.py`](../../../packages/stream/step_log.py).

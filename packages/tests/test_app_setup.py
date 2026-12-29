@@ -65,6 +65,9 @@ def report(rules=RULES, local=True, settings=None, **changed):
         mock.patch.object(
             app_setup.agent, "config_dir", return_value=Path(temp)
         ),
+        mock.patch.object(
+            app_setup.agent, "settings_dir", return_value=Path(temp)
+        ),
     ):
         if settings is not None:
             agent.config_file(Path(temp)).write_text(settings)
