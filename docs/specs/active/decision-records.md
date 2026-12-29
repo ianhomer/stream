@@ -29,7 +29,7 @@ skills have to fit each one, not bring their own way of working.
 ### No records, no change
 
 A repository keeps decision records only where `AGENTS.md` on its default
-branch, or a guide that it points to, says that it keeps them in the repository.
+branch, or a guide it points to, says it keeps them in the repository.
 Everywhere else, the skills work as they did before this spec, apart from where
 [exemptions](#exemptions) go:
 

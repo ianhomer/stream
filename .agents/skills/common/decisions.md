@@ -5,7 +5,7 @@ Whether a repository keeps decision records, and what to read if it does.
 ## When this applies
 
 A repository keeps decision records only where `AGENTS.md` on its default
-branch, or a guide that it points to, says that it keeps them in the repository.
+branch, or a guide it points to, says it keeps them in the repository.
 Everywhere else:
 
 - Don't draft a record unless the user asks, or name a choice as needing one. A
