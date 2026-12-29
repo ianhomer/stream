@@ -274,9 +274,6 @@ Trying the skills in three kinds of repository shows that:
   mark each `not-needed` and archive it. Update what refers to them, such as the
   prerequisites of [local mode](../wants/local-mode.md) and
   [optional exemptions](../wants/optional-exemptions.md).
-- **W5 Records to fold in:** add what the last three in the table say to the
-  records that take them in. Then mark them `superseded`, archive them and
-  update what refers to them.
 - **W6 Exemptions without records:** amend repository-checks as
   [Exemptions](#exemptions) says, together with the pages that follow it:
   - `pr-description.md` and `remediation.md`, on where one goes
