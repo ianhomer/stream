@@ -22,6 +22,11 @@ open and the commits since the last review, not the whole PR again.
    the machine. Check each finding against the code in the worktree, not just
    the reply or the resolved state of its thread.
 
+   For a finding that the change goes against a spec, read that spec again on
+   the default branch. If a merged change to it, such as retiring it, ends the
+   conflict, the finding is fixed: say that the spec changed. The PR's own
+   change to the spec never settles it.
+
    Then review the diff for new issues, including anything it breaks that was
    fixed earlier. Read other files only as far as the findings and the diff
    need.
@@ -56,6 +61,9 @@ open and the commits since the last review, not the whole PR again.
    Neither of those two is enough to decline a guide breach. A breach that the
    description records as an exemption is settled if the entry passes the checks
    in `SKILL.md` step 4.
+
+   A spec isn't a guide, so either is enough to decline a conflict with one,
+   unless it breaches a guardrail too.
 
    Declining doesn't settle a long standing or wide ranging guardrail breach. It
    stays open until `GUARDRAILS.md` on the default branch lists the exemption,
