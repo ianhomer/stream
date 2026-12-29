@@ -20,8 +20,9 @@ copied from the README failed when run a second time.
 
 [`install.py`](../../install.py) links each skill and agent into `~/.claude`, or
 `$CLAUDE_CONFIG_DIR`. It's safe to run again and never replaces what's already
-there. It refuses to run from a worktree, which holds unmerged work and whose
-links would break once removed.
+there. In `manual` mode it leaves out the `stream` skill, and removes its own
+link to it. It refuses to run from a worktree, which holds unmerged work and
+whose links would break once removed.
 
 ## Consequences
 
