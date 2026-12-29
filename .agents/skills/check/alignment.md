@@ -8,8 +8,9 @@ every gap between them is explicit.
 Find each where `AGENTS.md` says it is:
 
 - **Guardrails:** `GUARDRAILS.md`, or the file `AGENTS.md` names.
-- **Specs:** what the repository wants. Only agreed ones bind, so not drafts or
-  wants.
+- **Specs:** what the repository wants. Compare only those that bind, as the
+  repository's guide to specs says. Without a guide, a spec binds unless it says
+  it isn't agreed.
 - **Decisions:** only accepted records bind, so not proposed, deprecated or
   superseded ones.
 - **Implementation:** the other tracked files (`git ls-files`), including code,
@@ -20,15 +21,18 @@ If it has none of them, report `NOT CHECKED`.
 
 ## Compare
 
-Read every guardrail, agreed spec and accepted decision in full. Compare each
-with the implementation and with each other. Look for:
+Read every guardrail, spec that binds and accepted decision in full. Compare
+each with the implementation and with each other. Look for:
 
 - **Conflict:** two of them say different things.
 - **Unmet:** a guardrail, requirement or decision that the implementation
   doesn't meet, or only partly meets.
 - **Unrecorded:** behaviour or a choice that matters, with no spec or decision
   behind it, or beyond what they or the guardrails allow.
-- **Stale:** a record that describes what's no longer there.
+- **Stale:** a spec or record that describes what's no longer there.
+- **Vague:** a requirement of a spec that binds, where two people could build
+  different things from it, or couldn't agree on whether it's met. Leave out one
+  where the difference wouldn't matter to what's built.
 
 A gap is explicit, and not a misalignment, where the repository says that it
 exists. A gap that's described wrongly is still a misalignment.
@@ -39,8 +43,8 @@ exists. A gap that's described wrongly is still a misalignment.
   [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
   what accepts one.
 - **Between specs, decisions and implementation:** any statement of it will do,
-  such as a record's consequences or a spec's open questions. A source that
-  doesn't bind counts too.
+  such as a record's consequences, a spec's open questions or the work that a
+  spec still lists. A source that doesn't bind counts too.
 
 Confirm each misalignment by reading both sides. A search that finds nothing
 isn't enough to say that something is missing.
@@ -58,5 +62,11 @@ For each, give:
 - which side looks wrong, and the fix: change the implementation, change the
   record, or make the gap explicit. The user decides.
 
-Each is a `FIX`, or a `TIP` if it's only about a SHOULD or SHOULD NOT. If you
-found none, report `OK`. Say what you didn't compare.
+For a vague requirement, give these instead:
+
+- the spec, with `file:line`, and the requirement, quoted
+- the different ways to read it, and why that matters
+- wording that would settle it, or the question to answer. The user decides.
+
+Each is a `FIX`, or a `TIP` if it's vague or only about a SHOULD or SHOULD NOT.
+If you found none, report `OK`. Say what you didn't compare.

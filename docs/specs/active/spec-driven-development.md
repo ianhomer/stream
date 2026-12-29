@@ -1,6 +1,6 @@
 ---
 id: spec-driven-development
-status: wip
+status: active
 date: 2026-12-25
 scope:
   - docs/specs/**
@@ -88,9 +88,3 @@ that wasn't wanted, or that was ruled out.
 ## Success
 
 A new session builds what was agreed, without being told it again.
-
-## Work
-
-1. **Checking specs:** `/check alignment` goes by which specs bind, not which
-   are agreed, and flags vague ones. `/check next` offers the wants that are
-   ready to start.
