@@ -38,6 +38,9 @@ existing machine. Say when and why.
 
 Put a command in a `bash` block.
 
+Write each paragraph and list item on one line, as GitHub shows each newline as
+a line break. `pr.py` joins lines that look wrapped.
+
 ## Guardrails, specs and decisions
 
 Approving the PR approves what it changes in the rules, so make that hard to
