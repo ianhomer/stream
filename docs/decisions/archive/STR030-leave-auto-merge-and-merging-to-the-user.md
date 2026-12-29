@@ -1,6 +1,6 @@
 ---
 id: STR030
-status: accepted
+status: superseded
 date: 2026-12-28
 scope:
   - .agents/skills/**
@@ -28,7 +28,7 @@ off or reports whether it's on, and the healthcheck doesn't ask for a repository
 to allow it. The user may still click it in GitHub.
 
 Skills never approve a PR or bypass the owner's checks, as
-[G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
+[G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
 says. `review-pr` sets a `review` status, which an owner can require.
 
 ## Consequences

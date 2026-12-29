@@ -271,9 +271,6 @@ Trying the skills in three kinds of repository shows that:
 
 ## Work
 
-- **W5 Records to fold in:** add what the last three in the table say to the
-  records that take them in. Then mark them `superseded`, archive them and
-  update what refers to them.
 - **W7 Making a change:** `implement-change` follows the shared rules.
 - **W8 Addressing findings:** `address-findings` does the same in its fixes, and
   leaves a one-off's finding for you to decline.

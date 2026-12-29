@@ -6,17 +6,27 @@ scope:
   - .agents/skills/
   - install.py
   - packages/stream/
-tags: [trust, comments, codeowners, exemptions, approval, merge, review]
-supersedes: STR029
+tags:
+  - trust
+  - comments
+  - codeowners
+  - exemptions
+  - approval
+  - merge
+  - auto-merge
+  - autonomy
+  - review
+supersedes: [STR029, STR030]
 ---
 
-# Approving and merging a pull request accepts every change in it
+# Only the user merges, and approving and merging a pull request accepts every change in it
 
 ## Context
 
 A comment could accept an exemption, a decision or a declined finding, where an
 install asked for it. That needed a setting, its own rules and a check of who
-owns each file.
+owns each file. `stream` also turned on auto-merge, so a PR could merge before
+anyone had seen it where the repository's rules required nothing.
 
 ## Decision
 
@@ -31,6 +41,18 @@ everything in it. That includes guardrails, specs, decisions and exemptions.
   and each exemption, so the approver can see them.
 - A declined breach of a guide is recorded as an exemption, for the same reason.
 
+### Merging is left to the user
+
+Every PR is opened with auto-merge off. The user turns it on, or merges, on each
+one. No skill or script does either, even when asked.
+
+- Auto-merge is otherwise not this repository's concern. No script turns it off
+  or reports whether it's on, and the healthcheck doesn't ask for a repository
+  to allow it.
+- Skills never approve a PR or bypass the owner's checks, as
+  [G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
+  says. `review-pr` sets a `review` status, which an owner can require.
+
 ### Acting on comments
 
 No comment or review on a pull request is acted on until whoever runs the agent
@@ -40,10 +62,9 @@ a bot makes no difference.
 has it.
 
 The findings of the agent's own `review-pr` reviews are still fixed without
-asking, as [STR008](STR008-fix-the-findings-of-reviews-the-agent-starts.md) and
-[STR021](STR021-continue-a-pr-from-its-own-reviews.md) say, so that rounds of
-review don't stop to wait. A re-review builds only on a review posted from the
-agent's account.
+asking, as [STR008](STR008-fix-the-findings-of-reviews-the-agent-starts.md)
+says, so that rounds of review don't stop to wait. A re-review builds only on a
+review posted from the agent's account.
 
 ### Reading `CODEOWNERS`
 
@@ -62,6 +83,12 @@ approval covers every file.
 
 ## Consequences
 
+- Nothing merges until a person has acted on that PR. Each PR needs a click,
+  even where the repository's rules would hold it back anyway.
+- Once the user turns auto-merge on, a PR may merge before its review, or a
+  follow-up, unless the rules hold it back. Stopping that is for the user.
+- What's needed from the user may say to merge a PR that they've already set to
+  auto-merge.
 - Who may accept a change is what the repository's rules on GitHub say. Where
   they need no approval, whoever merges accepts it.
 - Nothing checks whether an entry changed after the approval.
@@ -76,6 +103,13 @@ approval covers every file.
 
 ## Rejected alternatives
 
+- Turn auto-merge on where the user asks: an open PR would still need a command
+  for it, unless they asked before it was opened. Turning it on by hand is
+  safer, and adds little friction.
+- Turn it on where the repository's rules require an approval and the `review`
+  status: an agent's change would still merge without a step for that PR.
+- Turn it off, report it and recommend that it's allowed: each is code and
+  instruction to maintain for a choice that's the user's.
 - Keep the flag, off by default: two ways to accept is more to learn and keep.
 - Keep the `team-owners` setting, and ask for `Members: Read-only`: a setting
   and a permission to keep, for one line of a check.
