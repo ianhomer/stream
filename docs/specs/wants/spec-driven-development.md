@@ -84,9 +84,7 @@ A new session builds what was agreed, without being told it again.
 
 ## Prerequisites
 
-- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) has "agree what to
-  build, and build to it" added to what the skills help with, in a guardrails
-  pull request.
+None.
 
 ## Work
 
