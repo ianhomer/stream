@@ -85,20 +85,20 @@ A new session builds what was agreed, without being told it again.
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) has "agree what to
   build, and build to it" added to what the skills help with, in a guardrails
   pull request.
-- Settle whether existing specs get their requirement IDs all at once, or as
-  each is next edited.
 
 ## Work
 
 1. **Spec format:** the [specs guide](../README.md) covers requirement IDs, the
    statuses and how to find the specs for a part of the repository. The other
    wants list prerequisites in place of TODOs.
-2. **Making a change:** `implement-change` finds the specs that bind and cover
+2. **Requirement IDs:** every existing spec has an ID for each of its
+   requirements, all in one change.
+3. **Making a change:** `implement-change` finds the specs that bind and cover
    the change, where `AGENTS.md` says they are, and keeps to them.
-3. **Reviewing a change:** `review-pr` checks it against those specs on the
+4. **Reviewing a change:** `review-pr` checks it against those specs on the
    default branch, and names the requirement that it goes against.
-4. **Starting from a request:** `stream` judges whether a request needs a spec,
+5. **Starting from a request:** `stream` judges whether a request needs a spec,
    and opens a pull request for the spec first where it does.
    [Change workflow](../active/change-workflow.md) is updated to allow for that.
-5. **Checking specs:** `/check alignment` flags vague specs, and `/check next`
+6. **Checking specs:** `/check alignment` flags vague specs, and `/check next`
    offers the wants that are ready to start.
