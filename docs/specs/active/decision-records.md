@@ -1,13 +1,12 @@
 ---
 id: decision-records
-status: wip
+status: active
 date: 2026-12-25
 scope:
   - docs/decisions/**
   - docs/specs/active/repository-checks.md
   - docs/specs/active/safe-agents.md
   - AGENTS.md
-  - TESTING.md
   - .agents/skills/**
   - packages/stream/decisions.py
   - packages/stream/lint.py
@@ -31,7 +30,7 @@ skills have to fit each one, not bring their own way of working.
 
 A repository keeps decision records only where `AGENTS.md` on its default
 branch, or a guide that it points to, says so. Everywhere else, the skills work
-as they do now, apart from where [exemptions](#exemptions) go:
+as they did before this spec, apart from where [exemptions](#exemptions) go:
 
 - No record is drafted unasked, and no choice is named as needing one.
 - No review finding or check point is about a missing record.
@@ -58,9 +57,9 @@ request's description says what's out of date.
 ### Safeguards that always hold
 
 These come from our [guardrails](../../../GUARDRAILS.md) and
-[safe-agents](../active/safe-agents.md). A repository's guidance can add to
-them, but not loosen them, or any other limit the skills have, such as a review
-running no command:
+[safe-agents](safe-agents.md). A repository's guidance can add to them, but not
+loosen them, or any other limit the skills have, such as a review running no
+command:
 
 - A review takes the decisions, and the guidance about them, from the default
   branch. The one exception is [a reversal that you asked for](#reversals).
@@ -110,9 +109,9 @@ Where records are outside the repository, such as in a wiki:
 
 ### Exemptions
 
-This changes where [repository checks](../active/repository-checks.md) says to
-record a lasting exemption from a guide other than the guardrails. The same goes
-for a repository's own rule in place of one in a check's standard.
+As [repository checks](repository-checks.md) also says, this is where to record
+a lasting exemption from a guide other than the guardrails. The same goes for a
+repository's own rule in place of one in a check's standard.
 
 - **Where records are kept in the repository:** in a decision record, as now,
   unless its guidance says otherwise.
@@ -147,8 +146,8 @@ description names the choice so that you can ask for one. This repository's
 records give [examples](#examples-of-the-level).
 
 Your word wins, whether you ask for a record or go without. An exemption or rule
-that [repository checks](../active/repository-checks.md) has recorded as a
-decision doesn't have to pass this test.
+that [repository checks](repository-checks.md) has recorded as a decision
+doesn't have to pass this test.
 
 ### Statuses and the archive
 
@@ -253,21 +252,21 @@ Of the 24 records accepted when this was written, these 11 meet
 
 The other 13 don't need a record of their own:
 
-| Record | Why not                            | Where its reason goes                                  |
-| ------ | ---------------------------------- | ------------------------------------------------------ |
-| STR007 | Has a better home                  | G1 and [reusable-skills](../active/reusable-skills.md) |
-| STR011 | Has a better home                  | [safe-agents](../active/safe-agents.md)                |
-| STR022 | Has a better home                  | G7 and `install.py`                                    |
-| STR025 | Has a better home                  | [repository-checks](../active/repository-checks.md)    |
-| STR014 | Cheap to undo, or a line is enough | `worktrees.py`                                         |
-| STR015 | Cheap to undo, or a line is enough | `step_log.py`                                          |
-| STR019 | Cheap to undo, or a line is enough | `install.py`, with why the mode isn't remembered       |
-| STR023 | Cheap to undo, or a line is enough | `pr-description.md`                                    |
-| STR026 | Cheap to undo, or a line is enough | `.rumdl.toml`                                          |
-| STR028 | Cheap to undo, or a line is enough | `stream/healthcheck.md`                                |
-| STR021 | Part of another                    | STR008                                                 |
-| STR024 | Part of another                    | STR018                                                 |
-| STR030 | Part of another                    | STR031                                                 |
+| Record | Why not                            | Where its reason goes                            |
+| ------ | ---------------------------------- | ------------------------------------------------ |
+| STR007 | Has a better home                  | G1 and [reusable-skills](reusable-skills.md)     |
+| STR011 | Has a better home                  | [safe-agents](safe-agents.md)                    |
+| STR022 | Has a better home                  | G7 and `install.py`                              |
+| STR025 | Has a better home                  | [repository-checks](repository-checks.md)        |
+| STR014 | Cheap to undo, or a line is enough | `worktrees.py`                                   |
+| STR015 | Cheap to undo, or a line is enough | `step_log.py`                                    |
+| STR019 | Cheap to undo, or a line is enough | `install.py`, with why the mode isn't remembered |
+| STR023 | Cheap to undo, or a line is enough | `pr-description.md`                              |
+| STR026 | Cheap to undo, or a line is enough | `.rumdl.toml`                                    |
+| STR028 | Cheap to undo, or a line is enough | `stream/healthcheck.md`                          |
+| STR021 | Part of another                    | STR008                                           |
+| STR024 | Part of another                    | STR018                                           |
+| STR030 | Part of another                    | STR031                                           |
 
 ## Out of scope
 
@@ -288,25 +287,3 @@ Trying the skills in three kinds of repository shows that:
 - **With records but little guidance:** a new session keeps to a decision
   without being told it. Only choices that pass the test get a record. A change
   that makes a record untrue corrects it.
-
-## Work
-
-- [x] **W7 Making a change:** `implement-change` follows the shared rules.
-
-- [x] **W8 Addressing findings:** `address-findings` does the same in its fixes,
-      and leaves a one-off's finding for you to decline.
-
-- [x] **W9 Allowing reversals:** safe-agents says that a review judges only by
-      the default branch. Amend it to pass [reversals](#reversals). It needs no
-      new record, as the spec holds the rule.
-
-- [x] **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews
-      the records that a change adds or edits, and lists reversals. Remove the
-      log's note that a review doesn't pass one.
-
-- [x] **W11 Checking and picking changes:** `check` and `stream` go by the
-      repository's own guidance on which decisions bind. `/check alignment` and
-      "do N" changes follow the defaults above.
-
-- [ ] **W12 Trying it:** [TESTING.md](../../../TESTING.md) says how to try the
-      skills in each kind of repository that [Success](#success) lists.
