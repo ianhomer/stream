@@ -29,7 +29,11 @@ that wasn't wanted, or that was ruled out.
   size of the change, or go without one.
 - A spec is agreed when the pull request that records it is approved and merged.
 - A change is made with the specs that cover it, and a review says where it goes
-  against one.
+  against one that binds. That's a **RECOMMEND** finding, so it's open until one
+  of these:
+  - the change is fixed
+  - you decline the finding
+  - the spec is changed, and that's merged
 - A change is judged by the specs on the default branch, so that it can't loosen
   the spec it's judged by. A change to a spec is under review like any other.
 - A repository's `AGENTS.md` says where its specs are, and the skills look
