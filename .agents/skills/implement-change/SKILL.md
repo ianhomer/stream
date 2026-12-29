@@ -92,6 +92,15 @@ that covers the change as binding, unless it says it isn't agreed. If
   PR, as any guide says. Change only that item in the work list, so that PRs
   built side by side don't conflict.
 
+  If the guide allows it, make the spec `active` in this PR too. Do so if the
+  requirements are met, and every other item is done on the default branch or
+  dropped by the user.
+
+  Say in the description which items the user dropped. Remove or reword any
+  requirement that only a dropped item would have met, as the user says. If they
+  haven't said how, or a requirement isn't met, leave the spec `wip` and ask in
+  the report.
+
 ## Decisions
 
 Follow [Decision records](../common/decisions.md). If the repository keeps none,

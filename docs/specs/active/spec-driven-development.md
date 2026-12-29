@@ -74,6 +74,11 @@ that wasn't wanted, or that was ruled out.
   | `active`  | Met                                          | Yes   |
   | `retired` | Replaced, or no longer wanted                | No    |
 
+- A spec can become `active` once all its work is done and its requirements are
+  met. An `active` spec no longer lists its work.
+- Work that you drop counts as done, and the change that makes the spec `active`
+  says that you dropped it. That change also removes or rewords any requirement
+  that only the dropped work would have met, as you choose.
 - A retired spec is kept to read, and says what replaced it or why it was
   dropped.
 - `/check alignment` shows which specs that bind are vague, out of date or in

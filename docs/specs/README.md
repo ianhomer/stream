@@ -78,8 +78,12 @@ List work items as unticked tasks, with a blank line between them:
 ```
 
 The change that completes an item ticks its box, `- [x]`, and changes nothing
-else in the list. Ticked items stay until the spec is met. With the blank lines,
-that lets PRs built side by side merge without a conflict.
+else in the list. With the blank lines, that lets PRs built side by side merge
+without a conflict.
+
+The exception is a change that also
+[makes the spec active](#making-a-spec-active), which removes the whole list.
+Ticked items stay until then.
 
 ### Work item IDs
 
@@ -97,9 +101,26 @@ the file's git history for the highest, from before any move too.
 When work on a want starts, make it `wip` and remove its Prerequisites section.
 [Tick each item](#work-items) in the change that completes it.
 
-Once every item's change has merged, and the spec is met, remove the Work
-section and make it `active`. Do that in a small change of its own, from the
-default branch, as it would conflict with any item's change still open.
+### Making a spec active
+
+A spec can be made `active` once all its work is done and its requirements are
+met. If a requirement isn't met once the work is done, the spec stays `wip`
+until you add a work item or change the requirement.
+
+An item that you drop counts as done, and the change that makes the spec
+`active` says that you dropped it. The same change removes or rewords any
+requirement that only that item would have met. You choose how, and until then
+the spec stays `wip`.
+
+Making it `active` removes the whole Work section, ticked items included. That
+would conflict with any item's change still open, so when to do it depends on
+the other items:
+
+- **All done on the default branch, or dropped:** the change that completes the
+  last item can also make the spec `active`. Its requirements must be met.
+- **Any still open:** make it `active` in a small change of its own, from the
+  default branch, once every item's change has merged. Never stack it on an
+  item's change.
 
 ## Retired
 
