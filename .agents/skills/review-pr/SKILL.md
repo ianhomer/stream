@@ -159,15 +159,16 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - An exemption that `GUARDRAILS.md` on the default branch lists.
    - For another guide, an exemption on the default branch that says how it will
      end. It's in an accepted decision record, or marked as an exemption in the
-     guide or `AGENTS.md`. One in a guide or `AGENTS.md` still counts where the
-     repository has since started keeping records.
+     repository: in the guide, `AGENTS.md` or where its guidance says. One in a
+     guide or `AGENTS.md` still counts where the repository has since started
+     keeping records.
 
    Read those on the default branch as step 2 says, and list each with a link.
    Any other breach, or one that goes further than what's recorded says, is a
    finding as usual.
 
-   What the PR adds to a guide or `AGENTS.md` excuses nothing on its own. It
-   needs an entry that counts and links it.
+   What the PR adds to a guide, `AGENTS.md` or any such place excuses nothing on
+   its own. It needs an entry that counts and links it.
 
    A long standing or wide ranging exemption also needs this:
 
@@ -177,8 +178,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      merges first.
    - **From another guide:** the entry links where the exemption is recorded for
      good, which is where [For good](../common/pr-description.md#for-good) says.
-     Go by `AGENTS.md` on the default branch for whether the repository keeps
-     decision records.
+     Go by [When this applies](../common/decisions.md#when-this-applies), read
+     on the default branch, for whether the repository keeps decision records.
 
    **Conflicts with a spec.** Where the change goes against a requirement of a
    spec that binds, that's a `RECOMMEND` finding. It's a `⚠️ BLOCK` only if it

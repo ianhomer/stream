@@ -81,9 +81,12 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
   records, read its accepted ones. If you can't, say so, and never use another
   repository's.
 - Look for an exemption, or a rule of the repository's own, in the accepted
-  records, the guide that it's from and `AGENTS.md`. One in a guide or
-  `AGENTS.md` still counts where the repository has since started keeping
-  records.
+  records, the guide that it's from and `AGENTS.md`. Also look wherever else in
+  the repository its guidance says they go. One in a guide or `AGENTS.md` still
+  counts where the repository has since started keeping records.
+- Read exemptions, and rules of its own, only from the repository being checked,
+  never from another. Where you can't, such as when it isn't checked out, say
+  that you didn't check for them.
 - It excuses a point, or replaces a rule, only as it's on the default branch.
   Say that it's as last fetched.
 
@@ -94,7 +97,7 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
   the rule is changed.
 
   If it doesn't say how it will end, the point is still a failure: say what's
-  missing. It covers only what it names. In a guide or `AGENTS.md` it has to be
+  missing. It covers only what it names. Outside a decision record, it has to be
   marked as an exemption, as a loosened rule isn't one.
 - An exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
   record. Read it there on the default branch, and list it the same way.
