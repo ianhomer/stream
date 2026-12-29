@@ -9,6 +9,7 @@ scope:
   - packages/stream/branch_rules.py
   - packages/stream/installed.py
   - packages/stream/owners.py
+  - packages/stream/pr_data.py
   - packages/stream/status.py
   - packages/stream/unfinished.py
 tags: [check, guardrails, testing, voice, safety, security, github]

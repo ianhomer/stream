@@ -65,9 +65,11 @@ of date records don't mislead it.
 
 ## Work
 
-1. **Decision guide:** the [decision log](../../decisions/README.md) covers
-   which choices to record, what a record says, how to find the decisions for a
-   part of the repository, and retired ones.
+1. **Decision guide:** the [decision log](../../decisions/README.md) covers:
+   - which choices to record
+   - what a record says
+   - how to find the decisions for a part of the repository
+   - retired ones
 2. **Making a change:** `implement-change` finds the decisions that cover the
    change, where `AGENTS.md` says they are, and keeps to them. It records a
    choice that later changes need to know about.

@@ -4,7 +4,8 @@ What we want and why, one spec per file.
 
 Agree a spec before building something new, which is a substantial addition or
 change to what a user can rely on. A fix, a refactor, docs, or work that fits
-within the specs there are needs none.
+within the specs there are needs none. You can ask for one, or go without,
+whatever the size.
 
 ## Status
 
