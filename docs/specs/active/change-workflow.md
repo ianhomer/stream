@@ -22,7 +22,9 @@ every step by hand.
 
 ## Requirements
 
-- Asking for a change is enough to get a pull request for it.
+- Asking for a change is enough to get a pull request for it. In a repository
+  that says where its specs are, a substantial addition or change gets one for
+  its spec first. That's unless the spec is already agreed, or you go without.
 - You can ask for a number of the following, and get them in atomic pull
   requests:
   - small fixes
