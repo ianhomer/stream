@@ -55,8 +55,9 @@ A want ends with two more sections:
   bullet each, such as a question to settle or a change to make elsewhere. Once
   one is done, write any answer into the spec and remove the bullet. When none
   are left, write "None."
-- **Work:** the changes that build it, numbered in sequence. Each is likely to
-  be one task, and one change to the repository.
+- **Work:** the changes that build it, listed in the order to do them, each with
+  its own [ID](#work-item-ids). Each is likely to be one task, and one change to
+  the repository.
 
 It's agreed, and ready to start, once a merged version has both sections and no
 prerequisites left. Nothing is built from it before then.
@@ -65,6 +66,22 @@ Ask whether a spec is ready to have it reviewed for gaps that nobody has listed.
 In a want, settle each in the spec, or list it as a prerequisite until it's
 settled. In a `wip` or `active` spec, you're asked about each one, and the spec
 stays as it is until you settle it.
+
+## Work item IDs
+
+Give each work item an ID, `W1`, `W2`, `W3` and so on, in a bulleted list, not a
+numbered one:
+
+```markdown
+- **W1 Short name:** what the change does.
+```
+
+An ID is unique within its file, and doesn't change. The item's details can, but
+not its general purpose: for a different purpose, add a new item.
+
+A new item takes the next number, wherever it goes in the list. Never reuse an
+ID, even once its item is removed. The highest one used may no longer be in the
+file, so check the file's git history, from before any move too.
 
 ## Work in progress
 
