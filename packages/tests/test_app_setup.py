@@ -357,27 +357,33 @@ class ReportTest(unittest.TestCase):
     def test_says_what_it_cannot_see(self):
         for local in (True, False):
             with self.subTest(local):
-                by_hand = titles(report(local=local), "SKIP")[-1]
-                for part in (
-                    "no Administration permission",
-                    "bypass list",
-                    "Actions can't approve PRs",
-                    "personal access token",
-                ):
-                    self.assertIn(part, by_hand)
-                self.assertNotIn("Workflows", by_hand)
+                lines = report(local=local)
+                self.assertEqual(
+                    lines[lines.index("SKIP Check by hand that:") + 1 :],
+                    [
+                        "     - the app has no Administration permission",
+                        "     - the app isn't on the bypass list",
+                        "     - Actions can't approve PRs",
+                        "     - no Actions secret holds a personal access "
+                        "token of yours",
+                    ],
+                )
 
     def test_protected_workflows_are_checked_by_hand(self):
         lines = report(settings="protect_workflows = true\n")
-        by_hand = titles(lines, "SKIP")[-1]
-        self.assertIn("no Administration or Workflows permission", by_hand)
+        self.assertIn(
+            "     - the app has no Administration or Workflows permission",
+            lines,
+        )
 
     def test_settings_that_cant_be_read_are_reported(self):
         lines = report(settings="[")
         self.assertIn("Your settings can be read", titles(lines, "TIP"))
         self.assertIn("isn't valid TOML", "\n".join(lines))
-        by_hand = titles(lines, "SKIP")[-1]
-        self.assertIn("no Administration or Workflows permission", by_hand)
+        self.assertIn(
+            "     - the app has no Administration or Workflows permission",
+            lines,
+        )
 
 
 class PermissionsTest(unittest.TestCase):

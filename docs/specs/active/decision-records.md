@@ -131,8 +131,7 @@ A choice needs one only where all of these hold:
 
 A file format, folder name, default, log level, tool swap or small behaviour
 change doesn't normally need one. In doubt, there's no record, and the
-description names the choice so that you can ask for one. This repository's
-records give [examples](#examples-of-the-level).
+description names the choice so that you can ask for one.
 
 Your word wins, whether you ask for a record or go without. An exemption or rule
 that [repository checks](repository-checks.md) has recorded as a decision
@@ -221,41 +220,6 @@ These apply here alone:
   - a `scope` path of an accepted decision matches no file
   - a record's status doesn't match its folder
   - two records have the same ID, archived ones included
-
-### Examples of the level
-
-Of the 24 records accepted when this was written, these 11 meet
-[the test](#which-choices-need-a-record):
-
-- STR002: link the skills from a clone
-- STR003: write scripts in Python
-- STR005: agents act as a GitHub App
-- STR008: which findings are fixed unasked
-- STR009: call GitHub only through scripts
-- STR010: a review runs no repository commands
-- STR012: verify before pushing, and don't wait on CI
-- STR016: only `stream` chains skills
-- STR018: address findings in a subagent
-- STR027: protect workflows only when asked
-- STR031: approving and merging accepts everything
-
-The other 13 don't need a record of their own:
-
-| Record | Why not                            | Where its reason goes                            |
-| ------ | ---------------------------------- | ------------------------------------------------ |
-| STR007 | Has a better home                  | G1 and [reusable-skills](reusable-skills.md)     |
-| STR011 | Has a better home                  | [safe-agents](safe-agents.md)                    |
-| STR022 | Has a better home                  | G7 and `install.py`                              |
-| STR025 | Has a better home                  | [repository-checks](repository-checks.md)        |
-| STR014 | Cheap to undo, or a line is enough | `worktrees.py`                                   |
-| STR015 | Cheap to undo, or a line is enough | `step_log.py`                                    |
-| STR019 | Cheap to undo, or a line is enough | `install.py`, with why the mode isn't remembered |
-| STR023 | Cheap to undo, or a line is enough | `pr-description.md`                              |
-| STR026 | Cheap to undo, or a line is enough | `.rumdl.toml`                                    |
-| STR028 | Cheap to undo, or a line is enough | `stream/healthcheck.md`                          |
-| STR021 | Part of another                    | STR008                                           |
-| STR024 | Part of another                    | STR018                                           |
-| STR030 | Part of another                    | STR031                                           |
 
 ## Out of scope
 

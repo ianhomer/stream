@@ -317,9 +317,12 @@ def report(name, rules, local):
         # It may have asked for protection, so check for it
         protect = True
     denied = "Administration or Workflows" if protect else "Administration"
-    lines.append(
-        f"SKIP Check by hand that: the app has no {denied} permission; it "
-        "isn't on the bypass list; Actions can't approve PRs; and no Actions "
-        "secret holds a personal access token of yours"
-    )
+    by_hand = [
+        f"the app has no {denied} permission",
+        "the app isn't on the bypass list",
+        "Actions can't approve PRs",
+        "no Actions secret holds a personal access token of yours",
+    ]
+    lines.append(f"{SKIP} Check by hand that:")
+    lines += [f"     - {item}" for item in by_hand]
     return lines
