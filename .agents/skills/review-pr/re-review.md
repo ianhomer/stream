@@ -1,8 +1,11 @@
 # Re-review
 
-Follow this when the PR already has a review from this skill. "`SKILL.md` step"
-means a step in [SKILL.md](SKILL.md), which you've already read, not one here.
-Its Rules apply here too.
+Follow this for a re-review, as `SKILL.md` step 1 says. The last review is
+`lastReview` in the PR data, the usable earlier one in the arguments, or both:
+then check what either left open.
+
+"`SKILL.md` step" means a step in [SKILL.md](SKILL.md), which you've already
+read, not one here. Its Rules apply here too.
 
 A re-review is narrow, which keeps feedback quick. It covers the findings still
 open and the commits since the last review, not the whole PR again.
@@ -11,7 +14,7 @@ open and the commits since the last review, not the whole PR again.
    1 has all you need: don't fetch reviews, comments or the diff again. Its diff
    is what changed since the last review.
 
-   The findings to check are those `lastReview` left open and those raised
+   The findings to check are those the last review left open and those raised
    since. A finding it reports as fixed or declined is checked again only if its
    thread is unresolved, or a reply or comment since disputes it. If a finding
    to check isn't in the output, run `pr-data.py <pr>`, without `--new`, to get
@@ -44,10 +47,9 @@ open and the commits since the last review, not the whole PR again.
 
    If the output says the diff is of the whole PR, review all of it. That's
    because the last reviewed commit is unavailable or the branch was rebased.
-3. **Always post a new review** on the reviewed commit, as in `SKILL.md` step 7,
-   even when nothing is left. `SKILL.md` step 8 still applies. List any
-   exemptions again, then any reversals, as `SKILL.md` step 7 says, straight
-   after the opening line.
+3. **Always give a new review** of the reviewed commit, as in `SKILL.md` step 7,
+   even when nothing is left. List any exemptions again, then any reversals, as
+   that step says, straight after the opening line.
 
    Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
@@ -79,11 +81,15 @@ open and the commits since the last review, not the whole PR again.
 
    Any other comment, or a resolved thread, leaves a finding open.
 
-4. **New findings** each get their own comment, as in `SKILL.md` step 7. If an
-   earlier finding is still open, don't add a duplicate. Reply on its thread
-   saying what's left and how to fix it
-   (`pr.py reply <pr> <comment-id> --file <file>`).
+4. **New findings** each go in `findings`, as in `SKILL.md` step 7. If an
+   earlier finding is still open, don't add a duplicate. Give a thread reply
+   instead, under **Thread replies** in your result:
 
-   If that thread is resolved, reopen it (`pr.py reopen <thread-id> --pr <pr>`)
-   so that it shows as open. It still counts in `open`. Don't resolve threads.
-5. **Report** the same result back, with the review URL.
+   - the comment ID to reply to
+   - the text: what's left and how to fix it
+   - the thread ID to reopen, if the thread is resolved
+
+   It still counts in `open`.
+
+   An open finding from a review that isn't on the PR has no thread. Put it in
+   `findings`, so that it's posted if this review is.

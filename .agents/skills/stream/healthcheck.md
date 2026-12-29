@@ -108,7 +108,7 @@ The default branch needs active rulesets that, together:
 | Require a check or an approval         | Something holds a merge back                  |
 | Require a pull request before merging  | Nothing reaches the branch unreviewed         |
 | Dismiss stale approvals on new commits | An approval covers only what was seen         |
-| Require the `review` status check      | `review-pr` sets it when no findings are open |
+| Require the `review` status check      | `stream` sets it when no findings are open    |
 | Require the `lint` status check        | `lint` has run and passed                     |
 | Require the `test` status check        | `test` has run and passed                     |
 | Require signed commits                 | Shows who made each commit                    |

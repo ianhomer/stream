@@ -23,8 +23,11 @@ signed in to GitHub.
 4. Ask for a small change, such as "fix the typo in the README".
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a
-pull request and review it. It doesn't turn on auto-merge or merge, so you do
-one or the other on each pull request.
+pull request and review it. It posts each review on the pull request, those you
+ask for included. `/review-pr` run directly only returns the review.
+
+The agent doesn't turn on auto-merge or merge, so you do one or the other on
+each pull request.
 
 **Unless your repository requires the `review` status check, auto-merge may
 merge it before it's reviewed.** `/check stream` shows what to require.
@@ -34,7 +37,7 @@ merge it before it's reviewed.** `/check stream` shows what to require.
 | Ask                               | You get                                              |
 | --------------------------------- | ---------------------------------------------------- |
 | For a change                      | A branch, a pull request and a review of it          |
-| "review PR 12"                    | A review, against the repository's `REVIEW.md`       |
+| "review PR 12"                    | A review against `REVIEW.md`, posted by `stream`     |
 | "address the findings"            | Clear findings fixed, and questions about the rest   |
 | "continue pr 12"                  | Where the pull request is up to, then carried on     |
 | "is the login spec ready?"        | Whether you can build from it, and the gaps if not   |
@@ -92,6 +95,11 @@ on `main`, not from a worktree.
 It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
 the clone keeps the skills up to date.
+
+In `standalone` mode, a review stays in your session: nothing is posted and no
+`review` status is set, so a repository that requires it can't merge. To have
+findings addressed, ask for that in the same session. Another review there
+covers only what's new or still open.
 
 There are two modes. The mode isn't remembered, so give it on every run.
 

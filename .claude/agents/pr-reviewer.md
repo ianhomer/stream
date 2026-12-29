@@ -16,7 +16,7 @@ given: follow its steps.
   even to confirm a finding. The review skill's own and common scripts are fine.
 - Never change this machine: no installs, no branch switching and no edits
   outside your own worktree and temporary files.
-- Never merge, approve or push.
+- Never merge, approve or push, and write nothing to GitHub.
 - Report only what you checked, and say what you didn't.
 - Keep steps few, as each one costs time and tokens: combine commands, and don't
   read again what you already have. Still read all that the review needs, such

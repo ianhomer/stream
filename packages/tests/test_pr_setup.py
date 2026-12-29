@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from stream import pr_setup, worktrees
+from stream import pr_actions, pr_setup, worktrees
 
 
 class FilterCommandTest(unittest.TestCase):
@@ -180,6 +180,26 @@ class UnreviewedCodeTest(unittest.TestCase):
         os.chdir(repo)
         return root, ran, git, data
 
+    def test_diffs_since_a_given_commit_only_if_usable(self):
+        _, _, git, data = self.make_review()
+        head = data["head"]
+        base = git("rev-parse", "origin/main")
+        cases = {
+            base: f"== Diff since the last review ({base})",
+            base[:8]: "== Diff of the whole PR",
+            "origin/main": "== Diff of the whole PR",
+            "0" * len(head): "== Diff of the whole PR",
+        }
+        for since, expected in cases.items():
+            with (
+                self.subTest(since),
+                mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+                mock.patch.object(pr_setup.run, "repeatable"),
+                mock.patch("sys.stdout", new_callable=io.StringIO) as printed,
+            ):
+                self.assertEqual(pr_setup.main(["1", "--since", since]), 0)
+                self.assertIn(expected, printed.getvalue())
+
 
 class RemovedNameTest(unittest.TestCase):
     def test_finds_lines_naming_non_ascii_files(self):
@@ -217,8 +237,8 @@ class RemovedNameTest(unittest.TestCase):
         )
 
 
-class UnderwayTest(unittest.TestCase):
-    """Mark the head as under review, with git and GitHub stubbed."""
+class ReadOnlyTest(unittest.TestCase):
+    """Set up a review, with git and GitHub stubbed."""
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -236,7 +256,7 @@ class UnderwayTest(unittest.TestCase):
             (pr_setup.run, "repeatable", {}),
             (pr_setup.run, "output", {"return_value": ""}),
             (pr_setup.run, "output_bytes", {"return_value": b""}),
-            (pr_setup.pr_actions, "post", {}),
+            (pr_actions, "post", {}),
             (pr_setup.step_log, "record", {}),
         )
         mocks = {}
@@ -244,7 +264,7 @@ class UnderwayTest(unittest.TestCase):
             patched = mock.patch.object(owner, name, **options)
             mocks[name] = patched.start()
             self.addCleanup(patched.stop)
-        self.post, self.record = mocks["post"], mocks["record"]
+        self.post = mocks["post"]
 
     def main(self, *args):
         with (
@@ -254,34 +274,8 @@ class UnderwayTest(unittest.TestCase):
             self.assertEqual(pr_setup.main(list(args)), 0)
         return out.getvalue(), err.getvalue()
 
-    def test_marks_the_head_before_the_guides(self):
-        printed, _ = self.main("1", "--underway")
-        self.post.assert_called_once()
-        self.assertEqual(self.post.call_args.args[0], "statuses/" + "a" * 40)
-        self.assertEqual(self.post.call_args.args[1]["state"], "pending")
-        line = "review status is pending: Review underway"
-        self.assertLess(printed.index(line), printed.index("== AGENTS.md"))
-        steps = [c.args[:3] for c in self.record.call_args_list]
-        self.assertIn(("review-start", "done", 1), steps)
-
-    def test_a_failure_to_mark_doesnt_stop_the_setup(self):
-        self.post.side_effect = pr_setup.run.CommandError(["gh"], 1, "refused")
-        printed, errors = self.main("1", "--underway")
-        self.assertIn("refused", errors)
-        self.assertIn("== REVIEW.md", printed)
-
-    def test_marks_only_when_asked(self):
+    def test_writes_nothing_to_github(self):
         self.main("1")
-        self.post.assert_not_called()
-
-    def test_leaves_a_closed_pr_unmarked(self):
-        self.data["state"] = "MERGED"
-        self.main("1", "--underway")
-        self.post.assert_not_called()
-
-    def test_remove_marks_nothing(self):
-        with mock.patch.object(pr_setup, "remove"):
-            self.main("--remove", "directory", "--underway")
         self.post.assert_not_called()
 
 

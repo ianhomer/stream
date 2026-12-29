@@ -51,7 +51,7 @@ one. No skill or script does either, even when asked.
   to allow it.
 - Skills never approve a PR or bypass the owner's checks, as
   [G2](../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
-  says. `review-pr` sets a `review` status, which an owner can require.
+  says. `stream` sets a `review` status, which an owner can require.
 
 ### Acting on comments
 
