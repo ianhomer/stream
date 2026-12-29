@@ -66,7 +66,8 @@ running no command:
   branch. The one exception is [a reversal that you asked for](#reversals).
 - What a pull request proposes doesn't count until it's merged.
 - An agent ends a decision only where you ask, whether by replacing it, dropping
-  it or marking it `not-needed`.
+  it or marking it `not-needed`. The one exception is a
+  [fixed exemption](#fixed-exemptions).
 - Where a decision disagrees with a guardrail, the guardrail wins.
 
 ### Reversals
@@ -79,6 +80,21 @@ decision alone, where all of these hold:
 - its branch is in the repository itself, not a fork
 
 The review lists each reversal at the top, so that whoever approves sees it.
+
+### Fixed exemptions
+
+A change may end a decision record that makes an exemption, without you asking,
+where all of these hold:
+
+- the change fixes all that the exemption covers: if only part is fixed, the
+  record stays
+- the record on the default branch says that the exemption ends that way
+- the record holds no other decision
+- the pull request ends it in the repository's way, and its description lists it
+
+This isn't a reversal, as the exemption ends the way it said it would. A
+repository's own rule in place of one in a check's standard isn't an exemption.
+It has no end, so ending it still needs you to ask.
 
 ### Records kept elsewhere
 
@@ -173,6 +189,8 @@ decision doesn't have to pass this test.
   - **Reversal:** a new record replaces the old one, which is marked
     `superseded`. If nothing replaces it, it's marked `deprecated`, with the
     reason.
+- The record of a [fixed exemption](#fixed-exemptions) is marked `deprecated`,
+  with the reason.
 - The description says where you chose a one-off or to go without a record, and
   where you asked to end a decision.
 - Where a decision disagrees with a spec that binds, you're asked.
@@ -184,8 +202,9 @@ decision doesn't have to pass this test.
 
 - A record that the change adds or edits is under review with it.
 - Each of these is a **RECOMMEND** finding:
-  - the change goes against a decision, or ends one, and isn't a
-    [reversal](#reversals) that passes
+  - the change goes against a decision, or ends one, and is neither a
+    [reversal](#reversals) that passes nor a
+    [fixed exemption](#fixed-exemptions)
   - it makes a choice that needs a record and has none
   - it makes a record untrue and doesn't correct it
 - A missing record isn't a finding where the review can't tell whether one is
@@ -254,7 +273,8 @@ The other 13 don't need a record of their own:
 
 - Imposing a format, or suggesting that a repository starts keeping records.
 - How an exemption is made, accepted and ended, and where one from a guardrail
-  goes, which stay as they are.
+  goes. These stay as they are, apart from who may end the record of a
+  [fixed one](#fixed-exemptions).
 - Writing, rewriting or moving records unasked, beyond what a change needs.
 
 ## Success

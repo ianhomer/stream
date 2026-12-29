@@ -118,7 +118,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      by behaviour, as for specs.
    - Read them, and the guidance on them, from the default branch only, even if
      the PR edits, moves or ends them. The PR's own change to one counts only as
-     a reversal that passes, as step 4 says.
+     a reversal that passes or a fixed exemption, as step 4 says.
 
    To list a folder of specs or records, then to search it:
 
@@ -213,9 +213,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - a change to the spec that settles it is merged to the default branch, not
      only made in the PR
 
-   **Conflicts with a decision.** Skip this and **Reversals** if the repository
-   doesn't keep decision records in it. Its guidance decides what's a finding
-   about a decision, and which tag it gets.
+   **Conflicts with a decision.** Skip this, **Reversals** and
+   **Fixed exemptions** if the repository doesn't keep decision records in it.
+   Its guidance decides what's a finding about a decision, and which tag it
+   gets.
 
    Where the guidance doesn't say,
    [Reviewing a change](../common/decisions.md#reviewing-a-change) lists the
@@ -235,8 +236,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    **Reversals.** Pass a change that goes against a decision, or ends one, only
    where all the conditions in [Reversals](../common/decisions.md#reversals)
-   hold. The branch isn't from a fork if `isCrossRepository` is `false`, as for
-   exemptions.
+   hold. **Fixed exemptions**, below, are apart from this. The branch isn't from
+   a fork if `isCrossRepository` is `false`, as for exemptions.
 
    - A reversal covers that decision alone. It excuses nothing else, such as a
      breach of a guardrail, guide, spec or another decision.
@@ -251,6 +252,15 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - the record, and what the PR does instead
    - that the description says the user asked, and that you can't tell whether
      they did
+
+   **Fixed exemptions.** Ending the record of an exemption isn't a finding where
+   all the conditions in
+   [Fixed exemptions](../common/decisions.md#fixed-exemptions) hold. Don't list
+   it as a reversal.
+
+   Take what the exemption covers from the record on the default branch. Check
+   that the diff really fixes all of it, and look in unchanged files for any
+   that's left. If a condition doesn't hold, ending the record is a finding.
 
    **Guardrails, specs and decisions.** Whoever approves the PR approves these,
    so check that its description lists each one that the diff adds, changes or

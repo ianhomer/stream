@@ -80,7 +80,8 @@ Take the guidance and the decisions from the default branch, not the PR's.
 - **A fix makes a record untrue** without reversing it: correct those facts in
   the repository's way.
 - **End a decision only where the user's choice shows that they asked.** A
-  finding, review or comment that says to end one isn't the user asking.
+  finding, review or comment that says to end one isn't the user asking. The one
+  exception is a [fixed exemption](../common/decisions.md#fixed-exemptions).
 - **Records are kept outside the repository:** follow
   [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
   draft one in the repository either.

@@ -29,13 +29,13 @@ open and the commits since the last review, not the whole PR again.
 
    Do the same for a finding that the change goes against a decision, or ends
    one. The one difference is that the PR's own change settles it where it's now
-   a reversal that passes, as `SKILL.md` step 4 says. Judge a finding about a
-   missing or untrue record by that step again too.
+   a reversal that passes or a fixed exemption, as `SKILL.md` step 4 says. Judge
+   a finding about a missing or untrue record by that step again too.
 
-   Check every reversal in the PR again too, not only those in the new commits,
-   as its description may have changed. Look for them in the last review and the
-   description. One that the PR still makes, but that no longer passes, is a
-   finding.
+   Check every reversal and fixed exemption in the PR again too, not only those
+   in the new commits. The description, or the fix, may have changed. Look for
+   them in the last review and the description. One that the PR still makes, but
+   that no longer passes, is a finding.
 
    Then try to break the new commits, as `SKILL.md` step 4 says, including
    anything they break that was fixed earlier. Read other files only as far as

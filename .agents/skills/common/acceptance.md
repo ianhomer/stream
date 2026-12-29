@@ -20,7 +20,8 @@ records and exemptions. The skills follow this page rather than saying it again.
   record and which choices need one. Where it doesn't say, go by
   [the defaults](decisions.md#which-choices-need-a-record), which say not to
   draft one in doubt.
-- End a decision only where the user asks.
+- End a decision only where the user asks, or where it's a
+  [fixed exemption](decisions.md#fixed-exemptions).
 
 ## Declined findings
 
