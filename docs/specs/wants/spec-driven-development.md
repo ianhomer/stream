@@ -90,7 +90,7 @@ A new session builds what was agreed, without being told it again.
 
 1. **Spec format:** the [specs guide](../README.md) covers requirement IDs, the
    statuses and how to find the specs for a part of the repository. The other
-   wants list prerequisites in place of TODOs.
+   wants list their prerequisites and work, in place of TODOs.
 2. **Requirement IDs:** every existing spec has an ID for each of its
    requirements, all in one change.
 3. **Making a change:** `implement-change` finds the specs that bind and cover
@@ -100,5 +100,6 @@ A new session builds what was agreed, without being told it again.
 5. **Starting from a request:** `stream` judges whether a request needs a spec,
    and opens a pull request for the spec first where it does.
    [Change workflow](../active/change-workflow.md) is updated to allow for that.
-6. **Checking specs:** `/check alignment` flags vague specs, and `/check next`
-   offers the wants that are ready to start.
+6. **Checking specs:** `/check alignment` goes by which specs bind, not which
+   are agreed, and flags vague ones. `/check next` offers the wants that are
+   ready to start.

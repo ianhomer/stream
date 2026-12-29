@@ -2,12 +2,12 @@
 
 What we want and why. Write a spec before building something new.
 
-Create each agreed spec as `active/<id>.md`, unless it's
-[work in progress](#work-in-progress). `<id>` is a short name for what it
-covers. Its front matter has:
+A new spec starts as a [want](#wants), is [work in progress](#work-in-progress)
+while it's built, and goes in `active/<id>.md` once it's met. `<id>` is a short
+name for what it covers. Its front matter has:
 
 - `id`: the same as the file name
-- `status`: `active`
+- `status`: `want`, `wip` or `active`, to match its folder
 - `date`: when it was written
 - `tags`: words to search by
 
@@ -41,6 +41,7 @@ It ends with two more sections:
 - **Work:** the changes that build it, numbered in sequence. Each is likely to
   be one task, and one change to the repository.
 
-It's agreed, and ready to start, once a merged version has no prerequisites
-left. Nothing is built from it before then. When work starts, move it to `wip/`
-and set `status: wip`.
+It's agreed, and ready to start, once a merged version has both sections and no
+prerequisites left. One that still has a `# TODOs` section isn't ready. Nothing
+is built from it before then. When work starts, move it to `wip/` and set
+`status: wip`.
