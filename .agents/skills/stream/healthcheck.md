@@ -184,10 +184,10 @@ agent's session. For a repository named as `owner/repo`, they're reported as
 - whether Actions can approve PRs
 - whether an Actions secret holds a personal access token of the user's
 
-Report every `SKIP` as not checked.
-
 The script lists these under `SKIP Check by hand that:`, a line each. With
 protection on, the permission line includes Workflows.
+
+Report every `SKIP` as not checked.
 
 Where the [protect workflows line](#optional-settings) says whether the app can
 change workflow files, that answers the Workflows part. Don't report that part
