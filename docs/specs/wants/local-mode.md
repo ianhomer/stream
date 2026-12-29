@@ -113,8 +113,8 @@ adding to what others read.
   `standalone`, are in a configuration file in its state folder.
 - A setting that isn't there comes from the configuration file in
   `user/primary/`. One that's in neither has a default.
-- The test and eval skills always set the mode to local in a run's own file, so
-  it's never taken from `user/primary/`.
+- The test and eval skills always set the mode to local, and the default branch
+  to `main`, in a run's own file. So neither is taken from `user/primary/`.
 - Installing again keeps the choices already made, unless you give new ones.
 
 ### The mode
