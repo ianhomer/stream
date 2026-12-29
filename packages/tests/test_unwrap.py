@@ -28,6 +28,16 @@ class UnwrapTest(unittest.TestCase):
         text = f"A line that stops short of the link\n{link} and ends."
         self.assertEqual(unwrap(text), text.replace("\n", " "))
 
+    def test_joins_a_line_that_starts_with_a_number_sign(self):
+        for start in ("#227.", "#227 and on", "####### seven"):
+            with self.subTest(start):
+                text = f"{FIRST}\n{start}"
+                self.assertEqual(unwrap(text), f"{FIRST} {start}")
+
+    def test_joins_a_nested_item_in_a_loose_list(self):
+        text = f"- One\n\n    - {FIRST}\n      {SECOND}"
+        self.assertEqual(unwrap(text), f"- One\n\n    - {JOINED}")
+
     def test_keeps_short_lines(self):
         text = "Fixes #1\nFixes #2\n\nNames:\nstream"
         self.assertEqual(unwrap(text), text)
@@ -39,6 +49,10 @@ class UnwrapTest(unittest.TestCase):
             f"````\n```\n{long}\n{SECOND}\n````",
             f"- ~~~\n  {long}\n  {SECOND}\n  ~~~",
             f"Run:\n\n    {long}\n    {SECOND}",
+            f"Run:\n\n    - {long}\n    {SECOND}",
+            f"- One\n\nRun:\n\n    1. {long}\n    {SECOND}",
+            f"- One\n## Run\n\n    - {long}\n    {SECOND}",
+            f"<pre>\n\n{long}\n{SECOND}\n</pre>",
             f"<!-- {long}\n\n{long}\n{SECOND} -->",
             f"<details>\n{long}\n{SECOND}\n</details>",
             f"| {long} |\n| --- |\n| {SECOND} |",
@@ -56,7 +70,12 @@ class UnwrapTest(unittest.TestCase):
                 self.assertEqual(unwrap(text), text)
 
     def test_joins_again_after_a_block(self):
-        for block in ("```\ncode\n```", "<!-- note -->", "<br>\n"):
+        for block in (
+            "```\ncode\n```",
+            "<!-- note -->",
+            "<br>\n",
+            "<PRE>\n\n</PRE>",
+        ):
             with self.subTest(block):
                 text = f"{block}\n{FIRST}\n{SECOND}"
                 self.assertEqual(unwrap(text), f"{block}\n{JOINED}")
