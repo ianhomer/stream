@@ -50,13 +50,13 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      If it fails, tell the user why, and stop.
    - [Pull the branch](../common/stacked.md#pulling-a-branch) there. Then make,
      verify and commit all changes there.
-   - Do what
-     [Before you work on a PR](../common/stacked.md#before-you-work-on-a-pr)
-     says, as it may be stacked.
    - Never commit to or push the default branch.
 3. **Resolve any conflicts first**, before changing anything for a finding. Look
    at `mergeable` and `baseRefName` in `pr.py view <pr>`. If it's `CONFLICTING`,
    in the worktree:
+   - If the PR is in a GitHub stack,
+     [bring the stack up to date](../common/stacked.md#bringing-a-stack-up-to-date)
+     instead of the rest of this step.
    - Run `git fetch origin`, then `git merge origin/<base>`. Don't rebase.
    - Resolve each conflict so that both sides' changes still do what they were
      for. If that isn't clear, run `git merge --abort` and ask the user.
@@ -137,7 +137,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
    If the push is rejected,
    [pull the branch](../common/stacked.md#pulling-a-branch) and push again.
-   Never force-push.
+   Never force-push. The one exception is the branches of a GitHub stack, as
+   [Stacked PRs](../common/stacked.md) says.
 
    After the push,
    [update the PRs stacked on it](../common/stacked.md#after-you-push-to-a-branch-with-prs-on-it).

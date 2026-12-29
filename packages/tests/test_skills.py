@@ -4,7 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 # A gh command to run, and not the name of the tool
-COMMAND = re.compile(r"\bgh (api|auth|issue|pr|release|repo|run|workflow)\b")
+COMMAND = re.compile(
+    r"\bgh (api|auth|issue|pr|release|repo|run|stack|workflow)\b"
+)
 # No skill reads who owns a file, as that decides nothing for them
 CODEOWNERS = re.compile(r"CODEOWNERS")
 # What the acceptance page rules on

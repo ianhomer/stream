@@ -111,6 +111,26 @@ its folder, `common`, `packages/stream` and its agent in `.claude/agents/`,
 where it has one. Its scripts find `packages/stream` three folders up, so keep
 the clone and link to it.
 
+## Stacked PRs
+
+A change that needs an unmerged PR gets a PR with that PR's branch as its base.
+With GitHub's [gh-stack](https://github.com/github/gh-stack) extension, the
+skills also link them into a GitHub stack, and keep the branches above a change
+rebased onto it. That rewrites those branches and pushes them with
+`--force-with-lease`.
+
+To install the pinned version, run this from the clone:
+
+```bash
+python3 .agents/skills/common/stack.py install
+```
+
+Without it, the upper PR still targets the lower branch, and nothing keeps it up
+to date. Merge the lower PR first and delete its branch, so that GitHub points
+the upper one at the default branch.
+
+Merging a PR in a GitHub stack also merges the PRs below it.
+
 ## Where worktrees go
 
 Changes and reviews are made in worktrees, in `~/.worktrees/<repo>/`. To use

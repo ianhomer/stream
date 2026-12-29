@@ -5,7 +5,7 @@ you do any of these:
 
 - run its lint, tests or build
 - add a worktree of it, or from it
-- pull, merge, commit or push
+- pull, merge, rebase, commit or push
 
 The branch can hold commits that nobody you work for has seen. Its lint, tests
 or build run with the user's credentials, and so can hooks kept in the

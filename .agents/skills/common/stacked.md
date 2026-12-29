@@ -1,64 +1,52 @@
 # Stacked PRs
 
 A PR is stacked when its base is another PR's branch rather than the default
-branch. These steps need only Git and `pr.py`, with no `gh` extension or
-repository setting. Never rebase or force-push a branch in a stack.
+branch. GitHub can link such PRs into a stack, which this page works with
+through [stack.py](stack.py). It runs GitHub's `gh-stack` extension. Never run
+the extension yourself.
 
-In this page, `pr.py` is `python3 <skill-dir>/../common/pr.py`, where
+In this page, `stack.py` is `python3 <skill-dir>/../common/stack.py`, where
 `<skill-dir>` is the base directory of the skill you're running.
 
-Before you merge, commit to or push another branch here, check who wrote it, as
-[Code that someone else wrote](others-code.md) says.
+`stack.py rebase` and `stack.py push` are the only ways to rewrite pushed
+history: for the branches of a GitHub stack, never the default branch, and with
+`--force-with-lease`. Don't rebase or force-push any other way.
 
-## Before you work on a PR
+Before you merge, rebase, commit to or push another branch here, check who wrote
+its PR, as [Code that someone else wrote](others-code.md) says. Where `stack.py`
+asks about commits, ask the user, and add `--authors-agreed` only if they agree.
 
-`<base>` is `baseRefName` in `pr.py view <pr>`, and `<default>` is as
-[Worktrees](worktrees.md) says.
+`stack.py show <pr>` prints the stack that a PR is in, from the bottom up, or
+`[]`.
 
-If `<base>` isn't `<default>`, run `pr.py list --head <base> --state all`, and
-leave out any from a fork. If the base's PR has merged, and none is open for
-that branch:
+## Without a GitHub stack
 
-1. Ask the user whether the branch is finished with, as a long-lived one, such
-   as a release branch, merges through PRs too. If it is, point the PR at the
-   branch that one merged into, its `baseRefName`, with
-   `pr.py edit <pr> --base <new-base>`. If it isn't, leave the PR as it is.
-2. In the PR's worktree, run `git fetch origin`, then
-   `git merge origin/<new-base>`. After a squash merge this can conflict: keep
-   what each side's changes were for, and ask if that isn't clear.
-3. [Verify](verify.md) and `git push`.
+The extension may not be installed, or the repository may have no stacked PRs.
+`stack.py link` and `stack.py checkout` then say that nothing was done, and why.
+That isn't a failure, so carry on.
 
-If the base's PR was closed without merging, ask the user what to do.
+The upper PR just has the lower branch as its base. Don't rebase, retarget or
+merge up any branch for it. Tell the user why there's no GitHub stack, and:
 
-If `<base>` is `<default>`, GitHub may have pointed a stacked PR there when it
-deleted the merged branch. Run `pr.py list --base <default> --state merged`, and
-leave out any from a fork. The PR still carries the commits of one if both of
-these hold, so then do steps 2 and 3, with `<default>` as the new base:
+- to merge the lower PR first and delete its branch, so that GitHub points the
+  upper one at the default branch
+- which upper PRs don't have your latest changes to a lower branch
 
-- `git rev-list origin/<default>..HEAD` lists its `headRefOid`
-- `git merge-base --is-ancestor <merge-commit> HEAD` fails, where
-  `<merge-commit>` is the `oid` of its `mergeCommit`. Once this succeeds, the
-  branch already has the merge.
+## Stack a new PR
 
-## After you push to a branch with PRs on it
+After you open a PR with another PR's branch as its base, run
+`stack.py link <lower-pr> <new-pr>`. If `<lower-pr>` is itself stacked but not
+in a GitHub stack, give each PR below it too, from the bottom up.
 
-`pr.py list --base <branch>` lists the open PRs stacked on it. Leave out any
-from a fork, as its branch isn't on `origin`. For each of the rest, in its
-branch's [worktree](worktrees.md):
-
-1. Run `git fetch origin`, then [pull the branch](#pulling-a-branch), then
-   `git merge origin/<branch>`.
-2. If a conflict's answer isn't clear, run `git merge --abort` and ask the user.
-3. [Verify](verify.md) and `git push`.
-
-Then do the same for the PRs stacked on that one. Tell the user which PRs you
-updated, as each has new commits to review.
+A stack can't branch. If `link` says the lower PR isn't at the top, leave the
+new PR out, and tell the user.
 
 ## Pulling a branch
 
-A native GitHub stack rebases its branches, such as when its bottom PR merges.
-Merging or pulling then would bring the old commits back. So before you pull or
-merge a branch's remote, including after a rejected push, run
+If `stack.py show <pr>` prints `[]`, run `git pull --no-rebase`.
+
+GitHub rebases the branches of a stack, such as when its bottom PR merges.
+Pulling then would bring the old commits back. So for a branch in a stack, run
 `git fetch origin`, then:
 
 ```bash
@@ -76,3 +64,33 @@ It prints the commit where your branch left the remote one, past or present.
 - If `--fork-point` prints nothing, run `git pull --no-rebase` if either of
   `HEAD` and `origin/<branch>` is an ancestor of the other. Otherwise ask the
   user.
+
+## After you push to a branch with PRs on it
+
+Do this if `stack.py show <pr>` lists open PRs above yours. A PR is open if its
+`state` is `open`.
+
+1. In your PR's worktree, run `stack.py checkout <pr>`.
+2. Give the branch of each open PR in the stack a [worktree](worktrees.md), and
+   [pull it](#pulling-a-branch) there.
+3. In your PR's worktree, run `stack.py rebase --upstack --no-trunk`, which
+   rebases the branches above onto yours.
+4. [Verify](verify.md) each branch that moved, in its worktree.
+5. Run `stack.py push`.
+
+Tell the user which PRs you rewrote. Each has new commits to review, and may
+have lost its approval.
+
+## Bringing a stack up to date
+
+GitHub only merges a stack whose branches each hold the one below. So where a PR
+in a stack conflicts, or a PR below it has merged and GitHub hasn't rebased the
+rest, don't merge a branch into it. Do the steps above, with `stack.py rebase`
+and no options in step 3.
+
+## Conflicts in a rebase
+
+`stack.py rebase` exits 3 at a conflict. In the worktree that it names, resolve
+it so that both sides' changes still do what they were for, `git add` the files
+and run `stack.py rebase --continue`. If that isn't clear, run
+`stack.py rebase --abort` and ask the user.

@@ -1,0 +1,12 @@
+{
+  "repository": "github/gh-stack",
+  "version": "v0.3.0",
+  "sha256": {
+    "darwin-amd64": "edea1d5f3ec80fe6596f44d438604b05846fcbcac3fff0707dbe7071794bd6a9",
+    "darwin-arm64": "70c0cb11346ad5d4f97a02a5cf5242052254d1775d356dc0759f035457873850",
+    "linux-386": "b418c1c580310a5af59ba79bf033c77d3ce7024d99594161487dfb44d1ba99a6",
+    "linux-amd64": "957e822cfa7e435cd84a297cd96c419b58e51e3ac58be249762c24bd9e45099b",
+    "linux-arm": "1f442619b425537d9724fbbc9c3e678f4692a8cd2dc2eb5c0c69859b0dd9bd3c",
+    "linux-arm64": "803ec91eeba9b2ac38827e299a79830fe75ca7284f0c28d60e6a2704bb34ed13"
+  }
+}

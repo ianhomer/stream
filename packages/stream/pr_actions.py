@@ -21,11 +21,6 @@ VIEW = (
     "author,isCrossRepository,title,body"
 )
 
-LISTED = (
-    "number,url,state,headRefName,headRefOid,baseRefName,isCrossRepository,"
-    "mergeCommit"
-)
-
 RESOLVE = """mutation($id:ID!){
   resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}"""
 REOPEN = """mutation($id:ID!){
@@ -84,16 +79,6 @@ def view(number=None):
         if wait is None or not undecided:
             return found
         time.sleep(wait)
-
-
-def listed(base=None, head=None, state="open"):
-    """The PRs into a branch, or from it, as JSON."""
-    if (base is None) == (head is None):
-        raise Refused("give --base or --head, to say which branch")
-    which = ["--head", head] if base is None else ["--base", base]
-    return run.repeatable(
-        ["gh", "pr", "list", *which, "--state", state, "--json", LISTED]
-    )
 
 
 def default_branch():
@@ -332,15 +317,6 @@ def parse(argv):
     commands.choices["view"].add_argument(
         "pr", type=pr_data.pr_number, nargs="?"
     )
-    command = add("list", "print the PRs into a branch, or from it")
-    command.add_argument("--base", help="the branch they merge into")
-    command.add_argument("--head", help="the branch they're from")
-    command.add_argument(
-        "--state",
-        choices=["open", "merged", "all"],
-        default="open",
-        help="default: open",
-    )
     add("default-branch", "print the repository's default branch")
     command = add("create", "open a PR for the current branch", "file")
     command.add_argument("--title", required=True)
@@ -375,8 +351,6 @@ def act(args):
     command = args.command
     if command == "view":
         yield pr_data.dumps(view(args.pr))
-    elif command == "list":
-        yield listed(args.base, args.head, args.state)
     elif command == "default-branch":
         yield default_branch()
     elif command == "create":

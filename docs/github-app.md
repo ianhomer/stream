@@ -263,6 +263,9 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   session, apart from the findings of the agent's own reviews. Where the agent
   signs in as you, only the form of a review tells it from your comments. To
   decline a finding, tell the agent.
+- **Stacked PRs.** The `gh-stack` extension runs through `gh`, so it calls
+  GitHub as the app. We haven't tried whether GitHub lets an app's token link a
+  stack.
 - **Merging.** The app's permissions let it merge a PR once you've approved it.
   The skills don't turn on auto-merge or merge, so do one or the other on each
   PR yourself.

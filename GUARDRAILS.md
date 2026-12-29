@@ -147,11 +147,12 @@ see them.
 - A new manifest SHOULD NOT be added if an existing one can hold the entry.
 - A new or renamed manifest MUST be added to this table in the same change.
 
-| Manifest                                         | Lists           |
-| ------------------------------------------------ | --------------- |
-| [`.python-version`](.python-version)             | Python version  |
-| [`.python-version-min`](.python-version-min)     | Oldest Python   |
-| [`test/requirements.txt`](test/requirements.txt) | Python packages |
+| Manifest                                                         | Lists           |
+| ---------------------------------------------------------------- | --------------- |
+| [`.python-version`](.python-version)                             | Python version  |
+| [`.python-version-min`](.python-version-min)                     | Oldest Python   |
+| [`test/requirements.txt`](test/requirements.txt)                 | Python packages |
+| [`packages/stream/gh-stack.json`](packages/stream/gh-stack.json) | `gh` extensions |
 
 CI actions are listed in the workflows that use them, in `.github/workflows/`.
 

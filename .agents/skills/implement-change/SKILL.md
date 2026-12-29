@@ -104,9 +104,6 @@ that covers the change as binding, unless it says it isn't agreed. If
         (`git worktree add <dir> <branch>`).
      4. [Pull the branch](../common/stacked.md#pulling-a-branch) there to pick
         up remote commits.
-     5. Do what
-        [Before you work on a PR](../common/stacked.md#before-you-work-on-a-pr)
-        says, as it may be stacked.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `<default>`** in the main checkout, for a new change or a follow-up,
@@ -144,7 +141,8 @@ that covers the change as binding, unless it says it isn't agreed. If
    asking.
    - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
      further changes as new commits, and don't amend or rebase commits that are
-     already pushed. If a push is rejected,
+     already pushed. The one exception is the branches of a GitHub stack, as
+     [Stacked PRs](../common/stacked.md) says. If a push is rejected,
      [pull the branch](../common/stacked.md#pulling-a-branch) and push again.
    - If it's refused for lack of permission, follow
      [When you can't push](../common/pushing.md#when-you-cant-push). Then carry
@@ -156,8 +154,8 @@ that covers the change as binding, unless it says it isn't agreed. If
      [update the PRs stacked on it](../common/stacked.md#after-you-push-to-a-branch-with-prs-on-it).
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title, and a description. If the change needs an
-   unmerged PR, add `--base <that-branch>`, and say in the description to merge
-   that PR first.
+   unmerged PR, add `--base <that-branch>`, say in the description to merge that
+   PR first, and then [stack the new PR](../common/stacked.md#stack-a-new-pr).
 
    Never turn on auto-merge. The user turns it on, or merges, on each PR.
 
