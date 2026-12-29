@@ -16,7 +16,7 @@ its own folder:
 | --------- | ---------- | -------------------------------------------- | ----- |
 | `want`    | `wants/`   | Not started, whether or not it's ready to be | No    |
 | `wip`     | `wip/`     | Started, and only partly met                 | Yes   |
-| `active`  | `active/`  | All its work is done                         | Yes   |
+| `active`  | `active/`  | Met                                          | Yes   |
 | `retired` | `retired/` | Replaced, or no longer wanted                | No    |
 
 A new spec starts as a [want](#wants). When its status changes, move it to the
@@ -103,16 +103,21 @@ When work on a want starts, make it `wip` and remove its Prerequisites section.
 
 ### Making a spec active
 
-A spec can be made `active` once all its work is done. There's no other test. An
-item that you drop counts as done, and the change that makes the spec `active`
-says that you dropped it.
+A spec can be made `active` once all its work is done and its requirements are
+met. If a requirement isn't met once the work is done, the spec stays `wip`
+until you add a work item or change the requirement.
+
+An item that you drop counts as done, and the change that makes the spec
+`active` says that you dropped it. The same change removes or rewords any
+requirement that only that item would have met. You choose how, and until then
+the spec stays `wip`.
 
 Making it `active` removes the whole Work section, ticked items included. That
 would conflict with any item's change still open, so when to do it depends on
 the other items:
 
 - **All done on the default branch, or dropped:** the change that completes the
-  last item can also make the spec `active`.
+  last item can also make the spec `active`. Its requirements must be met.
 - **Any still open:** make it `active` in a small change of its own, from the
   default branch, once every item's change has merged. Never stack it on an
   item's change.

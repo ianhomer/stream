@@ -147,6 +147,7 @@ Then take the first row that fits:
 | Asks for a spec                                                         | [Write the spec](#write-the-spec), whatever the size |
 | Asks to go without one                                                  | Make the change, whatever the size                   |
 | Is to build what a spec sets out                                        | [Build it](#build-a-spec)                            |
+| Is to make a spec `active`, or "close" it                               | [Make it active](#make-a-spec-active)                |
 | Is a fix, a refactor, docs or work that fits within the specs there are | Make the change                                      |
 | Is likely to be delivered in steps, or needs more than the row below    | [Write the spec](#write-the-spec)                    |
 | Is bounded well by a few sentences, with a few quick questions at most  | Make the change                                      |
@@ -204,9 +205,9 @@ the next starts. With the first, have `implement-change` mark the spec as
 started, as the repository's guide says.
 
 Each item's PR marks its own item as done, in the format that the repository's
-guide sets, and changes nothing else in the work list unless it also
-[closes the spec](#close-a-spec). Whether the next item can start before that PR
-merges depends on the list:
+guide sets. It changes nothing else in the work list, unless it also
+[makes the spec active](#make-a-spec-active). Whether the next item can start
+before that PR merges depends on the list:
 
 - **Done items stay, with a blank line between items:** don't wait for the
   merge, as the PRs don't conflict over the list.
@@ -219,23 +220,34 @@ merges depends on the list:
   would conflict. Branch each item from the default branch, once the PR before
   has merged. Until then, report that the next item waits for that merge.
 
-### Close a spec
+### Make a spec active
 
-Close a spec once all its work is done, as the repository's guide says, such as
-by removing its work list and changing its status. An item that the user drops
-counts as done, unless the guide says otherwise. Tell `implement-change` which
-they dropped, so that the PR says so.
+Make a spec `active` once all its work is done and its requirements are met, as
+the repository's guide says. That may mean removing its work list and changing
+its status. The user may call this closing the spec.
 
-Closing edits the whole list, so it conflicts with any item's PR still open:
+- **The user drops an item:** it counts as done, unless the guide says
+  otherwise. Tell `implement-change` which, and how to change any requirement
+  that only it would have met. If the user hasn't said how, ask.
+- **A requirement isn't met, though the work is done:** ask the user whether to
+  add a work item or change the requirement.
+
+Until the user has answered, leave the spec `wip`.
+
+Making it `active` edits the whole list, so it conflicts with any item's PR
+still open:
 
 - **Every other item is done on the default branch, or dropped:** have the last
-  item's PR close the spec too, where the guide allows that.
-- **If not:** close it in a small change of its own, from the default branch,
-  once every item's PR has merged. Never stack it on an item's PR.
+  item's PR make the spec `active` too. The guide must allow that, and the
+  requirements must be met.
+- **If not:** do it in a small change of its own, from the default branch, once
+  every item's PR has merged. Never stack it on an item's PR.
 
-Your run may end with the spec still to close. If so, say in your report on the
-last item that it needs closing once every item's PR has merged. Also say how to
-ask for that: "close the `<name>` spec".
+Your run may end before the spec is `active`. If so, say in your report on the
+last item that it still needs that once every item's PR has merged.
+
+Also say how to ask for it: "make the `<name>` spec active". Name any dropped
+items, as in "make the `<name>` spec active, dropping W3".
 
 ## Do picked changes
 
@@ -353,18 +365,18 @@ it.
    [accepts anything](../common/acceptance.md#accepting-a-change).
 4. **Say where it's up to**, then take the first step that applies:
 
-   | The PR                                    | Next                                         |
-   | ----------------------------------------- | -------------------------------------------- |
-   | Merged, and its spec is ready to close    | Offer to [close it](#close-a-spec), and stop |
-   | Merged or closed                          | Stop                                         |
-   | Has a merge conflict                      | Step 3, to resolve it                        |
-   | Has a review underway                     | Wait if you started it, else say so and stop |
-   | Has open findings not yet dealt with      | Step 3                                       |
-   | Has what the user decided to record       | Step 3 or 1, passing what they decided       |
-   | Has no review of its latest commit        | Step 2                                       |
-   | Passed, with a thread of yours unresolved | Step 3                                       |
-   | Passed its review                         | Report, item 5 below                         |
-   | Has findings all dealt with               | Step 4                                       |
+   | The PR                                    | Next                                            |
+   | ----------------------------------------- | ----------------------------------------------- |
+   | Merged, and its spec can be made `active` | Offer to [do so](#make-a-spec-active), and stop |
+   | Merged or closed                          | Stop                                            |
+   | Has a merge conflict                      | Step 3, to resolve it                           |
+   | Has a review underway                     | Wait if you started it, else say so and stop    |
+   | Has open findings not yet dealt with      | Step 3                                          |
+   | Has what the user decided to record       | Step 3 or 1, passing what they decided          |
+   | Has no review of its latest commit        | Step 2                                          |
+   | Passed, with a thread of yours unresolved | Step 3                                          |
+   | Passed its review                         | Report, item 5 below                            |
+   | Has findings all dealt with               | Step 4                                          |
 
    What the user decided goes to step 3 where a finding is about it. The rest,
    which no finding raised, goes to step 1, as a follow-up, before any
