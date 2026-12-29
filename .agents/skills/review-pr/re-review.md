@@ -30,8 +30,8 @@ open and the commits since the last review, not the whole PR again.
    Do the same for a finding that the change goes against a decision, or ends
    one. The PR's own change does settle it where it now passes as a reversal or
    fixed exemption. Judge it, and a finding about a missing or untrue record, by
-   [Decisions in a review](../common/decisions-in-a-review.md) again, read from
-   where `SKILL.md` step 2 says.
+   [Decisions in a review](decision-records.md) again, read from where
+   `SKILL.md` step 2 says.
 
    Check every reversal and fixed exemption in the PR again, as the description
    or a fix may have changed. Look for them in the last review and the

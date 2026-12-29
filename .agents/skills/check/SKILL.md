@@ -79,7 +79,7 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 - One aspect or report that fails or can't be checked doesn't stop the others.
 - Read [Decision records](../common/decisions.md) for the repository being
   checked. Where it keeps records, follow
-  [Decisions in a check](../common/decisions-in-a-check.md).
+  [Decisions in a check](decision-records.md).
 - Look for an exemption, or a rule of the repository's own, in the records that
   bind, the guide that it's from and `AGENTS.md`. Also look wherever else in the
   repository its guidance says they go. One in a guide or `AGENTS.md` still

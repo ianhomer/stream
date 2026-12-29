@@ -36,7 +36,7 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 Read [Decision records](../common/decisions.md) before your first fix. Where it
 has you read the rest, follow
 [Decisions in a change](../common/decisions-in-a-change.md) and
-[Decisions in a fix](../common/decisions-in-a-fix.md) in each fix.
+[Decisions in a fix](decision-records.md) in each fix.
 
 ## Steps
 
