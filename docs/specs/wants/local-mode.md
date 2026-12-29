@@ -90,8 +90,8 @@ adding to what others read.
 
 ### The configuration
 
-- An install's choices, such as its mode and whether it's `stream` or
-  `standalone`, are in a configuration file in its state folder.
+- An install's choices, such as its mode and whether it's `stream` or `manual`,
+  are in a configuration file in its state folder.
 - A setting that isn't there comes from the configuration file in
   `user/primary/`. One that's in neither has a default.
 - Installing again keeps the choices already made, unless you give new ones.
@@ -154,7 +154,7 @@ and what's still open. Nothing has left your machine.
   with no pull request and writing the file?
 - Agree that this changes choices we've made, when it's built. The reasons for
   them are beside the code:
-  - Remembering `stream` or `standalone` goes against
+  - Remembering `stream` or `manual` goes against
     [`install.py`](../../../packages/stream/install.py).
   - The new worktree folder, and one setting for all state, go against
     [`worktrees.py`](../../../packages/stream/worktrees.py) and

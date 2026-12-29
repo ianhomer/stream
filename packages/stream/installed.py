@@ -95,14 +95,14 @@ def clone(repo):
 
 
 def stream_mode(repo, config):
-    """Whether the stream skill is installed, rather than standalone mode."""
+    """Whether the stream skill is installed, rather than manual mode."""
     source = repo / ".agents" / "skills" / install.CHAIN
     target = config / "skills" / install.CHAIN
     if target.is_symlink() and target.exists() and target.samefile(source):
         return "ON", f"stream mode: {target} is installed"
     if target.is_symlink() or target.exists():
         return "SKIP", f"stream mode: {target} isn't a link to this clone"
-    return "OFF", f"stream mode: {target} isn't there, as in standalone mode"
+    return "OFF", f"stream mode: {target} isn't there, as in manual mode"
 
 
 def app_changes_workflows():

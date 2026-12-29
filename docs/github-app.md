@@ -62,8 +62,8 @@ This is off unless you turn it on. It takes both of these:
 1. Leave **Workflows** out of the app's permissions, or remove it. GitHub then
    refuses the app's pushes that change workflow files.
 2. From the main checkout of your clone of this repository, run
-   `./install.py --protect-workflows`, adding `--mode standalone` if that's how
-   you installed.
+   `./install.py --protect-workflows`, adding `--mode manual` if that's how you
+   installed.
 
 The setting is kept as `protect_workflows = true` in
 `~/.config/stream-agent/config.toml`, so later installs keep it. To turn it off,
