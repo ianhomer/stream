@@ -174,7 +174,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    **Conflicts with a spec.** Where the change goes against a requirement of a
    spec that binds, that's a `RECOMMEND` finding. It's a `⚠️ BLOCK` only if it
-   breaches a guardrail too. Name the spec and quote the requirement.
+   breaches a guardrail too, or is also a bug, regression or security hole. Name
+   the spec and quote the requirement.
 
    Doing only part of what a spec wants isn't against it. Don't set out to prove
    that the code meets the spec.
@@ -209,7 +210,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    Verification never says that tests or lint weren't run or are left to CI, as
    that's understood. It names the specs you checked the change against, if any.
 
-   A bug, regression or security hole that the PR causes is a `⚠️ BLOCK`.
+   A bug, regression or security hole that the PR causes is a `⚠️ BLOCK`. It's a
+   `⚠️ BLOCK` where you can name the input or state that triggers it and follow
+   it through the code, run or not. Where you can't, it's a `RECOMMEND` that
+   says what would confirm it.
 
    Each finding gives:
 

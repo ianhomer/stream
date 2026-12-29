@@ -104,14 +104,14 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    - **Clear:** do it when all of these hold:
      - you may act on it, as step 4 says
      - the fix is specific, unambiguous and small
-     - it's in the PR's own changes
+     - it's about something the PR causes, including a caller it didn't update
 
      For example: a typo, a missing quote, a stale reference, a wording fix that
      the comment spells out or a link it names.
    - **Unclear:** any of these:
      - more than one reasonable fix
      - a design or scope decision
-     - a change outside the PR
+     - a change for something that the PR didn't cause
      - a finding you disagree with
      - one tagged `⚠️ BLOCK` whose fix isn't obvious
 
@@ -211,8 +211,9 @@ Log the `triage`, `verify`, `commit` and `push` steps as
 
 ## Rules
 
-- Only act on findings in the PR's own changes. Mention anything outside them
-  briefly instead.
+- Only act on findings about what the PR causes, including breakage in unchanged
+  code, such as a caller it didn't update. Mention other problems briefly
+  instead.
 - Don't approve, request changes, merge or dismiss reviews.
 - Never set the `review` commit status. Only a review does. New commits don't
   have it, and only a repository that requires the status holds the merge until
