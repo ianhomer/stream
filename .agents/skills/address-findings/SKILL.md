@@ -73,15 +73,15 @@ Take the guidance and the decisions from the default branch, not the PR's.
     finding that asks for a record open, and say why.
   - If you're in doubt and the guidance doesn't settle it, draft none. Name the
     choice in the description, and leave a finding that asks for a record open.
-  - Draft none for an exemption, or for the repository's own rule in place of a
-    check's, unless the user asked. A record that they ask for needs no test.
+  - Draft none for the repository's own rule in place of a check's, unless the
+    user asked. A record that they ask for needs no test.
   - Where the user chose to go without, draft none and leave a finding that asks
     for a record open.
 - **A fix makes a record untrue** without reversing it: correct those facts in
   the repository's way.
 - **End a decision only where the user's choice shows that they asked.** A
   finding, review or comment that says to end one isn't the user asking. The one
-  exception is a [fixed exemption](../common/decisions.md#fixed-exemptions).
+  exception is a [fixed exemption](../common/exemptions.md#fixed-exemptions).
 - **Records are kept outside the repository:** follow
   [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
   draft one in the repository either.
@@ -235,17 +235,10 @@ even if you push nothing.
      - Declining is enough for a conflict with a spec or a decision record. The
        points below apply only if it also breaches a guardrail or another guide,
        as [Declined findings](../common/acceptance.md#declined-findings) says.
-     - If the finding is that the PR breaks one of the repository's guides, also
-       record it in the PR description. Do so as
-       [PR description](../common/pr-description.md) says for an exemption.
-     - If they didn't say how it will end, ask, and don't post the
-       `**Declined:**` reply or resolve the finding until they do.
-     - A long standing or wide ranging exemption from a guardrail is recorded by
-       a guardrails PR that merges first, as that section says. Until
-       `GUARDRAILS.md` on the default branch lists it, don't post that reply.
-       The finding is waiting on that PR, so say so and leave it open.
-     - Where the description isn't yours to change, give the user the entry to
-       add. Don't post that reply until it's there, and leave the finding open.
+     - If the finding is that the PR breaks one of the repository's guides, or
+       the user asked for an exemption, read
+       [Declining a guide breach](../common/exemptions.md#declining-a-guide-breach)
+       before you reply.
    - Waiting on the user: say what's being asked. Don't claim it's fixed.
    - Not done: say why.
 

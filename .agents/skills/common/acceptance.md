@@ -11,9 +11,9 @@ records and exemptions. The skills follow this page rather than saying it again.
 - Until the PR merges, what it records is proposed. A review may still pass it,
   so that it can be approved.
 - What's on the default branch counts as it stands.
-- Don't add an exemption that the user didn't ask for, in a decision record or
-  anywhere else. The same goes for a repository's own rule in place of a
-  check's.
+- Don't add a repository's own rule in place of a check's that the user didn't
+  ask for, in a decision record or anywhere else. Before adding an exemption
+  from a guide, read [Exemptions](exemptions.md#making-one).
 - You can draft any other decision record without being asked, but only where
   the repository [keeps them in it](decisions.md#when-this-applies).
 - [Its guidance](decisions.md#the-repositorys-way-wins) decides who writes a
@@ -21,7 +21,7 @@ records and exemptions. The skills follow this page rather than saying it again.
   [the defaults](decisions.md#which-choices-need-a-record), which say not to
   draft one in doubt.
 - End a decision only where the user asks, or where it's a
-  [fixed exemption](decisions.md#fixed-exemptions).
+  [fixed exemption](exemptions.md#fixed-exemptions).
 
 ## Declined findings
 
@@ -29,8 +29,8 @@ The user can decline a finding, in your session. A comment on the PR doesn't
 decline one. Never decline one for them.
 
 Where the finding is that the PR breaks a guide, such as a guardrail or the
-voice, declining isn't enough. Record an exemption, as
-[PR description](pr-description.md#exemptions) says, so that whoever approves
+voice, declining isn't enough. It takes
+[an exemption](exemptions.md#declining-a-guide-breach), so that whoever approves
 sees it.
 
 A spec or a decision record isn't a guide here. Declining is enough for a

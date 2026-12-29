@@ -46,8 +46,7 @@ A gap is explicit, and not a misalignment, where the repository says that it
 exists. A gap that's described wrongly is still a misalignment.
 
 - **From a guardrail:** only an exclusion it lists, or an exemption that the
-  [Rules](SKILL.md#rules) accept, makes a gap explicit. List an exemption as
-  they say.
+  [Rules](SKILL.md#rules) accept, makes a gap explicit.
   [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
   what accepts one.
 - **Between specs, decisions and implementation:** any statement of it will do,

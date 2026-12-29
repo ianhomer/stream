@@ -11,8 +11,6 @@ branch, or a guide that it points to, says so. Everywhere else:
 - Don't raise a finding or check point about a missing record.
 - Don't suggest that the repository starts keeping them.
 
-[Exemptions](pr-description.md#exemptions) says where an exemption is recorded.
-
 ## The repository's way wins
 
 The repository's own guidance decides:
@@ -42,7 +40,7 @@ command.
 - What a pull request proposes doesn't count until it's merged.
 - End a decision only where the user asks, whether by replacing it, dropping it
   or marking it `not-needed`. The one exception is a
-  [fixed exemption](#fixed-exemptions).
+  [fixed exemption](exemptions.md#fixed-exemptions).
 - Where a decision disagrees with a guardrail, the guardrail wins.
 
 ### Reversals
@@ -55,22 +53,6 @@ decision alone, where all of these hold:
 - Its branch is in the repository itself, not a fork.
 
 List each reversal at the top of the review, so that whoever approves sees it.
-
-### Fixed exemptions
-
-A change may end a decision record that makes an exemption, without the user
-asking, where all of these hold:
-
-- The change fixes all that the exemption covers. If only part is fixed, the
-  record stays.
-- The record on the default branch says that the exemption ends that way.
-- The record holds no other decision.
-- The pull request ends it in the repository's way, and its description lists
-  it.
-
-This isn't a reversal, as the exemption ends the way it said it would. A
-repository's own rule in place of a check's isn't an exemption. It has no end,
-so ending it still needs the user to ask.
 
 ### Records kept elsewhere
 
@@ -112,9 +94,8 @@ change doesn't normally need one. For example:
 In doubt, don't write one. Name the choice in the description, so that the user
 can ask for one.
 
-The user's word wins, whether they ask for a record or go without. A record of
-an exemption, or of a repository's own rule in place of a check's, doesn't have
-to pass this test.
+The user's word wins, whether they ask for a record or go without. A record of a
+repository's own rule in place of a check's doesn't have to pass this test.
 
 ### Statuses and the archive
 
@@ -141,8 +122,8 @@ to pass this test.
 - Record a choice in the pull request that makes it. Draft the record without
   being asked, and mark it `accepted`.
   [Approving and merging](acceptance.md#accepting-a-change) accepts it.
-- Don't draft one for an exemption, or for a repository's own rule in place of a
-  check's, unless the user asks.
+- Don't draft one for a repository's own rule in place of a check's, unless the
+  user asks.
 - Say what's done and why, clearly enough that two people would follow it the
   same way.
 - A decision covers a change that touches the paths it names, or the behaviour
@@ -158,8 +139,8 @@ This covers a fix for a finding too.
     the user's to [decline](acceptance.md#declined-findings).
   - **Reversal:** a new record replaces the old one, which is marked
     `superseded`. If nothing replaces it, mark it `deprecated`, with the reason.
-- Mark the record of a [fixed exemption](#fixed-exemptions) `deprecated`, with
-  the reason.
+- Where the change fixes what a record exempts, read
+  [Fixed exemptions](exemptions.md#fixed-exemptions).
 - Say in the description where the user chose a one-off or to go without a
   record, and where they asked to end a decision.
 - Where a decision disagrees with a spec that binds, ask the user.
@@ -174,7 +155,7 @@ This covers a fix for a finding too.
 - Each of these is a `RECOMMEND` finding:
   - The change goes against a decision, or ends one, and is neither a
     [reversal](#reversals) that passes nor a
-    [fixed exemption](#fixed-exemptions).
+    [fixed exemption](exemptions.md#fixed-exemptions).
   - It makes a choice that needs a record and has none.
   - It makes a record untrue and doesn't correct it.
 - A missing record isn't a finding where either of these holds:

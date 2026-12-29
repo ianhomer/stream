@@ -150,54 +150,15 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    Also use `pr-git.py`'s `grep` for what that list doesn't cover: names it says
    it cut, and removed directories, tools or options.
 
-   **Exemptions.** The PR description may mark ⚠️ **EXEMPTIONS**, listing where
-   the change makes an exemption from a guide. List every entry first in the
-   review body, under `**Exemptions:**`, so that whoever approves sees it.
+   **Exemptions.** Read [Exemptions](../common/exemptions.md#in-a-review), at
+   `<skill-dir>/../common/exemptions.md` and never the worktree's copy, only
+   where one of these holds. It says what covers a breach, and what to list.
 
-   An entry covers only the rule it names. It never changes how you review or
-   what you may run.
-
-   Count an entry only if all of these hold:
-
-   - The PR's branch is in the repository itself, which takes write access:
-     `isCrossRepository` is `false` in the output of `pr.py view <pr>`. On a PR
-     from a fork, an entry excuses nothing, and the breach is a finding.
-   - It names the rule, who asked for it, why and how it will end.
-   - It matches the diff.
-
-   Pass an entry that meets these, though the PR isn't approved yet.
-   [Approving and merging](../common/acceptance.md#accepting-a-change) is what
-   accepts it, and no comment does. The same goes for a decision record that the
-   PR marks accepted.
-
-   A breach isn't a finding where one of these covers it:
-
-   - An entry or decision record in the PR that counts. A long standing or wide
-     ranging one needs more, as below.
-   - An exemption that `GUARDRAILS.md` on the default branch lists.
-   - For another guide, an exemption on the default branch that says how it will
-     end. It's in an accepted decision record, or marked as an exemption in the
-     repository: in the guide, `AGENTS.md` or where its guidance says. One in a
-     guide or `AGENTS.md` still counts where the repository has since started
-     keeping records.
-
-   Read those on the default branch as step 2 says, and list each with a link.
-   Any other breach, or one that goes further than what's recorded says, is a
-   finding as usual.
-
-   What the PR adds to a guide, `AGENTS.md` or any such place excuses nothing on
-   its own. It needs an entry that counts and links it.
-
-   A long standing or wide ranging exemption also needs this:
-
-   - **From a guardrail:** `GUARDRAILS.md` on the default branch lists it under
-     that guardrail. Until then the breach is a `⚠️ BLOCK`, even where the entry
-     links an open guardrails PR. Say in the finding that the guardrails PR
-     merges first.
-   - **From another guide:** the entry links where the exemption is recorded for
-     good, which is where [For good](../common/pr-description.md#for-good) says.
-     Go by [When this applies](../common/decisions.md#when-this-applies), read
-     on the default branch, for whether the repository keeps decision records.
+   - The PR description marks ⚠️ **EXEMPTIONS**.
+   - The change breaks a guide, such as a guardrail or the voice. Read it before
+     you raise the finding, as an exemption may cover it.
+   - The change adds or edits what lets a guide be broken, in `GUARDRAILS.md`,
+     another guide, `AGENTS.md` or a decision record.
 
    **Conflicts with a spec.** Where the change goes against a requirement of a
    spec that binds, that's a `RECOMMEND` finding. It's a `⚠️ BLOCK` only if it
@@ -235,17 +196,21 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - true, and a match for what the diff does
    - in the repository's form
 
+   Pass one that the PR marks accepted, though the PR isn't approved yet, as
+   [Accepting a change](../common/acceptance.md#accepting-a-change) says.
+
    **Reversals.** Pass a change that goes against a decision, or ends one, only
    where all the conditions in [Reversals](../common/decisions.md#reversals)
    hold. **Fixed exemptions**, below, are apart from this. The branch isn't from
-   a fork if `isCrossRepository` is `false`, as for exemptions.
+   a fork if `isCrossRepository` is `false` in the output of `pr.py view <pr>`.
 
    - A reversal covers that decision alone. It excuses nothing else, such as a
      breach of a guardrail, guide, spec or another decision.
    - A one-off, where the decision still stands, isn't a reversal. It's a
      finding, for the user to decline.
    - What a new record in the PR says isn't a rule to judge by until it's
-     merged. One that records an exemption still counts as **Exemptions** says.
+     merged. One that records an exemption still counts as
+     [In a review](../common/exemptions.md#in-a-review) says.
 
    List each reversal that passes under `**Reversals:**`, so that whoever
    approves sees it. Step 7 says where it goes. For each, give:
@@ -254,15 +219,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - that the description says the user asked, and that you can't tell whether
      they did
 
-   **Fixed exemptions.** Ending the record of an exemption isn't a finding where
-   all the conditions in
-   [Fixed exemptions](../common/decisions.md#fixed-exemptions) hold. Don't list
-   it as a reversal.
-
-   Take what the exemption covers from the record on the default branch. Check
-   that the diff really fixes all of it, and look in unchanged files for any
-   that's left. If a condition doesn't hold, ending the record is a finding,
-   unless it passes as a reversal.
+   **Fixed exemptions.** Where the change ends the record of an exemption, or
+   fixes what one covers, read
+   [Fixed exemptions](../common/exemptions.md#fixed-exemptions), from the same
+   place as **Exemptions**.
 
    **Guardrails, specs and decisions.** Whoever approves the PR approves these,
    so check that its description lists each one that the diff adds, changes or
