@@ -73,5 +73,6 @@ A new session builds what was agreed, without being told it again.
 - [Change workflow](../active/change-workflow.md) says that asking for a change
   is enough to get a pull request for it. It needs to allow for the spec coming
   first.
-- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) doesn't mention specs.
-  Does the intent need to widen before this is built?
+- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) needs "agree what to
+  build, and build to it" added to what the skills help with. That goes in a
+  guardrails pull request, before this is built.
