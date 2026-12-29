@@ -61,6 +61,9 @@ A want ends with two more sections:
 It's agreed, and ready to start, once a merged version has both sections and no
 prerequisites left. Nothing is built from it before then.
 
+Ask whether a spec is ready to have it reviewed for gaps that nobody has listed.
+Settle each in the spec, or list it as a prerequisite until it's settled.
+
 ## Work in progress
 
 When work on a want starts, make it `wip` and remove its Prerequisites section.

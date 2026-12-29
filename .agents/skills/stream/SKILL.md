@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Load it first, before implement-change or address-findings, which each do one step only. Not for questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Also use when the user asks whether a spec is ready, or to get one ready. Load it first, before implement-change or address-findings, which each do one step only. Not for other questions, a review on its own (review-pr) or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -111,6 +111,7 @@ addition or change to what a user can rely on.
 This applies where the repository's `AGENTS.md` says where its specs are.
 Elsewhere, make the change without one, unless the user asks for a spec. Then
 [write the spec](#write-the-spec), asking where it should go if nothing says.
+Asking whether a spec is ready works in any repository.
 
 Look for a spec that already covers the request, agreed or not. Run
 `git fetch origin` first, then look in both of these:
@@ -126,6 +127,7 @@ Then take the first row that fits:
 
 | The request                                                             | Next                                                 |
 | ----------------------------------------------------------------------- | ---------------------------------------------------- |
+| Asks whether a spec is ready, or to get it ready                        | [Check it](#check-that-a-spec-is-ready)              |
 | Asks for a spec                                                         | [Write the spec](#write-the-spec), whatever the size |
 | Asks to go without one                                                  | Make the change, whatever the size                   |
 | Is to build what a spec sets out                                        | [Build it](#build-a-spec)                            |
@@ -134,15 +136,37 @@ Then take the first row that fits:
 | Is bounded well by a few sentences, with a few quick questions at most  | Make the change                                      |
 | Leaves you in doubt                                                     | Ask the user whether to write a spec                 |
 
+### Check that a spec is ready
+
+Review it as [Is a spec ready](ready.md) says, each time the user asks, then:
+
+- **Asked whether it's ready:** report the verdict and the gaps, and offer to
+  put them right. It's a question, so change nothing.
+- **Asked to get it ready:** ask the user the questions it raises, and those
+  that its prerequisites list. Then [write the spec](#write-the-spec), giving
+  `implement-change` the gaps, the fixes and their answers.
+
+  Offer a separate PR for a prerequisite that's a change elsewhere. If there's
+  nothing to put right in the spec, report that instead of opening a PR.
+
 ### Write the spec
 
 1. Run step 1 for the spec only. Tell `implement-change` to:
    - build none of it
    - follow the repository's guide to specs
    - list what's still open as prerequisites, not guess the answers
-2. Take its PR through the other steps, like any other.
-3. Report what the user needs to settle. Say that merging the PR agrees the
+2. Review the PR's version as [Is a spec ready](ready.md) says. If you reviewed
+   the spec before this change, cover only what changed.
+
+   Ask the user the questions it raises. Then run step 1 again as a follow-up,
+   to write in the clear fixes and their answers, and list any question still
+   open as a prerequisite.
+3. Take its PR through the other steps, like any other.
+4. Report what the user needs to settle. Say that merging the PR agrees the
    spec, once no prerequisites are left.
+
+If a later answer or finding changes what the spec asks for, review that part
+again before you say that nothing is left to settle.
 
 Don't start building until the spec is agreed.
 
