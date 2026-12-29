@@ -67,6 +67,8 @@ adding to what others read.
 
 - Within a state folder, a repository is known by its local path. Whatever is at
   the same path shares the same files, and a clone at another path has its own.
+- Worktrees go in the state folder too, those of a review included. Two
+  repositories of the same name don't share a folder for them.
 - A worktree shares the files of the main checkout it belongs to.
 
 ### The configuration
@@ -112,12 +114,12 @@ file. Your own install and its state are as they were.
 
 # TODOs
 
-- Do worktrees go in the state folder too? They're in `~/.worktrees/<repo>/`,
-  which two installs would share for repositories of the same name.
-- [Step log](../active/step-log.md) lets you choose where the log goes, so that
-  a sandbox can write to it. Does that choice become one for the whole state
-  folder?
-- What becomes of a step log already in `~/.local/state/stream/`?
+- A harness can choose where
+  [worktrees](../wip/harness-and-model-independence.md) go, and you can choose
+  where the [step log](../active/step-log.md) goes, so that a sandbox can write
+  to them. Do those become one choice, of where `~/.local/state/stream/` is?
+- What becomes of a step log already in `~/.local/state/stream/`, and of
+  worktrees already in `~/.worktrees/`?
 - Are the folders of finished tests and evals removed, and by what?
 - Which mode applies where neither configuration file says? GitHub would keep
   what happens now.
