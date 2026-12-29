@@ -98,26 +98,16 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 - Read exemptions, and rules of its own, only from the repository being checked,
   never from another. Where you can't, such as when it isn't checked out, say
   that you didn't check for them.
-- It excuses a point, or replaces a rule, only as it's on the default branch.
-  Say that it's as last fetched.
+- It excuses a point, or replaces a rule, only as it's
+  [on the default branch](../common/acceptance.md#accepting-a-change). Say that
+  it's as last fetched.
 
   Take its text, and a record's status, from `git show origin/<default>:<path>`,
   not from the checkout. `<default>` is the default branch.
-- A point that an exemption covers isn't a failure. List it as an exemption,
-  with a link to where it's recorded and how it will end, until it's fixed or
-  the rule is changed.
-
-  If it doesn't say how it will end, the point is still a failure: say what's
-  missing. It covers only what it names. Outside a decision record, it has to be
-  marked as an exemption, as a loosened rule isn't one.
-- An exemption from a guardrail is listed under it in `GUARDRAILS.md`, not in a
-  record. Read it there on the default branch, and list it the same way.
-
-  It covers only what it names. If it doesn't say how it will end, the point is
-  still a failure: say what's missing.
-
-  [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
-  what accepts one.
+- Where an exemption may cover a point, in one of those places or under the
+  guardrail in `GUARDRAILS.md`, read
+  [In a check](../common/exemptions.md#in-a-check) and judge the point by it.
+  Where none does, don't.
 - A repository can also record its own rule in place of one in
   [testing.md](testing.md) or the
   [healthcheck](../stream/healthcheck.md#what-is-checked), such as not requiring
@@ -127,9 +117,10 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
   Judge the repository by its own rule, and say so with a link to where it's
   recorded. It isn't an exemption, so it needs no end.
 
-  One that doesn't say what it replaces isn't a rule. Judge it as an exemption.
-  The rules of `GUARDRAILS.md` and `VOICE.md` are already the repository's own,
-  so they're changed in those files, not replaced this way.
+  One that doesn't say what it replaces isn't a rule. Judge it as an
+  [exemption](../common/exemptions.md#in-a-check). The rules of `GUARDRAILS.md`
+  and `VOICE.md` are already the repository's own, so they're changed in those
+  files, not replaced this way.
 
 ## Report
 
@@ -185,7 +176,7 @@ follows apply to each part.
 
 The limit is only on what's listed. Look through everything the check covers,
 and judge `OK`, `FIX` or `NOT CHECKED` on all that you found. Always give what
-you didn't check and every exemption, which don't count towards the five.
+you didn't check, which doesn't count towards the five.
 
 ### Priority
 
@@ -198,9 +189,8 @@ removes or the benefit it brings, not the work it takes:
 - `P3`: low impact
 
 This is for every check, `FIX` and `TIP` alike. A point that suggests no change,
-such as an exemption, a thing not checked, a question or an item of `open` or
-`decisions`, has none. Priority sets the order only where the check's page gives
-none.
+such as a thing not checked, a question or an item of `open` or `decisions`, has
+none. Priority sets the order only where the check's page gives none.
 
 ## Fixing a point
 

@@ -51,9 +51,10 @@ those between list items and in code blocks.
 
 ## Guardrails, specs and decisions
 
-Approving the PR approves what it changes in the rules, so make that hard to
-miss. Where the PR adds, changes or removes a guardrail, spec or decision
-record, list each in the Handover, after any exemptions, one line each:
+[Approving the PR](acceptance.md#accepting-a-change) approves what it changes in
+the rules, so make that hard to miss. Where the PR adds, changes or removes a
+guardrail, spec or decision record, list each in the Handover, after any
+[exemptions](#exemptions), one line each:
 
 ```markdown
 - [ ] ⚠️ **GUARDRAIL** <what changes, in 70 characters or fewer>
@@ -73,7 +74,7 @@ also say in the Handover which of these apply:
 - **One-off:** the change goes against a decision that still stands, and the
   user chose that. Name the record.
 - **Ended decision:** the user asked to end it, or it's a
-  [fixed exemption](decisions.md#fixed-exemptions). Name the record, and say
+  [fixed exemption](exemptions.md#fixed-exemptions). Name the record, and say
   which.
 - **No record:** a choice has none, as the user chose to go without, records are
   kept elsewhere, or it's unclear whether it needs one. Name the choice, and say
@@ -81,48 +82,13 @@ also say in the Handover which of these apply:
 
 ## Exemptions
 
-An exemption is from one of the repository's guides, such as a guardrail or its
-voice. Where the PR makes one, the Handover MUST start with it, marked ⚠️
-**EXEMPTIONS** so that the reviewer can't miss it.
+Read [Exemptions](exemptions.md) only where one of these holds. It says what the
+Handover then starts with.
 
-- Make one only where the user asks. Approving and merging the PR
-  [accepts it](acceptance.md#accepting-a-change).
-- It isn't an end state, so it says how it will end: what it covers is fixed
-  later, or the rule is changed. If they didn't say which, ask.
-- If it's long standing or wide ranging, [record it for good](#for-good) too.
-
-### For good
-
-Record who asked for it, why and how it will end. Where that goes depends on the
-guide.
-
-One from a guardrail:
-
-- List it in `GUARDRAILS.md`, under that guardrail, never in a decision record.
-- Do that in a PR that does nothing else.
-- Where a change needs it, open that PR and link it in the change's entry. It
-  merges first: the change can't pass review until `GUARDRAILS.md` on the
-  default branch lists the exemption.
-
-One from another guide goes in this PR, linked from its entry. It also says
-which rule it's from and where it applies. It counts once the PR merges.
-
-Where it goes depends on whether the repository
-[keeps decision records](decisions.md#when-this-applies):
-
-- **It keeps them in the repository:** write a decision record, marked accepted,
-  unless its guidance says otherwise.
-- **Everywhere else:** add it to the guide, beside the rule it's from. This
-  includes where records are kept outside the repository, such as in a wiki.
-  - Mark it as an exemption, and leave the rule as it is. An edit that loosens
-    the rule isn't an exemption.
-  - If a rule of a check's standard has no guide in the repository, such as no
-    `TESTING.md`, add it to `AGENTS.md`.
-
-If the repository starts keeping records later, what's already in its guides or
-`AGENTS.md` still counts. Only new ones go in a record.
-
-Don't suggest that the repository starts keeping decision records.
+- The user asks for an exemption, or declines a finding that the change breaks a
+  guide, such as a guardrail or the voice.
+- The change breaks a guide, or loosens one for a case.
+- The description already marks ⚠️ **EXEMPTIONS**.
 
 ## Example
 
@@ -130,8 +96,6 @@ Don't suggest that the repository starts keeping decision records.
 The problem or request, and what should be true once this is merged.
 
 ## Handover
-
-⚠️ **EXEMPTIONS** The rule, where, who asked for it and why. It ends when what it covers is fixed, or the rule is changed, and how. It is for this change alone, or is recorded for good, linked here: for a guardrail, in a PR that merges first.
 
 - [ ] ⚠️ **decision** What changes, in 70 characters or fewer
 

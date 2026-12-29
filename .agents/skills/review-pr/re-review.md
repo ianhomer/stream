@@ -69,17 +69,12 @@ open and the commits since the last review, not the whole PR again.
    isn't enough on its own, whoever wrote it. Leave the finding open, and say in
    your report that the user has to confirm the decline.
 
-   Neither of those two is enough to decline a guide breach. A breach that the
-   description records as an exemption is settled if the entry passes the checks
-   in `SKILL.md` step 4.
+   Neither of those two is enough to decline a guide breach. That takes an
+   exemption, judged as `SKILL.md` step 4 says.
 
    Either can be enough for a conflict with a spec or a decision, as
    [Declined findings](../common/acceptance.md#declined-findings) says. The same
    goes for a decision record that's missing, or that the change makes untrue.
-
-   Declining doesn't settle a long standing or wide ranging guardrail breach. It
-   stays open until `GUARDRAILS.md` on the default branch lists the exemption,
-   as `SKILL.md` step 4 says.
 
    Any other comment, or a resolved thread, leaves a finding open.
 
