@@ -47,7 +47,7 @@ Where it goes depends on whether the repository
 
 - **It keeps them in the repository:** write a decision record, marked accepted,
   unless its guidance says otherwise. It doesn't have to pass the test of
-  [which choices need one](decisions.md#which-choices-need-a-record).
+  [which choices need one](decision-records.md#which-choices-need-a-record).
 - **Everywhere else:** add it to the guide, beside the rule it's from. This
   includes where records are kept outside the repository, such as in a wiki.
   - Mark it as an exemption, and leave the rule as it is. An edit that loosens
@@ -160,8 +160,8 @@ asking, where all of these hold:
 - The pull request ends it in the repository's way, and its description lists
   it.
 
-This is one of the [safeguards](decisions.md#safeguards) on decision records, so
-a repository's guidance can't loosen it.
+This is one of the [safeguards](decision-records.md#safeguards) on decision
+records, so a repository's guidance can't loosen it.
 
 This isn't a reversal, as the exemption ends the way it said it would. A
 repository's own rule in place of a check's isn't an exemption. It has no end,
@@ -174,4 +174,4 @@ hold. Don't list it as a reversal. Take what the exemption covers from the
 record on the default branch. Check that the diff really fixes all of it, and
 look in unchanged files for any that's left. If a condition doesn't hold, ending
 the record is a finding, unless it passes as a
-[reversal](decisions.md#reversals).
+[reversal](decision-records.md#reversals).

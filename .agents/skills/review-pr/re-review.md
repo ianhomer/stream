@@ -29,8 +29,9 @@ open and the commits since the last review, not the whole PR again.
 
    Do the same for a finding that the change goes against a decision, or ends
    one. The PR's own change does settle it where it now passes as a reversal or
-   fixed exemption, as `SKILL.md` step 4 says. Judge a finding about a missing
-   or untrue record by that step again too.
+   fixed exemption. Judge it, and a finding about a missing or untrue record, by
+   [Reviewing a change](../common/decision-records.md#reviewing-a-change) again,
+   read from where `SKILL.md` step 2 says.
 
    Check every reversal and fixed exemption in the PR again, as the description
    or a fix may have changed. Look for them in the last review and the
@@ -45,7 +46,7 @@ open and the commits since the last review, not the whole PR again.
    because the last reviewed commit is unavailable or the branch was rebased.
 3. **Always post a new review** on the reviewed commit, as in `SKILL.md` step 7,
    even when nothing is left. `SKILL.md` step 8 still applies. List any
-   exemptions again, then any reversals, as `SKILL.md` step 4 says, straight
+   exemptions again, then any reversals, as `SKILL.md` step 7 says, straight
    after the opening line.
 
    Start the body with one of:

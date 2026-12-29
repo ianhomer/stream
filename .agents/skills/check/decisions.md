@@ -19,9 +19,9 @@ Report the decisions that are waiting to be made or accepted. Change nothing.
      or a question
    - any other unticked todo that asks for a decision
 3. **Look on the default branch** for any decision record or spec still waiting
-   to be agreed. The repository's `AGENTS.md`, or a guide that it points to,
-   says whether it keeps them. Don't fetch: read the branch as last fetched,
-   with `git show origin/<default>:<path>`.
+   to be agreed. [Decision records](../common/decisions.md) says whether it
+   keeps them. Don't fetch: read the branch as last fetched, with
+   `git show origin/<default>:<path>`.
 4. **Leave out what's settled**, such as what's been merged or what the user has
    decided in this conversation.
 5. **Add the questions** that this conversation asked and has no answer to.

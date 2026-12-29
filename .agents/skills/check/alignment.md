@@ -30,10 +30,7 @@ each with the implementation and with each other. Look for:
 - **Unrecorded:** behaviour or a choice that matters, with no spec or decision
   behind it, or beyond what they or the guardrails allow.
 - **Missing record:** a choice that needs a decision record and has none, where
-  the repository keeps them in it. Its guidance says which choices need one.
-  Where it doesn't, go by
-  [the defaults](../common/decisions.md#which-choices-need-a-record), and leave
-  out a choice that you're in doubt about.
+  the repository keeps them in it.
 - **Stale:** a spec or record that describes what's no longer there.
 - **Vague:** a decision, or a requirement of a spec, that binds, where two
   people could build different things from it, or couldn't agree on whether it's
@@ -72,10 +69,6 @@ For each, give:
 Where a decision and the implementation disagree, either may be wrong, so give
 the fix for each. Where a decision disagrees with a guardrail, the guardrail
 wins, so give the fix for the record.
-
-Suggest a change to a record in
-[the repository's way](../common/decisions.md#the-repositorys-way-wins), such as
-a new record where it never edits an accepted one.
 
 For a missing record, give these instead:
 

@@ -16,10 +16,6 @@ records and exemptions. The skills follow this page rather than saying it again.
   from a guide, read [Exemptions](exemptions.md#making-one).
 - You can draft any other decision record without being asked, but only where
   the repository [keeps them in it](decisions.md#when-this-applies).
-- [Its guidance](decisions.md#the-repositorys-way-wins) decides who writes a
-  record and which choices need one. Where it doesn't say, go by
-  [the defaults](decisions.md#which-choices-need-a-record), which say not to
-  draft one in doubt.
 - End a decision only where the user asks, or where it's a
   [fixed exemption](exemptions.md#fixed-exemptions).
 
