@@ -2,46 +2,100 @@
 id: eval-stream
 status: want
 date: 2026-12-29
-tags: [evals, skills, local, isolation, autonomy, quality]
+tags: [evals, tests, skills, local, isolation, autonomy, harness, model]
 ---
 
-# Measure how well the skills do
+# Evaluate the skills by running them
 
 ## Need
 
-Someone who changes a skill, or the model that runs it, can't tell whether the
-results got better or worse. A [test](test-stream.md) says whether the flow
-works, not how good its changes, reviews and fixes are.
+Someone who changes the skills can't tell whether they still work. The unit
+tests cover the scripts, not what an agent does with a skill. Trying a skill by
+hand takes a real pull request, and mixes with the work they have in progress.
+
+Nor can they tell how well the skills do with another
+[harness or model](../wip/harness-and-model-independence.md).
 
 ## Requirements
 
-- A skill runs evals of stream in [local mode](local-mode.md), and measures how
-  well each run did.
-- It's a skill of its own, which works without the test skill installed.
-- It meets what the [test spec](test-stream.md#requirements) requires of its
-  skill, runs and clean up, with evals in place of tests. The state folder of a
-  run is `evals/<uuid>/`.
-- The results of evals can be compared, such as before and after a change to a
-  skill.
-- A result says what produced it: the version of the skills, the model and the
-  configuration.
+### The skill
+
+- One skill evaluates stream by running it in [local mode](local-mode.md). It
+  serves two uses, on the same foundations:
+  - **Verifying a change:** simple evals, each of one behaviour on its own, such
+    as whether `stream` starts a review once a change is made.
+  - **Comparing harnesses and models:** the same evals run with each, to see how
+    well the skills do.
+- You can run one eval, some or all of them.
+- Simple evals are quick enough to run while you work on a change.
+- Evals aren't part of `make test` or CI, as
+  [G3](../../../GUARDRAILS.md#g3-tests-are-isolated) says a test can't call a
+  model.
+- The skill is left out of an install unless you ask for it.
+- All that's particular to evals is in that skill, and applies only where it's
+  installed.
+- Nothing else is aware of evals. The other skills and their scripts know only
+  the mode, and the state folder and configuration they're given.
+
+### A run
+
+- Each run has an install of its own, with its state folder in `evals/<uuid>/`
+  under `~/.local/state/stream/`.
+- The Git repository that a run works on is in that folder too, so that
+  everything the run touches is in one place. Its default branch is `main`.
+- The run's own configuration sets the mode to local and the default branch to
+  `main`. So neither is taken from `user/primary/`, and a run can't push to
+  GitHub by accident.
+- A run is a separate agent session that uses the run's own install, with the
+  harness and model you choose.
+- A run is fully autonomous within these bounds:
+  - it changes nothing outside its own state folder
+  - it sends nothing to a remote
+  - it merges nothing
+  - rounds of fixes and reviews are limited, as they are now
+  - what needs a decision from a person is left open and recorded, not guessed
+
+### Results
+
+- A result says whether each behaviour happened, and what shows it.
+- A result says what produced it: the version of the skills, the harness, the
+  model and the configuration.
+- Results can be compared, across harnesses and models, and before and after a
+  change to a skill.
+
+### Clean up
+
+- The skill has a clean up procedure, which removes the state folders of runs.
+  It runs only when you ask, so a finished run is there to look into.
+- It lists the runs, with the age and result of each. It then removes every
+  finished one, or only those you name, and leaves any that's still going.
+- A run that hasn't finished, and shows no recent activity, is listed as
+  possibly crashed. It's removed only if you name it.
+- It never touches `user/primary/`.
 
 ## Out of scope
 
-- Evaluating the skills through GitHub.
-- Choosing a model, or changing a skill, because of a result.
+- Evaluating the skills through GitHub, which is done another way.
+- Choosing a harness or model for you, or changing a skill, because of a result.
 
 ## Success
 
-You run the same evals before and after changing a skill, and can tell whether
-it got better or worse.
+After changing how `stream` runs the other skills, you run the eval for it and
+learn whether each step still starts, without answering any questions.
+
+You run the same evals with two models, and can tell which does better. Your own
+install, its state and your repositories are as they were.
 
 # TODOs
 
-- What does an eval measure, and what judges it: a script, a model or you?
+- What judges how well a run did: a script, a model or you?
 - Agents vary from run to run. How many runs make a result that can be relied
   on?
 - Where are results kept, so that they outlast the clean up of their runs?
-- This needs the same change to
-  [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
-  as the [test spec](test-stream.md#todos).
+- Which version of the skills does a run use: a copy in its state folder, or
+  your checkout? A copy can't change while the run goes on.
+- Can an agent that's verifying a change run evals unasked? They take time and
+  tokens.
+- [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
+  says that an agent MUST NOT attempt to run fully autonomously. It has to allow
+  a run, within the bounds above, before this can be agreed.

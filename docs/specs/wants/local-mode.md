@@ -14,7 +14,7 @@ GitHub. A developer can't use them in a Git repository that isn't on GitHub, or
 before they're ready to share a branch.
 
 Someone who works on the skills needs to run the whole flow without GitHub, to
-[test](test-stream.md) and [evaluate](eval-stream.md) them.
+[evaluate](eval-stream.md) them.
 
 Where a branch does have a pull request, its team may already have a review
 process. A developer may want findings fixed without conflicting with it, or
@@ -108,7 +108,7 @@ adding to what others read.
 - Syncing with a remote, such as fetching. The local default branch may be
   behind `origin`.
 - Merging a branch automatically. A later version of this spec will look at it.
-- How the skills are tested and evaluated, which have specs of their own.
+- How the skills are evaluated, which has a spec of its own.
 - Sharing the file between machines or people.
 - Changing what a review checks.
 - Configuration for a single repository.
