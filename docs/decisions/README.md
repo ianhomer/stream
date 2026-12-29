@@ -7,9 +7,9 @@ which choices need a record, how records guide a change or review, and when one
 moves to the [archive](archive). This page adds only what's our own.
 
 A review here doesn't pass a
-[reversal](../../.agents/skills/common/decisions.md#reversals) yet. It judges
-only by the rules on the default branch, as
-[safe-agents](../specs/active/safe-agents.md) says.
+[reversal](../../.agents/skills/common/decisions.md#reversals) yet, though
+[safe-agents](../specs/active/safe-agents.md) allows it. It judges only by the
+rules on the default branch.
 
 ## Format
 

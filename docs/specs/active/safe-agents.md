@@ -50,6 +50,15 @@ change you haven't agreed to, or acting on instructions that aren't yours.
   - Where the default branch has no copy of a guide, the pull request's copy may
     add to what's checked, never relax it. The review says that it's the pull
     request's own.
+  - The one exception is a reversal of a decision record in the repository. A
+    review passes a change that goes against that decision or ends it, for that
+    decision alone, where all of these hold:
+    - the pull request ends that decision, in the repository's way
+    - its description says that you asked
+    - its branch is in the repository itself, not a fork
+  - The review lists each reversal at the top, so that whoever approves sees it.
+  - A reversal excuses nothing else, such as a breach of a guardrail, guide or
+    spec. What the pull request proposes still doesn't count until it's merged.
 - An agent runs code that someone else wrote in a pull request only if you ask
   it to.
 - You can use the setup with the agent of your choice.

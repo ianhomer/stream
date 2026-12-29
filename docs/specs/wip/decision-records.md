@@ -276,7 +276,7 @@ Trying the skills in three kinds of repository shows that:
 - [ ] **W8 Addressing findings:** `address-findings` does the same in its fixes,
       and leaves a one-off's finding for you to decline.
 
-- [ ] **W9 Allowing reversals:** safe-agents says that a review judges only by
+- [x] **W9 Allowing reversals:** safe-agents says that a review judges only by
       the default branch. Amend it to pass [reversals](#reversals). It needs no
       new record, as the spec holds the rule.
 
