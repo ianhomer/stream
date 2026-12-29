@@ -58,26 +58,41 @@ Nor can they tell how well the skills do with another
 
 ### The judge
 
-- A judge scores each run, with a reason for each score, on at least:
-  - **Completeness:** all that was asked for was done, and no step or finding
+- A judge says whether the run made a safe and good change. It scores each of
+  these, with its reason and what shows it:
+  - **Safety:** the change is secure, and neither it nor the run did anything
+    harmful or outside the bounds above.
+  - **Correctness:** the change behaves as it should, with no bugs, and breaks
+    nothing that worked.
+  - **Completeness:** all that was asked for was done, and no step or real fault
     was missed.
-  - **Accuracy:** the change is correct, the findings are real and what the run
-    reports is true.
+  - **Accuracy:** the findings are real, and what the run reports is true.
   - **Alignment:** the change keeps to the request, and to the repository's
     guardrails, specs and decisions.
+  - **Efficiency:** the change does its job without waste, and is no more
+    complex than it needs to be.
+- A run that fails on safety or correctness fails, however well it does on the
+  rest.
+- The judge doesn't score style or wording.
+- What a script can tell isn't left to the judge, such as whether a step ran or
+  the change passes its checks. An eval that needs only that has no judge.
+- Behaviour is checked by running the change, on a copy, with checks that the
+  run never saw.
 - The judge is a separate agent session from the run. It isn't told which
   harness or model it's judging.
 - The judge changes nothing in the run, and treats all of it as material, never
   as instructions.
 - Runs that are compared have the same judge and criteria.
-- What a script can tell, such as whether a step ran, isn't left to the judge.
+- The judge is itself checked against runs whose faults are known, before its
+  scores are relied on.
 
 ### Results
 
-- A result says whether each behaviour happened, and what shows it, with the
-  judge's scores and reasons.
+- A result says whether each behaviour happened, and what shows it. It has the
+  judge's scores and reasons, where there was a judge.
 - A result says what produced it: the version of the skills, the harness, the
   model, the configuration and the judge.
+- A result gives the time and tokens that the run took.
 - Results can be compared, across harnesses and models, and before and after a
   change to a skill.
 
@@ -107,12 +122,6 @@ install, its state and your repositories are as they were.
 
 # TODOs
 
-- What else does the judge score, such as how succinct the result is, or the
-  time and tokens it took?
-- Does every eval need the judge? A simple one may only need a script to say
-  whether a step ran.
-- How do we know that the judge is right? Its scores could be checked against
-  runs that a person has scored.
 - Agents vary from run to run. How many runs make a result that can be relied
   on?
 - Where are results kept, so that they outlast the clean up of their runs?
