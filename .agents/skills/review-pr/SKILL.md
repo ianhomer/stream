@@ -117,8 +117,9 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - Otherwise, find the decisions that bind and cover the change, by path and
      by behaviour, as for specs.
    - Read them, and the guidance on them, from the default branch only, even if
-     the PR edits, moves or ends them. The PR's own change to one counts only as
-     a reversal that passes or a fixed exemption, as step 4 says.
+     the PR edits, moves or ends them. The PR's own change to one doesn't change
+     what you judge by, except as step 4 says for reversals and fixed
+     exemptions.
 
    To list a folder of specs or records, then to search it:
 
@@ -223,9 +224,9 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `RECOMMEND` findings, when a missing record isn't one, and what settles each.
    For one about a decision that's there, name the record and quote it.
 
-   Whatever the guidance says, such a finding is a `⚠️ BLOCK` if what it's about
-   breaches a guardrail too, or is also a bug, regression or security hole. For
-   one that also breaches a guardrail or another guide,
+   Whatever the guidance says, such a finding is a `⚠️ BLOCK` if its subject
+   also breaches a guardrail, or is a bug, regression or security hole. For one
+   that also breaches a guardrail or another guide,
    [declining isn't enough](../common/acceptance.md#declined-findings).
 
    Also review each record that the change adds or edits. Check that it's:
@@ -260,7 +261,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    Take what the exemption covers from the record on the default branch. Check
    that the diff really fixes all of it, and look in unchanged files for any
-   that's left. If a condition doesn't hold, ending the record is a finding.
+   that's left. If a condition doesn't hold, ending the record is a finding,
+   unless it passes as a reversal.
 
    **Guardrails, specs and decisions.** Whoever approves the PR approves these,
    so check that its description lists each one that the diff adds, changes or

@@ -225,7 +225,8 @@ even if you push nothing.
    ```
 
    - Fixed: say what changed and the commit, as in
-     `Fixed in <short-sha>: <what changed>.`
+     `Fixed in <short-sha>: <what changed>.` Where only the description changed,
+     there's no commit, so just say what changed there.
    - No change needed: say why.
    - Declined: start the reply with `**Declined:**`, then the user's reason.
      Never use this marker otherwise.
@@ -249,7 +250,8 @@ even if you push nothing.
    - Not done: say why.
 
 9. **Resolve a thread if and only if it's resolved**, meaning one of these:
-   - the fix is pushed
+   - the fix is pushed, or it needed only a description change, which you've
+     made
    - the comment needs no change (as in step 5)
    - the user explicitly declined it
 
