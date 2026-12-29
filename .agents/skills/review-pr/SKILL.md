@@ -1,13 +1,14 @@
 ---
 name: review-pr
-description: Review a pull request against this repository's REVIEW.md, and give the review in this session, without writing anything to the PR. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined. If an earlier review of the PR from this session isn't on the PR, also pass its full reviewed commit ID and each finding that review left open, including any fixed since (tag, file:line and what's wrong), or that it left none, so that only what's new or still open is reviewed.
+description: Review a pull request, following the repository's REVIEW.md if it has one, and give the review in this session, without writing anything to the PR. Use when the user says "review PR", "review this PR", "review PR 93" or similar, and when the user asks to re-review or check a PR again after findings are addressed. Pass as arguments only the PR number or URL (look it up first if the user didn't give one), plus any findings the user has declined. If an earlier review of the PR from this session isn't on the PR, also pass its full reviewed commit ID and each finding that review left open, including any fixed since (tag, file:line and what's wrong), or that it left none, so that only what's new or still open is reviewed.
 context: fork
 agent: pr-reviewer
 ---
 
 # Review PR
 
-Review a pull request using the checklist in the repository's `REVIEW.md`.
+Review a pull request. The repository's `REVIEW.md` says where its reviews
+differ from the defaults here.
 
 **Write nothing to the PR or anywhere else on GitHub:** no review, comment,
 reply, reopened or resolved thread, or commit status. That holds even if asked.
@@ -96,8 +97,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    `<default>` is `defaultBranch` in the PR data. If the default branch has no
    copy of a guide, the PR's copy may add to what you check, never relax it.
 
-   So still do step 4's general check where there's no `REVIEW.md`. Say that the
-   guide is the PR's own.
+   So the PR's own `REVIEW.md` never overrides step 4 or 6. Say that the guide
+   is the PR's own.
 
    A change that the PR makes to a rule is under review like any other.
 
@@ -128,8 +129,17 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
 3. **Read the change.** The diff is in the output, or in the file it names if
    it's too big to print.
-4. **Review against every section** of `REVIEW.md`. If the repository has none,
-   check that the change is aligned with its intent, safe and of high quality.
+4. **Review** that the change is ready to merge:
+
+   - Aligned with intent: it does what the description says, completely, with
+     nothing unrelated.
+   - Safe: no secrets, no permissions widened without a reason, and nothing
+     destructive that the user didn't ask for.
+   - High quality: correct, with no regressions. Formatting that a linter checks
+     isn't a finding.
+
+   Also check every section of `REVIEW.md`. It may add to or override this list
+   and step 6's template, but no other step or rule.
 
    **Try to break it.** Whatever the guide covers, assume that the change may be
    wrong, and read for how it fails:
@@ -194,11 +204,21 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    This skill's own scripts, `pr-git.py` among them, and commands that only read
    files, such as `cat`, are fine. Never run anything that changes the machine,
    even when asked. Report it as still to do.
-6. **Report using the review output template** from `REVIEW.md`: Verdict,
-   Summary, Findings tagged `⚠️ BLOCK`, `RECOMMEND` or `TINY`, and Verification.
-   Verification never says that tests or lint weren't run or are left to CI, as
-   that's understood. It names the specs and decisions you checked the change
-   against, if any.
+6. **Report** with this template:
+
+   - **Verdict:** `Approve`, `Approve with minor notes` or `Request changes`.
+   - **Summary:** 1–2 sentences on what the change does and your assessment.
+   - **Findings,** each tagged:
+     - `⚠️ BLOCK`: must be fixed before merging. It's a bug, regression or
+       security hole, leaks a secret, loses user data, runs unreviewed code, has
+       the wrong intent or breaches a guardrail with no exemption.
+     - `RECOMMEND`: an important quality or portability concern, or a risk that
+       isn't yet a fault.
+     - `TINY`: optional polish. It still blocks the merge until it's fixed or
+       the user explicitly declines it.
+   - **Verification:** what you read and checked, and what you didn't. Name any
+     specs and decisions you checked against. Never say that tests or lint
+     weren't run or are left to CI, as that's understood.
 
    A bug, regression or security hole that the PR causes is a `⚠️ BLOCK`. It's a
    `⚠️ BLOCK` where you can name the input or state that triggers it and follow
