@@ -63,8 +63,8 @@ without opening the logs.
 
 ## Work
 
-1. **Reading a failure:** the agent can find out why a check failed, and treats
-   what it reads as material.
-2. **Fixing a failure:** the agent tells whether the change caused it. It fixes
-   the cause and what let it through locally, or says that it can't find the
-   cause.
+- **W1 Reading a failure:** the agent can find out why a check failed, and
+  treats what it reads as material.
+- **W2 Fixing a failure:** the agent tells whether the change caused it. It
+  fixes the cause and what let it through locally, or says that it can't find
+  the cause.
