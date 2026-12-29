@@ -77,6 +77,8 @@ adding to what others read.
   and a state folder of its own.
 - Each has a clean up procedure, which removes the state folders of its own
   runs. It runs only when you ask, so a finished run is there to look into.
+- Clean up lists the runs, with the age and result of each. It then removes
+  every finished one, or only those you name, and leaves any that's still going.
 - Clean up never touches `user/primary/`, and leaves no trace of a removed
   worktree in the repository it came from.
 
@@ -133,8 +135,7 @@ file. Your own install and its state are as they were.
   to them. Do those become one choice, of where `~/.local/state/stream/` is?
 - What becomes of a step log already in `~/.local/state/stream/`, and of
   worktrees already in `~/.worktrees/`?
-- Does clean up remove every finished run, or can you choose which? How does it
-  tell that a run is still going?
+- How does clean up tell a run that crashed from one that's still going?
 - The test and eval skills run the whole flow. Does that go against
   [STR016](../../decisions/STR016-only-the-stream-skill-chains-skills.md), where
   only `stream` runs other skills?
