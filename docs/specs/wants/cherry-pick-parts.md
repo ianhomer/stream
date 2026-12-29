@@ -45,6 +45,6 @@ You take one part, with what its documentation lists, and it works.
 
 ## Work
 
-1. **Dependencies:** what each part depends on is documented.
-2. **Taking a part:** you can use one part, with what its documentation lists,
-   without taking the rest.
+- **W1 Dependencies:** what each part depends on is documented.
+- **W2 Taking a part:** you can use one part, with what its documentation lists,
+  without taking the rest.
