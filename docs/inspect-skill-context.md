@@ -98,6 +98,9 @@ wc -c AGENTS.md REVIEW.md TESTING.md GUARDRAILS.md
 
 For what a real session used, run `/context` in Claude Code.
 
+[Context sizes](context-sizes.md) tracks what each case of a skill loads from
+this repository.
+
 ## Suggest a cut
 
 Look for:

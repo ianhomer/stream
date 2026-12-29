@@ -1,4 +1,5 @@
-.PHONY: setup test test-changed lint lint-changed lint-fix
+.PHONY: setup test test-changed lint lint-changed lint-fix \
+	context-sizes
 
 # The -changed targets cover only what the branch changes, compared with
 # origin/main, or with BASE=<ref>
@@ -22,3 +23,7 @@ lint-changed:
 
 lint-fix:
 	python3 test/scripts/lint.py --fix
+
+# Rewrites the tables in docs/context-sizes.md
+context-sizes:
+	python3 test/scripts/context-sizes.py

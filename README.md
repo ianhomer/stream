@@ -72,7 +72,8 @@ Each step is a skill of its own, and `stream` runs them in turn. To ask for each
 step yourself, [install in standalone mode](#install).
 
 To see what the skills put into an agent's context, and to run their commands
-yourself, see [Inspect what the skills load](docs/inspect-skill-context.md).
+yourself, see [Inspect what the skills load](docs/inspect-skill-context.md). We
+track their size in [Context sizes](docs/context-sizes.md).
 
 ## Why it works this way
 
