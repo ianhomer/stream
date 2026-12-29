@@ -42,10 +42,9 @@ that wasn't wanted, or that was ruled out.
 - For any part of the repository, you can find the specs that cover it.
 - A spec's ID is a short title in kebab case that says what it covers, such as
   `spec-driven-development`.
-- Each requirement has an ID of the same kind, such as `user-decides-if-spec`,
-  so that a review can say which one a change goes against. It's never a bare
-  number or code, such as `R3`.
-- An ID is best left as it is, but can change where there's a need. The
+- Requirements have no IDs. A review names the spec, and quotes the requirement
+  that a change goes against.
+- A spec's ID is best left as it is, but can change where there's a need. The
   repository is the source of truth, as it stands at the time. So anything
   outside it that names an ID may go out of date.
 - Each spec says enough to act on: what to aim for, and why.
@@ -91,18 +90,16 @@ A new session builds what was agreed, without being told it again.
 
 ## Work
 
-1. **Spec format:** the [specs guide](../README.md) covers requirement IDs, the
-   statuses and how to find the specs for a part of the repository. The other
-   wants list their prerequisites and work, in place of TODOs.
-2. **Requirement IDs:** every existing spec has an ID for each of its
-   requirements, all in one change.
-3. **Making a change:** `implement-change` finds the specs that bind and cover
+1. **Spec format:** the [specs guide](../README.md) covers the statuses, retired
+   specs and how to find the specs for a part of the repository. The other wants
+   list their prerequisites and work, in place of TODOs.
+2. **Making a change:** `implement-change` finds the specs that bind and cover
    the change, where `AGENTS.md` says they are, and keeps to them.
-4. **Reviewing a change:** `review-pr` checks it against those specs on the
-   default branch, and names the requirement that it goes against.
-5. **Starting from a request:** `stream` judges whether a request needs a spec,
+3. **Reviewing a change:** `review-pr` checks it against those specs on the
+   default branch, and quotes the requirement that it goes against.
+4. **Starting from a request:** `stream` judges whether a request needs a spec,
    and opens a pull request for the spec first where it does.
    [Change workflow](../active/change-workflow.md) is updated to allow for that.
-6. **Checking specs:** `/check alignment` goes by which specs bind, not which
+5. **Checking specs:** `/check alignment` goes by which specs bind, not which
    are agreed, and flags vague ones. `/check next` offers the wants that are
    ready to start.
