@@ -48,8 +48,13 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      `git worktree add <worktrees>/<type>-<short-name> <branch>`, where
      `<worktrees>` is what `python3 <skill-dir>/../common/worktrees.py` prints.
      If it fails, tell the user why, and stop.
-   - Run `git pull --no-rebase` there, then make, verify and commit all changes
-     there.
+   - Run `git fetch origin` there. If the
+     [branch was rewritten](../common/stacked.md#when-a-branch-was-rewritten-on-github),
+     do as that says. If not, run `git pull --no-rebase`. Then make, verify and
+     commit all changes there.
+   - If `baseRefName` isn't the default branch, do what
+     [Before you work on a stacked PR](../common/stacked.md#before-you-work-on-a-stacked-pr)
+     says.
    - Never commit to or push the default branch.
 3. **Resolve any conflicts first**, before changing anything for a finding. Look
    at `mergeable` and `baseRefName` in `pr.py view <pr>`. If it's `CONFLICTING`,
@@ -130,8 +135,12 @@ Log the `triage`, `verify`, `commit` and `push` steps as
    if they're unrelated, with a conventional message that names the findings
    addressed. Then `git push`.
 
-   If the push is rejected, merge the remote branch and push again. Never
-   force-push.
+   If the push is rejected, merge the remote branch and push again, unless the
+   [branch was rewritten](../common/stacked.md#when-a-branch-was-rewritten-on-github).
+   Never force-push.
+
+   After the push,
+   [update the PRs stacked on it](../common/stacked.md#after-you-push-to-a-branch-with-prs-on-it).
 
    If it's refused for lack of permission, follow
    [When you can't push](../common/pushing.md#when-you-cant-push). Once the

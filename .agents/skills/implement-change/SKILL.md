@@ -78,7 +78,13 @@ its own.
         [Code that someone else wrote](../common/others-code.md) says.
      3. Use its branch's worktree, adding one if it has none
         (`git worktree add <dir> <branch>`).
-     4. Run `git pull --no-rebase` there to pick up remote commits.
+     4. Run `git fetch origin` there. If the
+        [branch was rewritten](../common/stacked.md#when-a-branch-was-rewritten-on-github),
+        do as that says. If not, run `git pull --no-rebase` to pick up remote
+        commits.
+     5. If its base isn't `<default>`, do what
+        [Before you work on a stacked PR](../common/stacked.md#before-you-work-on-a-stacked-pr)
+        says.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `<default>`** in the main checkout, for a new change or a follow-up,
@@ -123,9 +129,12 @@ its own.
    - If the branch already had a PR, check it after the push, as
      [When the PR merged first](../common/pushing.md#when-the-pr-merged-first)
      says.
+   - After a follow-up,
+     [update the PRs stacked on it](../common/stacked.md#after-you-push-to-a-branch-with-prs-on-it).
 8. **Open the PR** with `pr.py create --title <title> --file <file>`, using the
    commit style for the title, and a description. If the change needs an
-   unmerged PR, add `--base <that-branch>`.
+   unmerged PR, add `--base <that-branch>`, and say in the description which PR
+   to merge first: that one.
 
    Never turn on auto-merge. The user turns it on, or merges, on each PR.
 

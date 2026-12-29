@@ -234,6 +234,24 @@ class ActionsTest(unittest.TestCase):
         self.assertEqual(command[command.index("--base") + 1], "trunk")
         self.assertEqual(data, "b")
 
+    def test_lists_the_prs_on_a_branch(self):
+        _, _, calls = act("list", "--base", "b", results=["[]"])
+        command = calls[0][0]
+        self.assertEqual(command[:5], ["gh", "pr", "list", "--base", "b"])
+        self.assertEqual(command[command.index("--state") + 1], "open")
+
+    def test_lists_the_prs_from_a_branch_in_any_state(self):
+        args = ("list", "--head", "b", "--state", "all")
+        _, _, calls = act(*args, results=["[]"])
+        command = calls[0][0]
+        self.assertEqual(command[3:7], ["--head", "b", "--state", "all"])
+
+    def test_lists_only_for_one_branch(self):
+        for args in (("list",), ("list", "--base", "a", "--head", "b")):
+            with self.subTest(args):
+                code, _, calls = act(*args)
+                self.assertEqual((code, calls), (1, []))
+
     def test_edits_only_what_is_given(self):
         _, _, calls = act("edit", "1", "--base", "main", results=[URL])
         self.assertEqual(
