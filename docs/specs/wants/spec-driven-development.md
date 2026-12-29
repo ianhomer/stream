@@ -27,7 +27,8 @@ that wasn't wanted, or that was ruled out.
   - **In doubt:** the agent asks you.
 - Your word wins on whether there's a spec. You can ask for one whatever the
   size of the change, or go without one.
-- A spec is agreed when the pull request that records it is approved and merged.
+- A spec is agreed, and ready to start, once it has no outstanding prerequisites
+  and the pull request that says so is approved and merged.
 - A change is made with the specs that cover it, and a review says where it goes
   against one that binds. That's a **RECOMMEND** finding, so it's open until one
   of these:
@@ -45,19 +46,23 @@ that wasn't wanted, or that was ruled out.
   repository is the source of truth, as it stands at the time. So anything
   outside it that names an ID may go out of date.
 - Each spec says enough to act on: what to aim for, and why.
-- A spec's open questions are listed, so you can see what's left to agree.
+- A spec lists its prerequisites: all that has to be done before work on it
+  starts, such as a question to settle or a change to make elsewhere. Each is
+  removed once it's done.
+- A spec has a work breakdown: the changes that build it, in sequence. Each is
+  likely to be one task, and one change to the repository.
 - A spec's status says where it's up to, and whether it binds a change:
 
-  | Status    | Meaning                          | Binds |
-  | --------- | -------------------------------- | ----- |
-  | `want`    | Not agreed yet                   | No    |
-  | `wip`     | Agreed, and only partly met      | Yes   |
-  | `active`  | Agreed and met                   | Yes   |
-  | `retired` | Replaced, or no longer wanted    | No    |
+  | Status    | Meaning                                      | Binds |
+  | --------- | -------------------------------------------- | ----- |
+  | `want`    | Not started, whether or not it's ready to be | No    |
+  | `wip`     | Started, and only partly met                 | Yes   |
+  | `active`  | Met                                          | Yes   |
+  | `retired` | Replaced, or no longer wanted                | No    |
 
 - A retired spec is kept to read, and says what replaced it or why it was
   dropped.
-- `/check alignment` shows which agreed specs are vague, out of date or in
+- `/check alignment` shows which specs that bind are vague, out of date or in
   conflict, with a suggestion for putting each right. You decide what to do.
 - A spec is vague where two people could build different things from it, or
   couldn't agree on whether it's met.
@@ -65,7 +70,7 @@ that wasn't wanted, or that was ruled out.
 
 ## Out of scope
 
-- A tracker of tasks, priorities or dates.
+- Tracking tasks, priorities or dates, beyond the sequence of a work breakdown.
 - Requiring a repository to keep specs.
 - Writing specs for what's already built.
 - Rewriting specs unasked.
@@ -75,11 +80,25 @@ that wasn't wanted, or that was ruled out.
 
 A new session builds what was agreed, without being told it again.
 
-# TODOs
+## Prerequisites
 
-- [Change workflow](../active/change-workflow.md) says that asking for a change
-  is enough to get a pull request for it. It needs to allow for the spec coming
-  first.
-- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) needs "agree what to
-  build, and build to it" added to what the skills help with. That goes in a
-  guardrails pull request, before this is built.
+- [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) has "agree what to
+  build, and build to it" added to what the skills help with, in a guardrails
+  pull request.
+- Settle whether existing specs get their requirement IDs all at once, or as
+  each is next edited.
+
+## Work breakdown
+
+1. **Spec format:** the [specs guide](../README.md) covers requirement IDs, the
+   statuses and how to find the specs for a part of the repository. The other
+   wants list prerequisites in place of TODOs.
+2. **Making a change:** `implement-change` finds the specs that bind and cover
+   the change, where `AGENTS.md` says they are, and keeps to them.
+3. **Reviewing a change:** `review-pr` checks it against those specs on the
+   default branch, and names the requirement that it goes against.
+4. **Starting from a request:** `stream` judges whether a request needs a spec,
+   and opens a pull request for the spec first where it does.
+   [Change workflow](../active/change-workflow.md) is updated to allow for that.
+5. **Checking specs:** `/check alignment` flags vague specs, and `/check next`
+   offers the wants that are ready to start.

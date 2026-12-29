@@ -23,18 +23,24 @@ Then give it these sections, under a title that states the aim, written as
 
 An agreed spec that's only partly met, and that we've prioritised to complete,
 goes in `wip/<id>.md`, with `status: wip`. It has the same front matter and
-sections, and no open questions.
+sections, with the work breakdown still to do and no prerequisites.
 
 It binds a change as an active spec does. Move it to `active/` and set
 `status: active` once it's met.
 
 ## Wants
 
-A spec that isn't agreed yet goes in `wants/<id>.md`, with `status: want`. It
-has the same front matter and sections. It doesn't bind a change, and nothing is
-built from it.
+A spec that isn't started yet goes in `wants/<id>.md`, with `status: want`. It
+has the same front matter and sections. It doesn't bind a change.
 
-List its open questions in a last section headed `# TODOs`, one bullet each.
-When a question is settled, write the answer into the spec and remove the
-bullet. Once none are left and the spec is agreed, remove the section, move it
-to `active/` and set `status: active`.
+It ends with two more sections:
+
+- **Prerequisites:** all that has to be done before work on it starts, one
+  bullet each, such as a question to settle or a change to make elsewhere. Once
+  one is done, write any answer into the spec and remove the bullet.
+- **Work breakdown:** the changes that build it, numbered in sequence. Each is
+  likely to be one task, and one change to the repository.
+
+It's agreed, and ready to start, once a merged version has no prerequisites
+left. Nothing is built from it before then. When work starts, move it to `wip/`
+and set `status: wip`.
