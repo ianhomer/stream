@@ -66,8 +66,7 @@ make lint  # syntax, formatting and decision records
 
 ## Review
 
-Review each pull request against [REVIEW.md](REVIEW.md) with the `review-pr`
-skill.
+When reviewing a change, follow the guidance in [REVIEW.md](REVIEW.md).
 
 ## Conventions
 
