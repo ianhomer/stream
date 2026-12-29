@@ -83,11 +83,13 @@ checkout's own, run this from the root of the checkout:\
 `--setting-sources user` loads only your user settings, skills and agents, and
 `--append-system-prompt-file` keeps the instructions in `AGENTS.md`.
 
-For example, to test `--mode standalone`, install in that mode and then start
-the session with the command above. This changes what every new session has, so
-run `<main-checkout>/install.py` afterwards if you use `stream` mode.
-**Changes your machine**\
-`<main-checkout>/install.py --mode standalone`
+For example, to test `--mode standalone`:
+
+1. Install in that mode. **Changes your machine**\
+   `<main-checkout>/install.py --mode standalone`
+2. Start a session with the command above.
+3. If you use `stream` mode, put it back. **Changes your machine**\
+   `<main-checkout>/install.py`
 
 ### Trying a skill
 
