@@ -42,6 +42,9 @@ Nor can they tell how well the skills do with another
 
 - Each run has an install of its own, with its state folder in `evals/<uuid>/`
   under `~/.local/state/stream/`.
+- The run's install uses a copy of your stream checkout, in the same folder,
+  uncommitted changes included. So you can evaluate a change before committing
+  it, and nothing changes while the run goes on.
 - The Git repository that a run works on is in that folder too, so that
   everything the run touches is in one place. Its default branch is `main`.
 - The run's own configuration sets the mode to local and the default branch to
@@ -83,8 +86,8 @@ Nor can they tell how well the skills do with another
 
 - A result says whether each behaviour happened, and what shows it. It has your
   verdict and reasons, where you gave them.
-- A result says what produced it: the version of the skills, the harness, the
-  model and the configuration.
+- A result says what produced it: the version of the skills and any uncommitted
+  changes to them, the harness, the model and the configuration.
 - A result gives the time and tokens that the run took.
 - Results can be compared, across harnesses and models, and before and after a
   change to a skill.
@@ -103,6 +106,9 @@ Nor can they tell how well the skills do with another
 
 - An agent that judges runs. A later version of this spec will bring one in, for
   the evals that need it.
+- Isolating a run further, such as in a sandbox. A later version of this spec
+  will look at it. Until then, nothing but the run's instructions keeps it in
+  its folder.
 - Running evals unasked. A later version of this spec may look at it.
 - Evaluating the skills through GitHub, which is done another way.
 - Choosing a harness or model for you, or changing a skill, because of a result.
@@ -120,8 +126,6 @@ install, its state and your repositories are as they were.
 - Agents vary from run to run. How many runs make a result that can be relied
   on?
 - Where are results kept, so that they outlast the clean up of their runs?
-- Which version of the skills does a run use: a copy in its state folder, or
-  your checkout? A copy can't change while the run goes on.
 - [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says that an agent MUST NOT attempt to run fully autonomously. It has to allow
   a run, within the bounds above, before this can be agreed.
