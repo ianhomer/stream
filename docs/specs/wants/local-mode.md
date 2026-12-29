@@ -44,16 +44,29 @@ adding to what others read.
   - the description
   - the findings of each review, and the commits it covered
   - the comments, including the replies to findings
-- The files for every repository are kept under `~/.local/state/stream/`, so
-  they can't be committed by mistake and outlast a worktree.
-- A repository is known by its local path. Whatever is at the same path shares
-  the same files, and a clone at another path has its own.
-- A worktree shares the files of the main checkout it belongs to.
 - A person can read that file and understand it on its own.
 - Every step uses that file as the source of truth for what the change is for,
   what was found and what's still open.
 - No finding is lost: each is fixed, needs no change, is declined by you or is
   left open, across reviews and sessions.
+
+### The state
+
+- One machine can have several installs at once, each isolated from the others.
+- Everything an install stores is in a state folder of its own, the files above
+  and the step log included. It reads and writes no other install's.
+- Every state folder is under `~/.local/state/stream/`, so that nothing in it
+  can be committed by mistake and it outlasts a worktree:
+
+  | Folder          | For                                       |
+  | --------------- | ----------------------------------------- |
+  | `user/primary/` | The install you work in, which is default |
+  | `tests/<uuid>/` | One test of the skills                    |
+  | `evals/<uuid>/` | One eval run                              |
+
+- Within a state folder, a repository is known by its local path. Whatever is at
+  the same path shares the same files, and a clone at another path has its own.
+- A worktree shares the files of the main checkout it belongs to.
 
 ### The mode
 
@@ -84,11 +97,19 @@ In a repository with no remote, you ask for a change and get a reviewed branch.
 One file tells you what changed and why, what was found, what was done about it
 and what's still open. Nothing has left your machine.
 
-An eval installs the skills in local mode, runs the same flow on a repository it
-made, and judges the result from the branch and the file.
+An eval installs the skills in local mode with a state of its own, runs the same
+flow on a repository it made, and judges the result from the branch and the
+file. Your own install and its state are as they were.
 
 # TODOs
 
+- Do worktrees go in the state folder too? They're in `~/.worktrees/<repo>/`,
+  which two installs would share for repositories of the same name.
+- [Step log](../active/step-log.md) lets you choose where the log goes, so that
+  a sandbox can write to it. Does that choice become one for the whole state
+  folder?
+- What becomes of a step log already in `~/.local/state/stream/`?
+- Are the folders of finished tests and evals removed, and by what?
 - Which mode does an install use if you don't say? GitHub would keep what
   happens now. The choice between `stream` and `standalone` isn't
   [remembered](../../decisions/STR019-install-in-stream-or-standalone-mode.md),
