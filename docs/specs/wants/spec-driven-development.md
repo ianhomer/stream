@@ -49,8 +49,8 @@ that wasn't wanted, or that was ruled out.
 - A spec lists its prerequisites: all that has to be done before work on it
   starts, such as a question to settle or a change to make elsewhere. Each is
   removed once it's done.
-- A spec has a work breakdown: the changes that build it, in sequence. Each is
-  likely to be one task, and one change to the repository.
+- A spec lists its work: the changes that build it, in sequence. Each is likely
+  to be one task, and one change to the repository.
 - A spec's status says where it's up to, and whether it binds a change:
 
   | Status    | Meaning                                      | Binds |
@@ -70,7 +70,7 @@ that wasn't wanted, or that was ruled out.
 
 ## Out of scope
 
-- Tracking tasks, priorities or dates, beyond the sequence of a work breakdown.
+- Tracking tasks, priorities or dates, beyond the sequence of a spec's work.
 - Requiring a repository to keep specs.
 - Writing specs for what's already built.
 - Rewriting specs unasked.
@@ -88,7 +88,7 @@ A new session builds what was agreed, without being told it again.
 - Settle whether existing specs get their requirement IDs all at once, or as
   each is next edited.
 
-## Work breakdown
+## Work
 
 1. **Spec format:** the [specs guide](../README.md) covers requirement IDs, the
    statuses and how to find the specs for a part of the repository. The other
