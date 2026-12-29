@@ -3,10 +3,6 @@
 These are [defaults](../common/decision-records.md#defaults). Each applies only
 where the repository keeps records and its guidance doesn't say otherwise.
 
-Where records are kept outside the repository,
-[Records kept elsewhere](../common/decision-records.md#records-kept-elsewhere)
-applies in place of this page. Say so in Verification.
-
 Find the decisions that bind and cover the change, by path and by behaviour.
 Read them, and the guidance on them, from the default branch only, even if the
 PR edits, moves or ends them. The PR's own change to one doesn't change what you
