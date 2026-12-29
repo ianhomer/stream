@@ -23,7 +23,7 @@ def main(argv):
     )
     parser.parse_args(argv)
     try:
-        protect = agent.config(agent.config_dir()).get("protect_workflows")
+        protect = agent.user_config().get("protect_workflows")
     except agent.AgentError as error:
         print(
             f"{error}\nTell the user, and follow the page anyway.",

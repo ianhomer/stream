@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from stream import pr_actions, run
+from stream import agent, pr_actions, run
 
 SHA = "a" * 40
 URL = "https://example.com/1"
@@ -34,10 +34,26 @@ def is_lookup(command):
     return any("reviewThreads(" in part for part in command)
 
 
-def act(*args, text=None, results=None):
+@contextlib.contextmanager
+def settings_in(root, settings=None, old=None):
+    """Use settings under root, never the ones on this machine."""
+    new_dir, old_dir = root / "settings", root / "old-settings"
+    for directory, text in ((new_dir, settings), (old_dir, old)):
+        if text is not None:
+            directory.mkdir()
+            agent.config_file(directory).write_text(text)
+    with (
+        mock.patch.object(agent, "settings_dir", lambda: new_dir),
+        mock.patch.object(agent, "config_dir", lambda: old_dir),
+    ):
+        yield
+
+
+def act(*args, text=None, results=None, settings=None, old=None):
     """The exit code, the output and each gh call with what it was sent.
 
     results are what gh gives in turn. The last one is given from then on.
+    settings and old are the text of the new and old config.toml, if any.
     """
     results = list(results or [json.dumps({"html_url": URL})])
     calls = []
@@ -57,6 +73,7 @@ def act(*args, text=None, results=None):
         tempfile.TemporaryDirectory() as temp,
         mock.patch.object(run, "output", output),
         mock.patch.object(run.time, "sleep"),
+        settings_in(Path(temp), settings, old),
         contextlib.redirect_stdout(printed),
         contextlib.redirect_stderr(printed),
     ):
@@ -278,6 +295,7 @@ class GitHub:
             tempfile.TemporaryDirectory() as temp,
             mock.patch.object(run, "output", self.output),
             mock.patch.object(run.time, "sleep"),
+            settings_in(Path(temp)),
             contextlib.redirect_stdout(printed),
             contextlib.redirect_stderr(printed),
         ):
@@ -414,6 +432,52 @@ class RecoveryTest(unittest.TestCase):
         code, printed = github.review(text)
         self.assertEqual(code, 0, printed)
         self.assertEqual(github.counts(), (1, 0, 2))
+
+
+class ModeTest(unittest.TestCase):
+    COMMANDS = (
+        (("review", "1", SHA), review()),
+        (("underway", SHA), None),
+        (("result", SHA, "--open", "0", "--url", URL), None),
+    )
+
+    def assert_refused(self, reason, **files):
+        for args, text in self.COMMANDS:
+            with self.subTest(args[0], **files):
+                code, printed, calls = act(*args, text=text, **files)
+                self.assertEqual((code, calls), (1, []))
+                self.assertIn(f"{args[0]} refused", printed)
+                self.assertIn(reason, printed)
+
+    def test_manual_mode_posts_no_review(self):
+        self.assert_refused("manual mode", settings='mode = "manual"\n')
+        self.assert_refused("manual mode", old='mode = "manual"\n')
+
+    def test_a_mode_that_cant_be_read_posts_no_review(self):
+        for text in ("[", 'mode = "other"\n', "mode = 1\n"):
+            self.assert_refused("can't be read", settings=text)
+        self.assert_refused("can't be read", old="[")
+
+    def test_posts_in_stream_mode_or_with_no_saved_mode(self):
+        for files in (
+            {},
+            {"settings": 'mode = "stream"\n'},
+            {"settings": "", "old": 'mode = "manual"\n'},
+        ):
+            with self.subTest(**files):
+                code, _, calls = act("underway", SHA, **files)
+                self.assertEqual((code, len(calls)), (0, 1))
+
+    def test_manual_mode_still_replies_and_resolves(self):
+        manual = 'mode = "manual"\n'
+        for args, text in (
+            (("reply", "1", "2"), "Fixed"),
+            (("comment", "1"), "Done"),
+            (("resolve", "T"), None),
+        ):
+            with self.subTest(args[0]):
+                code, _, calls = act(*args, text=text, settings=manual)
+                self.assertEqual((code, len(calls)), (0, 1))
 
 
 class ActionsTest(unittest.TestCase):

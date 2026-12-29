@@ -32,12 +32,21 @@ USAGE = """usage: agent.py <command>
 See docs/github-app.md for the setup."""
 
 
+# The install modes. No saved mode means the first
+MODES = ("stream", "manual")
+
+
 class AgentError(Exception):
     pass
 
 
 def config_dir():
+    """Where the app's files are. Your settings were once here too."""
     return Path.home() / ".config" / "stream-agent"
+
+
+def settings_dir():
+    return Path.home() / ".config" / "stream"
 
 
 def config_file(directory):
@@ -45,29 +54,54 @@ def config_file(directory):
     return directory / "config.toml"
 
 
-def config(directory):
+def config_source(directory, old=None):
+    """The file your settings are read from and its bytes, or None for both.
+
+    old is where the file was before, which is only read where there's none in
+    directory.
+    """
+    for folder in (directory, old):
+        if folder is None:
+            continue
+        path = config_file(folder)
+        try:
+            return path, path.read_bytes()
+        except FileNotFoundError:
+            pass
+        except OSError as error:
+            raise AgentError(
+                f"Can't read {path}: {error}. Check its permissions."
+            ) from error
+    return None, None
+
+
+def config(directory, old=None):
     """The values in config.toml, none if there's no file.
 
     A file that can't be understood is an error, so that it's never taken to
     turn a setting off.
     """
-    path = config_file(directory)
-    try:
-        found = tomllib.loads(path.read_bytes().decode())
-    except FileNotFoundError:
+    path, data = config_source(directory, old)
+    if path is None:
         return {}
+    try:
+        found = tomllib.loads(data.decode())
     except ValueError as error:
         raise AgentError(f"{path} isn't valid TOML: {error}") from error
-    except OSError as error:
-        raise AgentError(
-            f"Can't read {path}: {error}. Check its permissions."
-        ) from error
     if not isinstance(found.get("protect_workflows", False), bool):
         raise AgentError(
             f"protect_workflows isn't true or false in {path}. "
             "Set it to true or false, without quotes."
         )
+    if found.get("mode", MODES[0]) not in MODES:
+        allowed = " or ".join(f'"{mode}"' for mode in MODES)
+        raise AgentError(f"mode isn't {allowed} in {path}. Set it to one.")
     return found
+
+
+def user_config():
+    """Your settings, from where they are on this machine."""
+    return config(settings_dir(), config_dir())
 
 
 def settings(directory):

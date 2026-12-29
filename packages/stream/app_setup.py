@@ -311,7 +311,7 @@ def report(name, rules, local):
         if detail:
             lines.append(f"     {detail}")
     try:
-        protect = agent.config(agent.config_dir()).get("protect_workflows")
+        protect = agent.user_config().get("protect_workflows")
     except agent.AgentError as error:
         lines += [f"{TIP} Your settings can be read", f"     {error}"]
         # It may have asked for protection, so check for it

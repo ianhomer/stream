@@ -24,7 +24,7 @@ class InstallTest(unittest.TestCase):
         (self.repo / ".claude/agents/two.md").write_text("agent")
         subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
 
-    def install(self, mode="stream", protect=None):
+    def install(self, mode=None, protect=None, old=None):
         quiet = io.StringIO()
         with contextlib.redirect_stdout(quiet):
             with contextlib.redirect_stderr(quiet):
@@ -34,6 +34,7 @@ class InstallTest(unittest.TestCase):
                     mode,
                     self.app_config,
                     protect,
+                    old,
                 )
         self.output = quiet.getvalue()
         return code
@@ -124,6 +125,11 @@ class InstallTest(unittest.TestCase):
                     install.main(argv, self.repo)
                 self.assertIs(installed.call_args.kwargs["protect"], protect)
 
+    def test_no_mode_is_passed_on_unless_given(self):
+        with mock.patch.object(install, "install") as installed:
+            install.main([], self.repo)
+        self.assertIsNone(installed.call_args.args[2])
+
     def test_mode_is_passed_on(self):
         with mock.patch.object(install, "install") as installed:
             install.main(["--mode", "manual"], self.repo)
@@ -142,6 +148,63 @@ class InstallTest(unittest.TestCase):
         self.assertTrue(link.is_symlink())
         self.assertEqual(self.install("manual"), 0)
         self.assertFalse(link.is_symlink())
+
+    def test_the_mode_stays_until_changed(self):
+        (self.repo / ".agents/skills/stream").mkdir()
+        link = self.config / "skills/stream"
+        for mode, saved in (
+            ("manual", "manual"),
+            (None, "manual"),
+            ("stream", "stream"),
+            (None, "stream"),
+        ):
+            with self.subTest(mode=mode, saved=saved):
+                self.assertEqual(self.install(mode), 0)
+                self.assertEqual(self.saved(), {"mode": saved})
+                self.assertEqual(link.is_symlink(), saved == "stream")
+
+    def test_saves_no_mode_unless_given(self):
+        self.assertEqual(self.install(), 0)
+        self.assertFalse(self.app_config.exists())
+
+    def test_changes_the_mode_and_keeps_the_rest(self):
+        self.app_config.mkdir()
+        self.settings.write_text("# Mine\nmode = 'manual'  # why\n")
+        self.assertEqual(self.install("stream"), 0)
+        self.assertEqual(
+            self.settings.read_text(), '# Mine\nmode = "stream"  # why\n'
+        )
+
+    def test_an_invalid_mode_is_left_alone(self):
+        self.app_config.mkdir()
+        self.settings.write_text('mode = "other"\n')
+        self.assertEqual(self.install("manual"), 1)
+        self.assertEqual(self.settings.read_text(), 'mode = "other"\n')
+        self.assertFalse(self.config.exists())
+
+    def test_copies_the_old_settings_to_the_new_file(self):
+        old = self.root / "old"
+        old.mkdir()
+        before = "# Mine\nprotect_workflows = true\n"
+        agent.config_file(old).write_text(before)
+        self.assertEqual(self.install(old=old), 0)
+        self.assertEqual(self.settings.read_text(), before)
+        self.assertEqual(agent.config_file(old).read_text(), before)
+        self.assertIn("Workflow protection is on", self.output)
+        # Once there's a new file, the old one isn't read
+        agent.config_file(old).write_text("[")
+        self.assertEqual(self.install("manual", old=old), 0)
+        self.assertEqual(
+            self.settings.read_text(), f'mode = "manual"\n{before}'
+        )
+
+    def test_old_settings_that_cant_be_used_stop_the_install(self):
+        old = self.root / "old"
+        old.mkdir()
+        agent.config_file(old).write_text("[")
+        self.assertEqual(self.install(old=old), 1)
+        self.assertFalse(self.app_config.exists())
+        self.assertFalse(self.config.exists())
 
     def test_manual_keeps_a_stream_that_is_not_ours(self):
         (self.repo / ".agents/skills/stream").mkdir()

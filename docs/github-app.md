@@ -62,12 +62,13 @@ This is off unless you turn it on. It takes both of these:
 1. Leave **Workflows** out of the app's permissions, or remove it. GitHub then
    refuses the app's pushes that change workflow files.
 2. From the main checkout of your clone of this repository, run
-   `./install.py --protect-workflows`, adding `--mode manual` if that's how you
-   installed.
+   `./install.py --protect-workflows`.
 
 The setting is kept as `protect_workflows = true` in
-`~/.config/stream-agent/config.toml`, so later installs keep it. To turn it off,
-run `./install.py --no-protect-workflows` and grant the permission.
+`~/.config/stream/config.toml`, so later installs keep it. It was once in
+`~/.config/stream-agent/config.toml`, which is still read while there's no new
+file, and which `install.py` copies to the new place. To turn it off, run
+`./install.py --no-protect-workflows` and grant the permission.
 
 In `stream` mode, `/check stream` says whether the app can change workflows,
 whether or not you protect them. It goes by the permissions that the app asks
@@ -200,9 +201,14 @@ before each command, have it run the output of `stream-agent env` there too.
 
 The sandbox needs to read `~/.config/stream-agent`, and to write only to its
 `cache` directory, where the token is kept. Don't let it write to the rest, as
-`bin/gh` there also runs outside the sandbox, and `config.toml` holds your
-settings. Run `stream-agent env` before the sandbox starts, which makes `bin/gh`
-and `cache`.
+`bin/gh` there also runs outside the sandbox.
+
+It needs to read `~/.config/stream` too, as `config.toml` there holds your
+settings, the install mode among them. Don't let it write to that directory, or
+create it.
+
+Run `stream-agent env` before the sandbox starts, which makes `bin/gh` and
+`cache`.
 
 A sandbox that reads the whole directory reads `private-key.pem` too. With it,
 the agent can make its own tokens, even after the sandbox ends, until you delete
