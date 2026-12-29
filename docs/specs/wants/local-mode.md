@@ -95,11 +95,13 @@ adding to what others read.
 
 - You choose the mode at install, for every repository. It's GitHub if you don't
   choose one.
-- An install in GitHub mode can also work locally, for as long as you say:
-  - "use local mode for now" lasts until you say otherwise
+- An install in GitHub mode can also work locally, change by change, as you say:
   - "use local mode for this change" covers that change alone
-- A change that's started locally stays local through all its steps, whatever
-  later changes use, unless you say otherwise.
+  - "use local mode for now" covers each change you go on to ask for in that
+    session, until you say otherwise
+- A change keeps its mode through all its steps, in later sessions too, unless
+  you say otherwise. Choosing a mode for one change doesn't switch any other
+  that's under way.
 - An install in local mode can't use a GitHub connection at all, even if you ask
   or one is there. Its scripts refuse to, so it doesn't rest on the agent.
 - It's clear which mode an install has, and which one a change is using.
@@ -138,8 +140,6 @@ and what's still open. Nothing has left your machine.
 
 # TODOs
 
-- Does "use local mode for now" last into later sessions, and apply to others
-  that are already running?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
   through a pull request, and
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
