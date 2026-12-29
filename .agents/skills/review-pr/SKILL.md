@@ -157,10 +157,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - An entry or decision record in the PR that counts. A long standing or wide
      ranging one needs more, as below.
    - An exemption that `GUARDRAILS.md` on the default branch lists.
-   - For another guide, an exemption on the default branch, recorded where
-     [For good](../common/pr-description.md#for-good) says. That's an accepted
-     decision record, or else the guide or `AGENTS.md`. It has to say which rule
-     it's from, where it applies, who asked for it, why and how it will end.
+   - For another guide, an exemption on the default branch that says how it will
+     end. It's in an accepted decision record, or marked as an exemption in the
+     guide or `AGENTS.md`. One in a guide or `AGENTS.md` still counts where the
+     repository has since started keeping records.
 
    Read those on the default branch as step 2 says, and list each with a link.
    Any other breach, or one that goes further than what's recorded says, is a

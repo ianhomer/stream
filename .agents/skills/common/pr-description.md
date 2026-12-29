@@ -107,6 +107,9 @@ Where it goes depends on whether the repository
   - If a rule of a check's standard has no guide in the repository, such as no
     `TESTING.md`, add it to `AGENTS.md`.
 
+If the repository starts keeping records later, what's already in its guides or
+`AGENTS.md` still counts. Only new ones go in a record.
+
 Don't suggest that the repository starts keeping decision records.
 
 ## Example

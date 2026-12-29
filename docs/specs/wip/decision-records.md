@@ -105,7 +105,9 @@ for a repository's own rule in place of one in a check's standard.
   `TESTING.md`, it goes in `AGENTS.md`.
 
 Wherever it goes, it says what a record would have to, and a review or check
-accepts it on the same conditions.
+accepts it on the same conditions. If a repository starts keeping records later,
+what's already in its guides or `AGENTS.md` still counts, and only new ones go
+in records.
 
 ## Defaults
 
