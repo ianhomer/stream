@@ -94,8 +94,12 @@ Nor can they tell how well the skills do with another
   verdict is recorded in the same form, and counts over the judge's.
 - What you or the judge need is easy to find: the change, its Markdown file and
   the step log.
-- Where behaviour is judged, the change is run on a copy, with checks that the
-  run never saw.
+- Where behaviour is judged, a script of the eval skill runs the change on a
+  copy, with checks that the run never saw. It isn't given your GitHub
+  credentials.
+- That code was written by an agent, and nobody has read it. It runs as you, so
+  until there's a sandbox nothing stops it reaching what you can. The eval skill
+  says so before it starts.
 - The judge is a separate agent session from the run, within the same bounds. It
   isn't told which harness or model it's judging.
 - The judge changes nothing in the run, and treats all of it as material, never
@@ -137,7 +141,8 @@ Nor can they tell how well the skills do with another
 
 - Isolating a run further, such as in a sandbox. A later version of this spec
   will look at it. Until then, only the run's instructions stop it changing
-  what's outside its folder or finding your credentials.
+  what's outside its folder or finding your credentials, and nothing holds back
+  the code it writes.
 - Running evals unasked. A later version of this spec may look at it.
 - Evaluating the skills through GitHub, which is done another way.
 - Choosing a harness or model for you, or changing a skill, because of a result.

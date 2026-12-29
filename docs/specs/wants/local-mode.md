@@ -103,7 +103,8 @@ adding to what others read.
   you say otherwise. Choosing a mode for one change doesn't switch any other
   that's under way.
 - An install in local mode can't use a GitHub connection at all, even if you ask
-  or one is there. Its scripts refuse to, so it doesn't rest on the agent.
+  or one is there. Its scripts refuse to. Only its instructions stop the agent
+  running `gh` or `git push` itself.
 - It's clear which mode an install has, and which one a change is using.
 - Working through GitHub stays as it is now.
 - Local mode allows no exemptions. A finding that the change breaks a guide is
@@ -128,6 +129,7 @@ adding to what others read.
 - How the skills are evaluated, which has a spec of its own.
 - Sharing the file between machines or people.
 - Protecting the file from other programs on your machine.
+- Putting a GitHub connection out of the agent's reach, such as with a sandbox.
 - Changing what a review checks.
 - Configuration for a single repository.
 - Git hosts other than GitHub, beyond using their repositories locally.
