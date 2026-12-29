@@ -16,7 +16,9 @@ commit. Then print the diff, lines naming removed files, AGENTS.md and
 REVIEW.md. The two guides are as on the default branch.
 
 The diff is what changed since the last review-pr review, or the whole PR if
-there's none.
+there's none. With --since, it's what changed since that commit, which is for a
+review that isn't on the PR. If it isn't a full ID of a commit that the head
+follows from, the diff is of the whole PR.
 
 Does nothing more if the PR isn't open. Fails if Git config has a filter other
 than Git LFS.
@@ -37,6 +39,9 @@ STALE_AFTER = 24 * 60 * 60
 
 # Printed as on the default branch, so that a PR can't change its own rules
 GUIDES = ("AGENTS.md", "REVIEW.md")
+
+# A commit's full ID, as nothing shorter or symbolic says which was reviewed
+FULL_ID = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 
 # Larger diffs are only written to a file, so the output isn't cut off
 MAX_DIFF_BYTES = 15000
@@ -199,7 +204,7 @@ def remove_stale(root):
             print(f"Not removed: {directory}: {error}", file=sys.stderr)
 
 
-def setup(number):
+def setup(number, since=None):
     data = pr_data.fetch(number, only_new=True)
     if data["state"] != "OPEN":
         state = data["state"]
@@ -221,18 +226,18 @@ def setup(number):
     prefix = f"{PREFIX}{number}-"
     directory = Path(tempfile.mkdtemp(prefix=prefix, suffix=SUFFIX, dir=root))
     try:
-        show(directory, data)
+        show(directory, data, since)
     except BaseException:
         # Its path may not have been printed, so nobody else can remove it
         remove(directory)
         raise
 
 
-def show(directory, data):
+def show(directory, data, since=None):
     """Add a worktree to the directory and print what a review needs."""
     head, base = data["head"], data["base"]
     default = data["defaultBranch"]
-    last = (data["lastReview"] or {}).get("commit")
+    last = since or (data["lastReview"] or {}).get("commit")
     worktree = directory / WORKTREE
     run.output(
         ["git", "worktree", "add", "-q", "--detach", str(worktree), head],
@@ -241,11 +246,11 @@ def show(directory, data):
 
     # Only what's new since the last review, unless that commit is gone or the
     # branch was rebased
-    if last and is_ancestor(last, head):
-        since = f"since the last review ({last})"
+    if last and FULL_ID.fullmatch(last) and is_ancestor(last, head):
+        scope = f"since the last review ({last})"
         commits = [last, head]
     else:
-        since = "of the whole PR"
+        scope = "of the whole PR"
         commits = [f"origin/{base}...{head}"]
     diff = run.output_bytes([*DIFF, *commits])
     diff_file = directory / "pr.diff"
@@ -256,7 +261,7 @@ def show(directory, data):
     print(f"== Worktree: {worktree}")
     print(f"When done, remove it all with: pr-setup.py --remove {directory}")
     print()
-    print(f"== Diff {since}: {diff_file}")
+    print(f"== Diff {scope}: {diff_file}")
     if len(diff) <= MAX_DIFF_BYTES:
         print(diff.decode("utf-8", "replace"), end="")
     else:
@@ -291,13 +296,14 @@ def main(argv):
     what = parser.add_mutually_exclusive_group(required=True)
     what.add_argument("pr", nargs="?", type=pr_data.pr_number)
     what.add_argument("--remove", type=Path, metavar="directory")
+    parser.add_argument("--since", metavar="commit")
     args = parser.parse_args(argv)
     try:
         set_safe_config(os.environ)
         if args.remove:
             remove(args.remove)
         else:
-            setup(args.pr)
+            setup(args.pr, args.since)
     except (run.CommandError, pr_data.TooMuch, ValueError) as error:
         print(error, file=sys.stderr)
         log_setup(args.pr, "failed")

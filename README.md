@@ -96,7 +96,8 @@ the clone keeps the skills up to date.
 
 In `standalone` mode, a review stays in your session: nothing is posted and no
 `review` status is set, so a repository that requires it can't merge. To have
-findings addressed, ask for that in the same session.
+findings addressed, ask for that in the same session. Another review there
+covers only what's new or still open.
 
 There are two modes. The mode isn't remembered, so give it on every run.
 

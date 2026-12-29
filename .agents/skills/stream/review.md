@@ -4,6 +4,9 @@
 
 If the user said not to post it, only run `review-pr` and give them its result.
 
+Where an earlier review of the PR from this session wasn't posted, pass it too,
+as `review-pr`'s description says.
+
 In this page, `pr.py` is `python3 <skill-dir>/../common/pr.py`.
 
 ## Before the review

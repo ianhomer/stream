@@ -1,8 +1,10 @@
 # Re-review
 
-Follow this when the PR already has a review from this skill. "`SKILL.md` step"
-means a step in [SKILL.md](SKILL.md), which you've already read, not one here.
-Its Rules apply here too.
+Follow this for a re-review, as `SKILL.md` step 1 says. The last review is
+`lastReview` in the PR data, the usable earlier one in the arguments, or both:
+then check what either left open. "`SKILL.md` step" means a step in
+[SKILL.md](SKILL.md), which you've already read, not one here. Its Rules apply
+here too.
 
 A re-review is narrow, which keeps feedback quick. It covers the findings still
 open and the commits since the last review, not the whole PR again.
@@ -11,7 +13,7 @@ open and the commits since the last review, not the whole PR again.
    1 has all you need: don't fetch reviews, comments or the diff again. Its diff
    is what changed since the last review.
 
-   The findings to check are those `lastReview` left open and those raised
+   The findings to check are those the last review left open and those raised
    since. A finding it reports as fixed or declined is checked again only if its
    thread is unresolved, or a reply or comment since disputes it. If a finding
    to check isn't in the output, run `pr-data.py <pr>`, without `--new`, to get
@@ -87,3 +89,6 @@ open and the commits since the last review, not the whole PR again.
    - the thread ID to reopen, if the thread is resolved
 
    It still counts in `open`.
+
+   An open finding from a review that isn't on the PR has no thread. Put it in
+   `findings`, so that it's posted if this review is.

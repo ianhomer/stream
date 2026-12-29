@@ -180,6 +180,26 @@ class UnreviewedCodeTest(unittest.TestCase):
         os.chdir(repo)
         return root, ran, git, data
 
+    def test_diffs_since_a_given_commit_only_if_usable(self):
+        _, _, git, data = self.make_review()
+        head = data["head"]
+        base = git("rev-parse", "origin/main")
+        cases = {
+            base: f"== Diff since the last review ({base})",
+            base[:8]: "== Diff of the whole PR",
+            "origin/main": "== Diff of the whole PR",
+            "0" * len(head): "== Diff of the whole PR",
+        }
+        for since, expected in cases.items():
+            with (
+                self.subTest(since),
+                mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+                mock.patch.object(pr_setup.run, "repeatable"),
+                mock.patch("sys.stdout", new_callable=io.StringIO) as printed,
+            ):
+                self.assertEqual(pr_setup.main(["1", "--since", since]), 0)
+                self.assertIn(expected, printed.getvalue())
+
 
 class RemovedNameTest(unittest.TestCase):
     def test_finds_lines_naming_non_ascii_files(self):
