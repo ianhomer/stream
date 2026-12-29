@@ -118,8 +118,8 @@ Log the `triage`, `verify`, `commit` and `push` steps as
      Don't guess. Ask the user with the finding, the options and a
      recommendation, and wait for the answer.
    - **No change needed:** the comment says so itself ("no change needed", "for
-     awareness"), or it's already fixed. Reply and, if nothing is left to do,
-     resolve.
+     awareness"), it's already fixed or what it's about has been removed. Reply
+     and, if nothing is left to do, resolve.
 6. **Make the clear changes.** Keep each one minimal. Don't touch anything the
    findings don't cover.
 
