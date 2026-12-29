@@ -33,7 +33,7 @@ command.
 - What a pull request proposes doesn't count until it's merged.
 - End a decision only where the user asks, whether by replacing it, dropping it
   or marking it `not-needed`. The one exception is a
-  [fixed exemption](exemptions.md#fixed-exemptions).
+  [fixed exemption](fixed-exemptions.md).
 - Where a decision disagrees with a guardrail, the guardrail wins.
 
 ### Reversals
@@ -67,8 +67,8 @@ records, also say in the Handover which of these apply:
 - **One-off:** the change goes against a decision that still stands, and the
   user chose that. Name the record.
 - **Ended decision:** the user asked to end it, or it's a
-  [fixed exemption](exemptions.md#fixed-exemptions). Name the record, and say
-  which. Approving the PR [accepts it](acceptance.md#accepting-a-change).
+  [fixed exemption](fixed-exemptions.md). Name the record, and say which.
+  Approving the PR [accepts it](acceptance.md#accepting-a-change).
 - **No record:** a choice has none, as the user chose to go without, records are
   kept elsewhere, or it's unclear whether it needs one. Name the choice, and say
   which.

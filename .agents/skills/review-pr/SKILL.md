@@ -138,9 +138,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    Also use `pr-git.py`'s `grep` for what that list doesn't cover: names it says
    it cut, and removed directories, tools or options.
 
-   **Exemptions.** Read [Exemptions](../common/exemptions.md#in-a-review), at
-   `<skill-dir>/../common/exemptions.md` and never the worktree's copy, only
-   where one of these holds. It says what covers a breach, and what to list.
+   **Exemptions.** Read [Exemptions in a review](exemptions.md), at
+   `<skill-dir>/exemptions.md`, only where one of these holds. Take it, and the
+   pages it links to, from `<skill-dir>` and `<skill-dir>/../common/`, never the
+   worktree's copy. It says what covers a breach, and what to list.
 
    - The PR description marks ⚠️ **EXEMPTIONS**.
    - The change breaks a guide, such as a guardrail or the voice. Read it before
@@ -163,9 +164,9 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - a change to the spec that settles it is merged to the default branch, not
      only made in the PR
 
-   **Guardrails, specs and decisions.** Whoever approves the PR approves these,
-   so check that its description lists each one that the diff adds, changes or
-   removes, as
+   **Guardrails, specs and decisions.** Whoever approves the PR approves these.
+   Where the diff adds, changes or removes one, or the description says that it
+   does, check that the description lists each one that the diff does, as
    [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
    says. A line that's missing or wrong is a `RECOMMEND` finding. An unticked
    box isn't a finding.

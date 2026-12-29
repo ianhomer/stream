@@ -5,7 +5,7 @@ no prerequisites left shows only that the known questions are settled. This
 looks for the ones nobody has listed.
 
 It only reads. What to do with the gaps is in
-[Check that a spec is ready](SKILL.md#check-that-a-spec-is-ready).
+[Check that a spec is ready](spec.md#check-that-a-spec-is-ready).
 
 ## Read
 
