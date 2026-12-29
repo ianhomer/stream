@@ -2,7 +2,7 @@
 id: local-mode
 status: want
 date: 2026-12-27
-tags: [local, git, branch, pull-request, review, findings]
+tags: [local, git, branch, review, findings, install, evals]
 ---
 
 # Take a change from request to reviewed without GitHub
@@ -12,6 +12,10 @@ tags: [local, git, branch, pull-request, review, findings]
 The change, review and findings skills all work through a pull request on
 GitHub. A developer can't use them in a Git repository that isn't on GitHub, or
 before they're ready to share a branch.
+
+Someone who works on the skills needs to run the whole flow in evals and in
+local testing. Through GitHub, each run needs a real repository, an account and
+a network, and leaves a pull request behind.
 
 Where a branch does have a pull request, its team may already have a review
 process. A developer may want findings fixed without conflicting with it, or
@@ -53,8 +57,10 @@ adding to what others read.
 
 ### The mode
 
-- The mode is a setting of the local install, so you don't say which to use in
-  each request.
+- You choose the mode at install. An install works either through GitHub or
+  locally, for every repository, and no request or repository changes that.
+- An eval or a local test of the skills chooses local mode when it installs
+  them, and needs nothing else set up to run the flow.
 - It's clear which mode is enabled.
 - Working through GitHub stays as it is now.
 - Local mode allows no exemptions. A finding that the change breaks a guide is
@@ -78,12 +84,15 @@ In a repository with no remote, you ask for a change and get a reviewed branch.
 One file tells you what changed and why, what was found, what was done about it
 and what's still open. Nothing has left your machine.
 
+An eval installs the skills in local mode, runs the same flow on a repository it
+made, and judges the result from the branch and the file.
+
 # TODOs
 
-- Is the mode one setting for the whole install, or can each repository have its
-  own? Someone may have some repositories on GitHub and others that aren't.
-- Which mode applies where the setting was never chosen? GitHub would keep what
-  happens now.
+- Which mode does an install use if you don't say? GitHub would keep what
+  happens now. The choice between `stream` and `standalone` isn't
+  [remembered](../../decisions/STR019-install-in-stream-or-standalone-mode.md),
+  so installing again without saying would switch back to GitHub.
 - Do you write comments in the file yourself, or only through the agent? If you
   do, an agent has to tell your words from its own.
 - Is a finding fixed unasked from the file, when any local process could have
