@@ -105,7 +105,7 @@ that covers the change as binding, unless it says it isn't agreed. If
 
 Read [Decision records](../common/decisions.md) before you edit. Where it has
 you read the rest, follow
-[Making a change](../common/decision-records.md#making-a-change).
+[Decisions in a change](../common/decisions-in-a-change.md).
 
 ## Steps
 

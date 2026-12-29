@@ -70,7 +70,7 @@ there, update the list, keeping the ticks of lines that still say the same.
 
 Where the repository [keeps decision records](decisions.md#when-this-applies),
 also follow
-[In a PR description](decision-records.md#in-a-pr-description).
+[In a PR description](decisions-in-a-change.md#in-a-pr-description).
 
 ## Exemptions
 

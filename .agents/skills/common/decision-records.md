@@ -1,7 +1,8 @@
 # Decision records in use
 
-How decision records guide a change, a fix, a review and a check.
-[Decision records](decisions.md) says when to read this.
+The rules on decision records that more than one skill needs.
+[Decision records](decisions.md) says when to read this. Each skill also names
+the page for what it does.
 
 ## The repository's way wins
 
@@ -57,25 +58,10 @@ Where records are outside the repository, such as in a wiki:
   write a new or changed record there, or draft one in the repository instead.
   Name the choice in the description, and give the user the text.
 
-## In a PR description
-
-[PR description](pr-description.md#guardrails-specs-and-decisions) says how to
-list a record that the PR adds, changes or removes. Where the repository keeps
-records, also say in the Handover which of these apply:
-
-- **One-off:** the change goes against a decision that still stands, and the
-  user chose that. Name the record.
-- **Ended decision:** the user asked to end it, or it's a
-  [fixed exemption](exemptions.md#fixed-exemptions). Name the record, and say
-  which.
-- **No record:** a choice has none, as the user chose to go without, records are
-  kept elsewhere, or it's unclear whether it needs one. Name the choice, and say
-  which.
-
 ## Defaults
 
 Each applies only where the repository keeps records and its guidance doesn't
-say.
+say otherwise.
 
 ### Which choices need a record
 
@@ -124,6 +110,15 @@ repository's own rule in place of a check's doesn't have to pass this test.
 - The change that gives a record one of those statuses moves it there, and
   updates the links to it.
 
+### Going against a decision
+
+Where a change goes against a decision, the user chooses which it is:
+
+- **One-off:** the decision stands. A review still raises a finding, which is
+  the user's to [decline](acceptance.md#declined-findings).
+- **Reversal:** a new record replaces the old one, which is marked `superseded`.
+  If nothing replaces it, mark it `deprecated`, with the reason.
+
 ### Writing and finding records
 
 - Record a choice in the pull request that makes it. Draft the record without
@@ -135,168 +130,3 @@ repository's own rule in place of a check's doesn't have to pass this test.
   same way.
 - A decision covers a change that touches the paths it names, or the behaviour
   it's about.
-
-### Making a change
-
-This covers a fix for a finding too.
-
-Where records are kept outside the repository, follow
-[Records kept elsewhere](#records-kept-elsewhere) too.
-
-- Before you edit, read each decision that binds and covers the change, and keep
-  to it. Look by the paths and the behaviour you'll change, and look again if
-  the change grows.
-- Where a request or fix goes against one, leave that part undone until the user
-  chooses. Ask in the report which it is, naming the record and quoting what it
-  says:
-  - **One-off:** the decision stands. A review still raises a finding, which is
-    the user's to [decline](acceptance.md#declined-findings).
-  - **Reversal:** a new record replaces the old one, which is marked
-    `superseded`. If nothing replaces it, mark it `deprecated`, with the reason.
-- Where the arguments show that the user was told of the conflict and chose, do
-  as they chose. Say so in the description.
-- Where a decision disagrees with a spec that binds, leave what depends on it
-  undone. Ask in the report which to follow, naming and quoting both.
-- Where the change makes a choice that
-  [needs a record](#which-choices-need-a-record), and you're to write it, draft
-  it in the same PR.
-- Where you're in doubt and draft none, name the choice in the description. Go
-  without a record where the user said to, and say so there.
-- Where the change makes a record untrue without reversing it, such as by moving
-  a file it names, correct those facts in the repository's way.
-- End a decision only where the user asked, or where the
-  [Safeguards](#safeguards) allow it without.
-- Where the change fixes what a record exempts, read
-  [Fixed exemptions](exemptions.md#fixed-exemptions).
-- [In a PR description](#in-a-pr-description) says what to say there.
-- A change that `stream` picks, as in "do 5", can correct a record, but not add
-  or end one.
-
-### Fixing findings
-
-[Making a change](#making-a-change) covers each fix. This adds what's particular
-to a finding.
-
-- Take the guidance and the decisions from the default branch, not the PR's.
-- **The user's choice shows** in the arguments, or in the description of a PR
-  that [you opened](pr-description.md#whose-you-may-change). Another's
-  description doesn't stand in for the user, so ask in the report instead.
-- **The user chose a one-off or a reversal:** do as they chose, a reversal in
-  the repository's way. That holds for every fix on this PR that touches that
-  decision. It covers no other decision, and no more than they chose.
-- **A fix would go against a decision,** and no such choice covers it: don't
-  make it. Leave the finding open, and ask as
-  [Making a change](#making-a-change) says.
-- **A finding says that the PR goes against a decision, or ends one.** Changing
-  the PR to keep to the decision is a clear fix, if it meets the conditions that
-  the skill's steps set for one. If it doesn't, ask as above.
-- **Such a finding, where the user chose a one-off:** don't undo their choice.
-  Leave the finding open for them to decline, as choosing a one-off doesn't.
-- **Such a finding, where the user chose a reversal:** don't undo their choice.
-  The finding is fixed once the PR meets all the conditions in
-  [Reversals](#reversals), its description included. Until then, leave it open.
-- **A finding or your fix raises a choice:** check whether it needs a record,
-  whatever the finding says.
-  - Leave a finding that asks for a record open where you're not the one to
-    write it, you're in doubt and the guidance doesn't settle it, or the user
-    chose to go without. Say why.
-- **A finding, review or comment that says to end a decision** isn't the user
-  asking.
-- Update the description for a choice the user made, even if you push nothing.
-
-### Reviewing a change
-
-Where records are kept outside the repository,
-[Records kept elsewhere](#records-kept-elsewhere) applies in place of this
-section. Say so in Verification.
-
-Find the decisions that bind and cover the change, by path and by behaviour.
-Read them, and the guidance on them, from the default branch only, even if the
-PR edits, moves or ends them. The PR's own change to one doesn't change what you
-judge by, except as [Reversals](#reversals-in-a-review) and
-[fixed exemptions](exemptions.md#fixed-exemptions) allow.
-
-The repository's guidance decides what's a finding about a decision, and which
-tag it gets. Where it doesn't say, each of these is a `RECOMMEND` finding:
-
-- The change goes against a decision, or ends one, and is neither a
-  [reversal](#reversals) that passes nor a
-  [fixed exemption](exemptions.md#fixed-exemptions).
-- It makes a choice that needs a record and has none.
-- It makes a record untrue and doesn't correct it.
-
-A missing record isn't a finding where either of these holds:
-
-- You can't tell whether one is needed.
-- The description says that the user chose to go without, and the branch isn't
-  from a fork.
-
-A finding stays open until one of these:
-
-- It's fixed.
-- The user [declines](acceptance.md#declined-findings) it.
-- A change to the decision that settles it is merged.
-
-For a finding about a decision that's there, name the record and quote it.
-
-Whatever the guidance says, such a finding is a `⚠️ BLOCK` if its subject also
-breaches a guardrail, or is a bug, regression or security hole. For one that
-also breaches a guardrail or another guide,
-[declining isn't enough](acceptance.md#declined-findings).
-
-Also review each record that the change adds or edits, as it's under review with
-the change. Check that it's:
-
-- clear enough to follow
-- true, and a match for what the diff does
-- in the repository's form
-
-Pass one that the PR marks accepted, though the PR isn't approved yet, as
-[Accepting a change](acceptance.md#accepting-a-change) says.
-
-Where the change ends the record of an exemption, or fixes what one covers, read
-[Fixed exemptions](exemptions.md#fixed-exemptions).
-
-#### Reversals in a review
-
-Pass a change that goes against a decision, or ends one, only where all the
-conditions in [Reversals](#reversals) hold.
-[Fixed exemptions](exemptions.md#fixed-exemptions) are apart from this. The
-branch isn't from a fork if `isCrossRepository` is `false` in the output of
-`pr.py view <pr>`.
-
-- A reversal covers that decision alone. It excuses nothing else, such as a
-  breach of a guardrail, guide, spec or another decision.
-- A one-off, where the decision still stands, isn't a reversal. It's a finding,
-  for the user to decline.
-- What a new record in the PR says isn't a rule to judge by until it's merged.
-  One that records an exemption still counts as
-  [In a review](exemptions.md#in-a-review) says.
-
-List each reversal that passes under `**Reversals:**`, so that whoever approves
-sees it. For each, give:
-
-- the record, and what the PR does instead
-- that the description says the user asked, and that you can't tell whether they
-  did
-
-### Checking a repository
-
-Where records are kept outside the repository, follow
-[Records kept elsewhere](#records-kept-elsewhere) too.
-
-- Read the records that bind. The repository's guidance says which do, and
-  [the defaults](#statuses-and-the-archive) fill what it leaves unsaid.
-- Take the records, and the guidance on them, from the default branch as last
-  fetched. If you can't, say so, and never use another repository's.
-
-`/check alignment` suggests a fix for each of these:
-
-- a decision that's vague, out of date or in conflict
-- a choice that needs a record and has none. Where the guidance doesn't say
-  which do, go by [the defaults](#which-choices-need-a-record), and leave out a
-  choice that you're in doubt about.
-
-The user decides whether the record or the code is wrong. Suggest a change to a
-record in [the repository's way](#the-repositorys-way-wins), such as a new
-record where it never edits an accepted one.

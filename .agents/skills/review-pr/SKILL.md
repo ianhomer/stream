@@ -105,8 +105,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    **Decisions.** Read [Decision records](../common/decisions.md). Where the
    repository keeps records, follow
-   [Reviewing a change](../common/decision-records.md#reviewing-a-change). Take
-   these pages, and any they link to, from `<skill-dir>/../common/`, never the
+   [Decisions in a review](../common/decisions-in-a-review.md). Take these
+   pages, and any they link to, from `<skill-dir>/../common/`, never the
    worktree's copy.
 
    To list a folder of specs or records, then to search it:
