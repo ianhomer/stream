@@ -247,17 +247,17 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
      on the PR, not only the last one or this run's. They count whoever raised
      them, whether in a thread, a review body or a PR comment.
 
-   Then return all of this as your result:
+   Then log the `review` step, `done`, or `failed` if you stop without a review,
+   as [Log your steps](../common/logging.md) says. Give `--skill review-pr` and
+   `--pr <pr>`, and run it from the repo, not your worktree.
+
+   Last, return all of this as your result:
 
    - the full review: the body, then each finding with its `file:line`
    - **Reviewed commit:** its full ID
    - **Open findings:** the number
    - **Review file:** the path of `review.json`
    - **Thread replies:** any from a re-review
-
-   Then log the `review` step, `done`, or `failed` if you stop without a review,
-   as [Log your steps](../common/logging.md) says. Give `--skill review-pr` and
-   `--pr <pr>`, and run it from the repo, not your worktree.
 
 ## Rules
 
