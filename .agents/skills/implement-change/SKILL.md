@@ -70,7 +70,9 @@ its own.
 ## Specs
 
 If the repository's `AGENTS.md` says where its specs are, follow the guide there
-on how to find them and which ones bind. If it doesn't, skip this section.
+on how to find them and which ones bind. Where there's no guide, treat each spec
+that covers the change as binding, unless it says it isn't agreed. If
+`AGENTS.md` doesn't say where they are, skip this section.
 
 - Before you edit, read each spec that binds and covers the change, and keep to
   it. Look for both of these, and look again if the change grows:
@@ -79,11 +81,15 @@ on how to find them and which ones bind. If it doesn't, skip this section.
 - If the request goes against one that binds, leave that part undone. Ask about
   it in the report, naming the spec and quoting the requirement. Don't change
   the spec to fit.
+
+  Where the arguments show that the user was told of the conflict and still
+  wants the change, make it, and say in the description which requirement it
+  goes against.
 - If the user asked to change the spec, do so. List it in the description, as
   [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
   says.
 - If the change completes an item of a spec's work, update the spec in the same
-  PR, as the guide says.
+  PR, as any guide says.
 
 ## Steps
 
