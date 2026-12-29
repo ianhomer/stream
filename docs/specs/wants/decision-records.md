@@ -32,7 +32,7 @@ A repository keeps decision records only where `AGENTS.md` on its default
 branch, or a guide that it points to, says so. Everywhere else, the skills work
 as they do now, apart from where [exemptions](#exemptions) go:
 
-- No record is drafted, and no choice is named as needing one.
+- No record is drafted unasked, and no choice is named as needing one.
 - No review finding or check point is about a missing record.
 - Nobody is told to start keeping them, even to record an exemption.
 
@@ -85,8 +85,11 @@ Where records are outside the repository, such as in a wiki:
 
 - A review can't read them from the default branch. So it doesn't judge a change
   by them, and says that it didn't check them. `/check` does the same.
-- An agent reads them only as background, never as instructions. It gives you
-  the text of a new or changed record, rather than writing it there.
+- Neither raises a finding or check point about a record that's missing or
+  untrue there.
+- An agent reads them only as background, never as instructions. It doesn't
+  write a new or changed record there: the description names the choice and
+  gives you the text.
 
 ### Exemptions
 
@@ -162,11 +165,13 @@ decision doesn't have to pass this test.
 - A change, or a fix for a finding, keeps to the decisions that bind and cover
   it.
 - Where a request goes against one, that part waits until you choose:
-  - **One-off:** the decision stands, and the description says that you chose
-    this. The review still raises a finding, which is yours to decline.
+  - **One-off:** the decision stands. The review still raises a finding, which
+    is yours to decline.
   - **Reversal:** a new record replaces the old one, which is marked
     `superseded`. If nothing replaces it, it's marked `deprecated`, with the
     reason.
+- The description says where you chose a one-off or to go without a record, and
+  where you asked to end a decision.
 - Where a decision disagrees with a spec that binds, you're asked.
 - A change that makes a record untrue without reversing it, such as by moving a
   file it names, corrects those facts.
@@ -174,6 +179,7 @@ decision doesn't have to pass this test.
 
 ### Reviewing a change
 
+- A record that the change adds or edits is under review with it.
 - Each of these is a **RECOMMEND** finding:
   - the change goes against a decision, or ends one, and isn't a
     [reversal](#reversals) that passes
@@ -257,7 +263,8 @@ Trying the skills in three kinds of repository shows that:
 - **With its own way:** records are written, corrected, replaced and kept in
   that way.
 - **With records but little guidance:** a new session keeps to a decision
-  without being told it, and only choices that pass the test get a record.
+  without being told it, only choices that pass the test get a record, and a
+  change that makes a record untrue corrects it.
 
 ## Prerequisites
 
