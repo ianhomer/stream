@@ -83,7 +83,7 @@ class MatchesTest(unittest.TestCase):
 
 
 class CheckTest(unittest.TestCase):
-    def check(self, records):
+    def check(self, records, links=()):
         """What check prints for these records, without the count."""
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -94,7 +94,7 @@ class CheckTest(unittest.TestCase):
             files = ["src/a.py", *(f"{FOLDER}/{name}" for name in records)]
             printed = io.StringIO()
             with contextlib.redirect_stdout(printed):
-                passed = decisions.check(root, files)
+                passed = decisions.check(root, files, [*files, *links])
         lines = printed.getvalue().splitlines()[:-1]
         self.assertEqual(passed, not lines)
         return lines
@@ -149,6 +149,10 @@ class CheckTest(unittest.TestCase):
             {"STR001-a.md": record(scope="[src/**, gone.py]")},
             "scope gone.py matches no file",
         )
+
+    def test_a_scope_may_name_a_link(self):
+        records = {"STR001-a.md": record(scope="[linked]")}
+        self.assertEqual(self.check(records, links=["linked"]), [])
 
     def test_finds_a_status_in_the_wrong_folder(self):
         for status, folder in decisions.STATUSES.items():

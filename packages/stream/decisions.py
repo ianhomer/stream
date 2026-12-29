@@ -105,7 +105,7 @@ def matches(pattern, files):
     return any(whole.fullmatch(name) for name in files)
 
 
-def problems(name, fields, ids, files):
+def problems(name, fields, ids, names):
     """What's wrong with one record, given its front matter."""
     path = PurePosixPath(name)
     found = [
@@ -156,13 +156,17 @@ def problems(name, fields, ids, files):
         found += [
             f"scope {pattern} matches no file. Correct or remove it"
             for pattern in fields["scope"]
-            if not matches(pattern, files)
+            if not matches(pattern, names)
         ]
     return found
 
 
-def check(root, files):
-    """Print what's wrong with the records. True if nothing is."""
+def check(root, files, tracked):
+    """Print what's wrong with the records. True if nothing is.
+
+    Records are read from files. A scope may match any tracked name, links
+    included.
+    """
     records = [name for name in files if is_record(name)]
     by_id = {}
     found = []
@@ -183,7 +187,7 @@ def check(root, files):
         except ValueError as error:
             found.append((name, str(error)))
             continue
-        found += [(name, p) for p in problems(name, fields, by_id, files)]
+        found += [(name, p) for p in problems(name, fields, by_id, tracked)]
     for name, problem in sorted(found):
         print(f"{name}: {problem}", flush=True)
     print(f"Checked {len(records)} decision records", flush=True)

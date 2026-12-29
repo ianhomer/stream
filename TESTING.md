@@ -62,7 +62,8 @@ For quicker feedback, run the ones that match your change.
    `python3 test/scripts/unit-tests.py`\
    runs in: 16s
 6. Only what your branch changes, compared with `origin/main`. If your base is
-   another branch, add `BASE=origin/<branch>`.\
+   another branch, add `BASE=origin/<branch>`. Lint still checks every decision
+   record.\
    `make lint-changed` or `make test-changed`\
    runs in: 1s
 

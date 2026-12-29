@@ -116,6 +116,20 @@ class OnPathTest(unittest.TestCase):
         self.assertIsNone(self.find("ruff", "ruff 4.5.60"))
 
 
+class ListTest(unittest.TestCase):
+    def test_only_names_have_links(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "file").write_text("")
+            (root / "link").symlink_to("file")
+            with mock.patch.object(
+                lint.run, "output", return_value="file\0link\0removed\0"
+            ):
+                names = lint.list_names(root)
+            self.assertEqual(names, ["file", "link"])
+            self.assertEqual(lint.list_files(root, names), ["file"])
+
+
 class OnlyChangedTest(unittest.TestCase):
     def test_keeps_the_changed_files(self):
         found = lint.only_changed(["a", "b"], ["b", "removed"])
@@ -132,6 +146,7 @@ class MainTest(unittest.TestCase):
         files = ["kept.py"]
         with (
             mock.patch.object(lint.run, "output", return_value="/repo"),
+            mock.patch.object(lint, "list_names", return_value=["a", "link"]),
             mock.patch.object(lint, "list_files", return_value=files),
             mock.patch.object(
                 lint.changed, "changed_files", return_value=names
@@ -148,12 +163,12 @@ class MainTest(unittest.TestCase):
     def test_fails_when_a_record_does(self):
         code, check = self.main([])
         self.assertEqual(code, 1)
-        check.assert_called_once_with(Path("/repo"), ["kept.py"])
+        check.assert_called_once_with(Path("/repo"), ["kept.py"], ["a", "link"])
 
     def test_checks_every_record_when_a_file_is_removed(self):
         code, check = self.main(["removed.py"], "--changed")
         self.assertEqual(code, 1)
-        check.assert_called_once_with(Path("/repo"), ["kept.py"])
+        check.assert_called_once_with(Path("/repo"), ["kept.py"], ["a", "link"])
 
     def test_checks_nothing_without_changes(self):
         code, check = self.main([], "--changed")

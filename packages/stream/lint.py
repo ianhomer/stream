@@ -37,12 +37,18 @@ LINT_CONFIG = (
 )
 
 
-def list_files(root):
-    """Files of the checkout that are tracked or could be, without links."""
+def list_names(root):
+    """Names in the checkout that are tracked or could be, links included."""
     names = run.output(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
         cwd=root,
     ).split("\0")
+    # A removed file stays listed until that's staged
+    return [n for n in names if n and os.path.lexists(root / n)]
+
+
+def list_files(root, names):
+    """The names that are files to read, without links."""
     return [
         n for n in names if (root / n).is_file() and not (root / n).is_symlink()
     ]
@@ -169,7 +175,8 @@ def main(argv):
 
     # The checkout it's run in, which may not be the one holding this code
     root = Path(run.output(["git", "rev-parse", "--show-toplevel"]))
-    every = files = list_files(root)
+    tracked = list_names(root)
+    every = files = list_files(root, tracked)
     if args.changed:
         try:
             names = changed.changed_files(root, args.base)
@@ -186,7 +193,7 @@ def main(argv):
             passed = check_syntax(root, files) and passed
         elif name == "records":
             # All of them, as removing any file can leave a scope with none
-            passed = decisions.check(root, every) and passed
+            passed = decisions.check(root, every, tracked) and passed
         else:
             passed = check_format(root, files, args.fix) and passed
     print("Lint passed" if passed else "Lint FAILED")
