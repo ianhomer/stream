@@ -219,11 +219,14 @@ to work without the others.
 
 ## G8. Manual mode takes one operation at a time
 
-You use `manual` mode to control each step yourself. This guardrail applies when
-it's installed, with `./install.py --mode manual`.
+You use `manual` mode, installed with `./install.py --mode manual`, to control
+each step yourself. This guardrail binds the skills and agents that it installs,
+and the scripts they run for these operations. It doesn't cover installing or
+setting up the GitHub App.
 
-- The skills, agents and scripts here MUST only do these operations:
-  - a check, which has no side effects and writes nothing
+- They MUST only do these operations:
+  - a check, which has no side effects and writes nothing, except that it may
+    cache the app's token
   - implementing a change
   - fixing findings
   - reviewing a PR, sharing the findings only in the local session
@@ -231,3 +234,9 @@ it's installed, with `./install.py --mode manual`.
   fixing findings MUST NOT start a review, and a review MUST NOT start fixing
   its findings.
 - They MUST NOT post a review to a PR.
+
+This guards normal use, and isn't a security barrier. Once manual mode is saved,
+`pr.py` refuses `review`, `underway` and `result`, but `comment` and `reply`
+work, as fixing findings needs them. It doesn't stop an agent that sets out to
+get round it, such as by calling `gh`, editing the config or running
+`./install.py --mode stream`.
