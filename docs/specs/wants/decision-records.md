@@ -69,8 +69,9 @@ records stop being true, and an agent follows them just as faithfully.
   review's findings included.
 - Where a request goes against one, you're told, and asked whether you want a
   one-off or a reversal. That part isn't made until you answer.
-  - **One-off:** the decision stands, and the change is made. The review's
-    finding is yours to decline.
+  - **One-off:** the decision stands, and the change is made. The description
+    says that you chose a one-off. The review's finding is yours to decline, and
+    `address-findings` leaves it for you.
   - **Reversal:** the decision is [replaced or dropped](#reversing-a-decision).
 - A change can make an accepted record untrue without reversing it, such as by
   moving a file it names. The same pull request then corrects the facts in it.
@@ -168,11 +169,13 @@ None.
    change, and asks which you want where the request goes against one. It
    records a choice that needs it, corrects a record that the change makes
    untrue, and reverses one only where you ask. The description says where:
+   - you chose a one-off
    - you asked to reverse a decision
    - it's in doubt whether a choice needs a record
    - you chose to go without a record
 5. **Addressing findings:** `address-findings` does the same in its fixes, and
-   updates the description to match.
+   updates the description to match. Where the description says that you chose a
+   one-off, it leaves that finding for you to decline.
 6. **Allowing reversals:** amend [safe-agents](../active/safe-agents.md) to let
    a reversal pass review on the [conditions above](#reviewing-a-change), and
    supersede
