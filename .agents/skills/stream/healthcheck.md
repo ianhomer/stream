@@ -76,7 +76,8 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 
 ## Optional settings
 
-`installed.py` prints a line for each, starting with `ON`, `OFF` or `SKIP`:
+`installed.py` prints a line for each, starting with `ON`, `OFF`, `SKIP` or
+`FIX`:
 
 | Setting            | On means                                               | Set by                              |
 | ------------------ | ------------------------------------------------------ | ----------------------------------- |
@@ -87,6 +88,9 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
 They're the user's choice, so `ON` and `OFF` are neither a pass nor a failure.
 Give them no ID or priority, and always list them all, whatever the
 [top five](../check/SKILL.md#how-many) leaves out.
+
+A `FIX` is a point. Only stream mode has one, where the skill is installed but
+the saved mode is manual, so list it as on.
 
 A `SKIP` isn't checked, so it's a point, unless a `FIX` already covers what's
 wrong, as one does for stream mode. List that setting as not checked, but give

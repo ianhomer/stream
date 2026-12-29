@@ -203,8 +203,9 @@ The sandbox needs to read `~/.config/stream-agent`, and to write only to its
 `cache` directory, where the token is kept. Don't let it write to the rest, as
 `bin/gh` there also runs outside the sandbox.
 
-Don't let it write to `~/.config/stream` either, or create it, as `config.toml`
-there holds your settings, the install mode among them.
+It needs to read `~/.config/stream` too, as `config.toml` there holds your
+settings, the install mode among them. Don't let it write to that directory, or
+create it.
 
 Run `stream-agent env` before the sandbox starts, which makes `bin/gh` and
 `cache`.
