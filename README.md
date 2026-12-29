@@ -96,11 +96,6 @@ It's safe to run again, for example after a skill is added. It never replaces
 anything that's already there, and tells you what it skipped. A `git pull` in
 the clone keeps the skills up to date.
 
-In `manual` mode, a review stays in your session: nothing is posted and no
-`review` status is set, so a repository that requires it can't merge. The
-scripts refuse to do either. To have findings addressed, ask for that in the
-same session. Another review there covers only what's new or still open.
-
 There are two modes. The mode you choose is saved as `mode` in
 `~/.config/stream/config.toml`, so later runs keep it until you choose the
 other. It's one mode for your user account, whichever `$CLAUDE_CONFIG_DIR` you
@@ -110,6 +105,12 @@ install into.
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `./install.py --mode stream` | The default: asking for a change gets a ready PR, and you're asked only what needs deciding                  |
 | `./install.py --mode manual` | No `stream` skill: you ask for each step, such as implement, review and address findings. No `/check stream` |
+
+In `manual` mode, a review stays in your session: the scripts refuse to post it
+or set a `review` status. So a repository that requires that status can't merge.
+
+To have findings addressed, ask in that session. Another review there covers
+only what's new or still open.
 
 A pull request's approval, and then the explicit action to merge it, accept
 everything in it, exemptions and decisions included. A comment or review on it
