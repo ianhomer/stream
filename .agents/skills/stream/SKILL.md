@@ -204,8 +204,9 @@ the next starts. With the first, have `implement-change` mark the spec as
 started, as the repository's guide says.
 
 Each item's PR marks its own item as done, in the format that the repository's
-guide sets, and changes nothing else in the work list. Whether the next item can
-start before that PR merges depends on the list:
+guide sets, and changes nothing else in the work list unless it also
+[closes the spec](#close-a-spec). Whether the next item can start before that PR
+merges depends on the list:
 
 - **Done items stay, with a blank line between items:** don't wait for the
   merge, as the PRs don't conflict over the list.
@@ -218,13 +219,22 @@ start before that PR merges depends on the list:
   would conflict. Branch each item from the default branch, once the PR before
   has merged. Until then, report that the next item waits for that merge.
 
-Once every item's PR has merged, close the spec as the guide says, such as by
-removing its work list and changing its status. Closing edits the whole list, so
-make it a small change of its own, from the default branch. Never stack it on an
-item's PR, or open it while one is unmerged.
+### Close a spec
 
-Your run may end before every item's PR has merged. If so, say in your report on
-the last item that the spec still needs closing after they do. Also say how to
+Close a spec once all its work is done, as the repository's guide says, such as
+by removing its work list and changing its status. An item that the user drops
+counts as done, unless the guide says otherwise. Tell `implement-change` which
+they dropped, so that the PR says so.
+
+Closing edits the whole list, so it conflicts with any item's PR still open:
+
+- **Every other item is done on the default branch, or dropped:** have the last
+  item's PR close the spec too, where the guide allows that.
+- **If not:** close it in a small change of its own, from the default branch,
+  once every item's PR has merged. Never stack it on an item's PR.
+
+Your run may end with the spec still to close. If so, say in your report on the
+last item that it needs closing once every item's PR has merged. Also say how to
 ask for that: "close the `<name>` spec".
 
 ## Do picked changes
@@ -345,7 +355,7 @@ it.
 
    | The PR                                    | Next                                         |
    | ----------------------------------------- | -------------------------------------------- |
-   | Merged, and its spec is ready to close    | Offer to [close it](#build-a-spec), and stop |
+   | Merged, and its spec is ready to close    | Offer to [close it](#close-a-spec), and stop |
    | Merged or closed                          | Stop                                         |
    | Has a merge conflict                      | Step 3, to resolve it                        |
    | Has a review underway                     | Wait if you started it, else say so and stop |

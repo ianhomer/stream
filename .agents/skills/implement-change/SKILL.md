@@ -92,6 +92,10 @@ that covers the change as binding, unless it says it isn't agreed. If
   PR, as any guide says. Change only that item in the work list, so that PRs
   built side by side don't conflict.
 
+  If every other item is done on the default branch, or the user dropped it,
+  close the spec in this PR too, where the guide allows that. Say in the
+  description which items the user dropped.
+
 ## Decisions
 
 Follow [Decision records](../common/decisions.md). If the repository keeps none,
