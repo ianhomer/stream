@@ -2,7 +2,10 @@
 
 `review-pr` writes nothing to the PR. It returns the review, and you post it.
 
-If the user said not to post it, only run `review-pr` and give them its result.
+If the user said not to post it, run `review-pr`, give them its result and skip
+the rest of this page. For a change you made, step 3 of `stream` still runs:
+pass the review's findings to `address-findings` in place of its URL. Step 4
+then follows as usual.
 
 Where an earlier review of the PR from this session wasn't posted, pass it too,
 as `review-pr`'s description says.

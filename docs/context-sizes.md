@@ -62,10 +62,10 @@ otherwise.
 
 | Skill              | Case                                          | Files |  Bytes | Tokens (est.) |
 | ------------------ | --------------------------------------------- | ----: | -----: | ------------: |
-| `stream`           | Ordinary change                               |     2 | 16,178 |         4,044 |
-| `stream`           | Spec work, readiness check included           |     5 | 24,632 |         6,158 |
-| `stream`           | "do 5 mini"                                   |     8 | 38,464 |         9,616 |
-| `stream`           | Continue a PR                                 |     3 | 18,687 |         4,672 |
+| `stream`           | Ordinary change                               |     2 | 16,413 |         4,103 |
+| `stream`           | Spec work, readiness check included           |     5 | 24,867 |         6,217 |
+| `stream`           | "do 5 mini"                                   |     8 | 38,699 |         9,675 |
+| `stream`           | Continue a PR                                 |     3 | 18,922 |         4,730 |
 | `implement-change` | Ordinary change                               |     7 | 19,101 |         4,775 |
 | `implement-change` | Follow-up to an open PR                       |     9 | 22,237 |         5,559 |
 | `implement-change` | Fixing a point from `check`                   |     8 | 20,999 |         5,250 |
@@ -73,15 +73,15 @@ otherwise.
 | `implement-change` | A refused push                                |    10 | 23,295 |         5,824 |
 | `implement-change` | Records kept                                  |     9 | 27,067 |         6,767 |
 | `implement-change` | Records kept, fixing what one exempts         |    10 | 28,402 |         7,100 |
-| `review-pr`        | Ordinary review                               |     3 | 14,249 |         3,562 |
-| `review-pr`        | Ordinary re-review                            |     4 | 18,818 |         4,704 |
-| `review-pr`        | A PR that changes a guardrail, spec or record |     4 | 18,109 |         4,527 |
-| `review-pr`        | A guide breach with no exemption entry        |     4 | 16,994 |         4,248 |
-| `review-pr`        | A PR that makes an exemption                  |     5 | 21,575 |         5,394 |
-| `review-pr`        | Records kept                                  |     5 | 23,546 |         5,886 |
-| `address-findings` | Ordinary run                                  |    10 | 27,371 |         6,843 |
-| `address-findings` | Declining a guide breach                      |    11 | 31,952 |         7,988 |
-| `address-findings` | Records kept                                  |    13 | 37,517 |         9,379 |
+| `review-pr`        | Ordinary review                               |     4 | 15,161 |         3,790 |
+| `review-pr`        | Ordinary re-review                            |     5 | 19,731 |         4,933 |
+| `review-pr`        | A PR that changes a guardrail, spec or record |     5 | 19,021 |         4,755 |
+| `review-pr`        | A guide breach with no exemption entry        |     5 | 17,906 |         4,476 |
+| `review-pr`        | A PR that makes an exemption                  |     6 | 22,487 |         5,622 |
+| `review-pr`        | Records kept                                  |     6 | 24,458 |         6,114 |
+| `address-findings` | Ordinary run                                  |    10 | 27,479 |         6,870 |
+| `address-findings` | Declining a guide breach                      |    11 | 32,060 |         8,015 |
+| `address-findings` | Records kept                                  |    13 | 37,625 |         9,406 |
 | `check`            | `check open`                                  |     3 | 14,589 |         3,647 |
 | `check`            | `check next`                                  |     4 | 16,876 |         4,219 |
 | `check`            | `check mini`                                  |     5 | 17,791 |         4,448 |
@@ -93,15 +93,15 @@ otherwise.
 
 | What                                    | Files |   Bytes | Tokens (est.) |
 | --------------------------------------- | ----: | ------: | ------------: |
-| Skill Markdown, in `.agents/skills/`    |    40 | 146,405 |        36,601 |
+| Skill Markdown, in `.agents/skills/`    |    40 | 147,023 |        36,756 |
 | Agent definitions, in `.claude/agents/` |     3 |   2,553 |           638 |
-| Both                                    |    43 | 148,958 |        37,240 |
+| Both                                    |    43 | 149,576 |        37,394 |
 
 ## Each file
 
 | File                                                  |  Bytes | Tokens (est.) |
 | ----------------------------------------------------- | -----: | ------------: |
-| `.agents/skills/address-findings/SKILL.md`            | 11,868 |         2,967 |
+| `.agents/skills/address-findings/SKILL.md`            | 11,976 |         2,994 |
 | `.agents/skills/address-findings/decision-records.md` |  2,180 |           545 |
 | `.agents/skills/check/SKILL.md`                       | 10,185 |         2,546 |
 | `.agents/skills/check/alignment.md`                   |  3,645 |           911 |
@@ -131,15 +131,15 @@ otherwise.
 | `.agents/skills/common/workflow-protection.md`        |  2,273 |           568 |
 | `.agents/skills/common/worktrees.md`                  |  1,647 |           412 |
 | `.agents/skills/implement-change/SKILL.md`            |  8,989 |         2,247 |
-| `.agents/skills/review-pr/SKILL.md`                   | 12,369 |         3,092 |
+| `.agents/skills/review-pr/SKILL.md`                   | 12,643 |         3,161 |
 | `.agents/skills/review-pr/decision-records.md`        |  3,185 |           796 |
 | `.agents/skills/review-pr/exemptions.md`              |  2,745 |           686 |
-| `.agents/skills/review-pr/re-review.md`               |  4,569 |         1,142 |
-| `.agents/skills/stream/SKILL.md`                      | 14,309 |         3,577 |
+| `.agents/skills/review-pr/re-review.md`               |  4,570 |         1,142 |
+| `.agents/skills/stream/SKILL.md`                      | 14,367 |         3,592 |
 | `.agents/skills/stream/healthcheck.md`                |  8,595 |         2,149 |
 | `.agents/skills/stream/picked.md`                     |  4,495 |         1,124 |
 | `.agents/skills/stream/ready.md`                      |  2,807 |           702 |
-| `.agents/skills/stream/review.md`                     |  1,869 |           467 |
+| `.agents/skills/stream/review.md`                     |  2,046 |           512 |
 | `.agents/skills/stream/spec.md`                       |  4,768 |         1,192 |
 | `.claude/agents/change-implementer.md`                |    903 |           226 |
 | `.claude/agents/findings-fixer.md`                    |    649 |           162 |

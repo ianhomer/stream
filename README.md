@@ -24,8 +24,10 @@ signed in to GitHub.
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a
 pull request and review it. It posts each review on the pull request, those you
-ask for included. It doesn't turn on auto-merge or merge, so you do one or the
-other on each pull request.
+ask for included. `/review-pr` run directly only returns the review.
+
+The agent doesn't turn on auto-merge or merge, so you do one or the other on
+each pull request.
 
 **Unless your repository requires the `review` status check, auto-merge may
 merge it before it's reviewed.** `/check stream` shows what to require.

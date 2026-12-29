@@ -2,9 +2,10 @@
 
 Follow this for a re-review, as `SKILL.md` step 1 says. The last review is
 `lastReview` in the PR data, the usable earlier one in the arguments, or both:
-then check what either left open. "`SKILL.md` step" means a step in
-[SKILL.md](SKILL.md), which you've already read, not one here. Its Rules apply
-here too.
+then check what either left open.
+
+"`SKILL.md` step" means a step in [SKILL.md](SKILL.md), which you've already
+read, not one here. Its Rules apply here too.
 
 A re-review is narrow, which keeps feedback quick. It covers the findings still
 open and the commits since the last review, not the whole PR again.

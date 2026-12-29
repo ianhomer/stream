@@ -47,7 +47,7 @@ IMPLEMENT = (
 REVIEW = (
     agent("pr-reviewer")
     + skill("review-pr", "SKILL")
-    + skill("common", "decisions")
+    + skill("common", "decisions", "logging")
 )
 ADDRESS = (
     agent("findings-fixer")

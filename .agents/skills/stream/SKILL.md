@@ -70,8 +70,9 @@ the arguments. If they haven't, and the change turns out to need either:
    - A new run can't see the one before. So on a rerun, say that it follows up
      that run's work. Give the branch, worktree and any PR URL from its report.
 2. **When the change is done**, **start a review** with the `review-pr` skill,
-   passing only the PR number. Run it as [Run a review](review.md) says, read
-   from `<skill-dir>`: it writes nothing to the PR, so you post what it returns.
+   passing the PR number, any findings the user has declined and what
+   [Run a review](review.md) adds. Run it as that page says, read from
+   `<skill-dir>`: it writes nothing to the PR, so you post what it returns.
    Review a new PR, and again after each follow-up, as a review covers only the
    commits it saw. Each review costs tokens, so don't start one on work you
    expect to change.
