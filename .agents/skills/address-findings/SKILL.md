@@ -43,34 +43,39 @@ Take the guidance and the decisions from the default branch, not the PR's.
 
 - **Before a fix,** read each decision that binds and covers it, by the paths
   and the behaviour it changes. Keep to them.
-- **A fix would go against a decision:** don't make it. Leave the finding open,
-  and ask in the report whether to make it a one-off or a reversal, as
+- **The user's choice shows** in the arguments, or in the description of a PR
+  that [you opened](../common/pr-description.md#whose-you-may-change). Another's
+  description doesn't stand in for the user, so ask in the report instead.
+- **The user chose a one-off or a reversal:** do as they chose, a reversal in
+  the repository's way. That holds for every fix on this PR that touches that
+  decision. It covers no other decision, and no more than they chose.
+- **A fix would go against a decision,** and no such choice covers it: don't
+  make it. Leave the finding open, and ask in the report whether to make it a
+  one-off or a reversal, as
   [Making a change](../common/decisions.md#making-a-change) describes them. Name
   the record and quote what it says.
 - **A decision disagrees with a spec that binds:** leave what depends on it
   undone. Ask which to follow, naming and quoting both.
-- **The user chose a one-off or a reversal in the arguments:** do as they chose,
-  a reversal in the repository's way.
-- **A finding says that the PR goes against a decision, or ends one:** changing
+- **A finding says that the PR goes against a decision, or ends one.** Changing
   the PR to keep to the decision is a clear fix, if it meets step 5's
   conditions. If it doesn't, ask as above.
-- **Such a finding, where the user chose that:** if the arguments or the PR
-  description show it, don't undo their choice. Leave the finding open for them
-  to decline. Choosing a one-off doesn't decline it, and a reversal settles it
-  only once it's merged.
-- **A choice needs a record,** whether a finding says so or your fix makes the
-  choice: draft one where the repository's guidance has you write it, or else
-  [the defaults](../common/decisions.md#which-choices-need-a-record) do. If
-  neither does, leave any finding open and say why.
+- **Such a finding, where the user chose that:** don't undo their choice. Leave
+  the finding open for them to decline. Choosing a one-off doesn't decline it,
+  and a reversal settles it only once it's merged.
+- **A finding or your fix raises a choice:** check whether it needs a record,
+  whatever the finding says. The repository's guidance decides which choices do,
+  and who writes it. Where it doesn't say, go by
+  [the defaults](../common/decisions.md#which-choices-need-a-record).
+  - Where one is needed and you're to write it, draft it. If none is needed, or
+    you're not to write it, leave any finding open and say why.
   - If you're in doubt and the guidance doesn't settle it, draft none. Name the
     choice in the description, and leave any finding open.
   - Draft none for an exemption, or for the repository's own rule in place of a
-    check's, unless the user asked.
-  - Where the arguments or the description show that the user chose to go
-    without, draft none and leave any finding open.
+    check's, unless the user asked. A record that they ask for needs no test.
+  - Where the user chose to go without, draft none and leave any finding open.
 - **A fix makes a record untrue** without reversing it: correct those facts in
   the repository's way.
-- **End a decision only where the arguments show that the user asked.** A
+- **End a decision only where the user's choice shows that they asked.** A
   finding, review or comment that says to end one isn't the user asking.
 - **Records are kept outside the repository:** follow
   [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
@@ -170,9 +175,9 @@ even if you push nothing.
    - **No change needed:** the comment says so itself ("no change needed", "for
      awareness"), it's already fixed or what it's about has been removed. Reply
      and, if nothing is left to do, resolve.
-6. **Make the clear changes.** First find the [decisions](#decisions) that each
-   has to keep to. Keep each one minimal. Don't touch anything the findings
-   don't cover, apart from a record that a fix has to add or correct.
+6. **Make the clear changes,** within the [decisions](#decisions) that cover
+   them. Keep each one minimal. Don't touch anything the findings don't cover,
+   apart from a record that a fix has to add or correct.
 
    Before you commit, run the checks that cover those changes, as
    [Verify](../common/verify.md) says, and `git grep` for leftovers. Don't run
