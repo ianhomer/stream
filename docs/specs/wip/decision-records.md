@@ -280,7 +280,7 @@ Trying the skills in three kinds of repository shows that:
       the default branch. Amend it to pass [reversals](#reversals). It needs no
       new record, as the spec holds the rule.
 
-- [ ] **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews
+- [x] **W10 Reviewing a change:** `review-pr` follows the shared rules, reviews
       the records that a change adds or edits, and lists reversals. Remove the
       log's note that a review doesn't pass one.
 

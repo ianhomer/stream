@@ -27,6 +27,16 @@ open and the commits since the last review, not the whole PR again.
    conflict, the finding is fixed: say that the spec changed. The PR's own
    change to the spec never settles it.
 
+   Do the same for a finding that the change goes against a decision, or ends
+   one. The one difference is that the PR's own change settles it where it's now
+   a reversal that passes, as `SKILL.md` step 4 says. Judge a finding about a
+   missing or untrue record by that step again too.
+
+   Check every reversal in the PR again too, not only those in the new commits,
+   as its description may have changed. Look for them in the last review and the
+   description. One that the PR still makes, but that no longer passes, is a
+   finding.
+
    Then try to break the new commits, as `SKILL.md` step 4 says, including
    anything they break that was fixed earlier. Read other files only as far as
    the findings and that step need.
@@ -35,7 +45,8 @@ open and the commits since the last review, not the whole PR again.
    because the last reviewed commit is unavailable or the branch was rebased.
 3. **Always post a new review** on the reviewed commit, as in `SKILL.md` step 7,
    even when nothing is left. `SKILL.md` step 8 still applies. List any
-   exemptions again, as `SKILL.md` step 4 says, after the opening line.
+   exemptions again, then any reversals, as `SKILL.md` step 4 says, straight
+   after the opening line.
 
    Start the body with one of:
    - `**Re-review: no findings remaining**` when no findings are left.
@@ -62,8 +73,9 @@ open and the commits since the last review, not the whole PR again.
    description records as an exemption is settled if the entry passes the checks
    in `SKILL.md` step 4.
 
-   Either can be enough for a conflict with a spec, as
-   [Declined findings](../common/acceptance.md#declined-findings) says.
+   Either can be enough for a conflict with a spec or a decision, as
+   [Declined findings](../common/acceptance.md#declined-findings) says. The same
+   goes for a decision record that's missing, or that the change makes untrue.
 
    Declining doesn't settle a long standing or wide ranging guardrail breach. It
    stays open until `GUARDRAILS.md` on the default branch lists the exemption,

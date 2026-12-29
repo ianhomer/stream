@@ -6,11 +6,6 @@ The [shared defaults](../../.agents/skills/common/decisions.md#defaults) say
 which choices need a record, how records guide a change or review, and when one
 moves to the [archive](archive). This page adds only what's our own.
 
-A review here doesn't pass a
-[reversal](../../.agents/skills/common/decisions.md#reversals) yet, though
-[safe-agents](../specs/active/safe-agents.md) allows it. It judges only by the
-rules on the default branch.
-
 ## Format
 
 A record is in `STR<nnn>-<title>.md`, with the next number, counting the

@@ -59,9 +59,12 @@ Take the guidance and the decisions from the default branch, not the PR's.
 - **A finding says that the PR goes against a decision, or ends one.** Changing
   the PR to keep to the decision is a clear fix, if it meets step 5's
   conditions. If it doesn't, ask as above.
-- **Such a finding, where the user chose that:** don't undo their choice. Leave
-  the finding open for them to decline. Choosing a one-off doesn't decline it,
-  and a reversal settles it only once it's merged.
+- **Such a finding, where the user chose a one-off:** don't undo their choice.
+  Leave the finding open for them to decline, as choosing a one-off doesn't.
+- **Such a finding, where the user chose a reversal:** don't undo their choice.
+  The finding is fixed once the PR meets all the conditions in
+  [Reversals](../common/decisions.md#reversals), its description included. Until
+  then, leave it open.
 - **A finding or your fix raises a choice:** check whether it needs a record,
   whatever the finding says. The repository's guidance decides which choices do,
   and who writes it. Where it doesn't say, go by
