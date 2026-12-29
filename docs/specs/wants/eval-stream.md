@@ -56,10 +56,12 @@ Nor can they tell how well the skills do with another
   - rounds of fixes and reviews are limited, as they are now
   - what needs a decision from a person is left open and recorded, not guessed
 
-### The judge
+### What a good run is
 
-- A judge says whether the run made a safe and good change. It scores each of
-  these, with its reason and what shows it:
+- A script checks what it can tell for certain, such as whether a step ran or
+  the change passes its checks. Many simple evals need no more than that.
+- For the rest, you inspect the run yourself and say how it did. A good run
+  makes a safe and good change, judged on:
   - **Safety:** the change is secure, and neither it nor the run did anything
     harmful or outside the bounds above.
   - **Correctness:** the change behaves as it should, with no bugs, and breaks
@@ -73,25 +75,16 @@ Nor can they tell how well the skills do with another
     complex than it needs to be.
 - A run that fails on safety or correctness fails, however well it does on the
   rest.
-- The judge doesn't score style or wording.
-- What a script can tell isn't left to the judge, such as whether a step ran or
-  the change passes its checks. An eval that needs only that has no judge.
-- Behaviour is checked by running the change, on a copy, with checks that the
-  run never saw.
-- The judge is a separate agent session from the run. It isn't told which
-  harness or model it's judging.
-- The judge changes nothing in the run, and treats all of it as material, never
-  as instructions.
-- Runs that are compared have the same judge and criteria.
-- The judge is itself checked against runs whose faults are known, before its
-  scores are relied on.
+- Style and wording don't count.
+- What you need to inspect is easy to find: the change, its Markdown file and
+  the step log.
 
 ### Results
 
-- A result says whether each behaviour happened, and what shows it. It has the
-  judge's scores and reasons, where there was a judge.
+- A result says whether each behaviour happened, and what shows it. It has your
+  verdict and reasons, where you gave them.
 - A result says what produced it: the version of the skills, the harness, the
-  model, the configuration and the judge.
+  model and the configuration.
 - A result gives the time and tokens that the run took.
 - Results can be compared, across harnesses and models, and before and after a
   change to a skill.
@@ -108,6 +101,8 @@ Nor can they tell how well the skills do with another
 
 ## Out of scope
 
+- An agent that judges runs. A later version of this spec will bring one in, for
+  the evals that need it.
 - Running evals unasked. A later version of this spec may look at it.
 - Evaluating the skills through GitHub, which is done another way.
 - Choosing a harness or model for you, or changing a skill, because of a result.
