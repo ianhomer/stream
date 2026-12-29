@@ -50,6 +50,8 @@ adding to what others read.
   what was found and what's still open.
 - You and the agent can both write comments in the file. The agent checks with
   you before acting on one that's unclear or may not be yours.
+- The clear findings of a review that the agent started are fixed without
+  asking, as they are on GitHub.
 - The file is cleared only when you ask, even once the branch is merged or
   deleted.
 - No finding is lost: each is fixed, needs no change, is declined by you or is
@@ -101,6 +103,8 @@ adding to what others read.
   runs. It runs only when you ask, so a finished run is there to look into.
 - Clean up lists the runs, with the age and result of each. It then removes
   every finished one, or only those you name, and leaves any that's still going.
+- A run that hasn't finished, and shows no recent activity, is listed as
+  possibly crashed. It's removed only if you name it.
 - Clean up never touches `user/primary/`.
 
 ### The configuration
@@ -123,6 +127,9 @@ adding to what others read.
 - Local mode allows no exemptions. A finding that the change breaks a guide is
   fixed, or the guide is changed.
 - A review is as safe, and judges a change by the same rules, in either mode.
+- Where there's no `origin`, a change is judged by the guides on the local
+  default branch. That's `main`, unless the install's configuration names
+  another.
 - The change, review and findings skills each still work on their own, as
   [G7](../../../GUARDRAILS.md#g7-the-change-review-and-findings-skills-stand-alone)
   requires.
@@ -151,11 +158,11 @@ the file. Your own install and its state are as they were.
 # TODOs
 
 - Are the test and eval skills left out of an install unless you ask for them?
-- How does clean up tell a run that crashed from one that's still going?
-- Is a finding fixed unasked from the file, when any local process could have
-  added it?
-- Which branch's rules judge the change where there's no `origin`? The local
-  default branch would be the nearest to what happens now.
+- Where a repository in local mode does have an `origin`, is a change judged by
+  the local default branch there too? The copy of `origin` may be out of date,
+  as local mode needs no network.
+- Is one default branch for each install enough, when some repositories use
+  `main` and others don't?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) describes a flow
   through a pull request, and
   [G6](../../../GUARDRAILS.md#g6-a-review-runs-none-of-the-code-and-changes-none-of-it)
