@@ -58,8 +58,7 @@ adding to what others read.
   think or decide. It records that where it matters, as coming from you.
 - The clear findings of a review that the agent started are fixed without
   asking, as they are on GitHub.
-- The agent can tell what it wrote from anything added to the file by other
-  means. It confirms with you before acting on what it can't tell is its own.
+- The agent trusts everything in the file, as only it writes there.
 - The file is cleared only when you ask, even once the branch is merged or
   deleted.
 - No finding is lost: each is fixed, needs no change, is declined by you or is
@@ -120,6 +119,7 @@ adding to what others read.
 - Merging a branch automatically. A later version of this spec will look at it.
 - How the skills are evaluated, which has a spec of its own.
 - Sharing the file between machines or people.
+- Protecting the file from other programs on your machine.
 - Changing what a review checks.
 - Configuration for a single repository.
 - Git hosts other than GitHub, beyond using their repositories locally.
