@@ -46,9 +46,10 @@ to keep the IDs. For each, give:
 - its size: small, medium or large
 - what has to be agreed first, such as a spec or a decision
 
-For a ready spec, say that it's ready, and give the first item of its work as
-the change. For one that isn't, say what has to be settled first, and don't
-offer it as ready. If any ready specs aren't listed, say how many.
+For a ready spec, say that it's ready by its prerequisites and that you haven't
+reviewed it for gaps. Give the first item of its work as the change. For one
+that isn't, say what has to be settled first, and don't offer it as ready. If
+any ready specs aren't listed, say how many.
 
 Say what you didn't look at. These are recommendations, not failures, so don't
 report `OK` or `FIX`.
