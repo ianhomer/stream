@@ -62,8 +62,8 @@ open and the commits since the last review, not the whole PR again.
    description records as an exemption is settled if the entry passes the checks
    in `SKILL.md` step 4.
 
-   A spec isn't a guide, so either is enough to decline a conflict with one,
-   unless it breaches a guardrail too.
+   Either can be enough for a conflict with a spec, as
+   [Declined findings](../common/acceptance.md#declined-findings) says.
 
    Declining doesn't settle a long standing or wide ranging guardrail breach. It
    stays open until `GUARDRAILS.md` on the default branch lists the exemption,
