@@ -65,6 +65,13 @@ exemption is made and accepted. When you review:
 
 ## 3. High quality
 
+- **Correctness:** scripts handle missing or unexpected input, and a command or
+  call that fails part way.
+- **Regressions:** what worked before still works, unless the description says
+  it changes. A script's arguments, output and exit codes still suit the skills
+  and scripts that use it.
+- **Tests:** changed behaviour in `packages/` has a test that would fail without
+  the change.
 - **Skills:** the `description` says when to use it, and when not to. Steps are
   clear, in order and can be followed by an agent that hasn't seen the
   conversation.
@@ -94,9 +101,10 @@ make lint  # syntax and formatting
 - **Verdict:** `Approve` | `Approve with minor notes` | `Request changes`
 - **Summary:** 1–2 sentences on what the change does and the overall assessment.
 - **Findings:**
-  - **⚠️ BLOCK** Must be fixed before merging (leaks a secret, loses user data,
-    runs unreviewed code, wrong intent).
-  - **RECOMMEND** Important quality, portability or edge-case concern.
+  - **⚠️ BLOCK** Must be fixed before merging (bug, regression, security hole,
+    leaks a secret, loses user data, runs unreviewed code, wrong intent).
+  - **RECOMMEND** Important quality or portability concern, or a risk that isn't
+    yet a fault.
   - **TINY** Optional polish. It still blocks the merge until it's fixed or the
     user explicitly declines it.
 - **Verification:** what was read and checked, and what wasn't. Don't note that

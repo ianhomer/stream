@@ -27,9 +27,9 @@ open and the commits since the last review, not the whole PR again.
    conflict, the finding is fixed: say that the spec changed. The PR's own
    change to the spec never settles it.
 
-   Then review the diff for new issues, including anything it breaks that was
-   fixed earlier. Read other files only as far as the findings and the diff
-   need.
+   Then try to break the new commits, as `SKILL.md` step 4 says, including
+   anything they break that was fixed earlier. Read other files only as far as
+   the findings and that step need.
 
    If the output says the diff is of the whole PR, review all of it. That's
    because the last reviewed commit is unavailable or the branch was rebased.
@@ -73,7 +73,8 @@ open and the commits since the last review, not the whole PR again.
 
 4. **New findings** each get their own comment, as in `SKILL.md` step 7. If an
    earlier finding is still open, don't add a duplicate. Reply on its thread
-   saying what's left (`pr.py reply <pr> <comment-id> --file <file>`).
+   saying what's left and how to fix it
+   (`pr.py reply <pr> <comment-id> --file <file>`).
 
    If that thread is resolved, reopen it (`pr.py reopen <thread-id> --pr <pr>`)
    so that it shows as open. It still counts in `open`. Don't resolve threads.
