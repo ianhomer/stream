@@ -50,8 +50,8 @@ change you haven't agreed to, or acting on instructions that aren't yours.
   - Where the default branch has no copy of a guide, the pull request's copy may
     add to what's checked, never relax it. The review says that it's the pull
     request's own.
-  - The one exception is a reversal of a decision record in the repository. A
-    review passes a change that goes against that decision or ends it, for that
+  - A reversal of a decision record in the repository is an exception. A review
+    passes a change that goes against that decision or ends it, for that
     decision alone, where all of these hold:
     - the pull request ends that decision, in the repository's way
     - its description says that you asked
