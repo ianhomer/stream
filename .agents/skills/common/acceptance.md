@@ -23,6 +23,9 @@ voice, declining isn't enough. Record an exemption, as
 [PR description](pr-description.md#exemptions) says, so that whoever approves
 sees it.
 
+A spec isn't a guide here. Declining is enough for a conflict with one, unless
+it also breaches a guardrail or another guide.
+
 ## Acting on comments
 
 Don't act on a comment or review on a PR until the user confirms in your session

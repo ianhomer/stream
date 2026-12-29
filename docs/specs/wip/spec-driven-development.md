@@ -91,8 +91,6 @@ A new session builds what was agreed, without being told it again.
 
 ## Work
 
-1. **Reviewing a change:** `review-pr` checks it against those specs on the
-   default branch, and quotes the requirement that it goes against.
-2. **Checking specs:** `/check alignment` goes by which specs bind, not which
+1. **Checking specs:** `/check alignment` goes by which specs bind, not which
    are agreed, and flags vague ones. `/check next` offers the wants that are
    ready to start.
