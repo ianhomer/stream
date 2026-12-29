@@ -28,7 +28,7 @@ adding to what others read.
 - Nothing is sent to GitHub or any other remote: no push, pull request, comment
   or status.
 - A commit message says what changed, and doesn't mention the local review or
-  its findings, as the branch may be shared later.
+  its findings, as you may share the branch yourself.
 - A branch that also has a pull request can be reviewed locally, and the pull
   request is left as it is.
 - Nothing merges the branch for you.
@@ -66,6 +66,8 @@ adding to what others read.
 
 ## Out of scope
 
+- Turning a local branch into a pull request on GitHub. You can do that
+  yourself, but no skill does it or allows for it.
 - Sharing the file between machines or people.
 - Changing what a review checks.
 - Git hosts other than GitHub, beyond using their repositories locally.
@@ -78,8 +80,6 @@ and what's still open. Nothing has left your machine.
 
 # TODOs
 
-- Can a local branch later become a pull request on GitHub? If so, does its
-  description go with it, and do its findings stay local?
 - Is the mode one setting for the whole install, or can each repository have its
   own? Someone may have some repositories on GitHub and others that aren't.
 - Which mode applies where the setting was never chosen? GitHub would keep what
