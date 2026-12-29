@@ -229,7 +229,13 @@ class GitHub:
     def node(self, body, **more):
         url = f"{URL}#{len(self.posts)}"
         self.posts.append(url)
-        return {"url": url, "body": body, "viewerDidAuthor": True, **more}
+        return {
+            "url": url,
+            "body": body,
+            "viewerDidAuthor": True,
+            "createdAt": "2026-01-01T00:00:00Z",
+            **more,
+        }
 
     def keep(self, path, payload):
         if path.startswith("statuses/"):
@@ -237,11 +243,18 @@ class GitHub:
             return {}
         node = self.node(payload["body"])
         if path.endswith("/reviews"):
+            node["databaseId"] = len(self.posts)
             node["submittedAt"] = "2026-01-01T00:00:00Z"
             node["commit"] = {"oid": payload["commit_id"]}
             self.reviews.append(node)
             for c in payload["comments"]:
-                self.threads.append((c["path"], self.node(c["body"])))
+                # Made before the review that holds it was submitted
+                inline = self.node(
+                    c["body"],
+                    createdAt="2025-12-31T23:59:59Z",
+                    pullRequestReview={"databaseId": node["databaseId"]},
+                )
+                self.threads.append((c["path"], inline))
         elif path.startswith("pulls/"):
             self.threads.append((payload["path"], node))
         else:
@@ -314,6 +327,27 @@ class RecoveryTest(unittest.TestCase):
                 code, printed = github.review(self.TEXT)
                 self.assertEqual(code, 0, printed)
                 self.assert_complete(github)
+
+    def test_an_older_comment_is_not_taken_for_a_finding(self):
+        for post, body, path in (
+            (2, "**TINY** on the file", "a.md"),
+            (3, "**TINY** on the PR", None),
+        ):
+            with self.subTest(body):
+                github = GitHub({post: (REJECTED, False)})
+                older = github.node(body, createdAt="2025-01-01T00:00:00Z")
+                if path:
+                    github.threads.append((path, older))
+                else:
+                    github.comments.append(older)
+                code, _ = github.review(self.TEXT)
+                self.assertEqual(code, 1)
+                code, printed = github.review(self.TEXT)
+                self.assertEqual(code, 0, printed)
+                self.assertNotIn(f"{older['url']} (already posted)", printed)
+                threads = 3 if path else 2
+                comments = 1 if path else 2
+                self.assertEqual(github.counts(), (1, threads, comments))
 
     def test_says_what_was_and_was_not_posted(self):
         github = GitHub({3: (REJECTED, False)})

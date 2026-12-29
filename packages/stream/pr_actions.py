@@ -270,9 +270,9 @@ def same(one, other):
 
 
 def reviews_like(pr, commit, body):
-    """The URLs of our reviews of a commit that have this body."""
+    """Our reviews of a commit that have this body."""
     return [
-        r["url"]
+        r
         for r in pr["reviews"]["nodes"]
         if r["viewerDidAuthor"]
         # A draft hasn't been posted, so has no time
@@ -282,8 +282,21 @@ def reviews_like(pr, commit, body):
     ]
 
 
-def comments_like(pr, finding):
-    """The URLs of our comments that already say what a finding does."""
+def part_of_or_after(comment, review):
+    """Whether a comment is one of a review's, or was made once it was in."""
+    of = (comment.get("pullRequestReview") or {}).get("databaseId")
+    return (
+        of == review["databaseId"]
+        or comment["createdAt"] >= review["submittedAt"]
+    )
+
+
+def comments_like(pr, finding, review=None):
+    """The URLs of our comments that already say what a finding does.
+
+    With a review, only its own comments and those made since it count, so
+    that an older one isn't taken for its finding.
+    """
     path = finding.get("path")
     if path is None:
         nodes = pr["comments"]["nodes"]
@@ -296,7 +309,9 @@ def comments_like(pr, finding):
     return [
         node["url"]
         for node in nodes
-        if node["viewerDidAuthor"] and same(node["body"], finding["body"])
+        if node["viewerDidAuthor"]
+        and same(node["body"], finding["body"])
+        and (review is None or part_of_or_after(node, review))
     ]
 
 
@@ -379,17 +394,19 @@ def post_review(number, commit, text):
         return post(f"pulls/{number}/reviews", payload)["html_url"]
 
     def find_review():
-        return reviews_like(on_pr(number), commit, body)
+        return [r["url"] for r in reviews_like(on_pr(number), commit, body)]
 
     url = None
     pending = list(findings)
     try:
         before = on_pr(number)
         found = reviews_like(before, commit, body)
+        # The review that a run before this one posted
+        earlier = found[-1] if found else None
         # URLs of comments that don't count as one of these findings
         taken = set()
-        if found:
-            url = found[-1]
+        if earlier:
+            url = earlier["url"]
             yield f"review: {url} (already posted)"
             # Any of its line findings that it lacks is posted on its file
             rest = findings
@@ -403,13 +420,15 @@ def post_review(number, commit, text):
         def find_comment(finding):
             return [
                 u
-                for u in comments_like(on_pr(number), finding)
+                for u in comments_like(on_pr(number), finding, earlier)
                 if u not in taken
             ]
 
         for finding in rest:
             there = [
-                u for u in comments_like(before, finding) if u not in taken
+                u
+                for u in comments_like(before, finding, earlier)
+                if u not in taken
             ]
             if there:
                 posted = f"{there[0]} (already posted)"
