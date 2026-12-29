@@ -74,6 +74,23 @@ For quicker feedback, run the ones that match your change.
 Tests, lint and the scripts in a worktree use the worktree's files. That said,
 installed skills don't, as they link to the main checkout.
 
+### Testing from the install
+
+To test this repository with the installed skills and agents, rather than the
+checkout's own, run this from the root of the checkout:\
+`claude --setting-sources user --append-system-prompt-file ./AGENTS.md`
+
+`--setting-sources user` loads only your user settings, skills and agents, and
+`--append-system-prompt-file` keeps the instructions in `AGENTS.md`.
+
+For example, to test `--mode standalone`:
+
+1. Install in that mode. **Changes your machine**\
+   `<main-checkout>/install.py --mode standalone`
+2. Start a session with the command above.
+3. If you use `stream` mode, put it back. **Changes your machine**\
+   `<main-checkout>/install.py`
+
 ### Trying a skill
 
 This switches the main checkout, so every session runs the branch, with your
