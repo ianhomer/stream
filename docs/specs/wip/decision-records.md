@@ -1,6 +1,6 @@
 ---
 id: decision-records
-status: want
+status: wip
 date: 2026-12-25
 scope:
   - docs/decisions/**
@@ -266,48 +266,38 @@ Trying the skills in three kinds of repository shows that:
   without being told it. Only choices that pass the test get a record. A change
   that makes a record untrue corrects it.
 
-## Prerequisites
-
-None.
-
 ## Work
 
-1. **Shared rules:** a page in the skills' common folder says when any of this
-   applies, that the repository's way wins, the safeguards and the defaults. Its
-   examples are generic, not this repository's.
-   [acceptance.md](../../../.agents/skills/common/acceptance.md) changes to
-   match: an agent can draft a decision unasked, but not an exemption, and you
-   can decline a conflict with a decision.
-2. **Our decision log and archive:** the log links to the defaults, and says
+1. **Our decision log and archive:** the log links to the defaults, and says
    only what's our own. Its `supersedes` can name more than one record. Move the
    six records in `docs/decisions/superseded/` to `docs/decisions/archive/`, and
    update the links to and from them.
-3. **Linting our records:** `make lint` also checks front matter, `scope` paths,
+2. **Linting our records:** `make lint` also checks front matter, `scope` paths,
    IDs and folders, as it already checks links. Correct the `scope` of
    [STR003](../../decisions/STR003-write-scripts-in-python.md) too, as its
    `**/*.sh` matches no file.
-4. **Records not needed:** for the ten in [the table](#examples-of-the-level)
+3. **Records not needed:** for the ten in [the table](#examples-of-the-level)
    that aren't part of another, put any missing reason in its better home. Then
    mark each `not-needed` and archive it. Update what refers to them, such as
-   the prerequisites of [local mode](local-mode.md) and
-   [optional exemptions](optional-exemptions.md).
-5. **Records to fold in:** add what the last three in the table say to the
+   the prerequisites of [local mode](../wants/local-mode.md) and
+   [optional exemptions](../wants/optional-exemptions.md).
+4. **Records to fold in:** add what the last three in the table say to the
    records that take them in. Then mark them `superseded`, archive them and
    update what refers to them.
-6. **Exemptions without records:** amend repository-checks as
+5. **Exemptions without records:** amend repository-checks as
    [Exemptions](#exemptions) says, together with the pages that follow it:
    - `pr-description.md` and `remediation.md`, on where one goes
    - `review-pr`, `check` and the healthcheck, on what they accept
-7. **Making a change:** `implement-change` follows the shared rules.
-8. **Addressing findings:** `address-findings` does the same in its fixes, and
+6. **Making a change:** `implement-change` follows the shared rules.
+7. **Addressing findings:** `address-findings` does the same in its fixes, and
    leaves a one-off's finding for you to decline.
-9. **Allowing reversals:** safe-agents says that a review judges only by the
+8. **Allowing reversals:** safe-agents says that a review judges only by the
    default branch. Amend it to pass [reversals](#reversals). It needs no new
    record, as the spec holds the rule once STR011 is `not-needed`.
-10. **Reviewing a change:** `review-pr` follows the shared rules, reviews the
-    records that a change adds or edits, and lists reversals.
-11. **Checking and picking changes:** `check` and `stream` go by the
+9. **Reviewing a change:** `review-pr` follows the shared rules, reviews the
+   records that a change adds or edits, and lists reversals.
+10. **Checking and picking changes:** `check` and `stream` go by the
     repository's own guidance on which decisions bind. `/check alignment` and
     "do N" changes follow the defaults above.
-12. **Trying it:** [TESTING.md](../../../TESTING.md) says how to try the skills
+11. **Trying it:** [TESTING.md](../../../TESTING.md) says how to try the skills
     in each kind of repository that [Success](#success) lists.
