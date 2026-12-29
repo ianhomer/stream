@@ -66,13 +66,14 @@ Take the guidance and the decisions from the default branch, not the PR's.
   whatever the finding says. The repository's guidance decides which choices do,
   and who writes it. Where it doesn't say, go by
   [the defaults](../common/decisions.md#which-choices-need-a-record).
-  - Where one is needed and you're to write it, draft it. If none is needed, or
-    you're not to write it, leave any finding open and say why.
+  - Where one is needed and you're to write it, draft it. Otherwise, leave a
+    finding that asks for a record open, and say why.
   - If you're in doubt and the guidance doesn't settle it, draft none. Name the
-    choice in the description, and leave any finding open.
+    choice in the description, and leave a finding that asks for a record open.
   - Draft none for an exemption, or for the repository's own rule in place of a
     check's, unless the user asked. A record that they ask for needs no test.
-  - Where the user chose to go without, draft none and leave any finding open.
+  - Where the user chose to go without, draft none and leave a finding that asks
+    for a record open.
 - **A fix makes a record untrue** without reversing it: correct those facts in
   the repository's way.
 - **End a decision only where the user's choice shows that they asked.** A
