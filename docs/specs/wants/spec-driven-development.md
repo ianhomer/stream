@@ -25,7 +25,8 @@ that wasn't wanted, or that was ruled out.
   - **Probably:** it's bigger than that, or is likely to be delivered in steps.
     Asking for it gets a pull request for the spec first.
   - **In doubt:** the agent asks you.
-- You can always ask for a spec, whatever the size of the change.
+- Your word wins on whether there's a spec. You can ask for one whatever the
+  size of the change, or go without one.
 - A spec is agreed when the pull request that records it is approved and merged.
 - A change is made with the specs that cover it, and a review says where it goes
   against one.
