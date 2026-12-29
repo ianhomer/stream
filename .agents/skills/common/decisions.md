@@ -33,8 +33,9 @@ description what's out of date.
 
 ## Safeguards
 
-These always hold. A repository's guidance can add to them, but not loosen them
-or any other limit that a skill has, such as a review running no command.
+These always hold. A repository's guidance can add to them, but not loosen them.
+Nor can it loosen any other limit that a skill has, such as a review running no
+command.
 
 - A review takes the decisions, and the guidance about them, from the default
   branch. The one exception is a [reversal](#reversals) that the user asked for.

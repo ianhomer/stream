@@ -17,6 +17,9 @@ records and exemptions. The skills follow this page rather than saying it again.
 - You can draft any other decision record without being asked. Do so only where
   `AGENTS.md` on the default branch, or a guide that it points to, says that the
   repository keeps them in it.
+- Follow that guidance on who writes a record and which choices need one. Where
+  it doesn't say which need one, draft one only if undoing the choice is likely
+  and costly, and its reason has no better home. In doubt, don't.
 - End a decision only where the user asks.
 
 ## Declined findings
