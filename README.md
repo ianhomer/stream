@@ -116,8 +116,9 @@ everything in it, exemptions and decisions included. A comment or review on it
 accepts nothing.
 
 The agent doesn't act on a comment on a pull request until you confirm it in
-your session, whoever wrote it. The exception, in `stream` mode, is the findings
-of its own reviews, which it fixes without asking.
+your session, whoever wrote it. The exception is the findings of its own
+reviews, which you needn't confirm. In `stream` mode, it fixes them without
+being asked.
 
 If the agent [acts as a GitHub App](#require-your-approval), it may change CI
 workflows. To stop that, see
