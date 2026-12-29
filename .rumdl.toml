@@ -1,9 +1,8 @@
 # Markdown lint and formatting. https://rumdl.dev/settings/
 #
 # We use rumdl as it finds faults, not only layout, and setup needs only Python.
-# Prettier needed Node.js, too much to keep just for our few JSON and YAML files,
-# so nothing checks their format. We install rumdl from PyPI, as its npm package
-# would need our own code to download and check the binary.
+# Nothing checks the format of JSON and YAML files. We install rumdl from PyPI,
+# as its npm package would need our own code to download and check the binary.
 [global]
 line-length = 80
 # MD060 keeps tables aligned
