@@ -73,8 +73,9 @@ also say in the Handover which of these apply:
 - **One-off:** the change goes against a decision that still stands, and the
   user chose that. Name the record.
 - **Ended decision:** the user asked to end it. Name the record.
-- **No record:** a choice has none, as the user chose to go without, or it's
-  unclear whether it needs one. Name the choice, and say which.
+- **No record:** a choice has none, as the user chose to go without, records are
+  kept elsewhere, or it's unclear whether it needs one. Name the choice, and say
+  which.
 
 ## Exemptions
 

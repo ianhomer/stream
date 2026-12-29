@@ -112,14 +112,16 @@ choice as needing one.
   as they chose. Say so in the description.
 - If the change makes a choice that needs a record, draft it in the same PR. The
   repository's guidance decides which choices need one and who writes it, or
-  else [the defaults](../common/decisions.md#which-choices-need-a-record).
-- In doubt, don't draft one: name the choice in the description. Go without
-  where the user said to, and say so there.
+  else [the defaults](../common/decisions.md#which-choices-need-a-record), which
+  say not to draft one in doubt.
+- Where you're in doubt and draft none, name the choice in the description. Go
+  without a record where the user said to, and say so there.
 - If the change makes a record untrue without reversing it, correct those facts
   in the repository's way.
 - End a decision only where the user asked.
-- Use records kept outside the repository only as background, as
-  [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere) says.
+- Where records are kept outside the repository, follow
+  [Records kept elsewhere](../common/decisions.md#records-kept-elsewhere). Don't
+  draft one in the repository either.
 
 [PR description](../common/pr-description.md#guardrails-specs-and-decisions)
 says what to say there about decisions.

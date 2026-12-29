@@ -18,7 +18,8 @@ records and exemptions. The skills follow this page rather than saying it again.
   the repository [keeps them in it](decisions.md#when-this-applies).
 - [Its guidance](decisions.md#the-repositorys-way-wins) decides who writes a
   record and which choices need one. Where it doesn't say, go by
-  [the defaults](decisions.md#which-choices-need-a-record). In doubt, don't.
+  [the defaults](decisions.md#which-choices-need-a-record), which say not to
+  draft one in doubt.
 - End a decision only where the user asks.
 
 ## Declined findings
