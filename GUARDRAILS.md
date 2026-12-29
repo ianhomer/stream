@@ -178,7 +178,8 @@ count as dependencies here.
 A check reports, so you can run it at any time without it changing anything.
 
 - The `check` skill, and every script it runs, MUST NOT change any state: no
-  file, Git ref, setting or anything on GitHub.
+  file, Git ref, setting or anything on GitHub. The one exception is that a
+  check MAY cache the app's sign-in token.
 
 ## G6. A review runs none of the code and changes none of it
 
