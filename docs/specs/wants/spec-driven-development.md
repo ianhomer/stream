@@ -15,8 +15,10 @@ that wasn't wanted, or that was ruled out.
 
 ## Requirements
 
-- Something new has its spec agreed before it's built. A small change needs
-  none.
+- Something new has its spec agreed before it's built. That's a substantial
+  addition or change to what a user can rely on.
+- These need no spec of their own: a fix, a refactor, docs, or work that fits
+  within the specs there are.
 - A spec is agreed when the pull request that records it is approved and merged.
 - A change is made with the specs that cover it, and a review says where it goes
   against one.
@@ -49,7 +51,6 @@ A new session builds what was agreed, without being told it again.
 
 # TODOs
 
-- What counts as new enough to need a spec?
 - How does agreeing a spec first fit with
   [change workflow](../active/change-workflow.md), where asking for a change is
   enough to get a pull request?
