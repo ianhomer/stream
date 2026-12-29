@@ -1,6 +1,6 @@
 ---
 id: STR024
-status: accepted
+status: superseded
 date: 2026-12-27
 scope:
   - .agents/skills/implement-change/**
@@ -20,9 +20,9 @@ output to that session's context, and carried the session's history.
 
 `implement-change` forks into an agent of its own, `change-implementer`, which
 runs the session's model. As with
-[`address-findings`](STR018-address-findings-in-a-subagent.md), it can't see the
-conversation or ask the user. It takes what was said as arguments and reports
-its questions.
+[`address-findings`](../STR018-address-findings-in-a-subagent.md), it can't see
+the conversation or ask the user. It takes what was said as arguments and
+reports its questions.
 
 ## Consequences
 
