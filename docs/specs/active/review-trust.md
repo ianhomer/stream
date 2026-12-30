@@ -1,0 +1,75 @@
+---
+id: review-trust
+status: active
+date: 2026-12-30
+scope:
+  - .agents/skills/**
+  - .claude/agents/**
+  - packages/stream/pr_*.py
+  - packages/stream/status.py
+  - REVIEW.md
+tags: [review, findings, security, agents]
+---
+
+# Trust the review
+
+## Need
+
+A developer relies on a review to find what's wrong with a change, often before
+reading it. They can't rely on one that the change can sway, that runs the
+change's code or that loses a finding.
+
+## Requirements
+
+- Each change is reviewed against the repository's own guide, unless you ask for
+  no review. Whether the review must pass before merging is left to the owner's
+  rules.
+- A review counts only for the commits it covered.
+- Findings are fixed, declined by you or left open, and none is lost.
+- A re-review covers only what's new or still open.
+- Rounds of fixes and re-reviews are limited, and then you're asked how to go
+  on.
+- A review runs none of the code it's reviewing, even to confirm a finding.
+- A review runs no command from the repository it reviews, such as its lint or
+  tests.
+- A review judges a change by the rules and recorded exemptions on the default
+  branch, so that the change can't loosen them.
+  - That covers every guide, spec and record it judges by, as `origin` has them.
+  - Where the pull request's base is another branch, what only that branch has
+    doesn't count until it's merged. Nobody may have reviewed it.
+  - Where the default branch has no copy of a guide, the pull request's copy may
+    add to what's checked, never relax it. The review says that it's the pull
+    request's own.
+  - A reversal of a decision record in the repository is an exception. A review
+    passes a change that goes against that decision or ends it, for that
+    decision alone, where all of these hold:
+    - the pull request ends that decision, in the repository's way
+    - its description says that you asked
+    - its branch is in the repository itself, not a fork
+  - The review lists each reversal at the top, so that whoever approves sees it.
+  - A reversal excuses nothing else, such as a breach of a guardrail, guide or
+    spec. What the pull request proposes still doesn't count until it's merged.
+- A review's worktree is temporary. One left behind is removed by a later review
+  once it's more than a day old.
+
+[REVIEW.md](../../../REVIEW.md) and the
+[reviewer agent](../../../.claude/agents/pr-reviewer.md) cover untrusted content
+and unreviewed code.
+[STR010](../../decisions/STR010-a-review-runs-no-repository-commands.md) says
+when a review can still run unreviewed code.
+
+A script gives a review `AGENTS.md` and `REVIEW.md` from the default branch.
+Reading the other rules from there rests on the reviewer following the skill, as
+the script can't know every guide. The reviewer may also have the checkout's
+`AGENTS.md` in its context.
+
+## Out of scope
+
+- Deciding what merges, and approving pull requests.
+- Choosing what a repository's guides ask of a change.
+- Sandboxing the reviewer.
+
+## Success
+
+A review tells you which commits it covered and what's still open. Nothing that
+the change proposes loosened how it was judged, and none of its code ran.

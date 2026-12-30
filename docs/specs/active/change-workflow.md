@@ -40,14 +40,6 @@ every step by hand.
 - Where the steps are driven for you, the aim is a ready pull request, asking
   you only to decide what's substantial.
 - Where they aren't, no step leads to another: you ask for each.
-- Each change is reviewed against the repository's own guide, unless you ask for
-  no review. Whether the review must pass before merging is left to the owner's
-  rules.
-- A review counts only for the commits it covered.
-- Findings are fixed, declined by you or left open, and none is lost.
-- A re-review covers only what's new or still open.
-- Rounds of fixes and re-reviews are limited, and then you're asked how to go
-  on.
 - You can see the work in flight, and what needs you.
 - You can ask where a pull request is up to and have it carried on. An example
   is after you decline a finding or ask for an exemption.

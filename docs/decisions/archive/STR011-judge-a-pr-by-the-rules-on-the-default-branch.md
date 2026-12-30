@@ -11,7 +11,7 @@ tags: [review, security, untrusted-input]
 # Judge a PR by the rules on the default branch
 
 This choice still holds, but never needed a record. Its rule and reason are now
-in [safe-agents](../../specs/active/safe-agents.md).
+in [review-trust](../../specs/active/review-trust.md).
 
 ## Context
 

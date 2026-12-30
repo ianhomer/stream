@@ -72,6 +72,9 @@ A change to the exemption process is made in one place.
   [change workflow](../active/change-workflow.md) say that you can ask for an
   exemption. Agree that they'll say "where exemptions are allowed" once this is
   built.
+- [Trust the review](../active/review-trust.md) says a review judges a change by
+  the recorded exemptions on the default branch. Agree that it'll say "where
+  exemptions are allowed" once this is built.
 - [Local mode](local-mode.md) allows no exemptions. Should it use this setting's
   behaviour, whatever was chosen at install?
 
