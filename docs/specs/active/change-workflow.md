@@ -22,9 +22,6 @@ every step by hand.
 
 ## Requirements
 
-- Asking for a change is enough to get a pull request for it. In a repository
-  that says where its specs are, a substantial addition or change gets one for
-  its spec first. That's unless the spec is already agreed, or you go without.
 - You can ask for a number of the following, and get them in atomic pull
   requests:
   - small fixes
@@ -44,16 +41,6 @@ every step by hand.
 - Where the steps are driven for you, the aim is a ready pull request, asking
   you only to decide what's substantial.
 - Where they aren't, no step leads to another: you ask for each.
-- Each pull request does one thing, on its own branch. Only tiny changes may
-  share one, including those of a number you ask for.
-- Work on one change doesn't disturb another, or the main checkout.
-- Pushed history isn't rewritten.
-- A pull request can be understood without the conversation that led to it.
-- What was checked and what wasn't is reported, and nothing unchecked is
-  reported as passing.
-- A change is verified before it's pushed, with the checks that cover it, so
-  that CI doesn't fail. When CI does fail, what let the fault through is fixed
-  too.
 - Each change is reviewed against the repository's own guide, unless you ask for
   no review. Whether the review must pass before merging is left to the owner's
   rules.
@@ -89,7 +76,6 @@ every step by hand.
 
 - Running without a person or the owner's safeguards to decide what merges.
 - Approving pull requests.
-- Deploying or releasing what's merged.
 
 ## Success
 
