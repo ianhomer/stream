@@ -55,7 +55,7 @@ wanted, so a change can break or remove it.
 - [Review-trust](review-trust.md) says which branch's specs judge a change. A
   change to a spec is under review like any other.
 - A repository's `AGENTS.md` says where its specs are, and the skills look
-  there. A review reads that from the default branch too.
+  there. A review reads that from the default branch.
 - For any part of the repository, you can find the specs that cover it.
 - A spec's ID is a short title in kebab case that says what it covers, such as
   `spec-driven`.

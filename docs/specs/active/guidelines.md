@@ -66,8 +66,8 @@ These come from our [guardrails](../../../GUARDRAILS.md) and
 not loosen them, or any other limit the skills have, such as a review running no
 command:
 
-- [Review-trust](review-trust.md) says which branch a review takes decisions,
-  and the guidance about them, from. The one exception is
+- [Review-trust](review-trust.md)'s default-branch rule holds for decisions and
+  the guidance about them. The one exception is
   [a reversal that you asked for](#reversals).
 - What a pull request proposes doesn't count until it's merged.
 - An agent ends a decision only where you ask, whether by replacing it, dropping
