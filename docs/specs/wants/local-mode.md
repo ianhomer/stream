@@ -163,6 +163,8 @@ and what's still open. Nothing has left your machine.
 - [Trust the review](../active/review-trust.md) says a review judges by the
   guides as `origin` has them, and speaks of pull requests. It needs changing to
   allow for local mode.
+- [Keep control](../active/keep-control.md) speaks of approving and merging a
+  pull request, and of what it lists. It needs changing to allow for local mode.
 
 ## Work
 

@@ -24,7 +24,7 @@ that name a folder of their own then fail. That can leave work half done, such
 as a branch with no worktree.
 
 [Reusable skills](../active/reusable-skills.md) and
-[safe agents](../active/safe-agents.md) also ask things of a harness.
+[keep control](../active/keep-control.md) also ask things of a harness.
 
 ## Requirements
 
