@@ -49,7 +49,7 @@ Cutting them down by hand is slow, and the result falls behind.
 - Specs are organised to mirror the skills. So you can name a single skill to
   take, where its purpose delivers on a spec.
 - Where your choice doesn't hang together, it says what relies on what. That is,
-  a chosen spec relies on a spec, guardrail or decision that you left out.
+  a chosen spec, guardrail or decision relies on one that you left out.
 - You then choose for each: add it back, or drop the behaviour that relies on
   it.
 
@@ -65,7 +65,8 @@ Cutting them down by hand is slow, and the result falls behind.
   - a record of the source and your choices, for later runs
 - Code, skills and docs are rewritten, with what serves only the specs you
   didn't choose removed. So two runs with the same choices may differ a little.
-- Nothing in it refers to what was left out, which `cherry-pick` checks.
+- Apart from that record, nothing in it refers to what was left out, which
+  `cherry-pick` checks.
 - The tests and lint that come across pass when you run them. `cherry-pick`
   doesn't run them, and says that the result is unchecked.
 - Where the source has no tests or lint, it says that the behaviour is
@@ -84,13 +85,13 @@ Cutting them down by hand is slow, and the result falls behind.
 ## Out of scope
 
 - Publishing each part as a package of its own.
-- Creating the GitHub repository and pushing to it, which you do.
+- Creating the GitHub repository and the first push to it, which you do.
 
 ## Success
 
-You cherry-pick a repository, and nothing refers to what you left out. Its tests
-and lint pass when you run them, and it installs. One change has run end to end
-from a cherry-picked repository.
+You cherry-pick a repository, and nothing but the record of your choices refers
+to what you left out. Its tests and lint pass when you run them, and it
+installs. One change has run end to end from a cherry-picked repository.
 
 ## Prerequisites
 
