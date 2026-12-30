@@ -42,8 +42,6 @@ verified, without disturbing that work.
 - When you start a change, the worktrees of changes whose pull requests are
   merged or closed are removed. Removal is never forced, so one with uncommitted
   work is left, and you're told.
-- A review's worktree is temporary. One left behind is removed by a later review
-  once it's more than a day old.
 - Making or reviewing a change never switches the main checkout's branch, or
   edits or commits a file there. The only changes made there bring the default
   branch up to date and install a missing tool inside it.

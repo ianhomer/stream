@@ -5,7 +5,7 @@ date: 2026-12-25
 scope:
   - docs/decisions/**
   - docs/specs/active/repository-checks.md
-  - docs/specs/active/safe-agents.md
+  - docs/specs/active/review-trust.md
   - AGENTS.md
   - .agents/skills/**
   - packages/stream/decisions.py
@@ -58,8 +58,8 @@ request's description says what's out of date.
 ### Safeguards that always hold
 
 These come from our [guardrails](../../../GUARDRAILS.md) and
-[safe-agents](safe-agents.md). A repository's guidance can add to them, but not
-loosen them, or any other limit the skills have, such as a review running no
+[review-trust](review-trust.md). A repository's guidance can add to them, but
+not loosen them, or any other limit the skills have, such as a review running no
 command:
 
 - A review takes the decisions, and the guidance about them, from the default
