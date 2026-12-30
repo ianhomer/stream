@@ -1,11 +1,12 @@
 ---
 id: spec-driven-development
-status: active
+status: wip
 date: 2026-12-25
 scope:
   - docs/specs/**
   - AGENTS.md
   - .agents/skills/check/**
+  - .agents/skills/backfill-specs/**
   - .agents/skills/implement-change/**
   - .agents/skills/review-pr/**
   - .agents/skills/stream/**
@@ -19,6 +20,9 @@ tags: [specs, process, skills, check]
 A developer working with agents explains what they want, and why, in a
 conversation. The next session doesn't have it, so an agent can build something
 that wasn't wanted, or that was ruled out.
+
+What was built without a spec has the same problem. Nothing says that it's
+wanted, so a change can break or remove it.
 
 ## Requirements
 
@@ -86,15 +90,54 @@ that wasn't wanted, or that was ruled out.
 - A spec is vague where two people could build different things from it, or
   couldn't agree on whether it's met.
 - A repository without specs works as it does now.
+- You can have specs written for what a repository does that no spec covers, so
+  that its specs can be made complete. That's everything it does for its user,
+  in code, skills and agents.
+- For this, only a `wip` or `active` spec covers behaviour. What only a `want`
+  or `retired` spec describes is uncovered.
+- A skill of its own, `backfill-specs`, does that. It's for occasional use: it
+  runs only when you ask for it, and is no part of day-to-day development.
+- You can ask it to backfill one area of the repository. It then looks only
+  there for what no spec covers, and writes or extends specs only for that.
+  Without an area, it covers the whole repository.
+- It's installed in manual mode too.
+- It works on a repository with no specs, when you ask for it there.
+- In a repository with no specs, and no location for them in `AGENTS.md`, they
+  go in `docs/specs`. A first pull request adds that location to `AGENTS.md`,
+  before any pull request for a spec.
+- Before it writes anything, it shows you the areas that no spec covers and the
+  specs it proposes, and you choose. Where a `want` or `retired` spec overlaps
+  an area, it names that spec, so you don't bring back something retired by
+  accident.
+- It asks you about any behaviour that looks like a bug, and leaves that out of
+  requirements until you answer. If you say it's a bug, it stays out of the
+  spec. It never fixes code.
+- Where an existing spec's stated need already covers the gap, and only a
+  handful of requirements are missing, it adds them to that spec. Otherwise it
+  writes a new spec.
+- It adds only to `wip` and `active` specs, never to `want` or `retired` ones.
+- A new spec that it writes for what's already built is `active`, and is agreed
+  by approving its pull request.
+- Each spec that it writes or extends has its own pull request.
 
 ## Out of scope
 
 - Tracking tasks, priorities or dates, beyond the sequence of a spec's work.
 - Requiring a repository to keep specs.
-- Writing specs for what's already built.
 - Rewriting specs unasked.
 - Proving that the code meets a spec.
 
 ## Success
 
 A new session builds what was agreed, without being told it again.
+
+What a repository does can be covered by specs, all at once or an area at a
+time, so a review can say when a change goes against it.
+
+## Work
+
+- [ ] **W1 Backfill specs:** add the `backfill-specs` skill, which finds what a
+      repository, or one area of it, does that no spec covers, and writes or
+      extends specs for it. Update the [specs guide](../README.md), which says a
+      new spec starts as a want, to allow an `active` one for what's already
+      built.
