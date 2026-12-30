@@ -84,8 +84,6 @@ wanted, so a change can break or remove it.
 - Work that you drop counts as done, and the change that makes the spec `active`
   says that you dropped it. That change also removes or rewords any requirement
   that only the dropped work would have met, as you choose.
-- A retired spec is kept to read, and says what replaced it or why it was
-  dropped.
 - `/check alignment` shows which specs that bind are vague, out of date or in
   conflict, with a suggestion for putting each right. You decide what to do.
 - A spec is vague where two people could build different things from it, or
