@@ -19,15 +19,35 @@ Cutting them down by hand is slow, and the result falls behind.
 
 ## Requirements
 
+### The source
+
+- A `cherry-pick` skill works on any repository that has specs, and a guide that
+  says where they are, such as `AGENTS.md`. It makes a new version of it that
+  supports a subset of them.
+- The source is the repository you're in, a local path, or a URL that it clones.
+- The skill doesn't assume the paths, commands or names of one repository.
+- It never runs the source's code, so that it's safe to use on any repository.
+  That includes its tests, lint and installer, and their copies in the new
+  repository.
+
+### Checking it's ready
+
+- Asking "is this repo ready for cherry picking" runs the `ready` operation of
+  `cherry-pick`. It checks whether the specs completely specify the repository.
+- A spec has to ask for all behaviour: everything the repository does for its
+  user, in code, skills and agents.
+- It tells you each area that no spec covers. That includes files that no spec
+  accounts for, such as CI workflows or a license.
+- Gaps don't stop you cherry-picking. `cherry-pick` lists the uncovered areas,
+  and you choose what comes across.
+
 ### Choosing
 
-- A `cherry-pick` skill works on any repository that has specs. It makes a new
-  version of it that supports a subset of them.
-- The skill doesn't assume the paths, commands or names of one repository.
 - You can choose any subset of its specs, and of its guardrails and decisions
   where it has them. For example, all specs but one, or three specs without one
   guardrail.
-- You can cherry-pick a part, with what it depends on.
+- Specs are organised to mirror the skills. So you can name a single skill to
+  take, where its purpose delivers on a spec.
 - Where your choice doesn't hang together, it says what relies on what. That is,
   a chosen spec relies on a spec, guardrail or decision that you left out.
 - You then choose for each: add it back, or drop the behaviour that relies on
@@ -45,9 +65,13 @@ Cutting them down by hand is slow, and the result falls behind.
   - a record of the source and your choices, for later runs
 - Code, skills and docs are rewritten, with what serves only the specs you
   didn't choose removed. So two runs with the same choices may differ a little.
-- Nothing in it refers to what was left out.
-- The tests and lint that come across pass.
-- Where the source installs, it installs too.
+- Nothing in it refers to what was left out, which `cherry-pick` checks.
+- The tests and lint that come across pass when you run them. `cherry-pick`
+  doesn't run them, and says that the result is unchecked.
+- Where the source has no tests or lint, it says that the behaviour is
+  unverified.
+- Where the source installs, you can install the new repository too.
+  `cherry-pick` doesn't install it.
 - You can develop it as you do the source.
 
 ### Keeping it up to date
@@ -64,20 +88,18 @@ Cutting them down by hand is slow, and the result falls behind.
 
 ## Success
 
-You cherry-pick a repository. Its tests and lint pass, nothing refers to what
-you left out, and it installs. One change has run end to end from a
-cherry-picked repository.
+You cherry-pick a repository, and nothing refers to what you left out. Its tests
+and lint pass when you run them, and it installs. One change has run end to end
+from a cherry-picked repository.
 
 ## Prerequisites
 
-- What counts as a repository that has specs? For example, must they be in
-  files, with a guide that says where, as this repository's are?
 - Which spec formats and statuses can you choose from? Can you choose a spec
-  that isn't met yet, such as a `want` here?
-- How do you name the source: the repository you're in, a local path or a URL?
-- May you cherry-pick from a repository you don't trust? Running its tests runs
-  its code, with your access.
-- What shows that the result works where the source has no tests or lint?
+  that isn't met yet, such as a `want` here? Does such a spec count as covering
+  behaviour for `ready`?
+- Do this repository's specs need rearranging to mirror its skills before work
+  starts? If so, is that a separate change?
+- Does `ready` check only the repository you're in, or also a path or URL?
 - Must success be shown on a source other than this repository too?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) calls the skills parts
   to use or cherry-pick. Its list of what they help with doesn't include making
@@ -91,8 +113,6 @@ cherry-picked repository.
 - What does another run do where the new repository has no GitHub remote?
 - Where you drop a guardrail, is the code that enforces it removed too? For
   example, `pr.py` here can't approve a pull request.
-- Which files that no spec covers come across, such as a license or CI
-  workflows?
 - Cherry-picked from this repository, must it install and work beside this one?
   `install.py` never replaces what's there, and both would share skill names and
   `stream` folders.
@@ -101,16 +121,19 @@ cherry-picked repository.
 
 ## Work
 
+- [ ] **W7 Checking it's ready:** `cherry-pick ready` reports each area of a
+      repository that no spec covers.
+
 - [ ] **W3 Choosing:** the `cherry-pick` skill takes a source repository and
-      your choice from it, says what relies on what, and you settle it.
+      your choice from it. It lists the uncovered areas and what relies on what,
+      and you settle them.
 
 - [ ] **W4 Making the repository:** it writes the new repository from your
-      choice, with a record of it. Its tests and lint pass, and it installs.
+      choice, with a record of it, and checks its references. Its tests and lint
+      pass, and it installs, when you run them.
 
 - [ ] **W5 Updating:** running it again updates the repository, keeps changes
       made by hand, and asks where they conflict.
 
 - [ ] **W6 Trying it:** a change runs end to end from a cherry-picked
-      repository, and what stops it is fixed. "You can cherry-pick a part, with
-      what it depends on." is removed from
-      [reusable skills](../active/reusable-skills.md), as this spec owns it.
+      repository, and what stops it is fixed.
