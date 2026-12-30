@@ -41,7 +41,9 @@ Cutting them down by hand is slow, and the result falls behind.
 - An area is covered only where an active spec asks for its behaviour:
   everything the repository does for its user, in code, skills and agents.
 - It tells you each area that no active spec covers. That includes files that no
-  spec accounts for, such as CI workflows or a license.
+  active spec accounts for, such as CI workflows or a license.
+- Where only a partly met spec asks for an area's behaviour, the area isn't
+  covered, and it names the spec that would close the gap.
 - Gaps don't stop you cherry-picking. `cherry-pick` lists the uncovered areas,
   and you choose what comes across.
 
@@ -52,11 +54,16 @@ Cutting them down by hand is slow, and the result falls behind.
   specs but one, or three of them without one guardrail.
 - You can't choose a spec that isn't started, is only partly met or is retired.
   The source's guide says how its specs' formats and statuses are told apart.
+- Where the guide doesn't say which specs are met, `cherry-pick` lists the specs
+  and asks you which count as met.
 - Where a skill's purpose delivers on a spec, you can name that skill to take.
 - Where your choice doesn't hang together, it says what relies on what. That is,
-  a chosen spec, guardrail or decision relies on one that you left out.
-- You then choose for each: add it back, or drop the behaviour that relies on
-  it.
+  a chosen spec, guardrail or decision relies on one that you didn't choose.
+- Where what's relied on can be chosen, you choose for each: add it back, or
+  drop the behaviour that relies on it.
+- Where it's a spec that isn't active, the behaviour that relies on it is
+  dropped, and it tells you what was dropped and which spec it needed. To keep
+  it, finish implementing that spec first.
 
 ### The new repository
 
