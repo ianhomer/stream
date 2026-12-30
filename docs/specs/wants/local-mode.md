@@ -157,8 +157,8 @@ and what's still open. Nothing has left your machine.
   - The new worktree folder, and one setting for all state, go against
     [`worktrees.py`](../../../packages/stream/worktrees.py) and
     [`step_log.py`](../../../packages/stream/step_log.py).
-- [Ship a change](../active/ship-a-change.md) says asking for a change is enough
-  to get a pull request, and where worktrees go. It needs changing to allow for
+- [Ship change](../active/ship-change.md) says asking for a change is enough to
+  get a pull request, and where worktrees go. It needs changing to allow for
   local mode and the state folder.
 - [Trust the review](../active/review-trust.md) says a review judges by the
   guides as `origin` has them, and speaks of pull requests. It needs changing to

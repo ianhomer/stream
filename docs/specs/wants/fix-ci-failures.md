@@ -27,7 +27,7 @@ read why it failed. The scripts give only each check's name and result.
 - A failure that the change caused is told apart from one that it didn't, such
   as a network fault.
 - What let the fault through locally is fixed too, as
-  [ship a change](../active/ship-a-change.md) says.
+  [ship change](../active/ship-change.md) says.
 - A check is never weakened to make it pass.
 - When the cause can't be found, you're told so, and nothing is guessed.
 

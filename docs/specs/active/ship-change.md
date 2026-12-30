@@ -1,5 +1,5 @@
 ---
-id: ship-a-change
+id: ship-change
 status: active
 date: 2026-12-30
 scope:
@@ -11,7 +11,7 @@ scope:
 tags: [pull-request, worktrees, verification, developer-experience]
 ---
 
-# Ship a change
+# Ship change
 
 ## Need
 
