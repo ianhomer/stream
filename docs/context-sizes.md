@@ -7,13 +7,14 @@ read, and to try their commands, see
 
 ## Regenerate
 
+Regenerate only when asked, as [AGENTS.md](../AGENTS.md#conventions) says.
+
 ```bash
 make context-sizes
 ```
 
 It rewrites everything between the two `sizes` comments below, from the files in
-your checkout. Run it when you change a skill or agent, and commit the result.
-Nothing checks that you did, so the figures can be out of date.
+your checkout.
 
 ## How the numbers are calculated
 
