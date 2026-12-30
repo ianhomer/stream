@@ -21,9 +21,7 @@ verified, without disturbing that work.
 
 ## Requirements
 
-- Asking for a change is enough to get a pull request for it. In a repository
-  that says where its specs are, a substantial addition or change gets one for
-  its spec first. That's unless the spec is already agreed, or you go without.
+- Asking for a change is enough to get a pull request.
 - Each pull request does one thing, on its own branch. Only tiny changes may
   share one, including those of a number you ask for.
 - Work on one change doesn't disturb another, or the main checkout.

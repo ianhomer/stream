@@ -27,7 +27,8 @@ wanted, so a change can break or remove it.
 ## Requirements
 
 - Something new has its spec agreed before it's built. That's a substantial
-  addition or change to what a user can rely on.
+  addition or change to what a user can rely on. That applies where the
+  repository's `AGENTS.md` says where its specs are.
 - These need no spec of their own: a fix, a refactor, docs, or work that fits
   within the specs there are.
 - The agent judges from the request whether it needs a spec:
