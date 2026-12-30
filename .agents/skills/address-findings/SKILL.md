@@ -72,6 +72,11 @@ has you read the rest, follow
    - Commit the merge and `git push`. If the remote branch has moved, merge it
      and push again.
 
+     If it's refused for lack of permission, follow
+     [When you can't push](../common/pushing.md#when-you-cant-push). Carry on
+     once the user's push has landed. Where no page asks the user to push, stop
+     and tell the user.
+
      If a hook rejects the push, don't skip the hook. Stop and tell the user.
 4. **Collect the open findings** with [pr-data.py](../common/pr-data.py), which
    gives each thread's id, resolved state and comment ids, plus review bodies
