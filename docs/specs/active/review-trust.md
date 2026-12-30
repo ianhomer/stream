@@ -71,5 +71,6 @@ the script can't know every guide. The reviewer may also have the checkout's
 
 ## Success
 
-A review tells you which commits it covered and what's still open. Nothing that
-the change proposes loosened how it was judged, and none of its code ran.
+A review tells you which commits it covered and what's still open. Apart from a
+reversal or exemption that you asked for and can see, nothing that the change
+proposes loosened how it was judged. None of its code ran.

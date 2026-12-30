@@ -49,7 +49,7 @@ is now. [REVIEW.md](../../../REVIEW.md) and the
 [reviewer agent](../../../.claude/agents/pr-reviewer.md) cover untrusted content
 and unreviewed code.
 [STR008](../../decisions/STR008-fix-the-findings-of-reviews-the-agent-starts.md)
-which findings are fixed unasked.
+says which findings are fixed unasked.
 
 ## Out of scope
 
