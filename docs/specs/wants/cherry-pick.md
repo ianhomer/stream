@@ -110,8 +110,8 @@ installs. One change has run end to end from a cherry-picked repository.
 ## Prerequisites
 
 - This repository's specs mirror its skills and cover all its behaviour. Each
-  skill's purpose delivers on a spec, as the `spec-driven-development` spec is
-  enhanced to ask.
+  skill's purpose delivers on a spec, as the `spec-driven` spec is enhanced to
+  ask.
 - Must success be shown on a source other than this repository too?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) calls the skills parts
   to use or cherry-pick. Its list of what they help with doesn't include making

@@ -1,5 +1,5 @@
 ---
-id: spec-driven-development
+id: spec-driven
 status: active
 date: 2026-12-25
 scope:
@@ -13,7 +13,7 @@ scope:
 tags: [specs, process, skills, check]
 ---
 
-# Build what was agreed in a spec
+# Build what was agreed
 
 ## Need
 
@@ -57,7 +57,7 @@ wanted, so a change can break or remove it.
   there. A review reads that from the default branch too.
 - For any part of the repository, you can find the specs that cover it.
 - A spec's ID is a short title in kebab case that says what it covers, such as
-  `spec-driven-development`.
+  `spec-driven`.
 - Requirements have no IDs. A review names the spec, and quotes the requirement
   that a change goes against.
 - A spec's ID is best left as it is, but can change where there's a need. The
