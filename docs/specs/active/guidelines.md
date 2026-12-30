@@ -18,7 +18,7 @@ scope:
 tags: [guidelines, guardrails, decisions, exemptions, skills, check]
 ---
 
-# Guidelines
+# Keep to guidelines
 
 ## Need
 
