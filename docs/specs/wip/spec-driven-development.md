@@ -6,7 +6,7 @@ scope:
   - docs/specs/**
   - AGENTS.md
   - .agents/skills/check/**
-  - .agents/skills/complete-specs/**
+  - .agents/skills/backfill-specs/**
   - .agents/skills/implement-change/**
   - .agents/skills/review-pr/**
   - .agents/skills/stream/**
@@ -91,11 +91,23 @@ wanted, so a change can break or remove it.
   couldn't agree on whether it's met.
 - A repository without specs works as it does now.
 - You can have specs written for what a repository does that no spec covers, so
-  that its specs can be made complete.
-- A skill of its own does that. It's for occasional use: it runs only when you
-  ask for it, and is no part of day-to-day development.
-- Where an existing spec covers the area, and only a handful of requirements are
-  missing, the skill adds them to that spec. Otherwise it writes a new spec.
+  that its specs can be made complete. That's everything it does for its user,
+  in code, skills and agents.
+- A skill of its own, `backfill-specs`, does that. It's for occasional use: it
+  runs only when you ask for it, and is no part of day-to-day development.
+- It's installed in manual mode too.
+- It works on a repository with no specs, when you ask for it there.
+- Before it writes anything, it shows you the areas that no spec covers and the
+  specs it proposes, and you choose.
+- It asks you about any behaviour that looks like a bug, and leaves that out of
+  requirements until you answer. It never fixes code.
+- Where an existing spec's stated need already covers the gap, and only a
+  handful of requirements are missing, it adds them to that spec. Otherwise it
+  writes a new spec.
+- It adds only to `wip` and `active` specs, never to `want` or `retired` ones.
+- A new spec that it writes for what's already built is `active`, and is agreed
+  by approving its pull request.
+- Each spec that it writes or extends has its own pull request.
 
 ## Out of scope
 
@@ -108,7 +120,12 @@ wanted, so a change can break or remove it.
 
 A new session builds what was agreed, without being told it again.
 
+What a repository does is covered by a spec, so a review can say when a change
+goes against it.
+
 ## Work
 
-- [ ] **W1 Complete the specs:** add the skill that finds what a repository does
-      that no spec covers, and writes or extends specs for it.
+- [ ] **W1 Complete the specs:** add the `backfill-specs` skill, which finds
+      what a repository does that no spec covers, and writes or extends specs
+      for it. Update the [specs guide](../README.md), which says a new spec
+      starts as a want, to allow an `active` one for what's already built.
