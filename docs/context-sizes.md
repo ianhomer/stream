@@ -7,13 +7,15 @@ read, and to try their commands, see
 
 ## Regenerate
 
+Regenerate the tables only when someone asks. Otherwise an agent MUST NOT run
+this or edit them, even as part of a change or to fix a review finding.
+
 ```bash
 make context-sizes
 ```
 
 It rewrites everything between the two `sizes` comments below, from the files in
-your checkout. Run it when you change a skill or agent, and commit the result.
-Nothing checks that you did, so the figures can be out of date.
+your checkout. Out-of-date figures are expected, and aren't a review finding.
 
 ## How the numbers are calculated
 

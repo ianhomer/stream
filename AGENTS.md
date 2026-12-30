@@ -83,3 +83,5 @@ When reviewing a change, follow the guidance in [REVIEW.md](REVIEW.md).
 - Pin dependencies as [GUARDRAILS.md](GUARDRAILS.md) says.
 - Don't hardcode the paths, commands or names of one repository or machine in a
   skill.
+- Regenerate or edit the tables in [Context sizes](docs/context-sizes.md) only
+  when asked. Out-of-date figures aren't a review finding.
