@@ -45,6 +45,7 @@ merge it before it's reviewed.** `/check stream` shows what to require.
 | "do 2 next"                       | Atomic pull requests for two changes worth making    |
 | "do 3 optimise"                   | Atomic pull requests for three savings               |
 | "do 3 safety"                     | Atomic pull requests for three security fixes        |
+| `/backfill-specs [area]`          | Specs for what no spec covers, each in its own PR    |
 | `/check`                          | Everything that `/check` can report                  |
 | `/check guardrails testing voice` | Gaps in guardrails, testing and voice                |
 | `/check open`                     | Open pull requests, unfinished work and your actions |
@@ -62,6 +63,10 @@ or for all.
 
 The guides these read, such as `REVIEW.md` and `TESTING.md`, are yours to add.
 None is needed to start.
+
+`/backfill-specs` is for occasional use, and runs only when you ask. It shows
+you what no spec covers, and writes the specs that you choose. It's installed in
+both modes.
 
 If your `AGENTS.md` says where your specs are, asking for something substantial
 and new gets you a pull request for its spec first. You can choose to go

@@ -64,6 +64,9 @@ ADDRESS = (
         "worktrees",
     )
 )
+BACKFILL = skill("backfill-specs", "SKILL") + skill(
+    "common", "decisions", "logging", "pr-description", "verify", "worktrees"
+)
 IN_CHANGE = skill("common", "decision-records", "decisions-in-a-change")
 
 # (skill, case, files). A case is in a repository that keeps no decision
@@ -151,6 +154,12 @@ CASES = (
         "address-findings",
         "Records kept",
         ADDRESS + IN_CHANGE + skill("address-findings", "decision-records"),
+    ),
+    ("backfill-specs", "Ordinary run", BACKFILL),
+    (
+        "backfill-specs",
+        "No guide to specs",
+        BACKFILL + skill("backfill-specs", "format"),
     ),
     ("check", "`check open`", CHECK + skill("check", "open")),
     ("check", "`check next`", CHECK + skill("check", "next", "open")),
