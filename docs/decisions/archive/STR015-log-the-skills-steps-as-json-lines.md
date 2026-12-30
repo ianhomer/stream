@@ -16,8 +16,9 @@ This choice still holds, but never needed a record. Its reason is now in
 ## Context
 
 We want to follow the skills' progress, and later check that they took their
-steps in order. See the [step log spec](../../specs/active/step-log.md). Several
-agents and scripts can run at once, and the log must not depend on one harness.
+steps in order. See the
+[track work spec](../../specs/active/track-work.md). Several agents and scripts
+can run at once, and the log must not depend on one harness.
 
 ## Decision
 

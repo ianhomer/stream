@@ -1,25 +1,36 @@
 ---
-id: step-log
+id: track-work
 status: active
-date: 2026-12-26
+date: 2026-12-30
 scope:
   - .agents/skills/**
   - packages/stream/pr_actions.py
+  - packages/stream/pr_data.py
   - packages/stream/pr_setup.py
+  - packages/stream/status.py
   - packages/stream/step_log.py
+  - packages/stream/unfinished.py
   - packages/stream/who_wrote.py
-tags: [agents, skills, logging, developer-experience]
+tags: [agents, pull-request, status, unfinished, decisions, logging, skills]
 ---
 
-# Follow the steps that the skills take
+# Track work
 
 ## Need
 
-A developer with several agents at work can't see how far each has got, or
-whether it took its steps.
+A developer with several agents at work loses sight of it. They can't tell
+what's under way, what needs them, what was left unfinished or which steps each
+agent took.
 
 ## Requirements
 
+- You can see the work in flight, and what needs you.
+- You can ask where a pull request is up to and have it carried on. An example
+  is after you decline a finding or ask for an exemption.
+- You can see every decision that's waiting to be made or accepted: the top five
+  and how many more, or all if you ask.
+- You can see what was started and not finished, in your checkout as well as on
+  GitHub.
 - You can see the steps taken, on which repository and pull request, and whether
   each worked, while the work goes on.
 - Steps are logged unless you turn that down.
@@ -38,4 +49,5 @@ whether it took its steps.
 
 ## Success
 
-While agents work, you can tell from one place what each last did.
+You can tell what's in flight, what needs you and what was left unfinished, and
+carry it on. While agents work, you can tell from one place what each last did.
