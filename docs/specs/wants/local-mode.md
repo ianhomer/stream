@@ -165,6 +165,8 @@ and what's still open. Nothing has left your machine.
   allow for local mode.
 - [Keep control](../active/keep-control.md) speaks of approving and merging a
   pull request, and of what it lists. It needs changing to allow for local mode.
+- [Guidelines](../active/guidelines.md) speaks of pull requests for exemptions,
+  decision records and reversals. It needs changing to allow for local mode.
 
 ## Work
 

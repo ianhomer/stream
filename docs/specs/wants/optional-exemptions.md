@@ -68,7 +68,7 @@ A change to the exemption process is made in one place.
 - Is a choice per install enough? The rules belong to a repository, so two
   people could get different verdicts on the same pull request. Should a
   repository be able to say for itself?
-- [Repository checks](../active/repository-checks.md),
+- [Guidelines](../active/guidelines.md),
   [change workflow](../active/change-workflow.md) and
   [keep control](../active/keep-control.md) say that you can ask for an
   exemption. Agree that they'll say "where exemptions are allowed" once this is

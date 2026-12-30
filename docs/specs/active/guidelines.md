@@ -1,28 +1,30 @@
 ---
-id: decision-records
+id: guidelines
 status: active
-date: 2026-12-25
+date: 2026-12-30
 scope:
   - docs/decisions/**
   - docs/specs/active/repository-checks.md
   - docs/specs/active/review-trust.md
   - AGENTS.md
+  - GUARDRAILS.md
+  - REVIEW.md
+  - TESTING.md
+  - VOICE.md
   - .agents/skills/**
+  - .github/pull_request_template.md
   - packages/stream/decisions.py
   - packages/stream/lint.py
-tags: [decisions, skills, check]
+tags: [guidelines, guardrails, decisions, exemptions, skills, check]
 ---
 
-# Let recorded decisions guide changes
+# Guidelines
 
 ## Need
 
-The reasons behind a choice are lost once the conversation ends, so an agent can
-undo it or solve the same problem another way. Records that are out of date
-mislead it, and too many hide those that matter.
-
-Repositories differ in how they keep decision records, and many keep none. The
-skills have to fit each one, not bring their own way of working.
+A developer's guardrails, guides and decisions say how to work in a repository.
+An agent can lose sight of them, or set one aside to get a change through.
+Repositories differ in what they keep, so the skills have to fit each one.
 
 ## Requirements
 
@@ -98,9 +100,9 @@ It has no end, so ending it still needs you to ask.
 
 ### Exemptions
 
-As [repository checks](repository-checks.md) also says, this is where to record
-a lasting exemption from a guide other than the guardrails. The same goes for a
-repository's own rule in place of one in a check's standard.
+This is where to record a lasting exemption from a guide other than the
+guardrails. The same goes for a repository's own rule in place of one in a
+check's standard.
 
 - **Where records are kept in the repository:** in a decision record, as now,
   unless its guidance says otherwise.
@@ -112,6 +114,43 @@ Wherever it goes, it says what a record would have to, and a review or check
 accepts it on the same conditions. If a repository starts keeping records later,
 what's already in its guides or `AGENTS.md` still counts, and only new ones go
 in records.
+
+### Making and accepting an exemption
+
+- An exemption from any of what [repository checks](repository-checks.md) cover,
+  a guardrail included, is made only where the user asks, apart from needing no
+  check or approval to merge, which they always fail. An exemption isn't an end
+  state: it says whether what it covers will be fixed later, or the rule will be
+  changed.
+- An exemption MUST be recorded: in the pull request if it's for that change
+  alone. A long standing or wide ranging one from a guardrail goes under it in
+  `GUARDRAILS.md`.
+- Where a long standing or wide ranging exemption from another guide goes
+  depends on whether the repository keeps decision records in it. The same goes
+  for a rule that it records in place of one in the check's standard.
+  - **Where it does:** in a decision record, unless its guidance says otherwise.
+  - **Everywhere else:** in the guide that it's from. If a rule of the check's
+    standard has no guide in the repository, it goes in `AGENTS.md`.
+- If a repository starts keeping decision records later, those already in its
+  guides or `AGENTS.md` still count. Only new ones go in decision records.
+- Whoever writes such an exemption says which rule it's from, where it applies,
+  who asked for it, why and how it will end. A rule recorded in place of one in
+  the standard says which it replaces, what's done instead, who chose it and
+  why.
+- A review or check accepts either on the same conditions, wherever it's
+  recorded. Later reviews and checks count it only from the default branch.
+  - **An exemption:** it says how it will end, and covers only what it names. In
+    a guide or `AGENTS.md`, it's marked as an exemption.
+  - **A rule in place of one in the standard:** it says which rule it replaces
+    and what's done instead.
+- Nobody is told to start keeping decision records, even to record an exemption.
+- A long standing or wide ranging exemption from a guardrail MUST be on the
+  default branch before the change that needs it can pass review. That change
+  links the pull request that records it.
+- A pull request's approval, and then the explicit action to merge it, accept
+  each exemption recorded in it. No comment or review does.
+- An exemption recorded in a pull request is prominent in its description,
+  marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 
 ## Defaults
 
@@ -224,19 +263,10 @@ These apply here alone:
 ## Out of scope
 
 - Imposing a format, or suggesting that a repository starts keeping records.
-- How an exemption is made, accepted and ended, and where one from a guardrail
-  goes. These stay as they are, apart from who may end the record of a
-  [fixed one](#fixed-exemptions).
 - Writing, rewriting or moving records unasked, beyond what a change needs.
 
 ## Success
 
-Trying the skills in three kinds of repository shows that:
-
-- **Without records:** no change, review or check asks for one, and an exemption
-  goes in the guide that it's from.
-- **With its own way:** records are written, corrected, replaced and kept in
-  that way.
-- **With records but little guidance:** a new session keeps to a decision
-  without being told it. Only choices that pass the test get a record. A change
-  that makes a record untrue corrects it.
+An agent keeps to a repository's guides and decisions without being told them.
+Each holds until it's changed, or a change is exempted from it, with your say. A
+repository that keeps no decision records isn't asked to start.
