@@ -24,7 +24,8 @@ tags: [guidelines, guardrails, decisions, exemptions, skills, check]
 
 A developer's guardrails, guides and decisions say how to work in a repository.
 An agent can lose sight of them, or set one aside to get a change through.
-Repositories differ in what they keep, so the skills have to fit each one.
+Repositories differ in what they keep, so the skills have to fit each one. When
+a change would alter or go against them, you weigh in.
 
 ## Requirements
 
