@@ -133,19 +133,19 @@ installs. One change has run end to end from a cherry-picked repository.
 
 ## Work
 
-- [ ] **W7 Checking it's ready:** `cherry-pick ready` reports each area of a
+- [ ] **W1 Checking it's ready:** `cherry-pick ready` reports each area of a
       repository that no active spec covers.
 
-- [ ] **W3 Choosing:** the `cherry-pick` skill takes a source repository and
+- [ ] **W2 Choosing:** the `cherry-pick` skill takes a source repository and
       your choice from it. It lists the uncovered areas and what relies on what,
       and you settle them.
 
-- [ ] **W4 Making the repository:** it writes the new repository from your
+- [ ] **W3 Making the repository:** it writes the new repository from your
       choice, with a record of it, and checks its references. Its tests and lint
       pass, and it installs, when you run them.
 
-- [ ] **W5 Updating:** running it again updates the repository, keeps changes
+- [ ] **W4 Updating:** running it again updates the repository, keeps changes
       made by hand, and asks where they conflict.
 
-- [ ] **W6 Trying it:** a change runs end to end from a cherry-picked
+- [ ] **W5 Trying it:** a change runs end to end from a cherry-picked
       repository, and what stops it is fixed.
