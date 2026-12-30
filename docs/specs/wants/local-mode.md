@@ -158,7 +158,8 @@ and what's still open. Nothing has left your machine.
     [`worktrees.py`](../../../packages/stream/worktrees.py) and
     [`step_log.py`](../../../packages/stream/step_log.py).
 - [Ship a change](../active/ship-a-change.md) says asking for a change is enough
-  to get a pull request. It needs changing to allow for local mode.
+  to get a pull request, and where worktrees go. It needs changing to allow for
+  local mode and the state folder.
 
 ## Work
 

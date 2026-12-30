@@ -8,7 +8,6 @@ scope:
   - packages/stream/pr_*.py
   - packages/stream/status.py
   - packages/stream/unfinished.py
-  - packages/stream/worktrees.py
 tags: [pull-request, review, skills, developer-experience]
 ---
 
