@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or to review or re-review a PR, such as "review PR 93", or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Also use when the user asks whether a spec is ready, or to get one ready. Load it first, before implement-change, review-pr or address-findings, which each do one step only. Not for other questions, or checking a repository or how stream is set up (check).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or to review or re-review a PR, such as "review PR 93", or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Also use when the user asks whether a spec is ready, or to get one ready, or runs /backfill-specs. Load it first, before implement-change, review-pr or address-findings, which each do one step only. Not for other questions, or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -133,6 +133,19 @@ open, say why, and don't call the PR ready.
 If a PR merged without your last commits, the new PR for them gets its own
 review.
 
+## Backfill specs
+
+`/backfill-specs` ends with a change for each spec that the user chose. It may
+also set out one that says in `AGENTS.md` where specs are.
+
+Take each through the [steps](#steps), without being asked:
+
+- Make the `AGENTS.md` change first, so that its PR opens before any spec's.
+- Run `implement-change` for one change at a time, giving it all that the
+  backfill set out for it.
+- Don't [write the spec](spec.md#write-the-spec) or check that it's ready. That
+  could add prerequisites to a spec that binds.
+
 ## Spec first
 
 Something new has its spec agreed before it's built. That's a substantial
@@ -158,6 +171,7 @@ Then take the first row that fits:
 | The request                                                             | Next                                                        |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Asks whether a spec is ready, or to get it ready                        | [Check it](spec.md#check-that-a-spec-is-ready)              |
+| Is a change that `/backfill-specs` set out                              | Make the change                                             |
 | Asks for a spec                                                         | [Write the spec](spec.md#write-the-spec), whatever the size |
 | Asks to go without one                                                  | Make the change, whatever the size                          |
 | Is to build what a spec sets out                                        | [Build it](spec.md#build-a-spec)                            |

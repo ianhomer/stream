@@ -1,7 +1,7 @@
 # Format
 
-For a repository without its own guide to specs. A spec is in `<id>.md`, with
-this front matter:
+For a repository with no guide to specs, and no specs to follow. A spec is in
+`<id>.md`, with this front matter:
 
 - `id`: a short title in kebab case that says what it covers, the same as the
   file name
