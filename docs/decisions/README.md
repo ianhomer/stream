@@ -31,4 +31,5 @@ Then give it these sections, under a title that states the decision, written as
 - **Rejected alternatives:** what else we considered, and why not.
 
 Where a record lists work items, give them IDs as
-[specs do](../specs/README.md#work-item-ids), unique within the record.
+[a `wip` spec does](../specs/README.md#work-item-ids), so that they don't
+change, unique within the record.
