@@ -43,7 +43,8 @@ Cutting them down by hand is slow, and the result falls behind.
 - It tells you each area that no active spec covers. That includes files that no
   active spec accounts for, such as CI workflows or a license.
 - Where only a partly met spec asks for an area's behaviour, the area isn't
-  covered, and it names the spec that would close the gap.
+  covered, and it names the spec that would close the gap. You can't choose that
+  area until the spec is active.
 - Gaps don't stop you cherry-picking. `cherry-pick` lists the uncovered areas,
   and you choose what comes across.
 
@@ -62,8 +63,8 @@ Cutting them down by hand is slow, and the result falls behind.
 - Where what's relied on can be chosen, you choose for each: add it back, or
   drop the behaviour that relies on it.
 - Where it's a spec that isn't active, the behaviour that relies on it is
-  dropped, and it tells you what was dropped and which spec it needed. To keep
-  it, finish implementing that spec first.
+  dropped. It tells you what was dropped and which spec it needed. To keep it,
+  finish implementing that spec first.
 
 ### The new repository
 
@@ -108,9 +109,9 @@ installs. One change has run end to end from a cherry-picked repository.
 
 ## Prerequisites
 
-- This repository's specs mirror its skills, so that each skill's purpose
-  delivers on a spec, and cover all its behaviour, as the
-  `spec-driven-development` spec is enhanced to ask.
+- This repository's specs mirror its skills and cover all its behaviour. Each
+  skill's purpose delivers on a spec, as the `spec-driven-development` spec is
+  enhanced to ask.
 - Must success be shown on a source other than this repository too?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) calls the skills parts
   to use or cherry-pick. Its list of what they help with doesn't include making
