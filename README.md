@@ -89,7 +89,7 @@ track their size in [Context sizes](docs/context-sizes.md).
 
 - [Guardrails](GUARDRAILS.md): the purpose, and the limits on any change.
 - [Specs](docs/specs/README.md): what we want and why. Start with
-  [shipping small, reviewed changes](docs/specs/active/change-workflow.md).
+  [shipping a change](docs/specs/active/ship-change.md).
 - [Decisions](docs/decisions/README.md): why things are the way they are.
 
 ## Install

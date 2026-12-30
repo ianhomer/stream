@@ -19,7 +19,8 @@ tags: [skills, agents, install, portability]
 ## Need
 
 A developer who works across repositories copies ways of working from one to the
-next, and the copies drift apart.
+next, and the copies drift apart. Some want the steps of a change driven for
+them, and others want to ask for each.
 
 ## Requirements
 
@@ -31,6 +32,12 @@ next, and the copies drift apart.
 - Installing is one command, which is safe to run again and replaces nothing.
 - You choose at install whether the steps of a change are driven for you, which
   is the default, or each is asked for.
+- Each step can be taken on its own, and what drives one step to the next can be
+  left out.
+- Where the steps are driven for you, the aim is a ready pull request, asking
+  you only to decide what's substantial.
+- Where they aren't, no step leads to another: you ask for each.
+- In manual mode, a review isn't posted to the pull request and sets no status.
 - An improvement to an installed skill or agent reaches every repository without
   installing it again. Installing again adds new ones.
 - They work on macOS and Linux, and what your machine needs first is listed.
@@ -46,4 +53,6 @@ next, and the copies drift apart.
 ## Success
 
 You can use the skills in a repository that has never seen them, without
-changing them.
+changing them. Where you chose to have the steps of a change driven, you get a
+ready pull request without driving each one. Otherwise each step waits for you
+to ask.
