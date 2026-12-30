@@ -32,7 +32,7 @@ Repositories differ in what they keep, so the skills have to fit each one.
 
 A repository keeps decision records only where `AGENTS.md` on its default
 branch, or a guide it points to, says it keeps them in the repository.
-Everywhere else, the skills work as they did before this spec, apart from where
+Everywhere else, records change nothing in how the skills work, apart from where
 [exemptions](#exemptions) go:
 
 - No record is drafted unasked, and no choice is named as needing one.
@@ -100,15 +100,16 @@ It has no end, so ending it still needs you to ask.
 
 ### Exemptions
 
-This is where to record a lasting exemption from a guide other than the
-guardrails. The same goes for a repository's own rule in place of one in a
-check's standard.
+Where to record a lasting exemption from a guide other than the guardrails
+depends on the repository:
 
 - **Where records are kept in the repository:** in a decision record, as now,
   unless its guidance says otherwise.
 - **Everywhere else:** in the guide that it's from. If the rule comes from a
   check's standard and the repository has no guide on it, such as no
   `TESTING.md`, it goes in `AGENTS.md`.
+
+The same goes for a repository's own rule in place of one in a check's standard.
 
 Wherever it goes, it says what a record would have to, and a review or check
 accepts it on the same conditions. If a repository starts keeping records later,
@@ -118,10 +119,10 @@ in records.
 ### Making and accepting an exemption
 
 - An exemption from any of what [repository checks](repository-checks.md) cover,
-  a guardrail included, is made only where the user asks, apart from needing no
-  check or approval to merge, which they always fail. An exemption isn't an end
-  state: it says whether what it covers will be fixed later, or the rule will be
-  changed.
+  a guardrail included, is made only where the user asks. None covers needing no
+  check or approval to merge, which those checks always fail. An exemption isn't
+  an end state: it says whether what it covers will be fixed later, or the rule
+  will be changed.
 - An exemption MUST be recorded: in the pull request if it's for that change
   alone. A long standing or wide ranging one from a guardrail goes under it in
   `GUARDRAILS.md`.
