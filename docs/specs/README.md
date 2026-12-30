@@ -17,7 +17,6 @@ its own folder:
 | `want`    | `wants/`   | Not started, whether or not it's ready to be | No    |
 | `wip`     | `wip/`     | Started, and only partly met                 | Yes   |
 | `active`  | `active/`  | Met                                          | Yes   |
-| `retired` | `retired/` | Replaced, or no longer wanted                | No    |
 
 A new spec starts as a [want](#wants). One for what's already built can start as
 `active`, and is agreed by approving its pull request. When a spec's status
@@ -128,7 +127,7 @@ the other items:
   default branch, once every item's change has merged. Never stack it on an
   item's change.
 
-## Retired
+## Removing a spec
 
-A retired spec is kept to read. Under its title, say what replaced it, or why it
-was dropped.
+A spec that's replaced, or no longer wanted, can be removed. The change that
+removes it says why.

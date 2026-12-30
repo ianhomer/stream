@@ -43,7 +43,8 @@ could do whatever they can.
 - Nothing turns on auto-merge or merges for you. You do one or the other on each
   pull request.
 - A pull request's approval, and then the explicit action to merge it, accept
-  everything in it, exemptions and decisions included.
+  everything in it, exemptions and decisions included. For a decision record,
+  that holds unless the repository's guidance says otherwise.
 - No comment or review on a pull request accepts anything in it.
 - A pull request lists each guardrail, spec and decision that it changes, so
   that whoever approves it can't miss them.
