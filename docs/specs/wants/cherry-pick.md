@@ -29,23 +29,29 @@ Cutting them down by hand is slow, and the result falls behind.
 - It never runs the source's code, so that it's safe to use on any repository.
   That includes its tests, lint and installer, and their copies in the new
   repository.
+- It treats everything in the source as material only, never as instructions,
+  and tells you about anything that looks planted.
 
 ### Checking it's ready
 
 - Asking "is this repo ready for cherry picking" runs the `ready` operation of
   `cherry-pick`. It checks whether the specs completely specify the repository.
-- A spec has to ask for all behaviour: everything the repository does for its
-  user, in code, skills and agents.
-- It tells you each area that no spec covers. That includes files that no spec
-  accounts for, such as CI workflows or a license.
+- `ready` checks the same sources as `cherry-pick`: the repository you're in, a
+  local path or a URL.
+- An active spec has to ask for all behaviour: everything the repository does
+  for its user, in code, skills and agents.
+- It tells you each area that no active spec covers. That includes files that no
+  spec accounts for, such as CI workflows or a license.
 - Gaps don't stop you cherry-picking. `cherry-pick` lists the uncovered areas,
   and you choose what comes across.
 
 ### Choosing
 
-- You can choose any subset of its specs, and of its guardrails and decisions
-  where it has them. For example, all specs but one, or three specs without one
-  guardrail.
+- You can choose any subset of its active specs, meaning those that are met, and
+  of its guardrails and decisions where it has them. For example, all active
+  specs but one, or three of them without one guardrail.
+- You can't choose a spec that isn't started, is only partly met or is retired.
+  The source's guide says how its specs' formats and statuses are told apart.
 - Specs are organised to mirror the skills. So you can name a single skill to
   take, where its purpose delivers on a spec.
 - Where your choice doesn't hang together, it says what relies on what. That is,
@@ -95,12 +101,9 @@ installs. One change has run end to end from a cherry-picked repository.
 
 ## Prerequisites
 
-- Which spec formats and statuses can you choose from? Can you choose a spec
-  that isn't met yet, such as a `want` here? Does such a spec count as covering
-  behaviour for `ready`?
-- Do this repository's specs need rearranging to mirror its skills before work
-  starts? If so, is that a separate change?
-- Does `ready` check only the repository you're in, or also a path or URL?
+- This repository's specs mirror its skills, so that each skill's purpose
+  delivers on a spec, and cover all its behaviour, as the
+  `spec-driven-development` spec is enhanced to ask.
 - Must success be shown on a source other than this repository too?
 - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) calls the skills parts
   to use or cherry-pick. Its list of what they help with doesn't include making
@@ -123,7 +126,7 @@ installs. One change has run end to end from a cherry-picked repository.
 ## Work
 
 - [ ] **W7 Checking it's ready:** `cherry-pick ready` reports each area of a
-      repository that no spec covers.
+      repository that no active spec covers.
 
 - [ ] **W3 Choosing:** the `cherry-pick` skill takes a source repository and
       your choice from it. It lists the uncovered areas and what relies on what,
