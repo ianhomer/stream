@@ -38,8 +38,8 @@ Cutting them down by hand is slow, and the result falls behind.
   `cherry-pick`. It checks whether the specs completely specify the repository.
 - `ready` checks the same sources as `cherry-pick`: the repository you're in, a
   local path or a URL.
-- An active spec has to ask for all behaviour: everything the repository does
-  for its user, in code, skills and agents.
+- An area is covered only where an active spec asks for its behaviour:
+  everything the repository does for its user, in code, skills and agents.
 - It tells you each area that no active spec covers. That includes files that no
   spec accounts for, such as CI workflows or a license.
 - Gaps don't stop you cherry-picking. `cherry-pick` lists the uncovered areas,
@@ -52,8 +52,7 @@ Cutting them down by hand is slow, and the result falls behind.
   specs but one, or three of them without one guardrail.
 - You can't choose a spec that isn't started, is only partly met or is retired.
   The source's guide says how its specs' formats and statuses are told apart.
-- Specs are organised to mirror the skills. So you can name a single skill to
-  take, where its purpose delivers on a spec.
+- Where a skill's purpose delivers on a spec, you can name that skill to take.
 - Where your choice doesn't hang together, it says what relies on what. That is,
   a chosen spec, guardrail or decision relies on one that you left out.
 - You then choose for each: add it back, or drop the behaviour that relies on
@@ -66,6 +65,7 @@ Cutting them down by hand is slow, and the result falls behind.
   - the chosen specs, guardrails and decisions
   - what the source repository has that they need, such as skills, agents,
     scripts and an installer
+  - the uncovered areas you chose
   - their tests and lint, where the source has them
   - a README
   - a record of the source and your choices, for later runs
