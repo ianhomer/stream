@@ -113,7 +113,7 @@ These decisions say why it works this way:
 - [STR027](../../decisions/STR027-protect-workflows-only-when-asked.md):
   workflows are protected only when asked.
 
-[Repository checks](repository-checks.md) covers reporting on the setup.
+[Health checks](health-checks.md) covers reporting on the setup.
 
 ## Out of scope
 

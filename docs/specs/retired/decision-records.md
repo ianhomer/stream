@@ -4,7 +4,7 @@ status: retired
 date: 2026-12-25
 scope:
   - docs/decisions/**
-  - docs/specs/active/repository-checks.md
+  - docs/specs/active/health-checks.md
   - docs/specs/active/review-trust.md
   - AGENTS.md
   - .agents/skills/**

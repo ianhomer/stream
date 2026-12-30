@@ -12,7 +12,7 @@ tags: [skills, check, github, portability]
 # Check the stream setup through check, where stream is installed
 
 This choice still holds, but never needed a record. Its reason is now in
-[repository-checks](../../specs/active/repository-checks.md).
+[health-checks](../../specs/active/health-checks.md).
 
 ## Context
 

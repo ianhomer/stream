@@ -1,5 +1,5 @@
 ---
-id: repository-checks
+id: health-checks
 status: active
 date: 2026-12-25
 scope:
@@ -75,6 +75,7 @@ tell by eye what's missing.
 ## Out of scope
 
 - Changing GitHub settings, which are the user's to change.
+- Making the changes it recommends.
 - Reviewing a particular change.
 - How an exemption, or a repository's own rule, is made and accepted, which
   [guidelines](guidelines.md) covers.
