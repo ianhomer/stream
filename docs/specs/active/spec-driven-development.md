@@ -1,6 +1,6 @@
 ---
 id: spec-driven-development
-status: wip
+status: active
 date: 2026-12-25
 scope:
   - docs/specs/**
@@ -133,11 +133,3 @@ A new session builds what was agreed, without being told it again.
 
 What a repository does can be covered by specs, all at once or an area at a
 time, so a review can say when a change goes against it.
-
-## Work
-
-- [ ] **W1 Backfill specs:** add the `backfill-specs` skill, which finds what a
-      repository, or one area of it, does that no spec covers, and writes or
-      extends specs for it. Update the [specs guide](../README.md), which says a
-      new spec starts as a want, to allow an `active` one for what's already
-      built.

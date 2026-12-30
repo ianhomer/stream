@@ -19,8 +19,9 @@ its own folder:
 | `active`  | `active/`  | Met                                          | Yes   |
 | `retired` | `retired/` | Replaced, or no longer wanted                | No    |
 
-A new spec starts as a [want](#wants). When its status changes, move it to the
-matching folder.
+A new spec starts as a [want](#wants). One for what's already built can start as
+`active`, and is agreed by approving its pull request. When a spec's status
+changes, move it to the matching folder.
 
 ## Finding specs
 
