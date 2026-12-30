@@ -93,14 +93,21 @@ wanted, so a change can break or remove it.
 - You can have specs written for what a repository does that no spec covers, so
   that its specs can be made complete. That's everything it does for its user,
   in code, skills and agents.
+- For this, only a `wip` or `active` spec covers behaviour. What only a `want`
+  or `retired` spec describes is uncovered.
 - A skill of its own, `backfill-specs`, does that. It's for occasional use: it
   runs only when you ask for it, and is no part of day-to-day development.
 - It's installed in manual mode too.
 - It works on a repository with no specs, when you ask for it there.
+- In a repository with no specs, they always go in `docs/specs`. A first pull
+  request adds that location to `AGENTS.md`, before any pull request for a spec.
 - Before it writes anything, it shows you the areas that no spec covers and the
-  specs it proposes, and you choose.
+  specs it proposes, and you choose. Where a `want` or `retired` spec overlaps
+  an area, it names that spec, so you don't bring back something retired by
+  accident.
 - It asks you about any behaviour that looks like a bug, and leaves that out of
-  requirements until you answer. It never fixes code.
+  requirements until you answer. If you say it's a bug, it stays out of the
+  spec. It never fixes code.
 - Where an existing spec's stated need already covers the gap, and only a
   handful of requirements are missing, it adds them to that spec. Otherwise it
   writes a new spec.
