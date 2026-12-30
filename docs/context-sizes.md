@@ -63,7 +63,7 @@ otherwise.
 | Skill              | Case                                          | Files |  Bytes | Tokens (est.) |
 | ------------------ | --------------------------------------------- | ----: | -----: | ------------: |
 | `stream`           | Ordinary change                               |     2 | 16,415 |         4,104 |
-| `stream`           | Spec work, readiness check included           |     5 | 24,869 |         6,217 |
+| `stream`           | Spec work, readiness check included           |     5 | 25,117 |         6,279 |
 | `stream`           | "do 5 mini"                                   |     8 | 38,701 |         9,675 |
 | `stream`           | Continue a PR                                 |     3 | 18,924 |         4,731 |
 | `implement-change` | Ordinary change                               |     7 | 19,101 |         4,775 |
@@ -95,9 +95,9 @@ otherwise.
 
 | What                                    | Files |   Bytes | Tokens (est.) |
 | --------------------------------------- | ----: | ------: | ------------: |
-| Skill Markdown, in `.agents/skills/`    |    42 | 155,828 |        38,957 |
+| Skill Markdown, in `.agents/skills/`    |    42 | 156,076 |        39,019 |
 | Agent definitions, in `.claude/agents/` |     3 |   2,553 |           638 |
-| Both                                    |    45 | 158,381 |        39,595 |
+| Both                                    |    45 | 158,629 |        39,657 |
 
 ## Each file
 
@@ -144,7 +144,7 @@ otherwise.
 | `.agents/skills/stream/picked.md`                     |  4,495 |         1,124 |
 | `.agents/skills/stream/ready.md`                      |  2,807 |           702 |
 | `.agents/skills/stream/review.md`                     |  2,047 |           512 |
-| `.agents/skills/stream/spec.md`                       |  4,768 |         1,192 |
+| `.agents/skills/stream/spec.md`                       |  5,016 |         1,254 |
 | `.claude/agents/change-implementer.md`                |    903 |           226 |
 | `.claude/agents/findings-fixer.md`                    |    649 |           162 |
 | `.claude/agents/pr-reviewer.md`                       |  1,001 |           250 |

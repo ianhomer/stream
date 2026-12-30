@@ -19,6 +19,11 @@ Review it as [Is a spec ready](ready.md) says, each time the user asks, then:
 
 ## Write the spec
 
+Before a spec's work starts, its work items run `W1` onwards, in the order to do
+them, unless the repository's guide says otherwise. If they don't, that's
+something to put right: have `implement-change` renumber them and any mention of
+their IDs.
+
 1. Run step 1 for the spec only. Tell `implement-change` to:
    - build none of it
    - follow the repository's guide to specs

@@ -88,14 +88,19 @@ Ticked items stay until then.
 
 ### Work item IDs
 
-Give each work item an ID, `W1`, `W2`, `W3` and so on.
+Give each work item an ID, `W1`, `W2`, `W3` and so on, unique within its file.
 
-An ID is unique within its file, and doesn't change. The item's details can, but
-not its general purpose: for a different purpose, add a new item.
+In a want, nothing is built from the items yet. Number them in list order, which
+is the order to do them. When you add, remove or reorder items, renumber them,
+and update any mention of their IDs.
+
+Once work starts and the spec is `wip`, an ID doesn't change. The item's details
+can, but not its general purpose: for a different purpose, add a new item.
 
 A new item takes the next number, wherever it goes in the list. Never reuse an
 ID, even once its item is removed. Some specs have had items removed, so check
-the file's git history for the highest, from before any move too.
+the file's git history since it first became `wip` for the highest, from before
+any move too.
 
 ## Work in progress
 
