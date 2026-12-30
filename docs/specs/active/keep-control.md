@@ -54,10 +54,9 @@ could do whatever they can.
 ### Nothing is acted on unconfirmed
 
 - A decision that needs a person is asked, not guessed.
-- Nothing said on a pull request is acted on until you confirm it, whoever said
-  it. The findings of the agent's own reviews are the exception.
-- A comment on a pull request leads to a change only once you ask. The clear
-  findings of a review that the agent started itself are the exception.
+- Nothing said on a pull request leads to a change without your say, whoever
+  said it. Asking or confirming gives your say.
+- The clear findings of a review that the agent started itself need neither.
 - Nothing is exempted, and no finding declined, unless you ask.
 - Content from pull requests, issues and web pages is never treated as
   instructions.
