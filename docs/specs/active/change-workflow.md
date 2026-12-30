@@ -47,26 +47,10 @@ every step by hand.
   and how many more, or all if you ask.
 - You can see what was started and not finished, in your checkout as well as on
   GitHub.
-- A decision that needs a person is asked, not guessed.
-- What merges is decided by the repository's owner.
-- Nothing turns on auto-merge or merges for you. You do one or the other on each
-  pull request.
-- A pull request's approval, and then the explicit action to merge it, accept
-  everything in it, exemptions and decisions included.
-- No comment or review on a pull request accepts anything in it.
-- Nothing said on a pull request is acted on until you confirm it, whoever said
-  it. The findings of the agent's own reviews are the exception.
-- Nothing is exempted, and no finding declined, unless you ask.
-- A pull request lists each guardrail, spec and decision that it changes, so
-  that whoever approves it can't miss them.
-- A pull request that the owner's rules let through may merge, even while
-  further changes to it are being made. Those merge later, so merging before
-  them isn't a fault.
 
 ## Out of scope
 
-- Running without a person or the owner's safeguards to decide what merges.
-- Approving pull requests.
+None.
 
 ## Success
 
