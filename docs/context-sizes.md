@@ -62,10 +62,10 @@ otherwise.
 
 | Skill              | Case                                          | Files |  Bytes | Tokens (est.) |
 | ------------------ | --------------------------------------------- | ----: | -----: | ------------: |
-| `stream`           | Ordinary change                               |     2 | 16,414 |         4,104 |
-| `stream`           | Spec work, readiness check included           |     5 | 24,868 |         6,217 |
-| `stream`           | "do 5 mini"                                   |     8 | 38,700 |         9,675 |
-| `stream`           | Continue a PR                                 |     3 | 18,923 |         4,731 |
+| `stream`           | Ordinary change                               |     2 | 16,415 |         4,104 |
+| `stream`           | Spec work, readiness check included           |     5 | 25,117 |         6,279 |
+| `stream`           | "do 5 mini"                                   |     8 | 38,701 |         9,675 |
+| `stream`           | Continue a PR                                 |     3 | 18,924 |         4,731 |
 | `implement-change` | Ordinary change                               |     7 | 19,101 |         4,775 |
 | `implement-change` | Follow-up to an open PR                       |     9 | 22,237 |         5,559 |
 | `implement-change` | Fixing a point from `check`                   |     8 | 20,999 |         5,250 |
@@ -79,29 +79,29 @@ otherwise.
 | `review-pr`        | A guide breach with no exemption entry        |     5 | 18,952 |         4,738 |
 | `review-pr`        | A PR that makes an exemption                  |     6 | 23,533 |         5,883 |
 | `review-pr`        | Records kept                                  |     6 | 25,504 |         6,376 |
-| `address-findings` | Ordinary run                                  |    10 | 27,479 |         6,870 |
-| `address-findings` | Declining a guide breach                      |    11 | 32,060 |         8,015 |
-| `address-findings` | Records kept                                  |    13 | 37,625 |         9,406 |
+| `address-findings` | Ordinary run                                  |    10 | 27,507 |         6,877 |
+| `address-findings` | Declining a guide breach                      |    11 | 32,088 |         8,022 |
+| `address-findings` | Records kept                                  |    13 | 37,653 |         9,413 |
 | `check`            | `check open`                                  |     3 | 14,589 |         3,647 |
 | `check`            | `check next`                                  |     4 | 16,876 |         4,219 |
 | `check`            | `check mini`                                  |     5 | 17,791 |         4,448 |
-| `check`            | `check stream`                                |     3 | 19,659 |         4,915 |
-| `check`            | Plain `check`                                 |    13 | 38,837 |         9,709 |
-| `check`            | Plain `check`, records kept                   |    15 | 46,017 |        11,504 |
+| `check`            | `check stream`                                |     3 | 19,835 |         4,959 |
+| `check`            | Plain `check`                                 |    13 | 39,013 |         9,753 |
+| `check`            | Plain `check`, records kept                   |    15 | 46,193 |        11,548 |
 
 ## Totals
 
 | What                                    | Files |   Bytes | Tokens (est.) |
 | --------------------------------------- | ----: | ------: | ------------: |
-| Skill Markdown, in `.agents/skills/`    |    40 | 148,070 |        37,018 |
+| Skill Markdown, in `.agents/skills/`    |    40 | 148,523 |        37,131 |
 | Agent definitions, in `.claude/agents/` |     3 |   2,553 |           638 |
-| Both                                    |    43 | 150,623 |        37,656 |
+| Both                                    |    43 | 151,076 |        37,769 |
 
 ## Each file
 
 | File                                                  |  Bytes | Tokens (est.) |
 | ----------------------------------------------------- | -----: | ------------: |
-| `.agents/skills/address-findings/SKILL.md`            | 11,976 |         2,994 |
+| `.agents/skills/address-findings/SKILL.md`            | 12,004 |         3,001 |
 | `.agents/skills/address-findings/decision-records.md` |  2,180 |           545 |
 | `.agents/skills/check/SKILL.md`                       | 10,185 |         2,546 |
 | `.agents/skills/check/alignment.md`                   |  3,645 |           911 |
@@ -135,12 +135,12 @@ otherwise.
 | `.agents/skills/review-pr/decision-records.md`        |  3,185 |           796 |
 | `.agents/skills/review-pr/exemptions.md`              |  2,745 |           686 |
 | `.agents/skills/review-pr/re-review.md`               |  4,570 |         1,142 |
-| `.agents/skills/stream/SKILL.md`                      | 14,367 |         3,592 |
-| `.agents/skills/stream/healthcheck.md`                |  8,595 |         2,149 |
+| `.agents/skills/stream/SKILL.md`                      | 14,368 |         3,592 |
+| `.agents/skills/stream/healthcheck.md`                |  8,771 |         2,193 |
 | `.agents/skills/stream/picked.md`                     |  4,495 |         1,124 |
 | `.agents/skills/stream/ready.md`                      |  2,807 |           702 |
 | `.agents/skills/stream/review.md`                     |  2,047 |           512 |
-| `.agents/skills/stream/spec.md`                       |  4,768 |         1,192 |
+| `.agents/skills/stream/spec.md`                       |  5,016 |         1,254 |
 | `.claude/agents/change-implementer.md`                |    903 |           226 |
 | `.claude/agents/findings-fixer.md`                    |    649 |           162 |
 | `.claude/agents/pr-reviewer.md`                       |  1,001 |           250 |
