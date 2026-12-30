@@ -30,5 +30,6 @@ Then give it these sections, under a title that states the decision, written as
 - **Consequences:** what follows from it, good and bad.
 - **Rejected alternatives:** what else we considered, and why not.
 
-Where a record lists work items, give them IDs as
-[specs do](../specs/README.md#work-item-ids), unique within the record.
+Where a record lists work items, give them IDs that are unique within the record
+and don't change, as
+[a `wip` spec does](../specs/README.md#work-item-ids).
