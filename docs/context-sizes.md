@@ -82,8 +82,6 @@ otherwise.
 | `address-findings` | Ordinary run                                  |    10 | 27,507 |         6,877 |
 | `address-findings` | Declining a guide breach                      |    11 | 32,088 |         8,022 |
 | `address-findings` | Records kept                                  |    13 | 37,653 |         9,413 |
-| `backfill-specs`   | Ordinary run                                  |     6 | 16,114 |         4,028 |
-| `backfill-specs`   | No guide to specs                             |     7 | 16,762 |         4,190 |
 | `check`            | `check open`                                  |     3 | 14,589 |         3,647 |
 | `check`            | `check next`                                  |     4 | 16,876 |         4,219 |
 | `check`            | `check mini`                                  |     5 | 17,791 |         4,448 |
@@ -95,9 +93,9 @@ otherwise.
 
 | What                                    | Files |   Bytes | Tokens (est.) |
 | --------------------------------------- | ----: | ------: | ------------: |
-| Skill Markdown, in `.agents/skills/`    |    42 | 156,076 |        39,019 |
+| Skill Markdown, in `.agents/skills/`    |    40 | 148,523 |        37,131 |
 | Agent definitions, in `.claude/agents/` |     3 |   2,553 |           638 |
-| Both                                    |    45 | 158,629 |        39,657 |
+| Both                                    |    43 | 151,076 |        37,769 |
 
 ## Each file
 
@@ -105,8 +103,6 @@ otherwise.
 | ----------------------------------------------------- | -----: | ------------: |
 | `.agents/skills/address-findings/SKILL.md`            | 12,004 |         3,001 |
 | `.agents/skills/address-findings/decision-records.md` |  2,180 |           545 |
-| `.agents/skills/backfill-specs/SKILL.md`              |  6,905 |         1,726 |
-| `.agents/skills/backfill-specs/format.md`             |    648 |           162 |
 | `.agents/skills/check/SKILL.md`                       | 10,185 |         2,546 |
 | `.agents/skills/check/alignment.md`                   |  3,645 |           911 |
 | `.agents/skills/check/decision-records.md`            |  1,068 |           267 |
