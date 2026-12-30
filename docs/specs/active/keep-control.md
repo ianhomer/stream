@@ -14,6 +14,7 @@ scope:
   - packages/stream/owners.py
   - packages/stream/pr_*.py
   - packages/stream/refused_push.py
+  - packages/stream/status.py
   - packages/stream/who_wrote.py
   - docs/github-app.md
   - REVIEW.md
