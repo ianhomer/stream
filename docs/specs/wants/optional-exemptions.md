@@ -69,7 +69,7 @@ A change to the exemption process is made in one place.
   people could get different verdicts on the same pull request. Should a
   repository be able to say for itself?
 - [Guidelines](../active/guidelines.md),
-  [change workflow](../active/change-workflow.md) and
+  [track work](../active/track-work.md) and
   [keep control](../active/keep-control.md) say that you can ask for an
   exemption. Agree that they'll say "where exemptions are allowed" once this is
   built.

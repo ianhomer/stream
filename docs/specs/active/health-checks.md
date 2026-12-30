@@ -80,7 +80,7 @@ tell by eye what's missing.
 - How an exemption, or a repository's own rule, is made and accepted, which
   [guidelines](guidelines.md) covers.
 - What's reported of the work in flight, unfinished work and decisions, which
-  [change workflow](change-workflow.md) covers, apart from how many are listed.
+  [track work](track-work.md) covers, apart from how many are listed.
 
 ## Success
 
