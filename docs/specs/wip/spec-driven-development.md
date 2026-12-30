@@ -1,11 +1,12 @@
 ---
 id: spec-driven-development
-status: active
+status: wip
 date: 2026-12-25
 scope:
   - docs/specs/**
   - AGENTS.md
   - .agents/skills/check/**
+  - .agents/skills/complete-specs/**
   - .agents/skills/implement-change/**
   - .agents/skills/review-pr/**
   - .agents/skills/stream/**
@@ -19,6 +20,9 @@ tags: [specs, process, skills, check]
 A developer working with agents explains what they want, and why, in a
 conversation. The next session doesn't have it, so an agent can build something
 that wasn't wanted, or that was ruled out.
+
+What was built without a spec has the same problem. Nothing says that it's
+wanted, so a change can break or remove it.
 
 ## Requirements
 
@@ -86,15 +90,25 @@ that wasn't wanted, or that was ruled out.
 - A spec is vague where two people could build different things from it, or
   couldn't agree on whether it's met.
 - A repository without specs works as it does now.
+- You can have specs written for what a repository does that no spec covers, so
+  that its specs can be made complete.
+- A skill of its own does that. It's for occasional use: it runs only when you
+  ask for it, and is no part of day-to-day development.
+- Where an existing spec covers the area, and only a handful of requirements are
+  missing, the skill adds them to that spec. Otherwise it writes a new spec.
 
 ## Out of scope
 
 - Tracking tasks, priorities or dates, beyond the sequence of a spec's work.
 - Requiring a repository to keep specs.
-- Writing specs for what's already built.
 - Rewriting specs unasked.
 - Proving that the code meets a spec.
 
 ## Success
 
 A new session builds what was agreed, without being told it again.
+
+## Work
+
+- [ ] **W1 Complete the specs:** add the skill that finds what a repository does
+      that no spec covers, and writes or extends specs for it.
