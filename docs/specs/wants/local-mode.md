@@ -160,6 +160,8 @@ and what's still open. Nothing has left your machine.
 - [Ship change](../active/ship-change.md) says asking for a change is enough to
   get a pull request, and where worktrees go. It needs changing to allow for
   local mode and the state folder.
+- [Do work](../active/do-work.md) says the changes you ask for by number come in
+  pull requests. It needs changing to allow for local mode.
 - [Trust the review](../active/review-trust.md) says a review judges by the
   guides as `origin` has them, and speaks of pull requests. It needs changing to
   allow for local mode.
