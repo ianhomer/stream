@@ -4,7 +4,7 @@ status: active
 date: 2026-12-30
 scope:
   - docs/decisions/**
-  - docs/specs/active/repository-checks.md
+  - docs/specs/active/health-checks.md
   - docs/specs/active/review-trust.md
   - AGENTS.md
   - GUARDRAILS.md
@@ -120,8 +120,8 @@ in records.
 
 ### Making and accepting an exemption
 
-- An exemption from any of what [repository checks](repository-checks.md) cover,
-  a guardrail included, is made only where the user asks. None covers needing no
+- An exemption from any of what [health checks](health-checks.md) cover, a
+  guardrail included, is made only where the user asks. None covers needing no
   check or approval to merge, which those checks always fail. An exemption isn't
   an end state: it says whether what it covers will be fixed later, or the rule
   will be changed.
@@ -176,8 +176,8 @@ change doesn't normally need one. In doubt, there's no record, and the
 description names the choice so that you can ask for one.
 
 Your word wins, whether you ask for a record or go without. An exemption or rule
-that [repository checks](repository-checks.md) has recorded as a decision
-doesn't have to pass this test.
+that [health checks](health-checks.md) has recorded as a decision doesn't have
+to pass this test.
 
 ### Statuses and the archive
 
