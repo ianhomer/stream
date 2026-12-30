@@ -24,10 +24,11 @@ only through these scripts, never `gh`.
 
 ## Area
 
-An area named with the request, such as a folder or a feature, limits the work:
-look only there for what no spec covers, and write or extend specs only for
-that. Read outside it only to understand it, and to find the specs that cover
-it. Without an area, cover the whole repository. Ask if the area isn't clear.
+An area named with the request, such as a folder or a feature, limits the work.
+Look only there for what no spec covers, and propose specs only for that. Read
+outside it only to understand it, and to find the specs that cover it.
+
+Without an area, cover the whole repository. Ask if the area isn't clear.
 
 ## 1. Find the specs
 
@@ -43,12 +44,14 @@ Run `git fetch origin`. Read all of the repository from `origin/<default>`, with
 
 2. **Which ones cover:** only a `wip` or `active` spec covers behaviour, or the
    guide's equivalents. What only a `want` or `retired` spec describes is
-   uncovered. Where there's no guide, a spec covers unless it says it isn't
-   agreed or is retired.
+   uncovered.
+
+   Where there's no guide, a spec covers unless it says it isn't agreed or is
+   retired.
 3. **Specs in open PRs:** list them with
    `python3 <skill-dir>/../check/status.py`, and each one's files and branch
    with `python3 <skill-dir>/../common/pr-data.py <pr>`. They cover nothing yet,
-   but don't propose what one already writes. Name the PR instead.
+   but name the PR rather than propose what it already writes.
 
    Note a PR that adds where specs are to `AGENTS.md`, too.
 
@@ -64,7 +67,7 @@ guides show it, not by file. How it's done inside isn't behaviour.
 Compare each with the requirements of the specs that cover. A `scope` that
 matches its path, or a matching title, doesn't show that it's covered.
 
-Note any behaviour that looks like a bug, such as one that goes against a guide,
+Note any behaviour that looks like a bug. For example, it goes against a guide,
 a test's name, a guardrail or the rest of the code.
 
 Keep a secret or a vulnerability out of every spec and change that you propose.
@@ -77,8 +80,8 @@ Tell the user about it instead.
 Group what's uncovered into areas, and give each a proposed spec:
 
 - **Extend** an existing `wip` or `active` spec, where its stated need already
-  covers the gap and only a handful of requirements are missing, about five or
-  fewer.
+  covers the gap. Only do so for a handful of missing requirements, about five
+  or fewer.
 - **Write a new spec** otherwise.
 
 Never add to a `want` or `retired` spec.
@@ -91,8 +94,10 @@ Show the areas that no spec covers, and for each:
   user doesn't bring back something retired by accident
 
 Then list what looks like a bug, with `file:line`, and ask about each. Ask which
-specs to write, then wait for the answers. Say if there's nothing uncovered, and
-stop. Say what you didn't look at.
+specs to write, then wait for the answers.
+
+If there's nothing uncovered, say so and stop. Either way, say what you didn't
+look at.
 
 Behaviour that may be a bug stays out of requirements until the user answers. If
 they say it's a bug, it stays out of the spec. Ask in the same way about one you

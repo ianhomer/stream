@@ -66,8 +66,9 @@ None is needed to start.
 
 `/backfill-specs` is for occasional use, and runs only when you ask. It shows
 you what no spec covers, and sets out a change for each spec that you choose.
-`stream` makes and reviews each one. It's installed in manual mode too, where
-you ask for each change and its review.
+`stream` makes and reviews each one.
+
+It's installed in manual mode too, where you ask for each change and its review.
 
 If your `AGENTS.md` says where your specs are, asking for something substantial
 and new gets you a pull request for its spec first. You can choose to go
