@@ -49,11 +49,12 @@ login. You also want to know what happens when GitHub refuses its push.
 
 ### Refused pushes
 
-- When a push is refused for lack of permission, the agent doesn't try another
-  remote, login or token. It says why the push was refused.
-- With protection on:
+- When a push of a new change, or of fixes for review findings, is refused for
+  lack of permission, the agent doesn't try another remote, login or token. It
+  says why the push was refused.
+- With protection on, when such a push is refused:
   - the agent doesn't suggest granting the app permission to change workflows
-  - it hands a push that was refused for lack of permission to you
+  - it hands the push to you
   - you can inspect what you're about to push without relying on the agent
   - the agent carries on once you've pushed
 
@@ -76,6 +77,6 @@ on the setup.
 
 ## Success
 
-In a session set up for it, what the agent does with `gh` is done as your app,
-or fails. When GitHub refuses a push, you know why, and the agent hasn't found
-another way to make it.
+In a session set up for it, what the agent does with `gh` on github.com is done
+as your app, or fails. When GitHub refuses such a push, you know why, and the
+agent hasn't found another way to make it.
