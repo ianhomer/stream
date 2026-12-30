@@ -21,7 +21,7 @@ verified, without disturbing that work.
 
 ## Requirements
 
-- Asking for a change is enough to get a pull request for it.
+- Asking for a change is enough to get a pull request.
 - Each pull request does one thing, on its own branch. Only tiny changes may
   share one, including those of a number you ask for.
 - Work on one change doesn't disturb another, or the main checkout.
