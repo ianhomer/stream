@@ -12,7 +12,7 @@ tags: [agents, harness, github]
 # Don't start the agent from the GitHub App script
 
 This choice still holds, but never needed a record. Its reason is now in
-[reusable-skills](../../specs/active/reusable-skills.md) and
+[share-skills](../../specs/active/share-skills.md) and
 [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent).
 
 ## Context

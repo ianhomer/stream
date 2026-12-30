@@ -1,5 +1,5 @@
 ---
-id: reusable-skills
+id: share-skills
 status: active
 date: 2026-12-25
 scope:
