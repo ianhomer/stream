@@ -30,6 +30,10 @@ before the steps below.
    it isn't `<default>`. In its [description](pr-description.md), link the
    merged PR.
 
+   If the push is refused for lack of permission, follow
+   [When you can't push](#when-you-cant-push). Open the PR only once the branch
+   is on the remote.
+
 Tell the user, and give both PRs.
 
 ## When you can't push

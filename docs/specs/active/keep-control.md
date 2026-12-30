@@ -90,10 +90,9 @@ could do whatever they can.
 
 ### Refused pushes
 
-- When a push of a new change, or of fixes for review findings, is refused for
-  lack of permission, the agent doesn't try another remote, login or token. It
-  says why the push was refused.
-- With protection on, when such a push is refused:
+- When a push is refused for lack of permission, the agent doesn't try another
+  remote, login or token. It says why the push was refused.
+- With protection on, when a push is refused:
   - the agent doesn't suggest granting the app permission to change workflows
   - it hands the push to you
   - you can inspect what you're about to push without relying on the agent
@@ -132,4 +131,5 @@ These decisions say why it works this way:
 
 In a repository and session set up for it, an agent that isn't trying to act as
 you can't merge without your approval. What it does with `gh` on github.com is
-done as your app, or fails. When GitHub refuses such a push, you know why.
+done as your app, or fails. When a push is refused for lack of permission, you
+know why.
