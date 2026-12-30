@@ -97,6 +97,9 @@ wanted, so a change can break or remove it.
   or `retired` spec describes is uncovered.
 - A skill of its own, `backfill-specs`, does that. It's for occasional use: it
   runs only when you ask for it, and is no part of day-to-day development.
+- You can ask it to backfill one area of the repository. It then looks only
+  there for what no spec covers, and writes or extends specs only for that.
+  Without an area, it covers the whole repository.
 - It's installed in manual mode too.
 - It works on a repository with no specs, when you ask for it there.
 - In a repository with no specs, they always go in `docs/specs`. A first pull
@@ -127,12 +130,13 @@ wanted, so a change can break or remove it.
 
 A new session builds what was agreed, without being told it again.
 
-What a repository does is covered by a spec, so a review can say when a change
-goes against it.
+What a repository does can be covered by specs, all at once or an area at a
+time, so a review can say when a change goes against it.
 
 ## Work
 
-- [ ] **W1 Complete the specs:** add the `backfill-specs` skill, which finds
-      what a repository does that no spec covers, and writes or extends specs
-      for it. Update the [specs guide](../README.md), which says a new spec
-      starts as a want, to allow an `active` one for what's already built.
+- [ ] **W1 Backfill specs:** add the `backfill-specs` skill, which finds what a
+      repository, or one area of it, does that no spec covers, and writes or
+      extends specs for it. Update the [specs guide](../README.md), which says a
+      new spec starts as a want, to allow an `active` one for what's already
+      built.
