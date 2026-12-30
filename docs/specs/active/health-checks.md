@@ -69,8 +69,7 @@ tell by eye what's missing.
 - A point that's fixed isn't raised again. One with an exemption recorded for
   good is listed as an exemption, not a failure, until it's fixed or the rule is
   changed.
-- An exemption never changes the rule itself. Needing no check or approval to
-  merge stays a failure.
+- An exemption never changes the rule itself.
 
 ## Out of scope
 

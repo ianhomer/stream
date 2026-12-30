@@ -27,8 +27,8 @@ agent took.
 - You can see the work in flight, and what needs you.
 - You can ask where a pull request is up to and have it carried on. An example
   is after you decline a finding or ask for an exemption.
-- You can see every decision that's waiting to be made or accepted: the top five
-  and how many more, or all if you ask.
+- You can see every decision that's waiting to be made or accepted.
+  [Health checks](health-checks.md) says how many are listed.
 - You can see what was started and not finished, in your checkout as well as on
   GitHub.
 - You can see the steps taken, on which repository and pull request, and whether

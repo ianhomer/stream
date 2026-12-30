@@ -66,8 +66,9 @@ These come from our [guardrails](../../../GUARDRAILS.md) and
 not loosen them, or any other limit the skills have, such as a review running no
 command:
 
-- A review takes the decisions, and the guidance about them, from the default
-  branch. The one exception is [a reversal that you asked for](#reversals).
+- [Review-trust](review-trust.md)'s default-branch rule holds for decisions and
+  the guidance about them. The one exception is
+  [a reversal that you asked for](#reversals).
 - What a pull request proposes doesn't count until it's merged.
 - An agent ends a decision only where you ask, whether by replacing it, dropping
   it or marking it `not-needed`. The one exception is a
@@ -76,14 +77,8 @@ command:
 
 ### Reversals
 
-A review passes a change that goes against a decision or ends it, for that
-decision alone, where all of these hold:
-
-- the pull request ends that decision, in the repository's way
-- its description says that you asked
-- its branch is in the repository itself, not a fork
-
-The review lists each reversal at the top, so that whoever approves sees it.
+[Review-trust](review-trust.md) says when a review passes a change that goes
+against a decision or ends it, and where it lists each reversal.
 
 ### Fixed exemptions
 
@@ -102,29 +97,11 @@ It has no end, so ending it still needs you to ask.
 
 ### Exemptions
 
-Where to record a lasting exemption from a guide other than the guardrails
-depends on the repository:
-
-- **Where records are kept in the repository:** in a decision record, as now,
-  unless its guidance says otherwise.
-- **Everywhere else:** in the guide that it's from. If the rule comes from a
-  check's standard and the repository has no guide on it, such as no
-  `TESTING.md`, it goes in `AGENTS.md`.
-
-The same goes for a repository's own rule in place of one in a check's standard.
-
-Wherever it goes, it says what a record would have to, and a review or check
-accepts it on the same conditions. If a repository starts keeping records later,
-what's already in its guides or `AGENTS.md` still counts, and only new ones go
-in records.
-
-### Making and accepting an exemption
-
 - An exemption from any of what [health checks](health-checks.md) cover, a
-  guardrail included, is made only where the user asks. None covers needing no
-  check or approval to merge, which those checks always fail. An exemption isn't
-  an end state: it says whether what it covers will be fixed later, or the rule
-  will be changed.
+  guardrail included, is made only where the user asks. An exemption isn't an
+  end state: it says whether what it covers will be fixed later, or the rule
+  will be changed. [Health checks](health-checks.md) says which failure no
+  exemption covers.
 - An exemption MUST be recorded: in the pull request if it's for that change
   alone. A long standing or wide ranging one from a guardrail goes under it in
   `GUARDRAILS.md`.
@@ -133,7 +110,8 @@ in records.
   for a rule that it records in place of one in the check's standard.
   - **Where it does:** in a decision record, unless its guidance says otherwise.
   - **Everywhere else:** in the guide that it's from. If a rule of the check's
-    standard has no guide in the repository, it goes in `AGENTS.md`.
+    standard has no guide in the repository, such as no `TESTING.md`, it goes in
+    `AGENTS.md`.
 - If a repository starts keeping decision records later, those already in its
   guides or `AGENTS.md` still count. Only new ones go in decision records.
 - Whoever writes such an exemption says which rule it's from, where it applies,
@@ -146,12 +124,11 @@ in records.
     a guide or `AGENTS.md`, it's marked as an exemption.
   - **A rule in place of one in the standard:** it says which rule it replaces
     and what's done instead.
-- Nobody is told to start keeping decision records, even to record an exemption.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
   default branch before the change that needs it can pass review. That change
   links the pull request that records it.
-- A pull request's approval, and then the explicit action to merge it, accept
-  each exemption recorded in it. No comment or review does.
+- [Keep control](keep-control.md#only-you-merge) says what accepts an exemption
+  recorded in a pull request.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 
