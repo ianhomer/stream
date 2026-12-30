@@ -7,15 +7,14 @@ read, and to try their commands, see
 
 ## Regenerate
 
-Regenerate the tables only when someone asks. Otherwise an agent MUST NOT run
-this or edit them, even as part of a change or to fix a review finding.
+Regenerate only when asked, as [AGENTS.md](../AGENTS.md#conventions) says.
 
 ```bash
 make context-sizes
 ```
 
 It rewrites everything between the two `sizes` comments below, from the files in
-your checkout. Out-of-date figures are expected, and aren't a review finding.
+your checkout.
 
 ## How the numbers are calculated
 
