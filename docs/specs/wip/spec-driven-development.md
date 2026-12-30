@@ -102,8 +102,9 @@ wanted, so a change can break or remove it.
   Without an area, it covers the whole repository.
 - It's installed in manual mode too.
 - It works on a repository with no specs, when you ask for it there.
-- In a repository with no specs, they always go in `docs/specs`. A first pull
-  request adds that location to `AGENTS.md`, before any pull request for a spec.
+- In a repository with no specs, and no location for them in `AGENTS.md`, they
+  go in `docs/specs`. A first pull request adds that location to `AGENTS.md`,
+  before any pull request for a spec.
 - Before it writes anything, it shows you the areas that no spec covers and the
   specs it proposes, and you choose. Where a `want` or `retired` spec overlaps
   an area, it names that spec, so you don't bring back something retired by
