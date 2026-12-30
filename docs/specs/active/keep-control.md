@@ -51,7 +51,7 @@ could do whatever they can.
   further changes to it are being made. Those merge later, so merging before
   them isn't a fault.
 
-### Nothing is acted on unconfirmed
+### Changes need your say
 
 - A decision that needs a person is asked, not guessed.
 - Nothing said on a pull request leads to a change without your say, whoever
