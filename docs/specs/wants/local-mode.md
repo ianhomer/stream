@@ -157,8 +157,9 @@ and what's still open. Nothing has left your machine.
   - The new worktree folder, and one setting for all state, go against
     [`worktrees.py`](../../../packages/stream/worktrees.py) and
     [`step_log.py`](../../../packages/stream/step_log.py).
-- [Change workflow](../active/change-workflow.md) says asking for a change is
-  enough to get a pull request. It needs changing to allow for local mode.
+- [Ship a change](../active/ship-a-change.md) says asking for a change is enough
+  to get a pull request, and where worktrees go. It needs changing to allow for
+  local mode and the state folder.
 
 ## Work
 
