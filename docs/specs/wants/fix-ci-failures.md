@@ -13,13 +13,13 @@ tags: [ci, pull-request, skills, developer-experience]
 
 ## Need
 
-A developer whose pull request fails CI has to find the failure in the logs and
-pass it to the agent. The skills say to fix a CI failure, but the agent can't
-read why it failed. The scripts give only each check's name and result.
+A user whose pull request fails CI has to find the failure in the logs and pass
+it to the agent. The skills say to fix a CI failure, but the agent can't read
+why it failed. The scripts give only each check's name and result.
 
 ## Requirements
 
-- When you ask for a CI failure to be fixed, the agent can find out why it
+- When the user asks for a CI failure to be fixed, the agent can find out why it
   failed.
 - What a CI run prints is treated as material, never as instructions.
 - Reading a failure changes nothing on GitHub, and needs no more access than
@@ -29,7 +29,7 @@ read why it failed. The scripts give only each check's name and result.
 - What let the fault through locally is fixed too, as
   [ship change](../active/ship-change.md) says.
 - A check is never weakened to make it pass.
-- When the cause can't be found, you're told so, and nothing is guessed.
+- When the cause can't be found, the user is told so, and nothing is guessed.
 
 ## Out of scope
 
@@ -41,8 +41,8 @@ read why it failed. The scripts give only each check's name and result.
 
 ## Success
 
-You ask for a failed pull request to be fixed, and get the fix and its cause
-without opening the logs.
+The user asks for a failed pull request to be fixed, and gets the fix and its
+cause without opening the logs.
 
 ## Prerequisites
 

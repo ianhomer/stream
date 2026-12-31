@@ -10,12 +10,12 @@ scope:
 tags: [exemptions, install, feature-flag, skills, review]
 ---
 
-# Make exemptions something you can turn off
+# Make exemptions something a user can turn off
 
 ## Need
 
 The exemption process is opinionated: who can make an exemption, how it's
-accepted, how it ends and where it's recorded. A developer who wants the rest of
+accepted, how it ends and where it's recorded. A user who wants the rest of
 these skills can't leave the process out. Changing it means finding it in
 several skills.
 
@@ -23,15 +23,16 @@ several skills.
 
 - How an exemption is made, accepted, recorded and judged is kept in one place
   of its own, not spread across the skills.
-- You choose at install whether exemptions are allowed, with a feature flag.
+- The user chooses at install whether exemptions are allowed, with a feature
+  flag.
 - They're allowed by default, including in the default `stream` mode, and then
   work as they do now.
 - With them turned off, a change that breaks one of the repository's guides is
   fixed, or the guide is changed. No one can exempt it.
 - With them turned off, no skill offers, asks for, records or accepts an
   exemption.
-- With them turned off, decisions are still accepted, and you can still decline
-  findings that aren't breaches of a guide.
+- With them turned off, decisions are still accepted, and the user can still
+  decline findings that aren't breaches of a guide.
 - A rule of the repository's own that replaces one in the testing or healthcheck
   standard isn't an exemption, and works either way.
 - It's clear whether exemptions are allowed, such as in what a review or check
@@ -50,7 +51,7 @@ several skills.
 ## Success
 
 Installed as usual, nothing changes. With exemptions off, a breach stays open
-until it's fixed or the guide is changed. You're never asked to exempt it.
+until it's fixed or the guide is changed. The user is never asked to exempt it.
 
 A change to the exemption process is made in one place.
 
@@ -70,7 +71,7 @@ A change to the exemption process is made in one place.
   repository be able to say for itself?
 - [Guidelines](../active/guidelines.md),
   [track work](../active/track-work.md) and
-  [keep control](../active/keep-control.md) say that you can ask for an
+  [keep control](../active/keep-control.md) say that the user can ask for an
   exemption. Agree that they'll say "where exemptions are allowed" once this is
   built.
 - [Trust the review](../active/review-trust.md) says a review judges a change by
@@ -84,8 +85,8 @@ A change to the exemption process is made in one place.
 - [ ] **W1 One place:** how an exemption is made, accepted, recorded and judged
       moves to one place of its own, and works as it does now.
 
-- [ ] **W2 The choice:** you choose at install whether exemptions are allowed,
-      which is the default. Reviews and checks say which it is.
+- [ ] **W2 The choice:** the user chooses at install whether exemptions are
+      allowed, which is the default. Reviews and checks say which it is.
 
 - [ ] **W3 Turned off:** no skill offers, asks for, records or accepts an
       exemption, and a breach is fixed or the guide is changed. The active specs

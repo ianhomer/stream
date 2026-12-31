@@ -29,7 +29,7 @@ tell by eye what's missing.
   nothing named, it reports everything these requirements ask of it, work in
   flight, unfinished work and waiting decisions included.
 - The same command reports whether these skills are installed and configured,
-  the repository's provider settings included, so that you have only one to
+  the repository's provider settings included, so that the user has only one to
   remember. It does so only where the `stream` skill is installed. Where it
   isn't, asking for that says it isn't available, and a check with nothing named
   leaves it out.
@@ -58,9 +58,9 @@ tell by eye what's missing.
 - A failure is told apart from a recommendation, and nothing unchecked is
   reported as passing.
 - Each failure and recommendation says where the problem is and what to change.
-- Each check lists its top five, or as many as you ask, or all. That includes
-  work in flight, unfinished work and waiting decisions. Open pull requests and
-  unfinished local work each have their own five.
+- Each check lists its top five, or as many as the user asks, or all. That
+  includes work in flight, unfinished work and waiting decisions. Open pull
+  requests and unfinished local work each have their own five.
 - Each list says how many more there are, and how many of those are urgent. The
   limit never makes a failure look like a pass.
 - Each point can be referred to by name.
@@ -73,7 +73,7 @@ tell by eye what's missing.
 
 ## Out of scope
 
-- Changing provider settings, which are the user's to change.
+- Changing provider settings, which are the owner's to change.
 - Making the changes it recommends.
 - Reviewing a particular change.
 - How an exemption, or a repository's own rule, is made and accepted, which

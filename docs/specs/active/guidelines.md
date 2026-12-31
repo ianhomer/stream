@@ -22,9 +22,9 @@ tags: [guidelines, guardrails, decisions, exemptions, skills, check]
 
 ## Need
 
-A developer's guardrails, guides and decisions say how to work in a repository.
-An agent can lose sight of them, or set one aside to get a change through. When
-a change would alter or go against them, you weigh in.
+A repository's guardrails, guides and decisions say how to work in it. An agent
+can lose sight of them, or set one aside to get a change through. When a change
+would alter or go against them, the user weighs in.
 
 Repositories differ in what they keep, so the skills have to fit each one.
 
@@ -68,10 +68,10 @@ command:
 
 - [Review-trust](review-trust.md)'s default-branch rule holds for decisions and
   the guidance about them. The one exception is
-  [a reversal that you asked for](#reversals).
+  [a reversal that the user asked for](#reversals).
 - What a pull request proposes doesn't count until it's merged.
-- An agent ends a decision only where you ask, whether by replacing it, dropping
-  it or marking it `not-needed`. The one exception is a
+- An agent ends a decision only where the user asks, whether by replacing it,
+  dropping it or marking it `not-needed`. The one exception is a
   [fixed exemption](#fixed-exemptions).
 - Where a decision disagrees with a guardrail, the guardrail wins.
 
@@ -82,8 +82,8 @@ against a decision or ends it, and where it lists each reversal.
 
 ### Fixed exemptions
 
-A change may end a decision record that makes an exemption, without you asking,
-where all of these hold:
+A change may end a decision record that makes an exemption, without the user
+asking, where all of these hold:
 
 - the change fixes all that the exemption covers: if only part is fixed, the
   record stays
@@ -93,7 +93,7 @@ where all of these hold:
 
 This isn't a reversal, as the exemption ends the way it said it would. A
 repository's own rule in place of one in a check's standard isn't an exemption.
-It has no end, so ending it still needs you to ask.
+It has no end, so ending it still needs the user to ask.
 
 ### Exemptions
 
@@ -144,17 +144,17 @@ A choice needs one only where all of these hold:
 - **It would get undone:** someone who didn't know the reason would plausibly
   reverse it or work against it.
 - **That would be costly:** it would weaken safety or people's control, break
-  what users rely on, or mean reworking several parts.
+  what people rely on, or mean reworking several parts.
 - **The reason has no better home:** try a guardrail, a spec, a guide, then a
   comment beside the code.
 
 A file format, folder name, default, log level, tool swap or small behaviour
 change doesn't normally need one. In doubt, there's no record, and the
-description names the choice so that you can ask for one.
+description names the choice so that the user can ask for one.
 
-Your word wins, whether you ask for a record or go without. An exemption or rule
-that [health checks](health-checks.md) has recorded as a decision doesn't have
-to pass this test.
+The user's word wins, whether they ask for a record or go without. An exemption
+or rule that [health checks](health-checks.md) has recorded as a decision
+doesn't have to pass this test.
 
 ### Statuses and the archive
 
@@ -189,17 +189,17 @@ to pass this test.
 
 - A change, or a fix for a finding, keeps to the decisions that bind and cover
   it.
-- Where a request goes against one, that part waits until you choose:
+- Where a request goes against one, that part waits until the user chooses:
   - **One-off:** the decision stands. The review still raises a finding, which
-    is yours to decline.
+    is the user's to decline.
   - **Reversal:** a new record replaces the old one, which is marked
     `superseded`. If nothing replaces it, it's marked `deprecated`, with the
     reason.
 - The record of a [fixed exemption](#fixed-exemptions) is marked `deprecated`,
   with the reason.
-- The description says where you chose a one-off or to go without a record, and
-  where you asked to end a decision.
-- Where a decision disagrees with a spec that binds, you're asked.
+- The description says where the user chose a one-off or to go without a record,
+  and where they asked to end a decision.
+- Where a decision disagrees with a spec that binds, the user is asked.
 - A change that makes a record untrue without reversing it, such as by moving a
   file it names, corrects those facts.
 - A `stream` "do N" change can correct a record, but not add or end one.
@@ -214,16 +214,16 @@ to pass this test.
   - it makes a choice that needs a record and has none
   - it makes a record untrue and doesn't correct it
 - A missing record isn't a finding where the review can't tell whether one is
-  needed. Nor is it where the description says that you chose to go without, and
-  the branch isn't from a fork.
-- A finding is open until it's fixed, you decline it, or a change to the
+  needed. Nor is it where the description says that the user chose to go
+  without, and the branch isn't from a fork.
+- A finding is open until it's fixed, the user declines it, or a change to the
   decision that settles it is merged. Declining isn't enough where the change
   also breaches a guardrail or another guide.
 
 ### Checking a repository
 
 `/check alignment` suggests a fix for each decision that's vague, out of date or
-in conflict, and each choice that needs a record and has none. You decide
+in conflict, and each choice that needs a record and has none. The user decides
 whether the record or the code is wrong.
 
 ## In this repository
@@ -248,5 +248,5 @@ These apply here alone:
 ## Success
 
 An agent keeps to a repository's guides and decisions without being told them.
-Each holds until it's changed, or a change is exempted from it, with your say. A
-repository that keeps no decision records isn't asked to start.
+Each holds until it's changed, or a change is exempted from it, with the user's
+say. A repository that keeps no decision records isn't asked to start.

@@ -15,15 +15,15 @@ tags: [pull-request, worktrees, verification, developer-experience]
 
 ## Need
 
-A developer asks agents for changes, often several at once, while other work is
-under way. Each request needs to become a small pull request that's been
-verified, without disturbing that work.
+A user asks agents for changes, often several at once, while other work is under
+way. Each request needs to become a small pull request that's been verified,
+without disturbing that work.
 
 ## Requirements
 
 - Asking for a change is enough to get a pull request.
 - Each pull request does one thing, on its own branch. Only tiny changes may
-  share one, including those of a number you ask for.
+  share one, including those of a number the user asks for.
 - Work on one change doesn't disturb another, or the main checkout.
 - Pushed history isn't rewritten.
 - A pull request can be understood without the conversation that led to it.
@@ -33,13 +33,13 @@ verified, without disturbing that work.
   that CI doesn't fail. When CI does fail, what let the fault through is fixed
   too.
 - Changes and reviews are made in worktrees, in `~/.worktrees/<repo>/` unless
-  you choose otherwise.
-- You can choose another folder with `STREAM_WORKTREES_DIR`. A relative path, or
-  a folder that can't be written to, stops any work that needs a new worktree,
-  and you're told why. No other folder is used instead.
-- When you start a change, the worktrees of changes whose pull requests are
-  merged or closed are removed. Removal is never forced, so one with uncommitted
-  work is left, and you're told.
+  the user chooses otherwise.
+- The user can choose another folder with `STREAM_WORKTREES_DIR`. A relative
+  path, or a folder that can't be written to, stops any work that needs a new
+  worktree, and the user is told why. No other folder is used instead.
+- When the user starts a change, the worktrees of changes whose pull requests
+  are merged or closed are removed. Removal is never forced, so one with
+  uncommitted work is left, and the user is told.
 - Making or reviewing a change never switches the main checkout's branch, or
   edits or commits a file there. The only changes made there bring the default
   branch up to date and install a missing tool inside it.
@@ -50,5 +50,5 @@ verified, without disturbing that work.
 
 ## Success
 
-You ask for a change and get a small pull request that makes sense on its own
-and says what was verified. Your other work carries on undisturbed.
+The user asks for a change and gets a small pull request that makes sense on its
+own and says what was verified. Their other work carries on undisturbed.

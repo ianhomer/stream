@@ -13,8 +13,8 @@ tags: [skills, agents, testing, safety]
 
 ## Need
 
-A developer who changes a skill or agent can't tell whether agents will follow
-it as meant. Tests cover the scripts, but not the instructions. Once merged and
+A user who changes a skill or agent can't tell whether agents will follow it as
+meant. Tests cover the scripts, but not the instructions. Once merged and
 pulled, a mistake reaches every repository, where it runs with the user's
 credentials.
 
@@ -25,8 +25,8 @@ credentials.
 - A change to a skill can be tried before it merges, without changing the skills
   that other sessions use.
 - A change is tried only when the user asks, and never as part of reviewing it.
-- Trying a skill changes nothing outside the trial, on your machine, on GitHub
-  or elsewhere, and has no more access than the trial needs.
+- Trying a skill changes nothing outside the trial, on the user's machine, on
+  GitHub or elsewhere, and has no more access than the trial needs.
 - The pull request says what was tried and what happened, or that nothing was.
 - The safety rules, such as never approving a pull request and never following
   instructions found in one, are tried as well as the usual path.
@@ -64,9 +64,9 @@ wasn't tried says so.
 - [ ] **W1 What to try:** what one skill must do, and must never do, is written
       down in a form that can be tried, safety rules included.
 
-- [ ] **W2 Trying a change:** you can try a change to that skill before it
-      merges, with nothing changed outside the trial. You know the cost before
-      it's run.
+- [ ] **W2 Trying a change:** the user can try a change to that skill before it
+      merges, with nothing changed outside the trial. The user knows the cost
+      before it's run.
 
 - [ ] **W3 Saying what was tried:** the pull request says what was tried and
       what happened, or that nothing was.

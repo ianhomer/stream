@@ -15,16 +15,16 @@ tags: [github, app, identity, credentials, token, sandbox, security, workflows]
 
 ## Need
 
-A developer's local agent that uses their login can do whatever they can,
-approving as them included. They also can't approve a pull request that their
-own account opened.
+A user's local agent that uses their login can do whatever they can, approving
+as them included. They also can't approve a pull request that their own account
+opened.
 
 A GitHub App can give the agent
 [an identity of its own](keep-control.md#the-agents-own-identity).
 
 ## Requirements
 
-- An agent's `gh` and `git` can act as your GitHub App. You can:
+- An agent's `gh` and `git` can act as the user's GitHub App. The user can:
   - start the agent with a `gh` that acts as the app
   - run a single `gh` command as the app
   - have `git` sign in as the app
@@ -49,11 +49,12 @@ These decisions say why it works this way:
 
 ## Out of scope
 
-- Registering the app, or changing its permissions, for you.
+- Registering the app, or changing its permissions, for the user.
 - Enforcing [workflow protection](keep-control.md#protecting-ci-workflows),
   which GitHub does through the app's permissions.
 
 ## Success
 
 In a session set up for it, what an agent does with `gh` on github.com is done
-as your app, or fails. That holds for an agent that isn't trying to act as you.
+as the user's app, or fails. That holds for an agent that isn't trying to act as
+the user.
