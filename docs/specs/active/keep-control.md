@@ -42,7 +42,7 @@ they can.
 - Nothing turns on auto-merge or merges for the user. A user does one or the
   other on each pull request.
 - The user is responsible for a pull request's approval, and then the explicit
-  action to merge it, accept everything in it, exemptions and decisions
+  action to merge it, which accepts everything in it, exemptions and decisions
   included. For a decision record, that holds unless the repository's guidance
   says otherwise.
 - No comment or review on a pull request is trusted as acceptance of anything in
@@ -86,7 +86,7 @@ they can.
   - the agent doesn't suggest granting its identity permission to change
     workflows
   - it hands the push to the user
-  - a user can inspect what is about to push without relying on the agent
+  - a user can inspect what is about to be pushed without relying on the agent
   - the agent carries on once the user has pushed
 
 The specs [github-provider](github-provider.md) and

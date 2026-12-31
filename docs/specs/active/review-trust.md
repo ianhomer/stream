@@ -17,7 +17,7 @@ tags: [review, findings, security, agents]
 
 A user relies on a review to find what's wrong with a change, often before
 reading it. The review needs to assure alignment and guideline compliance. The
-review needs to do this without running any of the code from change.
+review needs to do this without running any of the code from the change.
 
 ## Requirements
 
