@@ -175,5 +175,5 @@ G1", and name its spec.
 
 ## Removing a spec
 
-A spec that's replaced, or no longer wanted, can be removed. The change that
-removes it says why.
+A spec that's replaced, or no longer wanted, is removed. The change that removes
+it says why.
