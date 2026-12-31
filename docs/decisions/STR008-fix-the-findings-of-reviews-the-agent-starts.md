@@ -23,9 +23,9 @@ something acts on them.
 ## Decision
 
 In `stream` mode, the agent addresses each review it started on a PR that it
-opened or was asked to address, re-reviews included. On "continue pr", where the
-agent has a GitHub App of its own, it addresses every review by `review-pr` that
-was posted from that account on the PR, whichever session started it.
+opened or was asked to address, re-reviews included. Where the agent has a
+GitHub App of its own, "continue pr" addresses every `review-pr` review that the
+app posted on the PR. That includes those from other sessions.
 
 Where its identity is shared with the user, or it can't tell, it addresses only
 the reviews that the session ran, whose URLs the caller gives. The user may have
