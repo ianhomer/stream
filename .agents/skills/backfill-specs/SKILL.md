@@ -67,6 +67,9 @@ guides show it, not by file. How it's done inside isn't behaviour.
 Compare each with the requirements of the specs that cover. A `scope` that
 matches its path, or a matching title, doesn't show that it's covered.
 
+What a spec's `Gap` section records as unmet is already known, so don't propose
+or ask about it.
+
 Note any behaviour that looks like a bug. For example, it goes against a guide,
 a test's name, a guardrail or the rest of the code.
 
@@ -150,7 +153,8 @@ spec for something not yet built as a want. Approving its PR agrees it. It has
 no prerequisites or work list.
 
 An extended spec gets the requirements, and any paths its `scope` needs. Nothing
-there is rewritten, and its status and work list stay.
+there is rewritten, and its status, work list and `Gap` section stay, the last
+at the bottom.
 
 ## 5. Report
 

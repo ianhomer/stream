@@ -101,6 +101,13 @@ that covers the change as binding, unless it says it isn't agreed. If
   haven't said how, or a requirement isn't met, leave the spec `wip` and ask in
   the report.
 
+- An `active` spec may record gaps in a `Gap` section at its end: known parts of
+  it that aren't met. Leaving one unmet isn't against the spec.
+  - Add a gap only where the user asked for it.
+  - If the change closes a gap, tick its box in the same PR, and change nothing
+    else in the list. Remove the section where every other gap is ticked on the
+    default branch, unless the guide says otherwise.
+
 ## Decisions
 
 Read [Decision records](../common/decisions.md) before you edit. Where it has

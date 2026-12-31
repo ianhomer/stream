@@ -41,6 +41,8 @@ merge it before it's reviewed.** `/check stream` shows what to require.
 | "address the findings"            | Clear findings fixed, and questions about the rest   |
 | "continue pr 12"                  | Where the pull request is up to, then carried on     |
 | "is the login spec ready?"        | Whether you can build from it, and the gaps if not   |
+| "close gaps on login"             | A pull request for each open gap in that spec        |
+| "close gap G1"                    | A pull request that closes that gap                  |
 | "do 5 mini"                       | Atomic pull requests for five small fixes            |
 | "do 2 next"                       | Atomic pull requests for two changes worth making    |
 | "do 3 optimise"                   | Atomic pull requests for three savings               |

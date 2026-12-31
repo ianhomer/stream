@@ -1,6 +1,6 @@
 ---
 name: stream
-description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or to review or re-review a PR, such as "review PR 93", or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Also use when the user asks whether a spec is ready, or to get one ready, or runs /backfill-specs. Load it first, before implement-change, review-pr or address-findings, which each do one step only. Not for other questions, or checking a repository or how stream is set up (check).
+description: Take a change from request to a reviewed pull request, running the other skills in turn - implement, review, address findings and re-review. Use whenever the user asks for a fix, feature, spec, refactor, upgrade, config tweak, docs edit or any other change to files in this repository, or asks to address review findings, or to review or re-review a PR, such as "review PR 93", or says "continue pr", with or without a number, to see where a PR is up to and carry it on, such as after they decline a finding or ask for an exemption, or says "do 5", "do 5 mini", "do 2 next", "do 3 optimise", "do 3 safety" or similar, to prepare atomic PRs for that many changes. Also use when the user asks whether a spec is ready or to get one ready, to record a spec's gap, says "close gaps on <spec>" or "close gap G1", or runs /backfill-specs. Load it first, before implement-change, review-pr or address-findings, which each do one step only. Not for other questions, or checking a repository or how stream is set up (check).
 ---
 
 # Stream
@@ -175,6 +175,8 @@ Then take the first row that fits:
 | Asks for a spec                                                         | [Write the spec](spec.md#write-the-spec), whatever the size |
 | Asks to go without one                                                  | Make the change, whatever the size                          |
 | Is to build what a spec sets out                                        | [Build it](spec.md#build-a-spec)                            |
+| Is to record a gap in a spec                                            | [Record it](spec.md#record-a-gap)                           |
+| Is to close a spec's gaps, or one gap                                   | [Close them](spec.md#close-gaps)                            |
 | Is to make a spec `active`, or "close" it                               | [Make it active](spec.md#make-a-spec-active)                |
 | Is a fix, a refactor, docs or work that fits within the specs there are | Make the change                                             |
 | Is likely to be delivered in steps, or needs more than the row below    | [Write the spec](spec.md#write-the-spec)                    |
@@ -188,6 +190,8 @@ Read [Spec work](spec.md), from `<skill-dir>` and never a worktree's copy:
   findings or continue it
 - where a merged PR built a spec's item, to tell whether the spec can be made
   `active`
+- where a merged PR closed a gap, to tell whether the `Gap` section can be
+  removed
 
 ## Continue a PR
 
@@ -215,6 +219,7 @@ it.
    | The PR                                    | Next                                                   |
    | ----------------------------------------- | ------------------------------------------------------ |
    | Merged, and its spec can be made `active` | Offer to [do so](spec.md#make-a-spec-active), and stop |
+   | Merged, leaving only ticked gaps          | Offer to [remove them](spec.md#close-gaps), and stop   |
    | Merged or closed                          | Stop                                                   |
    | Has a merge conflict                      | Step 3, to resolve it                                  |
    | Has a review underway                     | Wait if you started it, else say so and stop           |

@@ -16,7 +16,7 @@ its own folder:
 | --------- | ---------- | -------------------------------------------- | ----- |
 | `want`    | `wants/`   | Not started, whether or not it's ready to be | No    |
 | `wip`     | `wip/`     | Started, and only partly met                 | Yes   |
-| `active`  | `active/`  | Met                                          | Yes   |
+| `active`  | `active/`  | Met, apart from its [gaps](#gaps)            | Yes   |
 
 A new spec starts as a [want](#wants). One for what's already built can start as
 `active`, and is agreed by approving its pull request. When a spec's status
@@ -46,6 +46,8 @@ Then give it these sections, under a title that states the aim, written as
   name the spec and quote the requirement.
 - **Out of scope:** what we don't set out to do.
 - **Success:** how we know the need is met.
+
+An `active` spec may end with one more, for its [gaps](#gaps).
 
 ## Wants
 
@@ -126,6 +128,50 @@ the other items:
 - **Any still open:** make it `active` in a small change of its own, from the
   default branch, once every item's change has merged. Never stack it on an
   item's change.
+
+## Gaps
+
+A gap is something that an `active` spec needs and doesn't yet have, found after
+we thought it was met. In a `wip` spec, add a [work item](#work-items) instead.
+
+List gaps in a section headed `## Gap`, at the bottom of the spec, as unticked
+tasks with a blank line between them:
+
+```markdown
+## Gap
+
+- [ ] **G1 Short name:** what isn't met yet.
+
+- [ ] **G2 Short name:** what isn't met yet.
+```
+
+- Add a gap only where the user asks for it or agrees to it. Merging its pull
+  request agrees it.
+- What a gap asks for is in the requirements. Where none says it, the change
+  that records the gap adds or rewords one.
+- The spec stays `active` and binds. Leaving a recorded gap unmet isn't against
+  it.
+- The change that closes a gap ticks its box, `- [x]`, and changes nothing else
+  in the list.
+- A gap that the user drops is ticked too. The same change says that it was
+  dropped, and removes or rewords the requirement as the user chooses.
+
+The section is removed once every gap is ticked:
+
+- **All others ticked on the default branch:** the change that closes the last
+  gap removes it.
+- **Any still open:** remove it in a small change of its own, from the default
+  branch, once every gap's change has merged.
+
+### Gap IDs
+
+Give each gap an ID, `G1`, `G2`, `G3` and so on, unique within its file. It
+follows the rules for a [`wip` work item's ID](#work-item-ids): it doesn't
+change, a new gap takes the next number, and none is reused. As the section can
+be removed, check the file's git history for the highest.
+
+[Guardrails](../../GUARDRAILS.md) are numbered `G1` onwards too, so write "gap
+G1", and name its spec.
 
 ## Removing a spec
 

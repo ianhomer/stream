@@ -11,7 +11,8 @@ Recommend the changes most worth making to the repository.
    safety gaps, unmet requirements, faults, fixes that keep coming back and
    friction for users.
 
-   Include each spec that's [ready to start](#ready-specs).
+   Include each spec that's [ready to start](#ready-specs), and each unticked
+   gap in a spec's `Gap` section.
 
    Use the points from any check already run in this conversation. Don't run the
    other checks just for this.

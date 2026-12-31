@@ -76,7 +76,7 @@ wanted, so a change can break or remove it.
   | --------- | -------------------------------------------- | ----- |
   | `want`    | Not started, whether or not it's ready to be | No    |
   | `wip`     | Started, and only partly met                 | Yes   |
-  | `active`  | Met                                          | Yes   |
+  | `active`  | Met, apart from any gaps that it records     | Yes   |
   | `retired` | Replaced, or no longer wanted                | No    |
 
 - A spec can become `active` once all its work is done and its requirements are
@@ -85,6 +85,24 @@ wanted, so a change can break or remove it.
   `active` says that the user dropped it. That change also removes or rewords
   any requirement that only the dropped work would have met, as the user
   chooses.
+- An `active` spec can record its gaps: what was found, after it was thought
+  met, that it needs and doesn't yet have. It lists them at its end, under
+  "Gap".
+- Each gap shows whether it's closed, and has an ID, `G1`, `G2` and so on. Once
+  a gap is merged, its ID isn't changed, or reused in that spec.
+- A gap is recorded only where the user asks for it or agrees to it.
+- What a gap asks for is in the spec's requirements. They're added or changed
+  with the gap, where need be.
+- A spec with gaps is still `active`, and binds. A change isn't at fault for
+  leaving a recorded gap unmet. The rest of the spec binds it as before.
+- The user can ask to close all of a spec's gaps, or one that they name. Each
+  gap is a change of its own. Where what they name could be more than one gap,
+  they're asked which.
+- The change that closes a gap marks it closed, and changes nothing else in the
+  list. Once every gap is closed, the spec no longer lists them.
+- A gap that the user drops counts as closed. The change that marks it says so,
+  and removes or rewords the requirement as the user chooses.
+- The user can see the gaps still open, among the work that's left.
 - `/check alignment` shows which specs that bind are vague, out of date or in
   conflict, with a suggestion for putting each right. The user decides what to
   do.

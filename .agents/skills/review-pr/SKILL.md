@@ -175,8 +175,10 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    breaches a guardrail too, or is also a bug, regression or security hole. Name
    the spec and quote the requirement.
 
-   Doing only part of what a spec wants isn't against it. Don't set out to prove
-   that the code meets the spec.
+   Doing only part of what a spec wants isn't against it. Nor is leaving unmet
+   what its `Gap` section records. Don't set out to prove that the code meets
+   the spec. A gap that the PR ticks, but neither closes nor drops at the user's
+   request, is a `RECOMMEND` finding.
 
    The finding stays open until one of these:
 

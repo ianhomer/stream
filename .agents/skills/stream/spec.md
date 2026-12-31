@@ -35,6 +35,9 @@ their IDs.
    as a follow-up, to write in the clear fixes and their answers, and list any
    question still open as a prerequisite.
 
+   Where a fix to an `active` spec asks for something that isn't met yet,
+   [record it as a gap](#record-a-gap) too, if the user agrees.
+
    A spec whose work has started takes no prerequisites, whatever step 1 says,
    unless the repository's guide says otherwise. Before `implement-change`
    writes a gap's fix into one, here or when asked to get it ready, ask the user
@@ -104,3 +107,53 @@ last item that it still needs that once every item's PR has merged.
 
 Also say how to ask for it: "make the `<name>` spec active". Name any dropped
 items, as in "make the `<name>` spec active, dropping W3".
+
+## Record a gap
+
+A gap is something that an `active` spec needs and doesn't yet have, found after
+it was thought met. Record one only where the user asks for it or agrees to it.
+If the spec is `wip`, add a work item instead. Ask if it isn't clear which spec.
+
+Run step 1 for the spec only, and take its PR through the other steps. Tell
+`implement-change` to build none of it, and what isn't met. Tell it to add or
+reword a requirement where none says it.
+
+The repository's guide sets the format. Where it has none, give this one:
+
+- a `## Gap` section at the bottom of the spec
+- one unticked task for each gap, `- [ ] **G1 Short name:** what isn't met.`,
+  with a blank line between them
+- a new gap takes the next number, and none is reused, so check the file's git
+  history
+
+## Close gaps
+
+"close gaps on `<spec>`" takes every unticked gap in that spec, in list order.
+"close gap G1" takes that one. Go by the spec on the default branch on `origin`.
+
+- **No spec named:** take the one `active` spec with an unticked gap of that ID.
+  Ask if there's more than one, or none. Guardrails have IDs like `G1` too, but
+  aren't gaps.
+- **Only in an open PR:** the gap isn't agreed until that merges. Say so, and
+  build nothing for it.
+
+Each gap is its own change and PR, through all the steps before the next starts.
+Don't wait for a merge between them, unless the guide's format would make their
+PRs conflict. If a gap needs an earlier unmerged one, stack it on that PR.
+
+Each PR ticks its own gap and changes nothing else in the list, unless the guide
+says otherwise. If the user drops a gap, ask how to change the requirement that
+it's about, unless they've said. Then have `implement-change` tick it, say that
+it was dropped and change the requirement.
+
+Remove the `Gap` section once every gap is ticked, as the guide says. Without a
+guide:
+
+- **Every other gap is ticked on the default branch:** have the last gap's PR
+  remove it.
+- **If not:** remove it in a small change of its own, from the default branch,
+  once every gap's PR has merged. If your run ends before then, say that it's
+  left to do, and how to ask: "close gaps on `<spec>`".
+
+Asked to close the gaps of a spec that has none unticked, make that small change
+if the section is still there. Otherwise say that there are none.
