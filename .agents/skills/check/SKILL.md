@@ -47,7 +47,7 @@ exemptions, the status of records and whether a file exists:
 
 The checkout is read only for what's local, which is the unfinished work of
 [open](open.md) and the install and sign-in checks of `stream`. Where the script
-says to judge the checkout, do, as there's no `origin/<default>` here.
+says to judge the checkout, do, as it found no `origin/<default>` to judge.
 
 ## Aspects
 

@@ -18,6 +18,9 @@ CONFIG = {
     "remote.origin.followRemoteHEAD": "never",
 }
 
+# What the default branch is taken to be where nothing records it
+USUAL_NAMES = ("main", "master")
+
 # What a fetch would otherwise write or run, whatever the config says
 OPTIONS = (
     "--quiet",
@@ -54,13 +57,16 @@ def default_on_origin(env):
 
 
 def default_here(env):
-    """The name of origin's default branch, as last recorded here, or None."""
+    """The name of origin's default branch, as far as this repository tells,
+    or None. Without a record of it, as where the remote wasn't cloned, it's
+    main or master if only one of them was fetched."""
     try:
         ref = run.output(
             ["git", "symbolic-ref", "refs/remotes/origin/HEAD"], env=env
         )
     except run.CommandError:
-        return None
+        found = [name for name in USUAL_NAMES if commit_of(name, env)]
+        return found[0] if len(found) == 1 else None
     return ref.removeprefix("refs/remotes/origin/")
 
 
@@ -105,8 +111,8 @@ def report():
         )
     else:
         lines.append(
-            "No default branch of origin is here. Judge the checkout, and say "
-            "that it may be out of date."
+            "Found no default branch of origin to judge here. Judge the "
+            "checkout, and say that it may be out of date."
         )
     return lines, False
 

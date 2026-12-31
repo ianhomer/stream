@@ -7,6 +7,7 @@ scope:
   - .agents/skills/common/**
   - .agents/skills/stream/**
   - packages/stream/branch_rules.py
+  - packages/stream/fetch_default.py
   - packages/stream/installed.py
   - packages/stream/owners.py
   - packages/stream/pr_data.py

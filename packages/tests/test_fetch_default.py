@@ -120,6 +120,28 @@ class FetchDefaultTest(unittest.TestCase):
         self.assertIn("Not fetched: ", out)
         self.assertIn(f"Judge origin/main, at {self.first}, as last", out)
 
+    def lose_origin_and_its_head(self):
+        """As where the remote was added, not cloned, and is now offline."""
+        self.git("symbolic-ref", "--delete", "refs/remotes/origin/HEAD")
+        shutil.rmtree(self.origin)
+
+    def test_judges_main_if_nothing_records_the_default(self):
+        self.lose_origin_and_its_head()
+        code, out = self.fetch()
+        self.assertEqual(code, 2)
+        self.assertIn(f"Judge origin/main, at {self.first}, as last", out)
+
+    def test_judges_master_if_nothing_records_the_default(self):
+        self.git("update-ref", "refs/remotes/origin/master", self.first)
+        self.git("update-ref", "-d", "refs/remotes/origin/main")
+        self.lose_origin_and_its_head()
+        self.assertIn(f"Judge origin/master, at {self.first}", self.fetch()[1])
+
+    def test_picks_neither_of_main_and_master(self):
+        self.git("update-ref", "refs/remotes/origin/master", self.first)
+        self.lose_origin_and_its_head()
+        self.assertIn("Judge the checkout", self.fetch()[1])
+
     def test_judges_the_checkout_without_an_origin(self):
         self.git("remote", "remove", "origin")
         code, out = self.fetch()
