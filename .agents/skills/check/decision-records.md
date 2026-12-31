@@ -6,8 +6,9 @@ where the repository keeps records and its guidance doesn't say otherwise.
 - Read the records that bind. The repository's guidance says which do, and
   [the defaults](../common/decision-records.md#statuses-and-the-archive) fill
   what it leaves unsaid.
-- Take the records, and the guidance on them, from the default branch as last
-  fetched. If you can't, say so, and never use another repository's.
+- Take the records, and the guidance on them, from
+  [the default branch](SKILL.md#the-default-branch). If you can't, say so, and
+  never use another repository's.
 
 `/check alignment` suggests a fix for each of these:
 

@@ -7,6 +7,7 @@ scope:
   - .agents/skills/common/**
   - .agents/skills/stream/**
   - packages/stream/branch_rules.py
+  - packages/stream/fetch_default.py
   - packages/stream/installed.py
   - packages/stream/owners.py
   - packages/stream/pr_data.py
@@ -50,8 +51,14 @@ tell by eye what's missing.
   records in place of one in the standard applies to that repository alone.
 - Where provider settings are checked, a default branch that needs no check or
   approval to merge always fails, whatever is recorded.
-- Checking changes nothing. The one exception is that a check MAY cache the
-  sign-in token of the agent's identity.
+- A check fetches the default branch before it starts, and judges the latest of
+  it, not the user's checkout. Unfinished work, and how the machine is set up,
+  are still read where they are. Where it can't fetch, it carries on and says
+  that the report may be out of date.
+- Checking changes none of the user's work. The only exceptions are that a check
+  MAY cache the sign-in token of the agent's identity, and fetch from the
+  repository's remote. A fetch updates only remote-tracking refs and adds the
+  Git objects behind them.
 - Checking runs no command from the repository it checks, such as its lint or
   tests.
 - One aspect that can't be checked doesn't stop the others.

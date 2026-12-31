@@ -15,8 +15,9 @@ left.
    python3 <skill-dir>/unfinished.py
    ```
 
-   It changes nothing, so it reads `origin` as last fetched. It exits 2 if it
-   couldn't check: give the error and don't guess the result.
+   It changes nothing and doesn't fetch, so it reads `origin` as it is here,
+   with only [the default branch](SKILL.md#the-default-branch) just fetched. It
+   exits 2 if it couldn't check: give the error and don't guess the result.
 
    If the repository isn't checked out here, get only its [open PRs](#open-prs)
    and skip step 2. Say that no checkout or work in progress was checked.
@@ -73,8 +74,9 @@ check: give the error and don't guess the result.
 
 ## Reading the output
 
-- What's on `origin` may be out of date: say so. A branch that has since been
-  deleted there can still show.
+- What's on `origin`, apart from the default branch where it was fetched, may be
+  out of date: say so. A branch that has since been deleted there can still
+  show.
 - A branch whose commits went into another PR, such as one that was
   cherry-picked, still shows. Say so only if you've checked.
 - A worktree or branch can belong to a session that's still running.
