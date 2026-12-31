@@ -31,7 +31,8 @@ each with the implementation and with each other. Look for:
   behind it, or beyond what they or the guardrails allow.
 - **Missing record:** a choice that needs a decision record and has none, where
   the repository keeps them in it.
-- **Stale:** a spec or record that describes what's no longer there.
+- **Stale:** a spec or record that describes what's no longer there, or a gap
+  left unticked that's now met.
 - **Vague:** a decision, or a requirement of a spec, that binds, where two
   people could build different things from it, or couldn't agree on whether it's
   met. Leave out one where the difference wouldn't matter to what's built.
@@ -47,8 +48,8 @@ exists. A gap that's described wrongly is still a misalignment.
   [Acceptance and comments](../common/acceptance.md#accepting-a-change) says
   what accepts one.
 - **Between specs, decisions and implementation:** any statement of it will do,
-  such as a record's consequences, a spec's open questions or the work that a
-  spec still lists. A source that doesn't bind counts too.
+  such as a record's consequences, a spec's open questions or the work or gaps
+  that a spec still lists. A source that doesn't bind counts too.
 
 Confirm each misalignment by reading both sides. A search that finds nothing
 isn't enough to say that something is missing.

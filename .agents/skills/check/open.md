@@ -26,8 +26,12 @@ left.
    a guide that it points to, says where they are. Read those from the default
    branch.
 
-   An item marked as done, such as a ticked one, isn't work left. If every item
-   is, what's left is to make the spec `active`, or to close the record.
+   Also read the specs that the guide marks as met, such as `active` ones, and
+   list each unticked gap in a `Gap` section, with its spec. A section with
+   every gap ticked is left to remove.
+
+   An item marked as done, such as a ticked one, isn't work left. If every work
+   item is, what's left is to make the spec `active`, or to close the record.
 
 3. **Add what only this conversation knows:**
    - questions you asked the user that are still unanswered
