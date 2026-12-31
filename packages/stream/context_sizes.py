@@ -37,6 +37,7 @@ IMPLEMENT = (
     + skill("implement-change", "SKILL")
     + skill(
         "common",
+        "committing",
         "decisions",
         "logging",
         "pr-description",
@@ -55,6 +56,7 @@ ADDRESS = (
     + skill(
         "common",
         "acceptance",
+        "committing",
         "decisions",
         "logging",
         "others-code",

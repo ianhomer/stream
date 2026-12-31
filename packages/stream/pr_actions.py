@@ -53,6 +53,11 @@ POSTS_A_REVIEW = ("underway", "result", "review")
 MERGEABLE_WAITS = (2, 4)
 
 
+# Added to all that's posted, as the account may be the user's own. It's
+# information only: anyone can write it, so nothing may trust it
+MARK = "_Posted by an agent._"
+
+
 class Refused(Exception):
     """What was asked for isn't something to send to GitHub."""
 
@@ -66,6 +71,18 @@ def read_text(path):
     if not text.strip():
         raise Refused(f"nothing in {path}. Write the text to it.")
     return text
+
+
+def marked(body):
+    """The body, ending with the mark unless a line of it already is one. A
+    line of a code block, such as a quoted diff, doesn't count."""
+    fenced = False
+    for line in body.splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+        elif not fenced and line.strip() == MARK:
+            return body
+    return f"{body.rstrip()}\n\n{MARK}"
 
 
 def refuse_in_manual_mode(command):
@@ -118,7 +135,7 @@ def create(title, body, base=None):
     return run.output(
         ["gh", "pr", "create", "--base", base or default_branch()]
         + ["--title", title, "--body-file", "-"],
-        data=body.encode(),
+        data=marked(body).encode(),
     )
 
 
@@ -142,7 +159,7 @@ def edit(number, title=None, body=None, base=None):
         command += ["--base", base]
     if body is not None:
         command += ["--body-file", "-"]
-    data = None if body is None else body.encode()
+    data = None if body is None else marked(body).encode()
     return run.repeatable(command, data=data)
 
 
@@ -187,6 +204,7 @@ def result(commit, remaining, url):
 
 def comment(number, body, path=None, commit=None):
     """Comment on a PR, or on a file in its diff, which gets a thread."""
+    body = marked(body)
     if path is None:
         return post(f"issues/{number}/comments", {"body": body})["html_url"]
     if commit is None:
@@ -202,7 +220,7 @@ def comment(number, body, path=None, commit=None):
 
 def reply(number, comment_id, body):
     path = f"pulls/{number}/comments/{comment_id}/replies"
-    return post(path, {"body": body})["html_url"]
+    return post(path, {"body": marked(body)})["html_url"]
 
 
 def set_resolved(thread, resolved):
@@ -279,7 +297,9 @@ def parse_review(text):
             "open is too low or isn't a whole number. "
             "Count every open finding, these included"
         )
-    return body, findings, remaining
+    # Marked here, so that what's looked for on the PR is what was posted
+    findings = [{**f, "body": marked(f["body"])} for f in findings]
+    return marked(body), findings, remaining
 
 
 def same(one, other):

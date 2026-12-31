@@ -142,7 +142,14 @@ class ReviewTest(unittest.TestCase):
             ],
         )
         self.assertEqual(
-            posted[0][1]["comments"], [{**findings[0], "side": "RIGHT"}]
+            posted[0][1]["comments"],
+            [
+                {
+                    **findings[0],
+                    "body": pr_actions.marked(findings[0]["body"]),
+                    "side": "RIGHT",
+                }
+            ],
         )
         self.assertEqual(posted[1][1]["subject_type"], "file")
         self.assertEqual(posted[3][1]["state"], "failure")
@@ -531,7 +538,7 @@ class ActionsTest(unittest.TestCase):
         )
         command, data = calls[1]
         self.assertEqual(command[command.index("--base") + 1], "trunk")
-        self.assertEqual(data, "b")
+        self.assertEqual(data, pr_actions.marked("b"))
 
     def test_edits_only_what_is_given(self):
         _, _, calls = act("edit", "1", "--base", "main", results=[URL])
@@ -547,7 +554,10 @@ class ActionsTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(
             calls[-1],
-            (["gh", "pr", "edit", "1", "--body-file", "-"], "b"),
+            (
+                ["gh", "pr", "edit", "1", "--body-file", "-"],
+                pr_actions.marked("b"),
+            ),
         )
 
     def test_never_edits_the_description_of_another_identity(self):
@@ -598,6 +608,35 @@ class ActionsTest(unittest.TestCase):
     def test_refuses_an_empty_text(self):
         code, _, calls = act("comment", "1", text="\n")
         self.assertEqual((code, calls), (1, []))
+
+
+class MarkTest(unittest.TestCase):
+    def test_marks_once(self):
+        once = pr_actions.marked("Text\n")
+        self.assertEqual(once, f"Text\n\n{pr_actions.MARK}")
+        for body in (once, once.replace("\n", "\r\n"), f"{once}\n\nMore"):
+            with self.subTest(body):
+                self.assertEqual(pr_actions.marked(body), body)
+
+    def test_a_mark_in_a_code_block_does_not_count(self):
+        body = f"```\n{pr_actions.MARK}\n```"
+        self.assertTrue(
+            pr_actions.marked(body).endswith(f"```\n\n{pr_actions.MARK}")
+        )
+
+    def test_marks_all_that_is_posted(self):
+        end = f"\n\n{pr_actions.MARK}"
+        for args in (("comment", "1"), ("reply", "1", "2")):
+            with self.subTest(args):
+                code, printed, calls = act(*args, text="**Declined:** no")
+                self.assertEqual(code, 0, printed)
+                body = json.loads(calls[-1][1])["body"]
+                self.assertEqual(body, f"**Declined:** no{end}")
+        code, printed, calls = act(
+            "create", "--title", "t", "--base", "main", text="Why"
+        )
+        self.assertEqual(code, 0, printed)
+        self.assertEqual(calls[-1][1], f"Why{end}")
 
 
 if __name__ == "__main__":

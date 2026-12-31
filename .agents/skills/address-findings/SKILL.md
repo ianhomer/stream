@@ -55,13 +55,15 @@ has you read the rest, follow
      `git worktree add <worktrees>/<type>-<short-name> <branch>`, where
      `<worktrees>` is what `python3 <skill-dir>/../common/worktrees.py` prints.
      If it fails, tell the user why, and stop.
-   - Run `git pull --no-rebase` there, then make, verify and commit all changes
-     there.
+   - Run `git pull --no-rebase --no-commit` there, then make, verify and commit
+     all changes there. Make each commit, merges included, as
+     [Committing](../common/committing.md) says.
    - Never commit to or push the default branch.
 3. **Resolve any conflicts first**, before changing anything for a finding. Look
    at `mergeable` and `baseRefName` in `pr.py view <pr>`. If it's `CONFLICTING`,
    in the worktree:
-   - Run `git fetch origin`, then `git merge origin/<base>`. Don't rebase.
+   - Run `git fetch origin`, then `git merge --no-commit origin/<base>`. Don't
+     rebase.
    - Resolve each conflict so that both sides' changes still do what they were
      for. If that isn't clear, run `git merge --abort` and ask the user.
    - Run the safe checks in step 6 on the merged files. If one fails, fix what
@@ -69,8 +71,8 @@ has you read the rest, follow
 
      If you can't, don't push. Run `git merge --abort` if the merge isn't
      committed, and ask the user.
-   - Commit the merge and `git push`. If the remote branch has moved, merge it
-     and push again.
+   - [Commit the merge](../common/committing.md#merges) and `git push`. If the
+     remote branch has moved, merge it the same way and push again.
 
      If it's refused for lack of permission, follow
      [When you can't push](../common/pushing.md#when-you-cant-push). Carry on
@@ -154,8 +156,8 @@ has you read the rest, follow
    if they're unrelated, with a conventional message that names the findings
    addressed. Then `git push`.
 
-   If the push is rejected, merge the remote branch and push again. Never
-   force-push.
+   If the push is rejected, [merge](../common/committing.md#merges) the remote
+   branch and push again. Never force-push.
 
    If it's refused for lack of permission, follow
    [When you can't push](../common/pushing.md#when-you-cant-push). Once the

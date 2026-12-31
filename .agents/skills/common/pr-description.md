@@ -15,6 +15,9 @@ it. Tell the user what it should say, so that they or its author can act.
 
 ## Writing it
 
+`pr.py` ends what it posts with a line that says an agent posted it. Don't write
+that line yourself, and leave one that's there.
+
 The description is a handover. Write for someone who hasn't seen the
 conversation and can read the diff. Start with the point, and follow the
 repository's voice guide, or else use plain words and short sentences.

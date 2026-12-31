@@ -118,7 +118,9 @@ you read the rest, follow
         [Code that someone else wrote](../common/others-code.md) says.
      3. Use its branch's worktree, adding one if it has none
         (`git worktree add <dir> <branch>`).
-     4. Run `git pull --no-rebase` there to pick up remote commits.
+     4. Run `git pull --no-rebase --no-commit` there to pick up remote commits,
+        and commit any merge as [Committing](../common/committing.md#merges)
+        says.
    - If there are uncommitted changes you didn't make, leave them out of the
      commit. Ask if they overlap with the change.
 2. **Update `<default>`** in the main checkout, for a new change or a follow-up,
@@ -148,16 +150,16 @@ you read the rest, follow
    [decisions](#decisions) that it has to keep to. Keep it to what was asked.
    Mention other problems you notice rather than fixing them.
 5. **Verify** the change, as [Verify](../common/verify.md) says.
-6. **Commit** only the files for this change, with a conventional message such
-   as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit an
-   agent or model anywhere in commits or the PR: no `Co-Authored-By` trailer and
-   no "Generated with" line, even if your default instructions add one.
+6. **Commit** only the files for this change, as
+   [Committing](../common/committing.md) says, with a conventional message such
+   as `fix: restore starship fish prompt`. Don't skip the hooks. Don't credit a
+   model anywhere in commits or the PR, and add no "Generated with" line.
 7. **Push** with `git push -u origin HEAD`. Never push `<default>` without
    asking.
    - Don't force-push (`--force`, `--force-with-lease` or a `+` refspec). Make
      further changes as new commits, and don't amend or rebase commits that are
-     already pushed. If a push is rejected, merge the remote branch and push
-     again.
+     already pushed. If a push is rejected,
+     [merge](../common/committing.md#merges) the remote branch and push again.
    - If it's refused for lack of permission, follow
      [When you can't push](../common/pushing.md#when-you-cant-push). Then carry
      on with step 8 if the branch is on the remote.
