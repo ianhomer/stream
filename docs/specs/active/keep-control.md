@@ -39,7 +39,7 @@ they can.
   check can't see.
 - The limits of the protection are written down.
 - What merges is decided by the repository's owner.
-- Nothing turns on auto-merge or merges for the user. A user does one or the
+- Nothing turns on auto-merge or merges for the user. A person does one or the
   other on each pull request.
 - A pull request's approval, and then the explicit action to merge it, accept
   everything in it, exemptions and decisions included. For a decision record,
