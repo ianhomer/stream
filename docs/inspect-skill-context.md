@@ -67,6 +67,7 @@ The skills also run Git commands that read, such as `git worktree list`,
 | `pr.py underway`, `result`, `review`           | Sets the `review` status, and posts a review         |
 | `pr.py comment`, `reply`, `resolve`, `reopen`  | Comments and threads on a PR                         |
 | `review-pr/pr-setup.py 12`                     | Fetches, and adds a temporary worktree               |
+| `check/fetch-default.py`                       | Fetches the default branch                           |
 | `common/worktrees.py`                          | May create the worktree folder                       |
 | `common/steps.py log`                          | Adds to the step log                                 |
 | `install.py`                                   | Links skills and agents into `~/.claude`             |

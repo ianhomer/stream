@@ -34,8 +34,8 @@ A spec is ready to start when it's agreed and no work on it has begun, as the
 repository's guide to specs says. Without a guide, it's agreed once nothing in
 it is left to settle first.
 
-Judge it by the default branch as last fetched, with
-`git show origin/<default>:<path>`, not by the checkout.
+Judge it by [the default branch](SKILL.md#the-default-branch), not by the
+checkout.
 
 ## Report
 

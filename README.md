@@ -19,7 +19,7 @@ signed in to GitHub.
 
 2. Start a new Claude Code session in a repository of yours.
 3. Ask `/check`. It reports what's missing, runs none of your code and changes
-   no files.
+   none of your files or branches.
 4. Ask for a small change, such as "fix the typo in the README".
 
 With the `stream` skill, asking for a change lets the agent commit, push, open a

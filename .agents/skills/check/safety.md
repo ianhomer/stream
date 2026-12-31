@@ -9,7 +9,8 @@ not its guardrails ask for it.
 1. **Read what the repository does and who can reach it:** its README,
    `AGENTS.md` and, where it has them, its guardrails and decisions. Note which
    input comes from outside, and what the code, CI and agents may do with it.
-2. **Search all tracked files** (`git ls-files`, `git grep`) for:
+2. **Search all tracked files** of
+   [the default branch](SKILL.md#the-default-branch) for:
    - **secrets:** keys, tokens, passwords and other credentials, in files and in
      Git history
    - **vulnerabilities:**
@@ -46,7 +47,8 @@ package. Where you can't, say that they're `NOT CHECKED`.
 
 Never print the value of a secret, or part of it, in the report or anywhere
 else. Search so that only the file and line, or the commit, come out, never the
-text that matched, such as with `git grep -nI <pattern> | cut -d: -f1,2` or
+text that matched, such as with
+`git grep -nI <pattern> origin/<default> -- | cut -d: -f2,3` or
 `git log --all --no-textconv --format=%h -G<pattern>`.
 
 Say what kind of secret it is and where. Don't try it to see whether it works.

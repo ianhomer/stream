@@ -13,8 +13,9 @@ Find each where `AGENTS.md` says it is:
   it isn't agreed.
 - **Decisions:** the records that bind, which the [Rules](SKILL.md#rules) say
   how to find.
-- **Implementation:** the other tracked files (`git ls-files`), including code,
-  config, CI, skills, agents and guides.
+- **Implementation:** the other tracked files of
+  [the default branch](SKILL.md#the-default-branch), including code, config, CI,
+  skills, agents and guides.
 
 Say which of the first three the repository doesn't have, and compare the rest.
 If it has none of them, report `NOT CHECKED`.

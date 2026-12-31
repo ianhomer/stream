@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety), the alignment of guardrails, specs, decisions and code, and how stream is installed and set up, such as GitHub settings (stream, only where the stream skill is installed). Also reports open PRs and unfinished work (open), decisions waiting to be made or accepted, changes worth making (next), small fixes (mini) and efficiencies (optimise). Runs all unless some are named. Use for "check", "/check", "check everything", "assess this repo", "check status", "check open PRs", "check guardrails/testing/voice/safety/alignment/open/decisions/next/mini/optimise", "security check", "what's in flight", "what needs my attention", "is there any unfinished work", "what should we do next", "check stream", "stream healthcheck", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Changes nothing. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
+description: Check a repository and report what needs fixing - its guardrails, testing, voice, security (safety), the alignment of guardrails, specs, decisions and code, and how stream is installed and set up, such as GitHub settings (stream, only where the stream skill is installed). Also reports open PRs and unfinished work (open), decisions waiting to be made or accepted, changes worth making (next), small fixes (mini) and efficiencies (optimise). Runs all unless some are named. Use for "check", "/check", "check everything", "assess this repo", "check status", "check open PRs", "check guardrails/testing/voice/safety/alignment/open/decisions/next/mini/optimise", "security check", "what's in flight", "what needs my attention", "is there any unfinished work", "what should we do next", "check stream", "stream healthcheck", "setup stream", "set up this repository", "check the repo setup" or "check the branch rules". Fetches the latest default branch first, and changes none of your work. Not for reviewing a PR (review-pr), checking whether a change works, or installing the skills.
 argument-hint: "[guardrails|testing|voice|safety|alignment|stream|open|decisions|next|mini|optimise] [owner/repo]"
 ---
 
@@ -21,6 +21,33 @@ listed. Read only the files for what you run.
 A request about how stream or the repository is set up, such as "stream
 healthcheck", "setup stream", "set up this repository", "check the repo setup"
 or "check the branch rules", names the `stream` aspect.
+
+## The default branch
+
+A check judges the latest default branch, not the user's checkout. Each time you
+check, before any aspect or report, run this from inside the repository being
+checked, where `<skill-dir>` is this skill's base directory. Skip it where that
+repository isn't checked out here.
+
+```bash
+python3 <skill-dir>/fetch-default.py
+```
+
+It fetches `<default>`, the default branch, and prints what to judge. It exits 2
+if it couldn't fetch: carry on with what it says to judge, and say in the report
+why it may be out of date.
+
+Take everything that you judge from `origin/<default>`, including guides,
+exemptions, the status of records and whether a file exists:
+
+- `git ls-tree -r --name-only origin/<default>` lists the tracked files
+- `git grep <pattern> origin/<default> --` searches them
+- `git show origin/<default>:<path>` reads one
+- `git log origin/<default>` gives the history
+
+The checkout is read only for what's local, which is the unfinished work of
+[open](open.md) and the install and sign-in checks of `stream`. Where the script
+says to judge the checkout, do, as there's no `origin/<default>` here.
 
 ## Aspects
 
@@ -67,8 +94,11 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 ## Rules
 
 - Only report while checking. Change nothing: no file, Git ref, setting or
-  anything on GitHub, so don't fetch either. Do so even where the request sounds
-  like it asks for a fix.
+  anything on GitHub. Do so even where the request sounds like it asks for a
+  fix.
+
+  The one exception is the fetch of [the default branch](#the-default-branch),
+  by its script. Don't fetch or pull in any other way.
 
   Offer the fixes after the report, and see [Fixing a point](#fixing-a-point).
 - Never run a command from the repository being checked, such as its lint, tests
@@ -88,11 +118,8 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
   never from another. Where you can't, such as when it isn't checked out, say
   that you didn't check for them.
 - It excuses a point, or replaces a rule, only as it's
-  [on the default branch](../common/acceptance.md#accepting-a-change). Say that
-  it's as last fetched.
-
-  Take its text, and a record's status, from `git show origin/<default>:<path>`,
-  not from the checkout. `<default>` is the default branch.
+  [on the default branch](../common/acceptance.md#accepting-a-change), as
+  [fetched](#the-default-branch).
 - Where an exemption may cover a point, in one of those places or under the
   guardrail in `GUARDRAILS.md`, read
   [In a check](../common/exemptions.md#in-a-check) and judge the point by it.
@@ -113,9 +140,10 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 
 ## Report
 
-Start with a line for each aspect run: `OK`, `FIX` or `NOT CHECKED`. Then, for
-each aspect, list what needs fixing, with `file:line` or the settings URL and
-what to change.
+Start by saying which commit of the default branch was judged, and whether it
+may be out of date. Then give a line for each aspect run: `OK`, `FIX` or
+`NOT CHECKED`. Then, for each aspect, list what needs fixing, with `file:line`
+or the settings URL and what to change.
 
 Keep a recommendation apart from a failure, as a `TIP`. Say what you didn't
 check and why. Never report `OK` for something you didn't check.
