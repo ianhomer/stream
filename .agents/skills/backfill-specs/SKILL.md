@@ -43,11 +43,11 @@ Run `git fetch origin`. Read all of the repository from `origin/<default>`, with
    `docs/specs`.
 
 2. **Which ones cover:** only a `wip` or `active` spec covers behaviour, or the
-   guide's equivalents. What only a `want` or `retired` spec describes is
-   uncovered.
+   guide's equivalents. A spec with any other status, such as `want`, doesn't,
+   so what only it describes is uncovered.
 
-   Where there's no guide, a spec covers unless it says it isn't agreed or is
-   retired.
+   Where there's no guide, a spec covers unless it says it isn't agreed, or that
+   it's replaced or no longer wanted.
 3. **Specs in open PRs:** list them with
    `python3 <skill-dir>/../check/status.py`, and each one's files and branch
    with `python3 <skill-dir>/../common/pr-data.py <pr>`. They cover nothing yet,
@@ -87,14 +87,14 @@ Group what's uncovered into areas, and give each a proposed spec:
   or fewer.
 - **Write a new spec** otherwise.
 
-Never add to a `want` or `retired` spec.
+Never add to a spec that doesn't cover, such as a `want` one.
 
 Show the areas that no spec covers, and for each:
 
 - what it does, in a line or two
 - the spec you propose to write or extend
-- any `want` or `retired` spec that overlaps it, by name and status, so that the
-  user doesn't bring back something retired by accident
+- any `want` spec that overlaps it, by name and status, so that the user doesn't
+  write it twice by accident
 
 Then list what looks like a bug, with `file:line`, and ask about each. Ask which
 specs to write, then wait for the answers.

@@ -111,7 +111,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - Look by the behaviour it changes too, as a spec can cover that without
      naming its paths.
    - Read specs from the default branch only, even if the PR edits, moves or
-     retires them. One that's only in the PR or its base branch doesn't bind, as
+     removes them. One that's only in the PR or its base branch doesn't bind, as
      it isn't agreed yet.
 
    **Decisions.** Read [Decision records](../common/decisions.md). Where the
