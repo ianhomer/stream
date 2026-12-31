@@ -9,6 +9,7 @@ scope:
   - packages/stream/agent.py
   - packages/stream/app_setup.py
   - packages/stream/branch_rules.py
+  - packages/stream/commit.py
   - packages/stream/install.py
   - packages/stream/owners.py
   - packages/stream/pr_*.py
@@ -68,8 +69,14 @@ they can.
 
 - The agent's own identity has only the access it needs, and can't change the
   rules that hold it back.
-- The pull requests, reviews and comments an agent makes with that identity can
-  be told apart from the user's.
+
+### Telling the agent apart
+
+- What an agent does through the skills can be told apart from what the user
+  did. That covers commits, pull requests, reviews, comments and replies,
+  whichever identity the agent uses, the user's own included.
+- What tells them apart is information only. Anyone can add or remove it, so
+  nothing relies on it to decide who wrote something or what's allowed.
 
 ### Protecting CI workflows
 
@@ -106,6 +113,9 @@ These decisions say why it works this way:
 ## Out of scope
 
 - Sandboxing the agent.
+- Telling apart what an agent does outside the skills.
+- Telling apart an agent's actions that carry no text of their own, such as a
+  push, a title, a status or resolving a thread.
 - Protecting against an agent that sets out to act as a user, or someone who
   controls the user's computer.
 - Choosing a repository's rules, or how much autonomy an agent has.

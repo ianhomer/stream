@@ -11,7 +11,7 @@ it with whichever one you like.
 
 | What the agent does       | Done as                              |
 | ------------------------- | ------------------------------------ |
-| Commit                    | You, signed as your commits are      |
+| Commit                    | You, with the app as co-author       |
 | Push over HTTPS           | `<app-name>[bot]`                    |
 | Push over SSH             | You                                  |
 | Open PRs, comment, review | `<app-name>[bot]`                    |
@@ -20,7 +20,7 @@ it with whichever one you like.
 
 GitHub's self-approval rule goes by who opened the PR, not who the commits are
 attributed to. The app opens the agent's PRs, so you can approve them, even
-though their commits are yours.
+though you're the author of their commits, which are signed as yours are.
 
 ## 1. Register the app
 
@@ -267,8 +267,9 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   you've seen a change.
 - **Comments.** The skills don't act on one until you confirm it in your
   session, apart from the findings of the agent's own reviews. Where the agent
-  signs in as you, only the form of a review tells it from your comments. To
-  decline a finding, tell the agent.
+  signs in as you, what it posts says an agent posted it. Anyone can write that,
+  so the skills go by the form of a review. To decline a finding, tell the
+  agent.
 - **Merging.** The app's permissions let it merge a PR once you've approved it.
   The skills don't turn on auto-merge or merge, so do one or the other on each
   PR yourself.
