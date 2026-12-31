@@ -18,7 +18,10 @@ needs:
   - unresolved threads
   - threads from that review, or commented on since it
   - later review bodies
-PR comments are all printed."""
+PR comments are all printed.
+
+sharedIdentity is false only where gh is signed in as a GitHub App of the
+agent's own. Where it's true, the user may post as the same account."""
 
 THREAD_COMMENT = """databaseId url createdAt viewerDidAuthor author{login}
   pullRequestReview{databaseId} body"""
@@ -58,6 +61,7 @@ def page_of(name, cursor=None):
 
 QUERY = f"""
 query($owner:String!,$repo:String!,$pr:Int!){{
+  viewer{{login}}
   repository(owner:$owner,name:$repo){{
     defaultBranchRef{{name}}
     pullRequest(number:$pr){{
@@ -115,10 +119,24 @@ def add_rest(found, next_page):
             )
 
 
+def shares_identity(viewer):
+    """Whether the user may post as the account that's signed in.
+
+    Only a GitHub App's bot login shows that they can't, so anything else,
+    or no login, is taken as shared. Any workflow can post as the Actions bot,
+    so it isn't the agent's own.
+    """
+    login = (viewer or {}).get("login") or ""
+    return not login.endswith("[bot]") or login == "github-actions[bot]"
+
+
 def fetch_all(number):
-    """The repository and PR of the query, with every page of each list."""
+    """The repository and PR of the query, with every page of each list, and
+    the viewer who asked.
+    """
     which = ["-F", "owner={owner}", "-F", "repo={repo}", "-F", f"pr={number}"]
-    repository = ask(QUERY, *which)["repository"]
+    data = ask(QUERY, *which)
+    repository = {**data["repository"], "viewer": data.get("viewer")}
     pr = repository["pullRequest"]
     for name in LISTS:
 
@@ -259,7 +277,11 @@ def fetch(number, only_new=False):
     repository = fetch_all(number)
     default = repository["defaultBranchRef"]["name"]
     pr = repository["pullRequest"]
-    return {"defaultBranch": default, **summarise(pr, only_new)}
+    return {
+        "defaultBranch": default,
+        "sharedIdentity": shares_identity(repository["viewer"]),
+        **summarise(pr, only_new),
+    }
 
 
 def dumps(data):

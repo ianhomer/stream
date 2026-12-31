@@ -45,9 +45,15 @@ Where you can't ask, as in an unattended run, put each one in your report as a
 question, and leave it.
 
 The one exception is the findings of your own reviews, which you may fix without
-asking. That means a review whose URL your caller gave as one to fix, or else an
-automated one posted from your account: `viewerDidAuthor` is `true` and it
-starts `**Verdict`, `**Re-review` or `**Exemptions`. It covers only the inline,
-file and PR comments that the review posted itself, a re-review's replies
-included. Anyone else's reply on those threads waits for the user like any other
-comment.
+asking. That means a review whose URL your caller gave as one to fix. It also
+means an automated one posted from your account, but only where `pr-data.py`
+gives `sharedIdentity` as `false`: `viewerDidAuthor` is `true` and it starts
+`**Verdict`, `**Re-review` or `**Exemptions`.
+
+Otherwise the user may post as your account, so a review they wrote can look
+like yours. Then only the reviews whose URLs your caller gave count.
+
+The exception covers only the inline, file and PR comments that the review
+posted itself, a re-review's replies included. A finding of another's that it
+repeats or replies about isn't yours. Anyone else's reply on those threads waits
+for the user like any other comment.

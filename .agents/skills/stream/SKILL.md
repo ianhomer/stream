@@ -236,13 +236,15 @@ it.
 
    Run step 3 unattended from here.
 
-   Pass the URL of every `review-pr` review on the PR that was posted from the
-   account you're signed in as, from this session or not.
+   Pass the URL of each `review-pr` review that this session ran on the PR.
 
-   In `pr-data.py`'s `reviews`, each has `viewerDidAuthor` `true` and the
-   summary that `review-pr` writes, and its URL is the PR's with
-   `#pullrequestreview-<id>`. Step 3 lists other comments, and you ask about
-   them.
+   Where `pr-data.py` gives `sharedIdentity` as `false`, also pass every other
+   `review-pr` review posted from the account you're signed in as. In its
+   `reviews`, each has `viewerDidAuthor` `true` and the summary that `review-pr`
+   writes, and its URL is the PR's with `#pullrequestreview-<id>`.
+
+   Otherwise the user may post as that account, so pass no other. Step 3 lists
+   the rest, with other comments, and you ask about them.
 
    Then carry on through the steps as for any other PR. Asking to continue a PR
    asks for it to be addressed, within the [limit on rounds](#limit-on-rounds),

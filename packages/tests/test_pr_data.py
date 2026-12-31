@@ -155,17 +155,35 @@ class PagesTest(unittest.TestCase):
             self.rest(info, {"a": {"nodes": [1], "pageInfo": info}})
 
 
+def fetched(viewer=None):
+    """What fetch gives, where GitHub says that viewer asked."""
+    repository = {
+        "defaultBranchRef": {"name": "trunk"},
+        "pullRequest": connected(pull_request()),
+    }
+    data = {"repository": repository}
+    if viewer:
+        data["viewer"] = {"login": viewer}
+    response = json.dumps({"data": data})
+    with mock.patch.object(pr_data.run, "output", return_value=response):
+        return pr_data.fetch(1)
+
+
 class FetchTest(unittest.TestCase):
     def test_gives_the_default_branch(self):
-        repository = {
-            "defaultBranchRef": {"name": "trunk"},
-            "pullRequest": connected(pull_request()),
-        }
-        response = json.dumps({"data": {"repository": repository}})
-        with mock.patch.object(pr_data.run, "output", return_value=response):
-            found = pr_data.fetch(1)
+        found = fetched()
         self.assertEqual(found["defaultBranch"], "trunk")
         self.assertEqual(found["state"], "OPEN")
+
+    def test_takes_only_an_apps_login_as_the_agents_own(self):
+        for viewer, shared in (
+            ("my-agent[bot]", False),
+            ("someone", True),
+            ("github-actions[bot]", True),
+            (None, True),
+        ):
+            with self.subTest(viewer=viewer):
+                self.assertIs(fetched(viewer)["sharedIdentity"], shared)
 
 
 if __name__ == "__main__":
