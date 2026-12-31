@@ -127,8 +127,8 @@ It has no end, so ending it still needs you to ask.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
   default branch before the change that needs it can pass review. That change
   links the pull request that records it.
-- [Keep control](keep-control.md#only-you-merge) says what accepts an exemption
-  recorded in a pull request.
+- [Keep control](keep-control.md#only-the-user-merges) says what accepts an
+  exemption recorded in a pull request.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 
