@@ -35,8 +35,9 @@ their IDs.
    as a follow-up, to write in the clear fixes and their answers, and list any
    question still open as a prerequisite.
 
-   Where a fix to an `active` spec asks for something that isn't met yet,
-   [record it as a gap](#record-a-gap) too, if the user agrees.
+   Where a fix to an `active` spec asks for something that isn't met yet, and
+   the user agrees, have that follow-up record it as a gap too, in this same PR.
+   Use the format under [Record a gap](#record-a-gap).
 
    A spec whose work has started takes no prerequisites, whatever step 1 says,
    unless the repository's guide says otherwise. Before `implement-change`
