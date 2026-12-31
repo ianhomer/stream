@@ -40,7 +40,8 @@ Cutting them down by hand is slow, and the result falls behind.
 - `ready` checks the same sources as `cherry-pick`: the repository the user is
   in, a local path or a URL.
 - An area is covered only where an active spec asks for its behaviour:
-  everything the repository does for its user, in code, skills and agents.
+  everything the repository does for the people who use it, in code, skills and
+  agents.
 - It tells the user each area that no active spec covers. That includes files
   that no active spec accounts for, such as CI workflows or a license.
 - Where only a partly met spec asks for an area's behaviour, the area isn't
