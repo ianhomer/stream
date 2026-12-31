@@ -22,7 +22,7 @@ tags: [github, pull-request, settings, rulesets, codeowners, approval]
 
 ## Need
 
-Apart from those about GitHub, the specs are worded for any git service
+Apart from those about GitHub, the active specs are worded for any git service
 provider. A developer whose repository is on GitHub needs to know what they mean
 there.
 
