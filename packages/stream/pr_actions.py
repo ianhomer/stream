@@ -74,14 +74,11 @@ def read_text(path):
 
 
 def marked(body):
-    """The body, ending with the mark unless a line of it already is one. A
-    line of a code block, such as a quoted diff, doesn't count."""
-    fenced = False
-    for line in body.splitlines():
-        if line.lstrip().startswith(("```", "~~~")):
-            fenced = not fenced
-        elif not fenced and line.strip() == MARK:
-            return body
+    """The body, ending with the mark. A mark further up, such as a quoted
+    one, doesn't count."""
+    lines = body.rstrip().splitlines()
+    if lines and lines[-1].strip() == MARK:
+        return body
     return f"{body.rstrip()}\n\n{MARK}"
 
 

@@ -267,8 +267,8 @@ If you sign your commits, they should show as **Verified**. Ask it to run
   you've seen a change.
 - **Comments.** The skills don't act on one until you confirm it in your
   session, apart from the findings of the agent's own reviews. Where the agent
-  signs in as you, what it posts says an agent posted it, but anyone can write
-  that, so the skills go by the form of a review. To decline a finding, tell the
+  signs in as you, what it posts says an agent posted it. Anyone can write that,
+  so the skills go by the form of a review. To decline a finding, tell the
   agent.
 - **Merging.** The app's permissions let it merge a PR once you've approved it.
   The skills don't turn on auto-merge or merge, so do one or the other on each

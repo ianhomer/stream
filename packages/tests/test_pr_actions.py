@@ -117,6 +117,9 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(path, "pulls/1/reviews")
         self.assertEqual(payload["event"], "COMMENT")
         self.assertEqual(payload["commit_id"], SHA)
+        self.assertEqual(
+            payload["body"], pr_actions.marked("**Verdict:** Approve")
+        )
         path, payload = sent(calls[1])
         self.assertEqual(path, f"statuses/{SHA}")
         self.assertEqual(payload["state"], "success")
@@ -614,15 +617,19 @@ class MarkTest(unittest.TestCase):
     def test_marks_once(self):
         once = pr_actions.marked("Text\n")
         self.assertEqual(once, f"Text\n\n{pr_actions.MARK}")
-        for body in (once, once.replace("\n", "\r\n"), f"{once}\n\nMore"):
+        for body in (once, once.replace("\n", "\r\n"), f"{once}\n"):
             with self.subTest(body):
                 self.assertEqual(pr_actions.marked(body), body)
 
-    def test_a_mark_in_a_code_block_does_not_count(self):
-        body = f"```\n{pr_actions.MARK}\n```"
-        self.assertTrue(
-            pr_actions.marked(body).endswith(f"```\n\n{pr_actions.MARK}")
-        )
+    def test_only_a_mark_at_the_end_counts(self):
+        mark = pr_actions.MARK
+        for body in (
+            f"```\n{mark}\n```",
+            f"````md\n```\n{mark}\n```\n````",
+            f"{mark}\n\nMore",
+        ):
+            with self.subTest(body):
+                self.assertEqual(pr_actions.marked(body), f"{body}\n\n{mark}")
 
     def test_marks_all_that_is_posted(self):
         end = f"\n\n{pr_actions.MARK}"

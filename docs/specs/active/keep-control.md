@@ -72,9 +72,9 @@ they can.
 
 ### Telling the agent apart
 
-- What an agent does through the skills, in commits, pull requests, reviews,
-  comments and replies, can be told apart from what the user did, whichever
-  identity the agent uses, the user's own included.
+- What an agent does through the skills can be told apart from what the user
+  did. That covers commits, pull requests, reviews, comments and replies,
+  whichever identity the agent uses, the user's own included.
 - What tells them apart is information only. Anyone can add or remove it, so
   nothing relies on it to decide who wrote something or what's allowed.
 

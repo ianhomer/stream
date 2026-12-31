@@ -32,9 +32,9 @@ reports what's missing as a recommendation.
 
 - Commits are authored by you, while PRs, reviews and comments are the app's.
 - The account doesn't always say who acted, as you can give an agent your own.
-  So the skills mark what they make: a commit gets a co-author trailer, which
-  names the app where there is one, and what's posted on a PR says an agent
-  posted it. Anyone can write either, so nothing trusts them.
+  So the skills mark what they make. A commit gets a co-author trailer, which
+  names the app where there is one. What's posted on a PR says an agent posted
+  it. Anyone can write either, so nothing trusts them.
 - Pushing over SSH as yourself is accepted, as the app still opens the PR. Such
   a push can do what you can, including change workflows where the
   [app's are protected](STR027-protect-workflows-only-when-asked.md).
