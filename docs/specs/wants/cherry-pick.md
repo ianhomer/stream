@@ -123,8 +123,9 @@ installs. One change has run end to end from a cherry-picked repository.
   to use or cherry-pick. Its list of what they help with doesn't include making
   a repository from another. Does it need changing first?
 - [G8](../../../GUARDRAILS.md#g8-manual-mode-takes-one-operation-at-a-time)
-  limits manual mode to four operations, and `install.py` links every skill but
-  `stream` there. Is `cherry-pick` left out of manual mode, or does G8 change?
+  limits manual mode to the operations it lists, and `install.py` links every
+  skill but `stream` there. Is `cherry-pick` left out of manual mode, or does G8
+  change?
 - A source may rule how it changes, and the new repository keeps that rule. For
   example, [`GUARDRAILS.md`](../../../GUARDRAILS.md#changes-and-exemptions) here
   changes in a pull request of its own. Does an update then open more than one?
