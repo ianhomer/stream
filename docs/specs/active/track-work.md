@@ -30,7 +30,7 @@ agent took.
 - You can see every decision that's waiting to be made or accepted.
   [Health checks](health-checks.md) says how many are listed.
 - You can see what was started and not finished, in your checkout as well as on
-  GitHub.
+  the git service provider.
 - You can see the steps taken, on which repository and pull request, and whether
   each worked, while the work goes on.
 - Steps are logged unless you turn that down.

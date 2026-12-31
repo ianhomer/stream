@@ -12,7 +12,7 @@ scope:
   - packages/stream/pr_data.py
   - packages/stream/status.py
   - packages/stream/unfinished.py
-tags: [check, guardrails, testing, voice, safety, security, github]
+tags: [check, guardrails, testing, voice, safety, security]
 ---
 
 # Know whether a repository is set up well
@@ -29,10 +29,10 @@ tell by eye what's missing.
   nothing named, it reports everything these requirements ask of it, work in
   flight, unfinished work and waiting decisions included.
 - The same command reports whether these skills are installed and configured,
-  the repository's GitHub settings included, so that you have only one to
-  remember. It does so only where the `stream` skill is installed. Where it
-  isn't, asking for that says it isn't available, and a check with nothing named
-  leaves it out.
+  the repository's settings on its git service provider included, so that you
+  have only one to remember. It does so only where the `stream` skill is
+  installed. Where it isn't, asking for that says it isn't available, and a
+  check with nothing named leaves it out.
 - It covers the guardrails, testing and voice.
 - It reports whether the guardrails, specs, decisions and implementation agree,
   and whether each gap between them is explicit. It reports the most serious
@@ -46,12 +46,12 @@ tell by eye what's missing.
 - When asked to optimise, it recommends ways to get the same result more
   efficiently. None changes what anything does or weakens a safeguard.
 - Guardrails and voice are judged by the repository's own guides. The check's
-  standard judges testing and GitHub settings. A rule that a repository records
-  in place of one in the standard applies to that repository alone.
-- Where GitHub settings are checked, a default branch that needs no check or
+  standard judges testing and provider settings. A rule that a repository
+  records in place of one in the standard applies to that repository alone.
+- Where provider settings are checked, a default branch that needs no check or
   approval to merge always fails, whatever is recorded.
 - Checking changes nothing. The one exception is that a check MAY cache the
-  app's sign-in token.
+  sign-in token of the agent's identity.
 - Checking runs no command from the repository it checks, such as its lint or
   tests.
 - One aspect that can't be checked doesn't stop the others.
@@ -73,7 +73,7 @@ tell by eye what's missing.
 
 ## Out of scope
 
-- Changing GitHub settings, which are the user's to change.
+- Changing provider settings, which are the user's to change.
 - Making the changes it recommends.
 - Reviewing a particular change.
 - How an exemption, or a repository's own rule, is made and accepted, which
