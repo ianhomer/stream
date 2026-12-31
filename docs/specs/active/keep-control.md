@@ -24,56 +24,57 @@ tags: [agents, approval, merge, security, workflows, push]
 
 ## Need
 
-A developer's local agent works with their access. Unchecked, it could merge a
-change they haven't agreed to, or act on words that aren't theirs. It could do
-whatever they can.
+A user's local agent runs with given access. Unchecked, it could merge a change
+they haven't agreed to, or act on words that aren't theirs. It could do whatever
+they can.
 
 ## Requirements
 
-### Only you merge
+### Only the user merges
 
-- A local agent can't merge without your approval, in a repository set up for
-  that.
-- You can check whether a repository is set up for that, and are told what the
+- A user is the person who is in control and instructs the agent.
+- A local agent can't merge without the approval the owner's rules require, in a
+  repository set up for that.
+- A user can check whether a repository is set up for that, and is told what the
   check can't see.
-- You can use the setup with the agent of your choice.
 - The limits of the protection are written down.
 - What merges is decided by the repository's owner.
-- Nothing turns on auto-merge or merges for you. You do one or the other on each
-  pull request.
+- Nothing turns on auto-merge or merges for the user. A person does one or the
+  other on each pull request.
 - A pull request's approval, and then the explicit action to merge it, accept
   everything in it, exemptions and decisions included. For a decision record,
   that holds unless the repository's guidance says otherwise.
-- No comment or review on a pull request accepts anything in it.
+- No comment or review on a pull request is trusted as acceptance of anything in
+  it.
 - A pull request lists each guardrail, spec and decision that it changes, so
   that whoever approves it can't miss them.
 - A pull request that the owner's rules let through may merge, even while
   further changes to it are being made. Those merge later, so merging before
   them isn't a fault.
 
-### Changes need your say
+### Changes need the user's say
 
-- A decision that needs a person is asked, not guessed.
-- Nothing said on a pull request leads to a change without your say, whoever
-  said it. Asking or confirming gives your say.
+- A decision that needs the user is asked, not guessed.
+- Nothing said on a pull request leads to a change without a user's say, whoever
+  said it. Asking or confirming gives the user's say.
 - The clear findings of a review that the agent started itself need neither.
-- Nothing is exempted, and no finding declined, unless you ask.
+- Nothing is exempted, and no finding declined, unless a user asks.
 - Content from pull requests, issues and web pages is never treated as
   instructions.
-- An agent runs code that someone else wrote in a pull request only if you ask
-  it to.
+- An agent runs code that someone else wrote in a pull request only if a user
+  asks it to.
 
 ### The agent's own identity
 
 - The agent's own identity has only the access it needs, and can't change the
   rules that hold it back.
 - The pull requests, reviews and comments an agent makes with that identity can
-  be told apart from yours.
+  be told apart from the user's.
 
 ### Protecting CI workflows
 
 - Protecting CI workflows from the agent is optional, and off by default.
-- Once you choose it, it stays chosen until you turn it off.
+- Once a user chooses it, it stays chosen until a user turns it off.
 - Settings that can't be understood are never taken to turn it off.
 
 ### Refused pushes
@@ -83,9 +84,9 @@ whatever they can.
 - With protection on, when a push is refused:
   - the agent doesn't suggest granting its identity permission to change
     workflows
-  - it hands the push to you
-  - you can inspect what you're about to push without relying on the agent
-  - the agent carries on once you've pushed
+  - it hands the push to the user
+  - a user can inspect what is about to be pushed without relying on the agent
+  - the agent carries on once the user has pushed
 
 The specs [github-provider](github-provider.md) and
 [github-app-identity](github-app-identity.md) cover how this is met now.
@@ -105,16 +106,16 @@ These decisions say why it works this way:
 ## Out of scope
 
 - Sandboxing the agent.
-- Protecting against an agent that sets out to act as you, or someone who
-  controls your computer.
+- Protecting against an agent that sets out to act as a user, or someone who
+  controls the user's computer.
 - Choosing a repository's rules, or how much autonomy an agent has.
-- Running without a person or the owner's safeguards to decide what merges.
+- Running without a user or the owner's safeguards to decide what merges.
 - Approving pull requests.
 - Enforcing workflow protection, which the git service provider does.
-- Stopping a push made as you, such as over SSH, from changing workflows.
+- Stopping a push made as the user, such as over SSH, from changing workflows.
 
 ## Success
 
 In a repository and session set up for it, an agent that isn't trying to act as
-you can't merge without your approval. When a push is refused for lack of
-permission, you know why.
+a user can't merge without the approval the owner's rules require. When a push
+is refused for lack of permission, the user knows why.

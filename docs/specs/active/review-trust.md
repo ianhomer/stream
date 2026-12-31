@@ -15,20 +15,20 @@ tags: [review, findings, security, agents]
 
 ## Need
 
-A developer relies on a review to find what's wrong with a change, often before
-reading it. They can't rely on one that the change can sway, that runs the
-change's code or that loses a finding.
+A user relies on a review to find what's wrong with a change, often before
+reading it. The review needs to assure alignment and guideline compliance. The
+review needs to do this without running any of the code from the change.
 
 ## Requirements
 
-- Each change is reviewed against the repository's own guide, unless you ask for
-  no review. Whether the review must pass before merging is left to the owner's
-  rules.
+- Each change is reviewed against the repository's own guide, unless the user
+  asks for no review. Whether the review must pass before merging is left to the
+  owner's rules.
 - A review counts only for the commits it covered.
-- Findings are fixed, declined by you or left open, and none is lost.
+- Findings are fixed, declined by the user or left open, and none is lost.
 - A re-review covers only what's new or still open.
-- Rounds of fixes and re-reviews are limited, and then you're asked how to go
-  on.
+- Rounds of fixes and re-reviews are limited. After the limit is reached the
+  user is asked how to proceed.
 - A review runs none of the code it's reviewing, even to confirm a finding.
 - A review runs no command from the repository it reviews, such as its lint or
   tests.
@@ -44,7 +44,7 @@ change's code or that loses a finding.
     passes a change that goes against that decision or ends it, for that
     decision alone, where all of these hold:
     - the pull request ends that decision, in the repository's way
-    - its description says that you asked
+    - its description says that the user asked
     - its branch is in the repository itself, not a fork
   - The review lists each reversal at the top, so that whoever approves sees it.
   - A reversal excuses nothing else, such as a breach of a guardrail, guide or
@@ -71,6 +71,6 @@ the script can't know every guide. The reviewer may also have the checkout's
 
 ## Success
 
-A review tells you which commits it covered and what's still open. Apart from a
-reversal or exemption that you asked for and can see, nothing that the change
-proposes loosened how it was judged. None of its code ran.
+A review tells the user which commits it covered and what's still open. Apart
+from a reversal or exemption that the user asked for and can see, nothing that
+the change proposes loosened how it was judged. None of its code ran.
