@@ -5,7 +5,6 @@ date: 2026-12-30
 scope:
   - .agents/skills/**
   - .claude/agents/**
-  - agent.py
   - install.py
   - packages/stream/agent.py
   - packages/stream/app_setup.py
@@ -18,7 +17,7 @@ scope:
   - packages/stream/who_wrote.py
   - docs/github-app.md
   - REVIEW.md
-tags: [agents, approval, merge, security, github, app, workflows, push]
+tags: [agents, approval, merge, security, workflows, push]
 ---
 
 # Keep control
@@ -26,8 +25,8 @@ tags: [agents, approval, merge, security, github, app, workflows, push]
 ## Need
 
 A developer's local agent works with their access. Unchecked, it could merge a
-change they haven't agreed to, or act on words that aren't theirs. On GitHub, it
-could do whatever they can.
+change they haven't agreed to, or act on words that aren't theirs. It could do
+whatever they can.
 
 ## Requirements
 
@@ -66,22 +65,10 @@ could do whatever they can.
 
 ### The agent's own identity
 
-- The agent's own GitHub identity has only the access it needs, and can't change
-  the rules that hold it back.
+- The agent's own identity has only the access it needs, and can't change the
+  rules that hold it back.
 - The pull requests, reviews and comments an agent makes with that identity can
   be told apart from yours.
-- An agent's `gh` and `git` can act as your GitHub App. You can:
-  - start the agent with a `gh` that acts as the app
-  - run a single `gh` command as the app
-  - have `git` sign in as the app
-  - get a token for other tools
-- The app's token is given to `git` only for `https://github.com`.
-- Where the app isn't set up, or no token can be had, the app's `gh` fails. It
-  never uses another login.
-- The app's `gh` and `git` work in a sandbox where the token's cache is the only
-  one of the app's files it can write.
-- What such a sandbox needs can be made before it starts.
-- A failure says what's wrong.
 
 ### Protecting CI workflows
 
@@ -94,20 +81,20 @@ could do whatever they can.
 - When a push is refused for lack of permission, the agent doesn't try another
   remote, login or token. It says why the push was refused.
 - With protection on, when a push is refused:
-  - the agent doesn't suggest granting the app permission to change workflows
+  - the agent doesn't suggest granting its identity permission to change
+    workflows
   - it hands the push to you
   - you can inspect what you're about to push without relying on the agent
   - the agent carries on once you've pushed
 
-[The GitHub App guide](../../github-app.md) describes the approval setup there
-is now. [REVIEW.md](../../../REVIEW.md) and the
+The specs [github-provider](github-provider.md) and
+[github-app-identity](github-app-identity.md) cover how this is met now.
+[REVIEW.md](../../../REVIEW.md) and the
 [reviewer agent](../../../.claude/agents/pr-reviewer.md) cover untrusted content
 and unreviewed code.
 
 These decisions say why it works this way:
 
-- [STR005](../../decisions/STR005-agents-act-as-a-github-app.md): agents act as
-  a GitHub App.
 - [STR008](../../decisions/STR008-fix-the-findings-of-reviews-the-agent-starts.md):
   which findings are fixed unasked.
 - [STR027](../../decisions/STR027-protect-workflows-only-when-asked.md):
@@ -123,14 +110,11 @@ These decisions say why it works this way:
 - Choosing a repository's rules, or how much autonomy an agent has.
 - Running without a person or the owner's safeguards to decide what merges.
 - Approving pull requests.
-- Registering the app, or changing its permissions, for you.
-- Enforcing workflow protection, which GitHub does through the app's
-  permissions.
+- Enforcing workflow protection, which the git service provider does.
 - Stopping a push made as you, such as over SSH, from changing workflows.
 
 ## Success
 
 In a repository and session set up for it, an agent that isn't trying to act as
-you can't merge without your approval. What it does with `gh` on github.com is
-done as your app, or fails. When a push is refused for lack of permission, you
-know why.
+you can't merge without your approval. When a push is refused for lack of
+permission, you know why.

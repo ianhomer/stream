@@ -42,8 +42,8 @@ them, and others want to ask for each.
   installing it again. Installing again adds new ones.
 - They work on macOS and Linux, and what your machine needs first is listed.
 - You can cherry-pick a part, with what it depends on.
-- They avoid tying you to one agent harness, where they can. So the GitHub App
-  setup starts no agent: you start your own.
+- They avoid tying you to one agent harness, where they can. So setting up the
+  agent's identity starts no agent: you start your own.
 - Dependencies are few and pinned.
 
 ## Out of scope

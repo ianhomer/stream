@@ -162,9 +162,9 @@ and what's still open. Nothing has left your machine.
   local mode and the state folder.
 - [Do work](../active/do-work.md) says the changes you ask for by number come in
   pull requests. It needs changing to allow for local mode.
-- [Track work](../active/track-work.md) speaks of pull requests and GitHub, and
-  says work is logged in one place. It needs changing to allow for local mode
-  and a state folder for each install.
+- [Track work](../active/track-work.md) speaks of pull requests and the git
+  service provider, and says work is logged in one place. It needs changing to
+  allow for local mode and a state folder for each install.
 - [Trust the review](../active/review-trust.md) says a review judges by the
   guides as `origin` has them, and speaks of pull requests. It needs changing to
   allow for local mode.
