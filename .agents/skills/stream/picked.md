@@ -43,6 +43,13 @@ With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
    - a change to a setting, such as on GitHub
    - anything that a spec or decision not yet agreed would settle
 
+   Recording progress in an agreed spec isn't changing it, such as ticking a
+   work item or gap, marking a ready spec as started, or whatever else the
+   repository's spec guide has a change do to record that work is done. Changing
+   what a spec asks for still is, including its requirements or scope, or adding
+   or rewording a work item or gap. Dropping work, and anything else that needs
+   the user's choice, isn't recording progress.
+
    If in doubt, it doesn't qualify. Where fewer qualify than were asked for, ask
    the check for more candidates, once any pooled points are used up.
 

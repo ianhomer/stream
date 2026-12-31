@@ -30,6 +30,8 @@ describe. The user wants to ask for work, and have it picked and done.
 - Of those, only the ones that are within the guardrails, accepted decisions and
   agreed specs, and need no decision from the user first, are done. The user is
   told which were passed over, and why.
+- Recording progress in an agreed spec isn't changing it. Changing what it asks
+  for, dropping work included, is.
 - The user can ask for a number of changes without saying what kind. They get
   those with the highest priority of all that checking finds, on the same terms.
 - What qualifies is never loosened to reach the number asked for, and the user
