@@ -55,5 +55,5 @@ These decisions say why it works this way:
 
 ## Success
 
-In a session set up for it, an agent that isn't trying to act as you does what
-it does with `gh` on github.com as your app, or it fails.
+In a session set up for it, what an agent does with `gh` on github.com is done
+as your app, or fails. That holds for an agent that isn't trying to act as you.

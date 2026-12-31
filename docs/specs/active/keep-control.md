@@ -110,6 +110,7 @@ These decisions say why it works this way:
 - Choosing a repository's rules, or how much autonomy an agent has.
 - Running without a person or the owner's safeguards to decide what merges.
 - Approving pull requests.
+- Enforcing workflow protection, which the git service provider does.
 - Stopping a push made as you, such as over SSH, from changing workflows.
 
 ## Success

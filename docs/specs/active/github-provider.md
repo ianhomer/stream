@@ -22,15 +22,16 @@ tags: [github, pull-request, settings, rulesets, codeowners, approval]
 
 ## Need
 
-The other specs hold for any git service provider. A developer whose repository
-is on GitHub needs to know what they mean there.
+Apart from those about GitHub, the specs are worded for any git service
+provider. A developer whose repository is on GitHub needs to know what they mean
+there.
 
 ## Requirements
 
-- The git service provider that the other specs mean is GitHub.
-- A pull request in them is what GitHub calls a pull request.
-- Their provider settings are the repository's settings on GitHub, its rulesets
-  included.
+- The git service provider we support is GitHub.
+- A pull request in the other specs is what GitHub calls a pull request.
+- The provider settings in those specs are the repository's settings on GitHub,
+  its rulesets included.
 
 [The GitHub App guide](../../github-app.md) describes the approval setup there
 is now. [STR009](../../decisions/STR009-call-github-only-through-scripts.md)
