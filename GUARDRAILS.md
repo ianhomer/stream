@@ -231,6 +231,9 @@ setting up the GitHub App.
   - implementing a change
   - fixing findings
   - reviewing a PR, sharing the findings only in the local session
+  - backfilling specs, which only reads: it proposes specs and sets out a change
+    for each that the user chooses, changing no file, opening no PR and running
+    no other skill
 - They MUST NOT hand over from one of these operations to another. For example,
   fixing findings MUST NOT start a review, and a review MUST NOT start fixing
   its findings.
