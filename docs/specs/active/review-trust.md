@@ -21,8 +21,9 @@ review needs to do this without running any of the code from the change.
 
 ## Requirements
 
-- Each change is reviewed against the repository's own guide. Whether the review
-  must pass before merging is left to the owner's rules.
+- Each change is reviewed against the repository's own guide, unless the user
+  asks for no review. Whether the review must pass before merging is left to the
+  owner's rules.
 - A review counts only for the commits it covered.
 - Findings are fixed, declined by the user or left open, and none is lost.
 - A re-review covers only what's new or still open.

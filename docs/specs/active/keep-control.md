@@ -33,18 +33,17 @@ they can.
 ### Only the user merges
 
 - A user is the person who is in control and instructs the agent.
-- A local agent can't merge without the user's approval, in a repository set up
-  for that.
+- A local agent can't merge without the approval the owner's rules require, in a
+  repository set up for that.
 - A user can check whether a repository is set up for that, and is told what the
   check can't see.
 - The limits of the protection are written down.
 - What merges is decided by the repository's owner.
 - Nothing turns on auto-merge or merges for the user. A user does one or the
   other on each pull request.
-- The user is responsible for a pull request's approval, and then the explicit
-  action to merge it, which accepts everything in it, exemptions and decisions
-  included. For a decision record, that holds unless the repository's guidance
-  says otherwise.
+- The user approves a pull request and then merges it. Together these accept
+  everything in it, exemptions and decisions included. For a decision record,
+  that holds unless the repository's guidance says otherwise.
 - No comment or review on a pull request is trusted as acceptance of anything in
   it.
 - A pull request lists each guardrail, spec and decision that it changes, so
@@ -118,5 +117,5 @@ These decisions say why it works this way:
 ## Success
 
 In a repository and session set up for it, an agent that isn't trying to act as
-a user can't merge without an owner's approval. When a push is refused for lack
-of permission, the user knows why.
+a user can't merge without the approval the owner's rules require. When a push
+is refused for lack of permission, the user knows why.
