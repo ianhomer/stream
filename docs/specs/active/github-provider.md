@@ -23,7 +23,7 @@ tags: [github, pull-request, settings, rulesets, codeowners, approval]
 ## Need
 
 Apart from those about GitHub, the active specs are worded for any git service
-provider. A developer whose repository is on GitHub needs to know what they mean
+provider. A user working in a repository on GitHub needs to know what they mean
 there.
 
 ## Requirements
@@ -45,4 +45,4 @@ says why skills call GitHub only through scripts.
 
 ## Success
 
-You can tell what each of the other specs means for a repository on GitHub.
+A user can tell what each of the other specs means for a repository on GitHub.

@@ -15,8 +15,8 @@ tags: [agents, harness, models, install, portability, worktrees, sandbox]
 
 ## Need
 
-You choose your agent harness and models, and may change them. The skills and
-their install assume Claude Code, and the reviewer agent names a model. So
+A user chooses their agent harness and models, and may change them. The skills
+and their install assume Claude Code, and the reviewer agent names a model. So
 another choice means changing this repository.
 
 A harness can limit where an agent may write, such as with a sandbox. Skills
@@ -28,12 +28,13 @@ as a branch with no worktree.
 
 ## Requirements
 
-- You can install and use the skills and agents with any harness. It needs only
-  to run shell commands, read and edit files, and follow a skill's instructions.
+- The user can install and use the skills and agents with any harness. It needs
+  only to run shell commands, read and edit files, and follow a skill's
+  instructions.
 - Claude Code comes first.
-- You can use them with any model, and choose which one does each job.
-- The reviewer may have a default model, to keep its token use down, which you
-  can override.
+- The user can use them with any model, and choose which one does each job.
+- The reviewer may have a default model, to keep its token use down, which the
+  user can override.
 - Changing harness or model needs no change to this repository.
 - The safety rules hold whatever the harness and model.
 - A harness with no subagents can still review, in the session, under the same
@@ -49,14 +50,14 @@ as a branch with no worktree.
 
 - Harnesses that can't do what the first requirement names.
 - Working the same, or as well, with every model.
-- Choosing a harness or model for you.
+- Choosing a harness or model for the user.
 - Moving worktrees that already exist, and setting up a sandbox.
 
 ## Success
 
-You use the skills with a harness and model of your choice, without changing
-them. A harness is known to work once a change and its review have run end to
-end in it. In a sandbox that allows the folder you chose, they get their
+The user uses the skills with a harness and model of their choice, without
+changing them. A harness is known to work once a change and its review have run
+end to end in it. In a sandbox that allows the folder they chose, they get their
 worktrees there, with no failed attempt and nothing left behind.
 
 ## Prerequisites
@@ -68,7 +69,7 @@ worktrees there, with no failed attempt and nothing left behind.
 - [ ] **W1 Installing:** the install works for any harness, with Claude Code
       first.
 
-- [ ] **W2 Choosing models:** you can choose the model for each job, the
+- [ ] **W2 Choosing models:** the user can choose the model for each job, the
       reviewer's included, without changing this repository.
 
 - [ ] **W3 Reviewing without subagents:** a review can run in the session, under

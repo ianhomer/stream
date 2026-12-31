@@ -17,9 +17,9 @@ tags: [specs, process, skills, check]
 
 ## Need
 
-A developer working with agents explains what they want, and why, in a
-conversation. The next session doesn't have it, so an agent can build something
-that wasn't wanted, or that was ruled out.
+A user working with agents explains what they want, and why, in a conversation.
+The next session doesn't have it, so an agent can build something that wasn't
+wanted, or that was ruled out.
 
 What was built without a spec has the same problem. Nothing says that it's
 wanted, so a change can break or remove it.
@@ -27,7 +27,7 @@ wanted, so a change can break or remove it.
 ## Requirements
 
 - Something new has its spec agreed before it's built. That's a substantial
-  addition or change to what a user can rely on. That applies where the
+  addition or change to what people can rely on. That applies where the
   repository's `AGENTS.md` says where its specs are.
 - These need no spec of their own: a fix, a refactor, docs, or work that fits
   within the specs there are.
@@ -36,27 +36,27 @@ wanted, so a change can break or remove it.
     at most. Asking for it gets a pull request for the change, as now.
   - **Probably:** it's bigger than that, or is likely to be delivered in steps.
     Asking for it gets a pull request for the spec first.
-  - **In doubt:** the agent asks you.
-- Your word wins on whether there's a spec. You can ask for one whatever the
-  size of the change, or go without one.
+  - **In doubt:** the agent asks the user.
+- The user's word wins on whether there's a spec. They can ask for one whatever
+  the size of the change, or go without one.
 - A spec is agreed, and ready to start, once it has no outstanding prerequisites
   and the pull request that says so is approved and merged.
 - Where the `stream` skill is installed, asking whether a spec is ready, or to
   get it ready, gets it reviewed for whether it's robust and complete for its
   need. In a want, each gap is settled in the spec, or is a prerequisite until
-  it is. In a `wip` or `active` spec, you're asked about each gap, and the spec
-  stays as it is until you settle it. Only asking changes nothing.
+  it is. In a `wip` or `active` spec, the user is asked about each gap, and the
+  spec stays as it is until they settle it. Only asking changes nothing.
 - A change is made with the specs that cover it, and a review says where it goes
   against one that binds. That's a **RECOMMEND** finding, so it's open until one
   of these:
   - the change is fixed
-  - you decline the finding
+  - the user declines the finding
   - the spec is changed, and that's merged
 - [Review-trust](review-trust.md) says which branch's specs judge a change. A
   change to a spec is under review like any other.
 - A repository's `AGENTS.md` says where its specs are, and the skills look
   there. A review reads that from the default branch.
-- For any part of the repository, you can find the specs that cover it.
+- For any part of the repository, the user can find the specs that cover it.
 - A spec's ID is a short title in kebab case that says what it covers, such as
   `spec-driven`.
 - Requirements have no IDs. A review names the spec, and quotes the requirement
@@ -81,36 +81,38 @@ wanted, so a change can break or remove it.
 
 - A spec can become `active` once all its work is done and its requirements are
   met. An `active` spec no longer lists its work.
-- Work that you drop counts as done, and the change that makes the spec `active`
-  says that you dropped it. That change also removes or rewords any requirement
-  that only the dropped work would have met, as you choose.
+- Work that the user drops counts as done, and the change that makes the spec
+  `active` says that the user dropped it. That change also removes or rewords
+  any requirement that only the dropped work would have met, as the user
+  chooses.
 - `/check alignment` shows which specs that bind are vague, out of date or in
-  conflict, with a suggestion for putting each right. You decide what to do.
+  conflict, with a suggestion for putting each right. The user decides what to
+  do.
 - A spec is vague where two people could build different things from it, or
   couldn't agree on whether it's met.
 - A repository without specs works as it does now.
-- You can have specs written for what a repository does that no spec covers, so
-  that its specs can be made complete. That's everything it does for its user,
-  in code, skills and agents.
+- The user can have specs written for what a repository does that no spec
+  covers, so that its specs can be made complete. That's everything it does for
+  the people who use it, in code, skills and agents.
 - For this, only a `wip` or `active` spec covers behaviour. What only a `want`
   or `retired` spec describes is uncovered.
 - A skill of its own, `backfill-specs`, does that. It's for occasional use: it
-  runs only when you ask for it, and is no part of day-to-day development.
-- You can ask it to backfill one area of the repository. It then looks only
+  runs only when the user asks for it, and is no part of day-to-day development.
+- The user can ask it to backfill one area of the repository. It then looks only
   there for what no spec covers, and writes or extends specs only for that.
   Without an area, it covers the whole repository.
 - It's installed in manual mode too.
-- It works on a repository with no specs, when you ask for it there.
+- It works on a repository with no specs, when the user asks for it there.
 - In a repository with no specs, and no location for them in `AGENTS.md`, they
   go in `docs/specs`. A first pull request adds that location to `AGENTS.md`,
   before any pull request for a spec.
-- Before it writes anything, it shows you the areas that no spec covers and the
-  specs it proposes, and you choose. Where a `want` or `retired` spec overlaps
-  an area, it names that spec, so you don't bring back something retired by
-  accident.
-- It asks you about any behaviour that looks like a bug, and leaves that out of
-  requirements until you answer. If you say it's a bug, it stays out of the
-  spec. It never fixes code.
+- Before it writes anything, it shows the user the areas that no spec covers and
+  the specs it proposes, and the user chooses. Where a `want` or `retired` spec
+  overlaps an area, it names that spec, so the user doesn't bring back something
+  retired by accident.
+- It asks the user about any behaviour that looks like a bug, and leaves that
+  out of requirements until the user answers. If they say it's a bug, it stays
+  out of the spec. It never fixes code.
 - Where an existing spec's stated need already covers the gap, and only a
   handful of requirements are missing, it adds them to that spec. Otherwise it
   writes a new spec.
