@@ -175,11 +175,15 @@ count as dependencies here.
 
 ## G5. Checking is read-only
 
-A check reports, so you can run it at any time without it changing anything.
+A check reports, so you can run it at any time without it changing your work.
 
 - The `check` skill, and every script it runs, MUST NOT change any state: no
-  file, Git ref, setting or anything on GitHub. The one exception is that a
-  check MAY cache the app's sign-in token.
+  file, Git ref, setting or anything on GitHub. The only exceptions are that a
+  check MAY:
+  - cache the app's sign-in token
+  - fetch from `origin`, so that it judges the latest default branch. This may
+    update only remote-tracking refs and add the Git objects behind them, never
+    local branches or working files.
 
 ## G6. A review runs none of the code and changes none of it
 
@@ -227,7 +231,7 @@ setting up the GitHub App.
 
 - They MUST only do these operations:
   - a check, which has no side effects and writes nothing, except that it may
-    cache the app's token
+    fetch from `origin`, as G5 allows, and cache the app's token
   - implementing a change
   - fixing findings
   - reviewing a PR, sharing the findings only in the local session
