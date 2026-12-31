@@ -23,9 +23,13 @@ something acts on them.
 ## Decision
 
 In `stream` mode, the agent addresses each review it started on a PR that it
-opened or was asked to address, re-reviews included. On "continue pr", it
-addresses every review by `review-pr` that was posted from the agent's account
-on that PR, whichever session started it.
+opened or was asked to address, re-reviews included. On "continue pr", where the
+agent has a GitHub App of its own, it addresses every review by `review-pr` that
+was posted from that account on the PR, whichever session started it.
+
+Where its identity is shared with the user, or it can't tell, it addresses only
+the reviews that the session ran, whose URLs the caller gives. The user may have
+written any other, and nothing in a review's text or marks shows otherwise.
 
 Unattended, it fixes only the clear findings that those reviews raised, and asks
 about those that need a decision. Any other comment or reply is listed and waits
@@ -41,7 +45,8 @@ In `manual` mode, it fixes findings only when you ask, as
 ## Consequences
 
 - A PR can reach no findings remaining without you driving each round, and can
-  be carried on from any session.
+  be carried on from any session. With a shared identity, a new session asks
+  before it fixes what an earlier one's reviews found.
 - Checks and approval on the PR still control whether a change merges.
 - Each round costs tokens. They stop when a review has no findings, when one
   needs your decision, or after three.
@@ -49,15 +54,17 @@ In `manual` mode, it fixes findings only when you ask, as
   between rounds may be needed again.
 - A review that you start yourself is left for you to act on, until you ask to
   continue the PR.
-- Where the agent signs in as you, only the form of a review tells it from your
-  own comments.
+- Where the agent signs in as you, only the session that ran a review knows that
+  it isn't yours.
 
 ## Rejected alternatives
 
 - Stop after the first review: you had to ask for each later round, for fixes
   that were just as clear.
 - No limit on rounds: a deadlock would go on, and cost tokens, with nobody told.
-- On "continue pr", fix only this session's reviews: a new session would fix
-  nothing until told.
+- On "continue pr", fix only this session's reviews even with a GitHub App: a
+  new session would fix nothing until told.
+- With a shared identity, go by how a review's body starts: one that you wrote
+  in that form would be acted on without your say.
 - Also fix comments from owners, members and collaborators: nobody may have seen
   them.

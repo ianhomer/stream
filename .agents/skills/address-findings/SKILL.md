@@ -1,6 +1,6 @@
 ---
 name: address-findings
-description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it's resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), when unattended "unattended" and the URL of each review you started on the PR (to continue a PR, of each automated review posted from your account, not one a person wrote), any findings the user wants addressed that aren't on the PR, such as from a review kept in the session, and anything the user has said about the findings, such as an answer or a decline.
+description: Address review findings on a pull request. Makes clear and obvious fixes, asks the user about unclear ones, commits and pushes changes, replies on each finding and resolves a thread only when it's resolved. Use when the user says "address findings", "address review comments", "fix the review comments" or similar. Pass as arguments the PR number or URL (look it up first if the user didn't give one), when unattended "unattended" and the URL of each review you started on the PR (to continue a PR, of each automated review posted from your account, not one a person wrote, or where your identity is shared with the user, only of those run in your session), any findings the user wants addressed that aren't on the PR, such as from a review kept in the session, and anything the user has said about the findings, such as an answer or a decline.
 context: fork
 agent: findings-fixer
 ---
@@ -115,7 +115,8 @@ has you read the rest, follow
      whose findings they give.
    - The caller gives each review it started on this PR. To continue a PR, it
      gives each automated review posted from its account, not one a person
-     wrote.
+     wrote. Where `pr-data.py` doesn't give `sharedIdentity` as `false`, it
+     gives only those run in its session.
    - Fix the findings of those reviews that are still open. A re-review's result
      also lists open findings that others raised: those aren't its own.
 

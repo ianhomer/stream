@@ -126,7 +126,8 @@ accepts nothing.
 The agent doesn't act on a comment on a pull request until you confirm it in
 your session, whoever wrote it. The exception is the findings of its own
 reviews, which you needn't confirm. In `stream` mode, it fixes them without
-being asked.
+being asked. Unless it acts as a GitHub App, those are only the reviews run in
+your session, as yours can look the same as its own.
 
 If the agent [acts as a GitHub App](#require-your-approval), it may change CI
 workflows. To stop that, see
