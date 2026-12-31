@@ -109,9 +109,10 @@ that covers the change as binding, unless it says it isn't agreed. If
     `- [ ] **G1 Short name:** what isn't met.`, with a blank line between them.
     A new gap takes the next number, and none is reused, so check the file's git
     history.
-  - If the user drops a gap, tick its box, say in the description that it was
-    dropped, and remove or reword its requirement as the user says. If they
-    haven't said how, leave the gap unticked and ask in the report.
+  - If the user drops a gap, it counts as closed. Tick its box, say in the
+    description that it was dropped, and remove or reword its requirement as the
+    user says. If they haven't said how, leave the gap unticked and ask in the
+    report.
   - If the change closes a gap, tick its box in the same PR, and change nothing
     else in the list. Remove the section where every other gap is ticked on the
     default branch, unless the guide says otherwise.
