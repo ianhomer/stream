@@ -77,8 +77,8 @@ wanted, so a change can break or remove it.
   | `want`    | Not started, whether or not it's ready to be | No    |
   | `wip`     | Started, and only partly met                 | Yes   |
   | `active`  | Met, apart from any gaps that it records     | Yes   |
-  | `retired` | Replaced, or no longer wanted                | No    |
 
+- A spec that's replaced, or no longer wanted, is removed.
 - A spec can become `active` once all its work is done and its requirements are
   met. An `active` spec no longer lists its work.
 - Work that the user drops counts as done, and the change that makes the spec
@@ -113,7 +113,7 @@ wanted, so a change can break or remove it.
   covers, so that its specs can be made complete. That's everything it does for
   the people who use it, in code, skills and agents.
 - For this, only a `wip` or `active` spec covers behaviour. What only a `want`
-  or `retired` spec describes is uncovered.
+  spec describes is uncovered.
 - A skill of its own, `backfill-specs`, does that. It's for occasional use: it
   runs only when the user asks for it, and is no part of day-to-day development.
 - The user can ask it to backfill one area of the repository. It then looks only
@@ -125,16 +125,15 @@ wanted, so a change can break or remove it.
   go in `docs/specs`. A first pull request adds that location to `AGENTS.md`,
   before any pull request for a spec.
 - Before it writes anything, it shows the user the areas that no spec covers and
-  the specs it proposes, and the user chooses. Where a `want` or `retired` spec
-  overlaps an area, it names that spec, so the user doesn't bring back something
-  retired by accident.
+  the specs it proposes, and the user chooses. Where a `want` spec overlaps an
+  area, it names that spec, so the user doesn't write it twice by accident.
 - It asks the user about any behaviour that looks like a bug, and leaves that
   out of requirements until the user answers. If they say it's a bug, it stays
   out of the spec. It never fixes code.
 - Where an existing spec's stated need already covers the gap, and only a
   handful of requirements are missing, it adds them to that spec. Otherwise it
   writes a new spec.
-- It adds only to `wip` and `active` specs, never to `want` or `retired` ones.
+- It adds only to `wip` and `active` specs, never to `want` ones.
 - A new spec that it writes for what's already built is `active`, and is agreed
   by approving its pull request.
 - Each spec that it writes or extends has its own pull request.
