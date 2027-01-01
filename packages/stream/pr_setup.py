@@ -50,6 +50,11 @@ MAX_DIFF_BYTES = 15000
 # here would run the PR's copy of the program
 SAFE_CONFIG = {"core.hooksPath": os.devnull, "core.fsmonitor": "false"}
 
+# Added for a review's worktree. A link in the PR is checked out as a plain file
+# that holds its target, so reading it stays in the worktree. A command run
+# there without this would take that file for a change of type
+REVIEW_CONFIG = {"core.symlinks": "false"}
+
 # Diff drivers run programs too, and only options turn them off
 DIFF = ["git", "diff", "--no-ext-diff", "--no-textconv"]
 
@@ -299,7 +304,7 @@ def main(argv):
     parser.add_argument("--since", metavar="commit")
     args = parser.parse_args(argv)
     try:
-        set_safe_config(os.environ)
+        set_safe_config(os.environ, REVIEW_CONFIG)
         if args.remove:
             remove(args.remove)
         else:

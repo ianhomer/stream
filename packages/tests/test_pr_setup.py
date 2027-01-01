@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from stream import pr_actions, pr_setup, worktrees
+from stream import pr_actions, pr_git, pr_setup, worktrees
 
 
 class FilterCommandTest(unittest.TestCase):
@@ -67,6 +67,33 @@ class UnreviewedCodeTest(unittest.TestCase):
             self.assertEqual(pr_setup.main(["--remove", str(made)]), 0)
             self.assertFalse(made.exists())
         self.assertEqual(ran.read_text() if ran.exists() else "", "")
+
+    def test_checks_out_links_as_plain_files(self):
+        root, _, git, data = self.make_review()
+        target = str(root / "outside.txt")
+        Path(target).write_text("outside")
+        Path("link").symlink_to(target)
+        git("add", "link")
+        git("commit", "-qm", "commit")
+        data["head"] = git("rev-parse", "HEAD")
+        with (
+            mock.patch.object(pr_setup.pr_data, "fetch", return_value=data),
+            mock.patch.object(pr_setup.run, "repeatable"),
+            mock.patch("sys.stdout", new_callable=io.StringIO),
+        ):
+            # main sets config in the environment, which would hide what
+            # pr-git sets for itself
+            with mock.patch.dict(os.environ):
+                self.assertEqual(pr_setup.main(["1"]), 0)
+        [made] = (root / ".worktrees" / "repo").iterdir()
+        checked_out = made / pr_setup.WORKTREE / "link"
+        self.assertFalse(checked_out.is_symlink())
+        self.assertEqual(checked_out.read_text(), target)
+        out = io.TextIOWrapper(io.BytesIO())
+        with mock.patch("sys.stdout", out):
+            worktree = str(made / pr_setup.WORKTREE)
+            self.assertEqual(pr_git.main([worktree, "diff", "--", "link"]), 0)
+        self.assertEqual(out.buffer.getvalue(), b"")
 
     def test_finds_git_lfs_in_no_relative_path_entry(self):
         root, ran, git, data = self.make_review()
