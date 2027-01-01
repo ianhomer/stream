@@ -112,7 +112,8 @@ can be the user's own login, or their
   needs to work.
 - It can't read or write the system's temporary directories, such as `/tmp`,
   which other processes share. It gets a temporary folder of its own.
-- It never reads the user's signing key files.
+- It never reads the user's signing key files, or exports a key through
+  `gpg-agent`.
 - It gets only the environment variables it needs.
 
 ### Network
@@ -135,6 +136,7 @@ Sessions in the isolate, whatever their repository, share the following, so what
 one writes can steer a later one:
 
 - the agent's settings, memory and temporary files
+- the agent's `gh` settings, and the tools it installs
 - `stream`'s state, such as the step log
 - the container VM, where the user has opted in to containers
 
@@ -159,7 +161,8 @@ own.
 What the isolate doesn't stop is written down. The user accepts these limits,
 even where they go beyond the requirements above:
 
-- The agent can read the clipboard.
+- The agent can read and write the clipboard. It could put a command there that
+  the user pastes outside the isolate.
 - It can use `gpg-agent` to decrypt as well as sign.
 - It can read the user's Claude access token, which has the user's permissions,
   connectors included. The user must disconnect GitHub from that Claude account,
@@ -170,7 +173,8 @@ even where they go beyond the requirements above:
 - Where the user chooses their GitHub App, its token covers every repository
   that the app is installed on.
 - The agent can send what it reads to an allowed host.
-- A container can reach any host.
+- A container can reach any host, and services on the Mac's `localhost`. It can
+  open ports on the Mac that others on the network may reach.
 - [Shared state](#shared-state) can carry what steers one session in the isolate
   into another.
 
@@ -215,7 +219,11 @@ doesn't opt in notices no change, and needs no `nono`.
   - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) lists running an
     agent in an isolate.
   - [G4](../../../GUARDRAILS.md#g4-dependencies-are-pinned-and-listed-in-one-place)
-    expects `nono` on the machine, only for a user who opts in to the isolate.
+    expects Claude Code on the machine. Only for a user who opts in to the
+    isolate, it also expects:
+    - `nono`
+    - `gpg`, only to sign commits from the isolate
+    - Colima and Docker, only for containers in the isolate
 
 ## Work
 
@@ -245,11 +253,12 @@ doesn't opt in notices no change, and needs no `nono`.
       for the whole session, without the app's private key.
 
 - [ ] **W7 Working inside:** the agent takes a change to a pull request, and
-      signs through `gpg-agent`. Its `stream` state is apart from the user's own
-      sessions', and it can't write to their log. From outside, the user views
-      both sets of steps together. [Track work](../active/track-work.md) asks
-      for work to be "logged in one place", so change it in the same pull
-      request to ask for one view of the work instead.
+      signs through `gpg-agent`, which doesn't let it export a key. Its `stream`
+      state is apart from the user's own sessions', and it can't write to their
+      log. From outside, the user views both sets of steps together.
+      [Track work](../active/track-work.md) asks for work to be "logged in one
+      place", so change it in the same pull request to ask for one view of the
+      work instead.
 
 - [ ] **W8 Adding and asking:** the user adds to the declaration, and can find
       out what's allowed and why.
