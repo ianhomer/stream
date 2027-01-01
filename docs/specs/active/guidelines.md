@@ -35,11 +35,11 @@ Repositories differ in what they keep, so the skills have to fit each one.
 A repository keeps decision records only where `AGENTS.md` on its default
 branch, or a guide it points to, says it keeps them in the repository.
 Everywhere else, records change nothing in how the skills work, apart from where
-[exemptions](#exemptions) go:
+[a repository's own rule](#a-repositorys-own-rule) goes:
 
 - No record is drafted unasked, and no choice is named as needing one.
 - No review finding or check point is about a missing record.
-- Nobody is told to start keeping them, even to record an exemption.
+- Nobody is told to start keeping them, even to record such a rule.
 
 ### The repository's way wins
 
@@ -71,8 +71,7 @@ command:
   [a reversal that the user asked for](#reversals).
 - What a pull request proposes doesn't count until it's merged.
 - An agent ends a decision only where the user asks, whether by replacing it,
-  dropping it or marking it `not-needed`. The one exception is a
-  [fixed exemption](#fixed-exemptions).
+  dropping it or marking it `not-needed`.
 - Where a decision disagrees with a guardrail, the guardrail wins.
 
 ### Reversals
@@ -80,57 +79,65 @@ command:
 [Review-trust](review-trust.md) says when a review passes a change that goes
 against a decision or ends it, and where it lists each reversal.
 
-### Fixed exemptions
-
-A change may end a decision record that makes an exemption, without the user
-asking, where all of these hold:
-
-- the change fixes all that the exemption covers: if only part is fixed, the
-  record stays
-- the record on the default branch says that the exemption ends that way
-- the record holds no other decision
-- the pull request ends it in the repository's way, and its description lists it
-
-This isn't a reversal, as the exemption ends the way it said it would. A
-repository's own rule in place of one in a check's standard isn't an exemption.
-It has no end, so ending it still needs the user to ask.
-
 ### Exemptions
 
-- An exemption from any of what [health checks](health-checks.md) cover, a
-  guardrail included, is made only where the user asks. An exemption isn't an
-  end state: it says whether what it covers will be fixed later, or the rule
-  will be changed. [Health checks](health-checks.md) says which failure no
-  exemption covers.
-- An exemption MUST be recorded: in the pull request if it's for that change
-  alone. A long standing or wide ranging one from a guardrail goes under it in
-  `GUARDRAILS.md`.
-- Where a long standing or wide ranging exemption from another guide goes
-  depends on whether the repository keeps decision records in it. The same goes
-  for a rule that it records in place of one in the check's standard.
+A guide here means the guardrails, the voice, `TESTING.md` or any other, and the
+rules of the check's standard. A breach of one has three ways out: fix it,
+exempt it for one pull request, or change the rule.
+
+An exemption:
+
+- is made only where the user asks. Declining a finding that the change breaks a
+  guide is asking for one. The user is then asked only for a reason, if they
+  gave none.
+- is recorded in the pull request's description, never in a decision record or a
+  guide
+- is prominent there, marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss
+  it
+- says which rule it's from, who asked for it and why
+- covers only what it names, in that pull request alone. Once merged, it's still
+  a breach.
+
+[Keep control](keep-control.md#only-the-user-merges) says what accepts one, and
+[review-trust](review-trust.md) when a review passes it.
+
+Anything meant to last changes the rule, and only where the user asks:
+
+- **A guardrail:** an exclusion under it, in a pull request that changes only
+  the guardrails.
+- **Another guide:** an exception beside the rule, which is then part of it.
+- **The check's standard:** a
+  [rule of the repository's own](#a-repositorys-own-rule).
+
+### A repository's own rule
+
+A repository can record a rule of its own, only where the user asks. It does one
+of two things:
+
+- replaces a rule in the check's standard
+- says that something else a check raises, such as a security risk, is
+  deliberate
+
+For either:
+
+- Where it goes depends on whether the repository keeps decision records:
   - **Where it does:** in a decision record, unless its guidance says otherwise.
-  - **Everywhere else:** in the guide that it's from. If a rule of the check's
-    standard has no guide in the repository, such as no `TESTING.md`, it goes in
-    `AGENTS.md`.
-- If a repository starts keeping decision records later, those already in its
-  guides or `AGENTS.md` still count. Only new ones go in decision records.
-- Whoever writes such an exemption says which rule it's from, where it applies,
-  who asked for it, why and how it will end. A rule recorded in place of one in
-  the standard says which it replaces, what's done instead, who chose it and
-  why.
-- A review or check accepts either on the same conditions, wherever it's
-  recorded. Later reviews and checks count it only from the default branch.
-  - **An exemption:** it says how it will end, and covers only what it names. In
-    a guide or `AGENTS.md`, it's marked as an exemption.
-  - **A rule in place of one in the standard:** it says which rule it replaces
-    and what's done instead.
-- A long standing or wide ranging exemption from a guardrail MUST be on the
-  default branch before the change that needs it can pass review. That change
-  links the pull request that records it.
-- [Keep control](keep-control.md#only-the-user-merges) says what accepts an
-  exemption recorded in a pull request.
-- An exemption recorded in a pull request is prominent in its description,
-  marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
+  - **Everywhere else:** in the guide that covers it, or in `AGENTS.md` if there
+    is none, such as no `TESTING.md`.
+- If a repository starts keeping records later, rules already in its guides or
+  `AGENTS.md` still count. Only new ones go in decision records.
+- It says who chose it and why.
+- A replacement says which rule it replaces and what's done instead. A review or
+  check accepts it only if it says both.
+- A rule that calls a point deliberate says what it covers, and that it's
+  deliberate. A check accepts it only if it says both.
+- It covers only what it names.
+- Calling a point deliberate can't excuse a breach of a guardrail or another
+  guide, or a disagreement with a spec or decision. Change the rule, spec or
+  decision instead.
+- Later reviews and checks count it only from the default branch.
+- It's ended only where the user asks.
+- [Health checks](health-checks.md) says which failure nothing recorded excuses.
 
 ### Defaults
 
@@ -152,9 +159,8 @@ A file format, folder name, default, log level, tool swap or small behaviour
 change doesn't normally need one. In doubt, there's no record, and the
 description names the choice so that the user can ask for one.
 
-The user's word wins, whether they ask for a record or go without. An exemption
-or rule that [health checks](health-checks.md) has recorded as a decision
-doesn't have to pass this test.
+The user's word wins, whether they ask for a record or go without. A
+[repository's own rule](#a-repositorys-own-rule) doesn't have to pass this test.
 
 #### Statuses and the archive
 
@@ -195,8 +201,6 @@ doesn't have to pass this test.
   - **Reversal:** a new record replaces the old one, which is marked
     `superseded`. If nothing replaces it, it's marked `deprecated`, with the
     reason.
-- The record of a [fixed exemption](#fixed-exemptions) is marked `deprecated`,
-  with the reason.
 - The description says where the user chose a one-off or to go without a record,
   and where they asked to end a decision.
 - Where a decision disagrees with a spec that binds, the user is asked.
@@ -209,17 +213,16 @@ doesn't have to pass this test.
 
 - A record that the change adds or edits is under review with it.
 - Each of these is a **RECOMMEND** finding:
-  - the change goes against a decision, or ends one, and is neither a
-    [reversal](#reversals) that passes nor a
-    [fixed exemption](#fixed-exemptions)
+  - the change goes against a decision, or ends one, and isn't a
+    [reversal](#reversals) that passes
   - it makes a choice that needs a record and has none
   - it makes a record untrue and doesn't correct it
 - A missing record isn't a finding where the review can't tell whether one is
   needed. Nor is it where the description says that the user chose to go
   without, and the branch isn't from a fork.
 - A finding is open until it's fixed, the user declines it, or a change to the
-  decision that settles it is merged. Declining isn't enough where the change
-  also breaches a guardrail or another guide.
+  decision that settles it is merged. Where the change also breaks a guide,
+  declining that is an [exemption](#exemptions).
 
 #### Checking a repository
 
@@ -249,5 +252,6 @@ These apply here alone:
 ## Success
 
 An agent keeps to a repository's guides and decisions without being told them.
-Each holds until it's changed, or a change is exempted from it, with the user's
-say. A repository that keeps no decision records isn't asked to start.
+Each holds until it's changed, apart from any pull request exempted from a
+guide. Both need the user's say. A repository that keeps no decision records
+isn't asked to start.

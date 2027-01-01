@@ -39,10 +39,12 @@ describe. The user wants to ask for work, and have it picked and done.
 - A pull request for a security fix picked in either way doesn't disclose a
   secret. Nor does it disclose a vulnerability that others could use in a
   repository they can read.
-- The user can ask for a point from a check to be fixed or, where
-  [guidelines](guidelines.md) allows, say that it's fine as it is. Either is
-  recorded in a pull request, so that it isn't lost. A change to a provider
-  setting is still the owner's to make, and the user is told what to change.
+- The user can ask for a point from a check to be fixed. Where
+  [guidelines](guidelines.md) allows, they can instead say that it's fine as it
+  is. That changes the rule, or records one of the repository's own.
+- Either choice is recorded in a pull request, so that it isn't lost. A change
+  to a provider setting is still the owner's to make, and the user is told what
+  to change.
 
 ## Out of scope
 
