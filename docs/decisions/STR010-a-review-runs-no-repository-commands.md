@@ -24,10 +24,12 @@ config.
 ## Decision
 
 A review doesn't lint, and runs no command from the repository it reviews,
-whichever branch the command is on. It runs only commands that read files, and
-these scripts, from the installed skills and never the pull request's copy:
+whichever branch the command is on. It runs only these, with scripts from the
+installed skills and never the pull request's copy:
 
-- the review skill's own
+- commands that read files
+- commands that write its own temporary files, outside the repository
+- the review skill's own scripts
 - the common scripts that it needs, to read from GitHub and to log its steps
 
 A common script gives a review no further rights. The review doesn't use one to
