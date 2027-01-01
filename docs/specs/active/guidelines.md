@@ -132,12 +132,12 @@ It has no end, so ending it still needs the user to ask.
 - An exemption recorded in a pull request is prominent in its description,
   marked ⚠️ **EXEMPTIONS**, so that the reviewer can't miss it.
 
-## Defaults
+### Defaults
 
 Each applies only where the repository keeps records and its guidance doesn't
 say.
 
-### Which choices need a record
+#### Which choices need a record
 
 A choice needs one only where all of these hold:
 
@@ -156,7 +156,7 @@ The user's word wins, whether they ask for a record or go without. An exemption
 or rule that [health checks](health-checks.md) has recorded as a decision
 doesn't have to pass this test.
 
-### Statuses and the archive
+#### Statuses and the archive
 
 | Status       | Meaning                                                    |
 | ------------ | ---------------------------------------------------------- |
@@ -175,7 +175,7 @@ doesn't have to pass this test.
 - The change that gives a record one of those statuses moves it there, and
   updates the links to it.
 
-### Writing and finding records
+#### Writing and finding records
 
 - The pull request that makes a choice records it. An agent drafts the record
   unasked and marks it `accepted`, and approving and merging accepts it.
@@ -185,7 +185,7 @@ doesn't have to pass this test.
 - A decision covers a change that touches the paths it names, or the behaviour
   it's about.
 
-### Making a change
+#### Making a change
 
 - A change, or a fix for a finding, keeps to the decisions that bind and cover
   it.
@@ -205,7 +205,7 @@ doesn't have to pass this test.
 - A `stream` "do N" change can correct a record, but not add or end one unless
   the user asks.
 
-### Reviewing a change
+#### Reviewing a change
 
 - A record that the change adds or edits is under review with it.
 - Each of these is a **RECOMMEND** finding:
@@ -221,13 +221,13 @@ doesn't have to pass this test.
   decision that settles it is merged. Declining isn't enough where the change
   also breaches a guardrail or another guide.
 
-### Checking a repository
+#### Checking a repository
 
 `/check alignment` suggests a fix for each decision that's vague, out of date or
 in conflict, and each choice that needs a record and has none. The user decides
 whether the record or the code is wrong.
 
-## In this repository
+### In this repository
 
 These apply here alone:
 
