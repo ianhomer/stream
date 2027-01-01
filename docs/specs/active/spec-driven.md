@@ -120,30 +120,31 @@ wanted, so a change can break or remove it.
   the people who use it, in code, skills and agents.
 - For this, only a `wip` or `active` spec covers behaviour. What only a `want`
   spec describes is uncovered.
-- A skill of its own, `backfill-specs`, does that: it sets out a change for each
-  spec, and the change writes it. It's for occasional use: it runs only when the
-  user asks for it, and is no part of day-to-day development.
+- A skill of its own, `backfill-specs`, does that. The skill only reads. Where a
+  requirement says that it writes or extends a spec, it sets out a change that
+  does so. It's for occasional use: it runs only when the user asks for it, and
+  is no part of day-to-day development.
 - The user can ask it to backfill one area of the repository. It then looks only
-  there for what no spec covers, and sets out changes to specs only for that.
+  there for what no spec covers, and writes or extends specs only for that.
   Without an area, it covers the whole repository.
 - It's installed in manual mode too.
 - It works on a repository with no specs, when the user asks for it there.
 - In a repository with no specs, and no location for them in `AGENTS.md`, they
   go in `docs/specs`. A first pull request adds that location to `AGENTS.md`,
   before any pull request for a spec.
-- Before it sets out any change, it shows the user the areas that no spec covers
-  and the specs it proposes, and the user chooses. Where a `want` spec overlaps
-  an area, it names that spec, so the user doesn't write it twice by accident.
+- Before it writes anything, it shows the user the areas that no spec covers and
+  the specs it proposes, and the user chooses. Where a `want` spec overlaps an
+  area, it names that spec, so the user doesn't write it twice by accident.
 - It asks the user about any behaviour that looks like a bug, and leaves that
   out of requirements until the user answers. If they say it's a bug, it stays
   out of the spec. It never fixes code.
 - Where an existing spec's stated need already covers the gap, and only a
-  handful of requirements are missing, the change adds them to that spec.
-  Otherwise the change writes a new spec.
-- Its changes add only to `wip` and `active` specs, never to `want` ones.
-- A new spec that a backfill change writes for what's already built is `active`,
-  and is agreed by approving its pull request.
-- Each spec that a backfill change writes or extends has its own pull request.
+  handful of requirements are missing, it adds them to that spec. Otherwise it
+  writes a new spec.
+- It adds only to `wip` and `active` specs, never to `want` ones.
+- A new spec that it writes for what's already built is `active`, and is agreed
+  by approving its pull request.
+- Each spec that it writes or extends has its own pull request.
 
 ## Out of scope
 
