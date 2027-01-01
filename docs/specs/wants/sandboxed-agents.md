@@ -90,6 +90,8 @@ These apply once the user has opted in:
   user's checkout.
 - It can't read the user's keys, logins or other secrets, apart from what it
   needs to work.
+- It can't read or write the system's temporary directories, such as `/tmp`,
+  which other processes share. It gets a temporary folder of its own.
 - It never reads the GitHub App's private key or the user's signing key files.
 - It gets only the environment variables it needs.
 
@@ -102,16 +104,21 @@ These apply once the user has opted in:
 
 - The agent can't run containers unless the user opts in to that too.
 - The user can then give it a Colima virtual machine (VM) of its own, with none
-  of the user's files in it.
+  of the user's files mounted in it.
+- The VM is checked before the agent starts. Where it has any of the user's
+  files mounted, the agent doesn't start with containers.
 
 ### Shared state
 
-Sessions and repositories share the following, so what one writes can steer a
-later one:
+Sessions in the isolate, whatever their repository, share the following, so what
+one writes can steer a later one:
 
 - the agent's settings, memory and temporary files
-- `stream`'s state, which the user's own sessions use too
+- `stream`'s state, such as the step log
 - the container VM, where the user has opted in to containers
+
+The user's own sessions, outside the isolate, use a separate `stream` state
+folder.
 
 ### The user
 
@@ -141,7 +148,8 @@ even where they go beyond the requirements above:
 - The GitHub App's token covers every repository that the app is installed on.
 - The agent can send what it reads to an allowed host.
 - A container can reach any host.
-- [Shared state](#shared-state) can carry what steers one session into another.
+- [Shared state](#shared-state) can carry what steers one session in the isolate
+  into another.
 
 ## Out of scope
 
@@ -180,9 +188,10 @@ opt in notices no change, and needs no `nono`.
 
 - [ ] **W1 Launcher and files:** move the launcher here, for a user to opt in
       to. It starts the agent on macOS under `nono`, in its own clone, with only
-      the files and environment variables it needs. It doesn't start the agent
-      where it can't, and runs nothing outside that the agent can write.
-      Installing and using the skills still needs no `nono`.
+      the files and environment variables it needs, and a temporary folder of
+      its own. It doesn't start the agent where it can't, and runs nothing
+      outside that the agent can write. Installing and using the skills still
+      needs no `nono`.
 
 - [ ] **W2 Claude Code inside:** the agent signs in with the user's Claude
       access token, and runs in auto mode in place of Claude Code's sandbox.
@@ -194,12 +203,16 @@ opt in notices no change, and needs no `nono`.
 
 - [ ] **W5 Working inside:** the agent takes a change to a pull request as the
       GitHub App, kept signed in without the app's key. It signs through
-      `gpg-agent`.
+      `gpg-agent`. Its `stream` state is apart from the user's own sessions'.
+      [Track work](../active/track-work.md) asks for work to be "logged in one
+      place", so change it in the same pull request to allow for this.
 
 - [ ] **W6 Declaring and asking:** the user adds to the shipped profile, and can
       find out what's allowed and why.
 
-- [ ] **W7 Containers:** the user can opt in to a Colima VM for the agent.
+- [ ] **W7 Containers:** the user can opt in to a Colima VM for the agent. The
+      agent doesn't start with containers where the VM has the user's files
+      mounted.
 
 - [ ] **W8 Guide:** say how to opt in, set up and use the isolate, what it
       shares between sessions and what it doesn't stop.
