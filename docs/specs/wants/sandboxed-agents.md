@@ -78,8 +78,8 @@ These apply once the user has opted in:
 
 ### Declaring access
 
-- We ship one declaration of what an agent needs, and the isolate grants no
-  more than that.
+- We ship one declaration of what an agent needs, and the isolate grants no more
+  than that.
 - The user can add to it. Their additions are kept outside the repository, and
   the agent can only read them.
 - Only the user widens what an agent may access.
