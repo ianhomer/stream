@@ -170,11 +170,14 @@ don't count as dependencies here:
 
 - `bash` and the POSIX utilities, `git`, `gh`, `make` and `openssl`
 - `python3`, at the version in [`.python-version-min`](.python-version-min) or
-  later, as [STR003](docs/decisions/STR003-write-scripts-in-python.md) says
+  later, as [STR003](docs/decisions/STR003-write-scripts-in-python.md) says. A
+  Python that CI installs is still a dependency.
 - Claude Code
-- `nono`, only for a user who opts in to the isolate that
-  [G1](#g1-stay-within-the-intent) lists. Installing and using the skills needs
-  no `nono`.
+- only for a user who opts in to the isolate that
+  [G1](#g1-stay-within-the-intent) lists:
+  - `nono`. Installing and using the skills needs no `nono`.
+  - `gpg`, only to sign commits from the isolate
+  - `colima` and `docker`, only for containers in the isolate
 
 ## G5. Checking is read-only
 
