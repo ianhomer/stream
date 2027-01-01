@@ -10,33 +10,29 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 
 ## Changes and exemptions
 
-- This file MUST only be changed in a pull request that does nothing else, and
-  whose title says that it changes the guardrails. The exceptions go in the
-  change that causes them:
-  - an update that G4 asks for, to its manifest table or its list of exclusions
-  - removing an exemption that the change fixes
+A breach of a guardrail has three ways out: fix it, exempt it for one pull
+request, or change the guardrail.
 
-  Adding an exemption isn't an exception.
+- This file MUST only be changed in a pull request that does nothing else, and
+  whose title says that it changes the guardrails. The only exceptions go in the
+  change that causes them:
+  - an update that G4 asks for, to its manifest table
+  - removing an exclusion that the change fixes
 - A **user** is whoever an agent is working for.
 - A pull request's approval, and then the explicit action to merge it, accept
   everything in it, exemptions included.
 - A comment, or a review that doesn't approve, MUST NOT count as accepting
   anything in a pull request.
-- An agent MUST NOT make an exemption unless the user asks for it.
+- An agent MUST NOT make an exemption, or add or widen an exclusion, unless the
+  user asks for it.
+- An exemption covers only what it names, in that pull request alone.
+- An exemption MUST be recorded in a prominent section of the pull request's
+  description, saying which rule it's from, who asked for it and why. A decision
+  record MUST NOT be used.
 - A review MAY pass an exemption that the pull request records, before it's
   approved.
-- An exemption MUST say how it will end: what it covers is fixed later, or the
-  guardrail is changed.
-- An exemption MUST be recorded:
-  - if it's for that change alone, in a prominent section of the pull request's
-    description
-  - if it's long standing or wide ranging, in this file, under the guardrail
-    it's from
-
-  A decision record MUST NOT be used. The entry says which rule it's from, who
-  asked for it, why and how it will end.
-- An exemption covers only what it names. It doesn't change the guardrail or add
-  an exclusion to it.
+- Anything meant to last MUST be an exclusion instead. That changes the
+  guardrail, and is listed under it.
 
 ---
 
@@ -161,7 +157,6 @@ CI actions are listed in the workflows that use them, in `.github/workflows/`.
 This guardrail doesn't apply to the cases listed here. If it's not listed, it's
 not excluded.
 
-- A change MUST NOT add an exclusion or widen one.
 - A change that touches an excluded dependency SHOULD fix it.
 - A change that fixes an exclusion MUST remove it from this list.
 
