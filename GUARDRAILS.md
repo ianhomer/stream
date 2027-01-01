@@ -14,7 +14,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
   whose title says that it changes the guardrails. The exceptions go in the
   change that causes them:
   - an update that G4 asks for, to its manifest table or its list of exclusions
-  - removing an exemption that the change fixes
+  - removing an exemption that the change fixes, or one for that change alone
 
   Adding an exemption isn't an exception.
 - A **user** is whoever an agent is working for.
@@ -23,18 +23,15 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as defined in
 - A comment, or a review that doesn't approve, MUST NOT count as accepting
   anything in a pull request.
 - An agent MUST NOT make an exemption unless the user asks for it.
-- A review MAY pass an exemption that the pull request records, before it's
-  approved.
-- An exemption MUST say how it will end: what it covers is fixed later, or the
-  guardrail is changed.
-- An exemption MUST be recorded:
-  - if it's for that change alone, in a prominent section of the pull request's
-    description
-  - if it's long standing or wide ranging, in this file, under the guardrail
-    it's from
-
-  A decision record MUST NOT be used. The entry says which rule it's from, who
-  asked for it, why and how it will end.
+- A review MUST NOT pass a guardrail breach that the default branch doesn't
+  allow, so an exemption MUST be merged there before a change that needs it can
+  pass.
+- An exemption MUST say how it will end: what it covers is fixed later, the
+  guardrail is changed, or it's for a single change, which MUST remove it.
+- An exemption MUST be recorded in this file, under the guardrail it's from,
+  even one for a single change. A pull request description or decision record
+  MUST NOT be used instead. The entry says which rule it's from, who asked for
+  it, why and how it will end.
 - An exemption covers only what it names. It doesn't change the guardrail or add
   an exclusion to it.
 
