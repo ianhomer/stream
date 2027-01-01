@@ -41,7 +41,7 @@ review needs to do this without running any of the code from the change.
   - Where the default branch has no copy of a guide, the pull request's copy may
     add to what's checked, never relax it. The review says that it's the pull
     request's own.
-  - A reversal of a decision record in the repository is an exception. A review
+  - A reversal of a decision record in the repository is one exception. A review
     passes a change that goes against that decision or ends it, for that
     decision alone, where all of these hold:
     - the pull request ends that decision, in the repository's way
@@ -49,7 +49,16 @@ review needs to do this without running any of the code from the change.
     - its branch is in the repository itself, not a fork
   - The review lists each reversal at the top, so that whoever approves sees it.
   - A reversal excuses nothing else, such as a breach of a guardrail, guide or
-    spec. What the pull request proposes still doesn't count until it's merged.
+    spec.
+  - An exemption that the pull request records is the other exception. A review
+    may pass it before the pull request is approved, where it meets the
+    conditions in the review's
+    [rules for exemptions](../../../.agents/skills/review-pr/exemptions.md).
+    - On a pull request from a fork, it excuses nothing.
+    - A long standing or wide ranging one from a guardrail must already be on
+      the default branch, as [guidelines](guidelines.md#exemptions) says.
+  - Apart from these two exceptions, what the pull request proposes doesn't
+    count until it's merged.
 - A review's worktree is temporary. One left behind is removed by a later review
   once it's more than a day old.
 
