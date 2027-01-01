@@ -105,8 +105,9 @@ These apply once the user has opted in:
 - The agent can't run containers unless the user opts in to that too.
 - The user can then give it a Colima virtual machine (VM) of its own, with none
   of the user's files mounted in it.
-- The VM is checked before the agent starts. Where it has any of the user's
-  files mounted, the agent doesn't start with containers.
+- The VM is checked before the agent starts. Where the user asks for containers
+  and the VM has any of their files mounted, the agent doesn't start at all, not
+  even without containers.
 
 ### Shared state
 
@@ -118,7 +119,9 @@ one writes can steer a later one:
 - the container VM, where the user has opted in to containers
 
 The user's own sessions, outside the isolate, use a separate `stream` state
-folder.
+folder, and an agent in the isolate can't write to their log. From outside the
+isolate, the user can still view the steps of sessions in it together with their
+own.
 
 ### The user
 
@@ -203,16 +206,18 @@ opt in notices no change, and needs no `nono`.
 
 - [ ] **W5 Working inside:** the agent takes a change to a pull request as the
       GitHub App, kept signed in without the app's key. It signs through
-      `gpg-agent`. Its `stream` state is apart from the user's own sessions'.
-      [Track work](../active/track-work.md) asks for work to be "logged in one
-      place", so change it in the same pull request to allow for this.
+      `gpg-agent`. Its `stream` state is apart from the user's own sessions',
+      and it can't write to their log. From outside, the user views both sets of
+      steps together. [Track work](../active/track-work.md) asks for work to be
+      "logged in one place", so change it in the same pull request to ask for
+      one view of the work instead.
 
 - [ ] **W6 Declaring and asking:** the user adds to the shipped profile, and can
       find out what's allowed and why.
 
-- [ ] **W7 Containers:** the user can opt in to a Colima VM for the agent. The
-      agent doesn't start with containers where the VM has the user's files
-      mounted.
+- [ ] **W7 Containers:** the user can opt in to a Colima VM for the agent. Where
+      containers are asked for and the VM has the user's files mounted, the
+      agent doesn't start at all.
 
 - [ ] **W8 Guide:** say how to opt in, set up and use the isolate, what it
       shares between sessions and what it doesn't stop.
