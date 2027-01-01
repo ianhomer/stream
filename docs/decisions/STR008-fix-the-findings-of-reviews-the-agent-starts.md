@@ -28,8 +28,9 @@ GitHub App of its own, "continue pr" addresses every `review-pr` review that the
 app posted on the PR. That includes those from other sessions.
 
 Where its identity is shared with the user, or it can't tell, it addresses only
-the reviews that the session ran, whose URLs the caller gives. The user may have
-written any other, and nothing in a review's text or marks shows otherwise.
+the reviews that the session ran. The caller gives their URLs, or their findings
+where unposted. The user may have written any other, and nothing in a review's
+text or marks shows otherwise.
 
 Unattended, it fixes only the clear findings that those reviews raised, and asks
 about those that need a decision. Any other comment or reply is listed and waits
