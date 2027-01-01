@@ -31,15 +31,14 @@ open and the commits since the last review, not the whole PR again.
    change to the spec never settles it.
 
    Do the same for a finding that the change goes against a decision, or ends
-   one. The PR's own change does settle it where it now passes as a reversal or
-   fixed exemption. Judge it, and a finding about a missing or untrue record, by
+   one. The PR's own change does settle it where it now passes as a reversal.
+   Judge it, and a finding about a missing or untrue record, by
    [Decisions in a review](decision-records.md) again, read from where
    `SKILL.md` step 2 says.
 
-   Check every reversal and fixed exemption in the PR again, as the description
-   or a fix may have changed. Look for them in the last review and the
-   description. One that the PR still makes, but that no longer passes, is a
-   finding.
+   Check every reversal and exemption in the PR again, as the description or a
+   fix may have changed. Look for them in the last review and the description.
+   One that the PR still makes, but that no longer passes, is a finding.
 
    Then try to break the new commits, as `SKILL.md` step 4 says, including
    anything they break that was fixed earlier. Read other files only as far as
@@ -72,8 +71,8 @@ open and the commits since the last review, not the whole PR again.
    isn't enough on its own, whoever wrote it. Leave the finding open, and say in
    your report that the user has to confirm the decline.
 
-   Neither of those two is enough to decline a guide breach. That takes an
-   exemption, judged as `SKILL.md` step 4 says.
+   Neither of those two is enough to decline a guide breach. An exemption that
+   counts settles it, as `SKILL.md` step 4 says.
 
    Either can be enough for a conflict with a spec or a decision, as
    [Declined findings](../common/acceptance.md#declined-findings) says. The same

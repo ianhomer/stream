@@ -13,9 +13,8 @@ Check that stream is installed and configured OK, and report what needs fixing:
 Run both, unless the user asks for only one. One that can't be checked doesn't
 stop the other.
 
-`check`'s [rules](../check/SKILL.md#rules) apply, such as how an exemption or a
-rule of the repository's own counts
-([what accepts one](../common/acceptance.md#accepting-a-change)).
+`check`'s [rules](../check/SKILL.md#rules) apply, such as how a rule of the
+repository's own counts.
 
 ## Never change the configuration
 
@@ -70,9 +69,8 @@ The user makes the fixes. The GraphQL query that `installed.py` sends is a
    it on as one. A `SKIP` isn't checked.
 
    Never report `OK` for something you didn't check. The script doesn't know
-   what the repository has recorded, so apply any exemption or rule of its own
-   to what it prints. If it couldn't check, give the error and don't guess the
-   result.
+   what the repository has recorded, so apply any rule of its own to what it
+   prints. If it couldn't check, give the error and don't guess the result.
 
 ## Optional settings
 

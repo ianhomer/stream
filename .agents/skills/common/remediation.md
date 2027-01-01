@@ -9,21 +9,13 @@ conversation is lost, and the next check raises the point again.
 
 - To fix a point, change whatever makes the check raise it: the code or docs it
   found fault with, `GUARDRAILS.md`, or the `check` skill's own checks.
-- To accept a point, the user asks for an exemption from the rule in this
-  repository: read [Exemptions](exemptions.md) then. Approving and merging the
-  PR [accepts it](acceptance.md#accepting-a-change).
-- Where the user never means to follow a rule in `testing.md` or the healthcheck
-  in this repository, record the repository's own rule there. Put it where an
-  exemption from that rule [would go](exemptions.md#for-good): a decision
-  record, the guide or `AGENTS.md`. It names:
-  - which rule it replaces
-  - what the repository does instead
-  - who chose it and why
-
-  Recording it ends an exemption from the rule it replaces.
-
-  If it goes in a guide or `AGENTS.md`, say so in the PR's Handover, with a
-  link, so that the reviewer can't miss it.
+- To accept a point, change what it's judged by. An exemption doesn't, as it's
+  for one PR alone.
+  - **It breaks a guardrail or another guide:**
+    [change the rule](exemptions.md#changing-the-rule-instead).
+  - **It's a disagreement with a spec or decision:** change that.
+  - **Anything else:** record
+    [a rule of the repository's own](#a-repositorys-own-rule).
 - A default branch that needs no check or approval to merge can't be accepted,
   wherever that's recorded. Say that only requiring one fixes it.
 - To change one of the `check` skill's own checks for every repository, open the
@@ -34,3 +26,29 @@ conversation is lost, and the next check raises the point again.
 - Name the point IDs in the PR description, where it's
   [yours to change](pr-description.md#whose-you-may-change).
 - A GitHub setting is still the user's to change. Say what to change.
+
+## A repository's own rule
+
+Record one only where the user asks, and end it only where they ask. It does one
+of these, and counts only if it says both things:
+
+- **Replaces a rule** in the check's `testing.md` or healthcheck, such as not
+  requiring signed commits. It says which rule, and what the repository does
+  instead.
+- **Calls a point deliberate**, such as a security risk. It says what it covers,
+  and that it's deliberate. It can't excuse a breach of a guardrail or another
+  guide, or a disagreement with a spec or decision.
+
+It also says who chose it and why. It covers only what it names, and counts only
+[from the default branch](acceptance.md#accepting-a-change).
+
+Where it goes depends on whether the repository
+[keeps decision records](decisions.md#when-this-applies):
+
+- **It does:** in an accepted decision record, unless its guidance says
+  otherwise.
+- **Everywhere else:** in the guide that covers it, or `AGENTS.md` if there's
+  none. Link it in the PR's Handover, so that the reviewer can't miss it.
+
+If the repository starts keeping records later, a rule already in a guide or
+`AGENTS.md` still counts.

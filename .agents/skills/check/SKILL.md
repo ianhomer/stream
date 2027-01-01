@@ -37,8 +37,8 @@ It fetches `<default>`, the default branch, and prints what to judge. It exits 2
 if it couldn't fetch: carry on with what it says to judge, and say in the report
 why it may be out of date.
 
-Take everything that you judge from `origin/<default>`, including guides,
-exemptions, the status of records and whether a file exists:
+Take everything that you judge from `origin/<default>`, including guides, the
+repository's own rules, the status of records and whether a file exists:
 
 - `git ls-tree -r --name-only origin/<default>` lists the tracked files
 - `git grep <pattern> origin/<default> --` searches them
@@ -110,33 +110,27 @@ Tell the user to clone it and run `/check` there, as it needs a checkout.
 - Read [Decision records](../common/decisions.md) for the repository being
   checked. Where it keeps records, follow
   [Decisions in a check](decision-records.md).
-- Look for an exemption, or a rule of the repository's own, in the records that
-  bind, the guide that it's from and `AGENTS.md`. Also look wherever else in the
-  repository its guidance says they go. One in a guide or `AGENTS.md` still
-  counts where the repository has since started keeping records.
-- Read exemptions, and rules of its own, only from the repository being checked,
-  never from another. Where you can't, such as when it isn't checked out, say
-  that you didn't check for them.
-- It excuses a point, or replaces a rule, only as it's
+- Look for a
+  [rule of the repository's own](../common/remediation.md#a-repositorys-own-rule)
+  in the records that bind, the guide that covers it and `AGENTS.md`. Also look
+  wherever else in the repository its guidance says they go.
+- Where one may cover a point, read that section and judge by it. Either kind
+  counts only as it's
   [on the default branch](../common/acceptance.md#accepting-a-change), as
-  [fetched](#the-default-branch).
-- Where an exemption may cover a point, in one of those places or under the
-  guardrail in `GUARDRAILS.md`, read
-  [In a check](../common/exemptions.md#in-a-check) and judge the point by it.
-  Where none does, don't.
-- A repository can also record its own rule in place of one in
-  [testing.md](testing.md) or the
-  [healthcheck](../stream/healthcheck.md#what-is-checked), such as not requiring
-  signed commits. It must say which of those rules it replaces, and what the
-  repository does instead.
-
-  Judge the repository by its own rule, and say so with a link to where it's
-  recorded. It isn't an exemption, so it needs no end.
-
-  One that doesn't say what it replaces isn't a rule. Judge it as an
-  [exemption](../common/exemptions.md#in-a-check). The rules of `GUARDRAILS.md`
-  and `VOICE.md` are already the repository's own, so they're changed in those
-  files, not replaced this way.
+  [fetched](#the-default-branch):
+  - One that replaces a rule of [testing.md](testing.md) or the
+    [healthcheck](../stream/healthcheck.md#what-is-checked): judge the
+    repository by it, and say so with a link to it.
+  - One that calls a point deliberate: don't raise that point, as a failure or a
+    recommendation.
+  - One that doesn't say both things that its kind has to: raise the point, and
+    say what's missing.
+- Read such rules only from the repository being checked, never from another.
+  Where you can't, such as when it isn't checked out, say that you didn't check
+  for them.
+- An exemption is for one PR alone, so raise what it covered, wherever it's
+  recorded. Judge a guardrail or another guide with any exclusion or exception
+  beside its rule, which is part of it.
 
 ## Report
 

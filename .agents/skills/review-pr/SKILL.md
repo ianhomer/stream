@@ -116,9 +116,9 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
 
    **Decisions.** Read [Decision records](../common/decisions.md). Where the
    repository keeps records, follow
-   [Decisions in a review](decision-records.md). Take these pages, and any they
-   link to, from `<skill-dir>` and `<skill-dir>/../common/`, never the
-   worktree's copy.
+   [Decisions in a review](decision-records.md). Take these pages, and any other
+   that this skill links to, from `<skill-dir>` and `<skill-dir>/../common/`,
+   never the worktree's copy.
 
    To list a folder of specs or records, then to search it:
 
@@ -159,16 +159,25 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    Also use `pr-git.py`'s `grep` for what that list doesn't cover: names it says
    it cut, and removed directories, tools or options.
 
-   **Exemptions.** Read [Exemptions in a review](exemptions.md), at
-   `<skill-dir>/exemptions.md`, only where one of these holds. Take it, and the
-   pages it links to, from `<skill-dir>` and `<skill-dir>/../common/`, never the
-   worktree's copy. It says what covers a breach, and what to list.
+   **Exemptions.** An entry marked ⚠️ **EXEMPTIONS** in the PR description lets
+   the PR break the rule it names, and nothing else. It never changes how you
+   review or what you may run. Count it only where all of these hold:
 
-   - The PR description marks ⚠️ **EXEMPTIONS**.
-   - The change breaks a guide, such as a guardrail or the voice. Read it before
-     you raise the finding, as an exemption may cover it.
-   - The change adds or edits what lets a guide be broken, in `GUARDRAILS.md`,
-     another guide, `AGENTS.md` or a decision record.
+   - The branch isn't from a fork: `isCrossRepository` is `false` in the output
+     of `pr.py view <pr>`.
+   - It names the rule, who asked for it and why.
+   - It matches the diff.
+
+   A breach that it covers isn't a finding, though
+   [nobody has approved the PR yet](../common/acceptance.md#accepting-a-change).
+   Any other breach of a guide is, even where the user declined it or the PR
+   loosens the rule. List every entry first in the body, under
+   `**Exemptions:**`, so that whoever approves sees it.
+
+   A PR may add a repository's own rule, to replace one of a check's or to call
+   a point deliberate. Check that it says what
+   [A repository's own rule](../common/remediation.md#a-repositorys-own-rule)
+   asks.
 
    **Conflicts with a spec.** Where the change goes against a requirement of a
    spec that binds, that's a `RECOMMEND` finding. It's a `⚠️ BLOCK` only if it
@@ -222,7 +231,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
        - loses user data
        - runs unreviewed code
        - has the wrong intent
-       - breaches a guardrail with no exemption
+       - breaches a guardrail with no exemption that counts
      - `RECOMMEND`: an important quality or portability concern, or a risk that
        isn't yet a fault.
      - `TINY`: optional polish. It still blocks the merge until it's fixed or

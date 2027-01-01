@@ -33,8 +33,7 @@ With no number, do five `mini`, one `next`, five `optimise` or five `safety`.
 
    - a choice between reasonable options that they don't settle
    - a new or changed guardrail or spec
-   - a decision record added or ended, even one for an exemption that the change
-     fixes
+   - a decision record added or ended
    - any other change to a decision record, apart from correcting, in the
      repository's way, facts that the change makes untrue
    - an exemption, a

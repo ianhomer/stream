@@ -114,11 +114,6 @@ CASES = (
         + skill("common", "commands", "pushing", "workflow-protection"),
     ),
     ("implement-change", "Records kept", IMPLEMENT + IN_CHANGE),
-    (
-        "implement-change",
-        "Records kept, fixing what one exempts",
-        IMPLEMENT + IN_CHANGE + skill("common", "fixed-exemptions"),
-    ),
     ("review-pr", "Ordinary review", REVIEW),
     (
         "review-pr",
@@ -129,18 +124,6 @@ CASES = (
         "review-pr",
         "A PR that changes a guardrail, spec or record",
         REVIEW + skill("common", "pr-description"),
-    ),
-    (
-        "review-pr",
-        "A guide breach with no exemption entry",
-        REVIEW + skill("review-pr", "exemptions"),
-    ),
-    (
-        "review-pr",
-        "A PR that makes an exemption",
-        REVIEW
-        + skill("review-pr", "exemptions")
-        + skill("common", "exemptions"),
     ),
     (
         "review-pr",
