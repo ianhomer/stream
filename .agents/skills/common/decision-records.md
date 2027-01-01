@@ -32,8 +32,7 @@ command.
   branch. The one exception is a [reversal](#reversals) that the user asked for.
 - What a pull request proposes doesn't count until it's merged.
 - End a decision only where the user asks, whether by replacing it, dropping it
-  or marking it `not-needed`. The one exception is a
-  [fixed exemption](fixed-exemptions.md).
+  or marking it `not-needed`.
 - Where a decision disagrees with a guardrail, the guardrail wins.
 
 ### Reversals
@@ -55,9 +54,8 @@ records, also say in the Handover which of these apply:
 
 - **One-off:** the change goes against a decision that still stands, and the
   user chose that. Name the record.
-- **Ended decision:** the user asked to end it, or it's a
-  [fixed exemption](fixed-exemptions.md). Name the record, and say which.
-  Approving the PR [accepts it](acceptance.md#accepting-a-change).
+- **Ended decision:** the user asked to end it. Name the record. Approving the
+  PR [accepts it](acceptance.md#accepting-a-change).
 - **No record:** a choice has none, as the user chose to go without, or it's
   unclear whether it needs one. Name the choice, and say which.
 
@@ -90,8 +88,9 @@ change doesn't normally need one. For example:
 In doubt, don't write one. Name the choice in the description, so that the user
 can ask for one.
 
-The user's word wins, whether they ask for a record or go without. A record of a
-repository's own rule in place of a check's doesn't have to pass this test.
+The user's word wins, whether they ask for a record or go without. A
+[repository's own rule](remediation.md#a-repositorys-own-rule) doesn't have to
+pass this test.
 
 ### Statuses and the archive
 
@@ -127,8 +126,7 @@ Where a change goes against a decision, the user chooses which it is:
 - Record a choice in the pull request that makes it. Draft the record without
   being asked, and mark it `accepted`.
   [Approving and merging](acceptance.md#accepting-a-change) accepts it.
-- Don't draft one for a repository's own rule in place of a check's, unless the
-  user asks.
+- Don't draft one for a repository's own rule, unless the user asks.
 - Say what's done and why, clearly enough that two people would follow it the
   same way.
 - A decision covers a change that touches the paths it names, or the behaviour

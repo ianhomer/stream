@@ -25,11 +25,8 @@ repository keeps records and its guidance doesn't say otherwise.
   without a record where the user said to, and say so there.
 - Where the change makes a record untrue without reversing it, such as by moving
   a file it names, correct those facts in the repository's way.
-- End a decision only where the user asked, or where the
-  [Safeguards](decision-records.md#safeguards) allow it without. Approving the
-  PR [accepts that](acceptance.md#accepting-a-change).
-- Where the change fixes what a record exempts, read
-  [Fixed exemptions](fixed-exemptions.md).
+- End a decision only where the user asked. Approving the PR
+  [accepts that](acceptance.md#accepting-a-change).
 - [In a PR description](decision-records.md#in-a-pr-description) says what to
   say there.
 - A change that `stream` picks, as in "do 5", can correct a record, but not add
