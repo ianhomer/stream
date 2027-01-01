@@ -24,6 +24,12 @@ shows the approach to start from, and
 [its guide](https://github.com/ianhomer/dotfiles/blob/main/docs/agent-claude.md)
 lists its limits.
 
+The [GitHub App identity](../active/github-app-identity.md) already works in a
+sandbox, but without the app's private key it works
+[only until the token ages out](../../github-app.md#in-a-sandbox). Keeping it
+working needs building. [Review trust](../active/review-trust.md) binds a review
+wherever it runs.
+
 ## Requirements
 
 ### The isolate
@@ -66,10 +72,6 @@ lists its limits.
   repository requires it.
 - The user can find out what an agent is allowed, and why something is refused.
 - What the isolate doesn't stop is written down.
-
-The [GitHub App identity](../active/github-app-identity.md) already works in a
-sandbox, and [review trust](../active/review-trust.md) binds a review wherever
-it runs.
 
 ## Out of scope
 
@@ -116,9 +118,14 @@ why.
   `agent-claude` turns both off and runs in auto mode.
   [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says an agent MUST NOT attempt to run fully autonomously.
-- Which of `agent-claude`'s limits are acceptable? The agent can read the
-  clipboard and its model access token, and can decrypt with the user's
-  `gpg-agent`.
+- Which of the limits in
+  [`agent-claude`'s guide](https://github.com/ianhomer/dotfiles/blob/main/docs/agent-claude.md)
+  are acceptable? Go through each. Among them, the agent can read the clipboard
+  and can decrypt with the user's `gpg-agent`. It can read the user's Claude
+  access token, which has the user's permissions, connectors included. Where
+  that account is connected to GitHub, a connector could act there as the user,
+  against [keep control](../active/keep-control.md)'s bar on merging without
+  approval. A GitHub App token covers every repository the app is installed on.
 - Confirm that the work below is right.
 
 ## Work
