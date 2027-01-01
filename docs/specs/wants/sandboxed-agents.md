@@ -7,7 +7,7 @@ scope:
   - install.py
   - packages/stream/**
   - docs/github-app.md
-tags: [agents, sandbox, isolation, security, tools, filesystem, network, nono]
+tags: [agents, harness, sandbox, isolation, security, tools, filesystem, network, nono]
 ---
 
 # Give an agent only the access it needs
@@ -25,11 +25,7 @@ runs Claude Code in a sandbox, as
 [its guide](https://github.com/ianhomer/dotfiles/blob/main/docs/agent-claude.md)
 describes. Its launcher moves into this repository, so that others can use it.
 
-The [GitHub App identity](../active/github-app-identity.md) already works in a
-sandbox, but without the app's private key it works
-[only until the token ages out](../../github-app.md#in-a-sandbox). Keeping it
-working needs building. [Review trust](../active/review-trust.md) binds a review
-wherever it runs.
+[Review trust](../active/review-trust.md) binds a review wherever it runs.
 
 ## Requirements
 
@@ -66,14 +62,38 @@ These apply once the user has opted in:
 - On Linux the agent doesn't start in an isolate, and the user is told why. The
   skills still work there, as [share skills](../active/share-skills.md) and
   [STR003](../../decisions/STR003-write-scripts-in-python.md) ask.
+- Claude Code runs in auto mode, so its commands are still screened. `nono`
+  takes the place of Claude Code's own sandbox.
+
+### Built in parts
+
+- What an agent needs is declared: files, hosts, tools, services, credentials
+  and environment variables.
+- The declaration doesn't depend on any harness or on `nono`.
+- What's particular to Claude Code, and what's particular to `nono`, are each
+  kept apart from the rest.
+- Another harness can use the isolate by adding only what's particular to it.
+- A user can use the skills in a sandbox of their own, without our isolate or
+  `nono`. The declaration tells them what it has to allow.
 
 ### Declaring access
 
-- We ship one profile of the files, hosts, tools and services that an agent may
-  access.
+- We ship one declaration of what an agent needs, and the isolate grants no
+  more than that.
 - The user can add to it. Their additions are kept outside the repository, and
   the agent can only read them.
 - Only the user widens what an agent may access.
+
+### GitHub identity
+
+Which GitHub identity the agent uses is a separate choice from the isolate. It
+can be the user's own login, or their
+[GitHub App](../active/github-app-identity.md).
+
+- The user can choose either, in the isolate as out of it.
+- The agent gets the credential of the chosen identity, and of no other.
+- It never gets what can make more credentials, such as the app's private key.
+- The chosen identity keeps working for as long as the session runs.
 
 ### Tooling
 
@@ -92,7 +112,7 @@ These apply once the user has opted in:
   needs to work.
 - It can't read or write the system's temporary directories, such as `/tmp`,
   which other processes share. It gets a temporary folder of its own.
-- It never reads the GitHub App's private key or the user's signing key files.
+- It never reads the user's signing key files.
 - It gets only the environment variables it needs.
 
 ### Network
@@ -127,12 +147,8 @@ own.
 
 - The user can still have the agent do its work, such as taking a change to a
   pull request.
-- That work can go out as the user's GitHub App, for as long as the session
-  runs.
 - Where the repository requires signed commits, the agent signs them through the
   user's `gpg-agent`.
-- Claude Code runs in auto mode, so its commands are still screened. `nono`
-  takes the place of Claude Code's own sandbox.
 - The user still approves and merges, as
   [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
   says.
@@ -147,12 +163,20 @@ even where they go beyond the requirements above:
 - It can use `gpg-agent` to decrypt as well as sign.
 - It can read the user's Claude access token, which has the user's permissions,
   connectors included. The user must disconnect GitHub from that Claude account,
-  which nothing checks.
-- The GitHub App's token covers every repository that the app is installed on.
+  or the agent could act there as them whatever identity they chose. Nothing
+  checks this.
+- An agent signed in as the user can do on GitHub what the user can. That
+  includes approving and merging where the repository's rules allow it.
+- Where the user chooses their GitHub App, its token covers every repository
+  that the app is installed on.
 - The agent can send what it reads to an allowed host.
 - A container can reach any host.
 - [Shared state](#shared-state) can carry what steers one session in the isolate
   into another.
+
+[Keep control](../active/keep-control.md) needs no change for a session signed
+in as the user. Its success covers a session set up so the agent can't merge,
+and that one isn't.
 
 ## Out of scope
 
@@ -160,6 +184,8 @@ even where they go beyond the requirements above:
 - Protecting against someone who controls the user's computer.
 - Protecting against a flaw in the isolation tool or the operating system.
 - Stopping the agent from sending what it can read to a host that it's allowed.
+- Saying what a user's own sandbox stops.
+- Changing how a GitHub identity works, beyond what the isolate needs of it.
 - Isolating an [eval run](eval-stream.md), which that spec leaves for a later
   version.
 - Changing the user's dotfiles, where `agent-claude` is then retired or made a
@@ -168,16 +194,20 @@ even where they go beyond the requirements above:
 These are wanted later, not in the first version:
 
 - Another way to sign commits, of the user's choosing.
-- [Other harnesses](harness-and-model-independence.md) than Claude Code.
+- Building and supporting the isolate for
+  [other harnesses](harness-and-model-independence.md) than Claude Code.
 - An isolate on Linux.
 - Narrower access for a subagent, such as the PR reviewer, than its session has.
 
 ## Success
 
-A user on macOS who opts in starts Claude Code in an isolate and gets a signed
-pull request from it, as their GitHub App. A file, host or service that the
-agent wasn't given is refused, and the user can find out why. A user who doesn't
-opt in notices no change, and needs no `nono`.
+A user on macOS who opts in starts Claude Code in an isolate and gets a pull
+request from it, signed where the repository requires that. It works with their
+own login or their GitHub App. A file, host or service that the agent wasn't
+given is refused, and the user can find out why.
+
+A user with a sandbox of their own can tell what to allow in it. A user who
+doesn't opt in notices no change, and needs no `nono`.
 
 ## Prerequisites
 
@@ -189,40 +219,50 @@ opt in notices no change, and needs no `nono`.
 
 ## Work
 
-- [ ] **W1 Launcher and files:** move the launcher here, for a user to opt in
+- [ ] **W1 Declaration:** declare what an agent needs, naming no harness or
+      isolation tool, with what only Claude Code needs kept apart. A user can
+      read it to set up a sandbox of their own.
+
+- [ ] **W2 Launcher and files:** move the launcher here, for a user to opt in
       to. It starts the agent on macOS under `nono`, in its own clone, with only
-      the files and environment variables it needs, and a temporary folder of
+      the files and environment variables declared, and a temporary folder of
       its own. It doesn't start the agent where it can't, and runs nothing
-      outside that the agent can write. Installing and using the skills still
-      needs no `nono`.
+      outside that the agent can write. What's particular to `nono` is kept
+      apart. Installing and using the skills still needs no `nono`.
 
-- [ ] **W2 Claude Code inside:** the agent signs in with the user's Claude
+- [ ] **W3 Claude Code inside:** the agent signs in with the user's Claude
       access token, and runs in auto mode in place of Claude Code's sandbox.
+      What's particular to Claude Code is kept apart, so that another harness
+      adds only its own.
 
-- [ ] **W3 Network:** the agent reaches only the hosts it needs.
+- [ ] **W4 Network:** the agent reaches only the hosts declared.
 
-- [ ] **W4 Tooling:** the agent uses the tools it can read, installs only into
+- [ ] **W5 Tooling:** the agent uses the tools it can read, installs only into
       its own folder and reaches only named services.
 
-- [ ] **W5 Working inside:** the agent takes a change to a pull request as the
-      GitHub App, kept signed in without the app's key. It signs through
-      `gpg-agent`. Its `stream` state is apart from the user's own sessions',
-      and it can't write to their log. From outside, the user views both sets of
-      steps together. [Track work](../active/track-work.md) asks for work to be
-      "logged in one place", so change it in the same pull request to ask for
-      one view of the work instead.
+- [ ] **W6 GitHub identity:** the agent gets the credential of the identity the
+      user chose, their own login or their app, and no other. It keeps working
+      for the whole session, without the app's private key.
 
-- [ ] **W6 Declaring and asking:** the user adds to the shipped profile, and can
-      find out what's allowed and why.
+- [ ] **W7 Working inside:** the agent takes a change to a pull request, and
+      signs through `gpg-agent`. Its `stream` state is apart from the user's own
+      sessions', and it can't write to their log. From outside, the user views
+      both sets of steps together. [Track work](../active/track-work.md) asks
+      for work to be "logged in one place", so change it in the same pull
+      request to ask for one view of the work instead.
 
-- [ ] **W7 Containers:** the user can opt in to a Colima VM for the agent. Where
+- [ ] **W8 Adding and asking:** the user adds to the declaration, and can find
+      out what's allowed and why.
+
+- [ ] **W9 Containers:** the user can opt in to a Colima VM for the agent. Where
       containers are asked for and the VM has the user's files mounted, the
       agent doesn't start at all.
 
-- [ ] **W8 Guide:** say how to opt in, set up and use the isolate, what it
-      shares between sessions and what it doesn't stop.
+- [ ] **W10 Guide:** say how to opt in, set up and use the isolate, what it
+      shares between sessions and what it doesn't stop. Say how to use the
+      skills in a sandbox of your own.
 
-- [ ] **W9 Other docs:** bring [keep control](../active/keep-control.md),
+- [ ] **W11 Other docs:** bring
       [GitHub App identity](../active/github-app-identity.md), the GitHub App
       guide's [sandbox section](../../github-app.md#in-a-sandbox) and the README
       into line.
