@@ -202,7 +202,8 @@ doesn't have to pass this test.
 - Where a decision disagrees with a spec that binds, the user is asked.
 - A change that makes a record untrue without reversing it, such as by moving a
   file it names, corrects those facts.
-- A `stream` "do N" change can correct a record, but not add or end one.
+- A `stream` "do N" change can correct a record, but not add or end one unless
+  the user asks.
 
 ### Reviewing a change
 

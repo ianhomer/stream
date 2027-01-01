@@ -33,4 +33,4 @@ repository keeps records and its guidance doesn't say otherwise.
 - [In a PR description](decision-records.md#in-a-pr-description) says what to
   say there.
 - A change that `stream` picks, as in "do 5", can correct a record, but not add
-  or end one.
+  or end one unless the user asks.
