@@ -24,8 +24,14 @@ config.
 ## Decision
 
 A review doesn't lint, and runs no command from the repository it reviews,
-whichever branch the command is on. It runs only the scripts of the review
-skill, and commands that read files.
+whichever branch the command is on. It runs only commands that read files, and
+these scripts, from the installed skills and never the pull request's copy:
+
+- the review skill's own
+- the common scripts that it needs, to read from GitHub and to log its steps
+
+A common script gives a review no further rights. The review doesn't use one to
+change the repository's files, branches or settings, or to write to GitHub.
 
 [`pr_setup.py`](../../packages/stream/pr_setup.py) takes `REVIEW.md` from the
 default branch on `origin`, never from the PR, so that a PR can't loosen the

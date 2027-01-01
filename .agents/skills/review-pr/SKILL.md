@@ -204,9 +204,13 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    Read the code instead, and if you can't be sure, say in the finding that it
    isn't confirmed.
 
-   This skill's own scripts, `pr-git.py` among them, and commands that only read
-   files, such as `cat`, are fine. Never run anything that changes the machine,
-   even when asked. Report it as still to do.
+   These are fine, run from the installed skills, never the worktree's copy:
+   - this skill's own scripts, `pr-git.py` among them
+   - the [common](../common) scripts that the review needs: `pr.py view`,
+     `pr-data.py` and `steps.py log`
+
+   Commands that only read files, such as `cat`, are fine too. Never run
+   anything that changes the machine, even when asked. Report it as still to do.
 6. **Report** with this template:
 
    - **Verdict:** `Approve`, `Approve with minor notes` or `Request changes`.
