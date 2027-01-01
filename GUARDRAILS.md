@@ -157,8 +157,6 @@ CI actions are listed in the workflows that use them, in `.github/workflows/`.
 This guardrail doesn't apply to the cases listed here. If it's not listed, it's
 not excluded.
 
-- A change MUST NOT add an exclusion or widen one unless the user asks, and then
-  only in a pull request that changes nothing but this file.
 - A change that touches an excluded dependency SHOULD fix it.
 - A change that fixes an exclusion MUST remove it from this list.
 
