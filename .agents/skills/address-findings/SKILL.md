@@ -198,10 +198,11 @@ has you read the rest, follow
      Never use this marker otherwise.
      - For a finding with no thread, put it in a PR comment that names the
        finding.
-     - If the finding is that the PR breaks a guide, such as a guardrail or the
-       voice, or the user asked for an exemption, follow
-       [Making one](../common/exemptions.md#making-one) before you reply. A
-       conflict with only a spec or a decision record doesn't need that.
+     - Where the finding is that the PR breaks a guide, such as a guardrail or
+       the voice, treat it as asking for an exemption. Follow
+       [Making one](../common/exemptions.md#making-one) before you reply, as you
+       do where the user asked for one. A conflict with only a spec or a
+       decision record doesn't need that.
    - Waiting on the user: say what's being asked. Don't claim it's fixed.
    - Not done: say why.
 

@@ -174,8 +174,8 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    loosens the rule. List every entry first in the body, under
    `**Exemptions:**`, so that whoever approves sees it.
 
-   Where the PR adds a rule of the repository's own, in place of a check's or to
-   call a point deliberate, check that it says what
+   A PR may add a repository's own rule, to replace one of a check's or to call
+   a point deliberate. Check that it says what
    [A repository's own rule](../common/remediation.md#a-repositorys-own-rule)
    asks.
 
