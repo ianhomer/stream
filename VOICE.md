@@ -19,7 +19,7 @@ Content MUST be succinct and relevant.
 
 Use plain words.
 
-- A sentence MUST hold one idea, in 25 words or fewer.
+- A sentence MUST hold one idea, in 30 words or fewer.
 - A paragraph MUST hold one point, in three sentences or fewer.
 - A section or paragraph MUST lead with the rule or point.
 - Parallel rules or conditions MUST be a list or table.
