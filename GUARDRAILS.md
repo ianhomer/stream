@@ -50,6 +50,7 @@ own repositories. They help:
 - address the findings
 - check how a repository is set up
 - let an agent act on GitHub as an app
+- run an agent in an isolate, with only the access it needs, if the user opts in
 
 They're parts to use or cherry-pick, and aim not to tie you to one agent harness
 or model.
@@ -164,9 +165,16 @@ not excluded.
 | ------------------------------ | ------------------------------------ |
 | `.github/workflows/build.yaml` | `ubuntu-latest` runner and its tools |
 
-We expect these tools to be on a machine already: `bash` and the POSIX
-utilities, `git`, `gh`, `make` and `openssl`. They're the only ones that don't
-count as dependencies here.
+We expect these tools to be on a machine already. They're the only ones that
+don't count as dependencies here:
+
+- `bash` and the POSIX utilities, `git`, `gh`, `make` and `openssl`
+- `python3`, at the version in [`.python-version-min`](.python-version-min) or
+  later, as [STR003](docs/decisions/STR003-write-scripts-in-python.md) says
+- Claude Code
+- `nono`, only for a user who opts in to the isolate that
+  [G1](#g1-stay-within-the-intent) lists. Installing and using the skills needs
+  no `nono`.
 
 ## G5. Checking is read-only
 
