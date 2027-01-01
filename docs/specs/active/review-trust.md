@@ -33,8 +33,8 @@ review needs to do this without running any of the code from the change.
 - A review runs none of the code it's reviewing, even to confirm a finding.
 - A review runs no command from the repository it reviews, such as its lint or
   tests.
-- A review judges a change by the guides, specs, decisions and exemptions that
-  `origin` has on the default branch. So the change can't loosen them.
+- A review judges a change by the guides, specs and decisions that `origin` has
+  on the default branch. So the change can't loosen them.
   - Where the pull request's base is another branch, what only that branch has
     doesn't count until it's merged. Nobody may have reviewed it.
   - Where the default branch has no copy of a guide, the pull request's copy may
@@ -43,18 +43,14 @@ review needs to do this without running any of the code from the change.
 - So that work keeps flowing, the user can ask for a change to set a rule aside.
   The change ends a decision (a reversal) or records an exemption. A review
   accepts either before it's merged where all of these hold:
-  - the pull request records it, a reversal by ending the decision in the
-    repository's way
+  - the pull request records it: an exemption as
+    [guidelines](guidelines.md#exemptions) says, and a reversal by ending the
+    decision in the repository's way
   - its description says that the user asked
   - its branch is in the repository itself, not a fork
   - it sets aside only what it names
-- An exemption also has to meet the review's
-  [rules for exemptions](../../../.agents/skills/review-pr/exemptions.md), such
-  as saying how it will end.
 - The review lists each reversal and exemption at the top, so that whoever
   approves sees it.
-- A long standing or wide ranging exemption from a guardrail must be on the
-  default branch first, as [guidelines](guidelines.md#exemptions) says.
 - A review's worktree is temporary. One left behind is removed by a later review
   once it's more than a day old.
 

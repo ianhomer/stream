@@ -46,9 +46,10 @@ tell by eye what's missing.
 - When asked for something mini, it lists small things to fix.
 - When asked to optimise, it recommends ways to get the same result more
   efficiently. None changes what anything does or weakens a safeguard.
-- Guardrails and voice are judged by the repository's own guides. The check's
-  standard judges testing and provider settings. A rule that a repository
-  records in place of one in the standard applies to that repository alone.
+- Guardrails and voice are judged by the repository's own guides, as each rule
+  reads with any exception beside it. The check's standard judges testing and
+  provider settings. A rule that a repository records in place of one in the
+  standard applies to that repository alone.
 - Where provider settings are checked, a default branch that needs no check or
   approval to merge always fails, whatever is recorded.
 - A check fetches the default branch before it starts, and judges the latest of
@@ -73,17 +74,15 @@ tell by eye what's missing.
 - Each point can be referred to by name.
 - Each point that suggests a change has a priority by the size of its impact: P1
   large, P2 medium or P3 low.
-- A point that's fixed isn't raised again. One with an exemption recorded for
-  good is listed as an exemption, not a failure, until it's fixed or the rule is
-  changed.
-- An exemption never changes the rule itself.
+- A point that's fixed isn't raised again. One exempted in a pull request is
+  raised until it's fixed or the rule is changed.
 
 ## Out of scope
 
 - Changing provider settings, which are the owner's to change.
 - Making the changes it recommends.
 - Reviewing a particular change.
-- How an exemption, or a repository's own rule, is made and accepted, which
+- How an exemption, a change to a rule or a repository's own rule is made, which
   [guidelines](guidelines.md) covers.
 - What's reported of the work in flight, unfinished work and decisions, which
   [track work](track-work.md) covers, apart from how many are listed.
@@ -91,4 +90,4 @@ tell by eye what's missing.
 ## Success
 
 After acting on the report, a repository has no failures left and fixed points
-don't come back. Each exemption that's left says how it will end.
+don't come back.
