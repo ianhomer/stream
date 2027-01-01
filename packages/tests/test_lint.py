@@ -116,6 +116,48 @@ class OnPathTest(unittest.TestCase):
         self.assertIsNone(self.find("ruff", "ruff 4.5.60"))
 
 
+class FindToolTest(unittest.TestCase):
+    def find(self, worktree=None, main=None, path=None):
+        """Where the tool is found, given the version at each place."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "worktree"
+            (root / "test").mkdir(parents=True)
+            (root / "test/requirements.txt").write_text("rumdl==1.2.3\n")
+            places = {
+                str(root / lint.RUMDL): worktree,
+                str(Path(temp) / "main" / lint.RUMDL): main,
+                "/bin/rumdl": path,
+            }
+
+            def output(args, cwd=None):
+                if args[0] == "git":
+                    return str(Path(temp) / "main/.git")
+                if places[args[0]] is None:
+                    raise lint.run.CommandError(args, 127, "missing")
+                return f"rumdl {places[args[0]]}"
+
+            with (
+                mock.patch.object(
+                    lint.shutil, "which", return_value="/bin/rumdl"
+                ),
+                mock.patch.object(lint.run, "output", side_effect=output),
+            ):
+                found = lint.find_tool(root, lint.RUMDL)
+            names = dict(zip(places, ("worktree", "main", "path")))
+            return found and names[str(found)]
+
+    def test_takes_the_checkouts_own_copy_first(self):
+        self.assertEqual(self.find("1.2.3", "1.2.3", "1.2.3"), "worktree")
+
+    def test_passes_over_installed_copies_of_another_version(self):
+        self.assertEqual(self.find("1.2.2", "1.2.3"), "main")
+        self.assertEqual(self.find("1.2.2", "1.2.2", "1.2.3"), "path")
+        self.assertIsNone(self.find("1.2.2", "1.2.2", "1.2.2"))
+
+    def test_finds_nothing_when_none_is_installed(self):
+        self.assertIsNone(self.find())
+
+
 class ListTest(unittest.TestCase):
     def test_only_names_have_links(self):
         with tempfile.TemporaryDirectory() as temp:

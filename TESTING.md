@@ -117,9 +117,10 @@ Only do this:
 
 ### Lint problems
 
-- **`rumdl not found` or `ruff not found`:** lint uses the copy that
-  `make setup` installs, or one on `PATH` of the same version. Run `make setup`
-  in the main checkout.
+- **`rumdl not found` or `ruff not found`:** lint only uses the version that
+  `test/requirements.txt` pins, whether `make setup` installed it or it's on
+  `PATH`. Run `make setup` in the main checkout. If your branch changes the pin,
+  run it in its worktree.
 - **Python formatting fails:** `make lint-fix` runs `ruff format`.
 - **Markdown lint fails:** `make lint-fix` fixes most of it. rumdl wraps
   Markdown, so don't wrap by hand. Its rules are in

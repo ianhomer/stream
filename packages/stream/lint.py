@@ -91,30 +91,34 @@ def pinned_version(root, name):
     return pins[name].split()[0] if name in pins else None
 
 
+def if_pinned(root, found):
+    """The tool at found, if it's the pinned version, or None."""
+    try:
+        printed = run.output([str(found), "--version"]).split()
+    except run.CommandError:
+        return None
+    return found if pinned_version(root, found.name) in printed else None
+
+
 def on_path(root, name):
     """The tool on PATH, if it's the pinned version, or None."""
     found = shutil.which(name)
-    if not found:
-        return None
-    try:
-        printed = run.output([found, "--version"]).split()
-    except run.CommandError:
-        return None
-    return Path(found) if pinned_version(root, name) in printed else None
+    return if_pinned(root, Path(found)) if found else None
 
 
 def find_tool(root, tool):
-    """The tool that make setup installed, else one of the same version on
-    PATH, or None."""
-    if os.access(root / tool, os.X_OK):
-        return root / tool
+    """The pinned version of a tool: a copy that make setup installed, else one
+    on PATH, or None."""
+    local = if_pinned(root, root / tool)
+    if local:
+        return local
     # A new worktree has no packages, so use those of the main checkout
     common = run.output(
         ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
         cwd=root,
     )
-    found = Path(common).parent / tool
-    return found if os.access(found, os.X_OK) else on_path(root, tool.name)
+    installed = if_pinned(root, Path(common).parent / tool)
+    return installed or on_path(root, tool.name)
 
 
 def check_rumdl(root, files, fix):
