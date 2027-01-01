@@ -120,12 +120,14 @@ why.
   says an agent MUST NOT attempt to run fully autonomously.
 - Which of the limits in
   [`agent-claude`'s guide](https://github.com/ianhomer/dotfiles/blob/main/docs/agent-claude.md)
-  are acceptable? Go through each. Among them, the agent can read the clipboard
-  and can decrypt with the user's `gpg-agent`. It can read the user's Claude
-  access token, which has the user's permissions, connectors included. Where
-  that account is connected to GitHub, a connector could act there as the user,
-  against [keep control](../active/keep-control.md)'s bar on merging without
-  approval. A GitHub App token covers every repository the app is installed on.
+  are acceptable? Go through each, including these:
+  - The agent can read the clipboard.
+  - It can decrypt with the user's `gpg-agent`.
+  - It can read the user's Claude access token, which has the user's
+    permissions, connectors included. Where that account is connected to GitHub,
+    a connector could act there as the user, against
+    [keep control](../active/keep-control.md)'s bar on merging without approval.
+  - A GitHub App token covers every repository the app is installed on.
 - Confirm that the work below is right.
 
 ## Work
