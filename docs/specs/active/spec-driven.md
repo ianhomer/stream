@@ -6,6 +6,7 @@ scope:
   - docs/specs/**
   - AGENTS.md
   - .agents/skills/check/**
+  - .agents/skills/common/spec-first.md
   - .agents/skills/backfill-specs/**
   - .agents/skills/implement-change/**
   - .agents/skills/review-pr/**
@@ -26,16 +27,21 @@ wanted, so a change can break or remove it.
 
 ## Requirements
 
-- Something new has its spec agreed before it's built. That's a substantial
-  addition or change to what people can rely on. That applies where the
-  repository's `AGENTS.md` says where its specs are.
-- These need no spec of their own: a fix, a refactor, docs, or work that fits
-  within the specs there are.
-- The agent judges from the request whether it needs a spec:
+- A repository chooses whether a spec is agreed before a change is built. It can
+  ask for one for all that's new, some areas, some kinds of change or none. Its
+  `AGENTS.md`, or a guide that it points to, says so and how strictly, and the
+  skills keep to it.
+- Where that guidance doesn't ask for a spec first, the change is made without
+  one, and nothing suggests a spec or asks about one. Saying where specs are
+  doesn't ask for one.
+- Where it does, asking for a change that needs one gets a pull request for the
+  spec first. That's so with the `stream` skill, and in manual mode without it.
+- Where it asks for a spec first but doesn't say which changes need one, some
+  need none. Those are a fix, a refactor, docs, or work that fits within the
+  specs there are. The agent judges the rest from the request:
   - **Probably not:** a few sentences bound it well, with a few quick questions
-    at most. Asking for it gets a pull request for the change, as now.
+    at most.
   - **Probably:** it's bigger than that, or is likely to be delivered in steps.
-    Asking for it gets a pull request for the spec first.
   - **In doubt:** the agent asks the user.
 - The user's word wins on whether there's a spec. They can ask for one whatever
   the size of the change, or go without one.
