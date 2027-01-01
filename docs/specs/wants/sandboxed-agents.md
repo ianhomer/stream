@@ -219,15 +219,7 @@ doesn't opt in notices no change, and needs no `nono`.
 
 ## Prerequisites
 
-- Change the guardrails, in a pull request of its own:
-  - [G1](../../../GUARDRAILS.md#g1-stay-within-the-intent) lists running an
-    agent in an isolate.
-  - [G4](../../../GUARDRAILS.md#g4-dependencies-are-pinned-and-listed-in-one-place)
-    expects Claude Code on the machine. Only for a user who opts in to the
-    isolate, it also expects:
-    - `nono`
-    - `gpg`, only to sign commits from the isolate
-    - Colima and Docker, only for containers in the isolate
+None.
 
 ## Work
 
