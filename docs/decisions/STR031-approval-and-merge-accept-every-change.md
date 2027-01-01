@@ -65,7 +65,8 @@ The findings of the agent's own `review-pr` reviews are still fixed without
 asking, as [STR008](STR008-fix-the-findings-of-reviews-the-agent-starts.md)
 says, so that rounds of review don't stop to wait. It also says which reviews
 those are where the agent's identity is shared with the user. A re-review builds
-only on a review posted from the agent's account.
+only on a review posted from the agent's account, or one that this session ran
+and passes on.
 
 ### Reading `CODEOWNERS`
 
