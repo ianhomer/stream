@@ -111,7 +111,14 @@ Anything meant to last changes the rule, and only where the user asks:
 
 ### A repository's own rule
 
-A repository can record its own rule in place of one in the check's standard.
+A repository can record a rule of its own, only where the user asks. It does one
+of two things:
+
+- replaces a rule in the check's standard
+- says that something else a check raises, such as a security risk, is
+  deliberate
+
+For either:
 
 - Where it goes depends on whether the repository keeps decision records:
   - **Where it does:** in a decision record, unless its guidance says otherwise.
@@ -119,8 +126,14 @@ A repository can record its own rule in place of one in the check's standard.
     is none, such as no `TESTING.md`.
 - If a repository starts keeping records later, rules already in its guides or
   `AGENTS.md` still count. Only new ones go in decision records.
-- It says which rule it replaces, what's done instead, who chose it and why. A
-  review or check accepts it only if it says the first two.
+- It says who chose it and why.
+- A replacement says which rule it replaces and what's done instead. A review or
+  check accepts it only if it says both.
+- A rule that calls a point deliberate says what it covers, and that it's
+  deliberate. A check accepts it only if it says both.
+- It covers only what it names.
+- Calling a point deliberate can't excuse a breach of a guardrail or another
+  guide. That needs the rule changed.
 - Later reviews and checks count it only from the default branch.
 - It's ended only where the user asks.
 - [Health checks](health-checks.md) says which failure nothing recorded excuses.
