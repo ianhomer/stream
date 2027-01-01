@@ -54,6 +54,8 @@ review needs to do this without running any of the code from the change.
     may pass it before the pull request is approved, where it meets the
     conditions in the review's
     [rules for exemptions](../../../.agents/skills/review-pr/exemptions.md).
+    - The review lists each exemption at the top, so that whoever approves sees
+      it.
     - On a pull request from a fork, it excuses nothing.
     - A long standing or wide ranging one from a guardrail must already be on
       the default branch, as [guidelines](guidelines.md#exemptions) says.
