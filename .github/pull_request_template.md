@@ -17,7 +17,7 @@ there's nothing to say.
   - one from a guardrail goes in GUARDRAILS.md, in a PR that merges first
   - any other goes in a decision record
 - GUARDRAILS.md, under "Changes and exemptions", says what accepts an
-  exemption.
+  exemption, and which must be merged there first.
 - Then a line for each guardrail, spec or decision record that changes, with a
   summary of up to 70 characters, such as:
   - [ ] ⚠️ **GUARDRAIL** summary

@@ -127,6 +127,8 @@ It has no end, so ending it still needs the user to ask.
 - A long standing or wide ranging exemption from a guardrail MUST be on the
   default branch before the change that needs it can pass review. That change
   links the pull request that records it.
+- A repository's `GUARDRAILS.md` MAY ask the same of every exemption from it,
+  one for a single change included. A review reads that from the default branch.
 - [Keep control](keep-control.md#only-the-user-merges) says what accepts an
   exemption recorded in a pull request.
 - An exemption recorded in a pull request is prominent in its description,

@@ -1,7 +1,7 @@
 ---
-id: STR031
+id: STR032
 status: accepted
-date: 2026-12-28
+date: 2027-01-01
 scope:
   - .agents/skills/
   - install.py
@@ -16,17 +16,17 @@ tags:
   - auto-merge
   - autonomy
   - review
-supersedes: [STR029, STR030]
+supersedes: STR031
 ---
 
 # Only the user merges, and approving and merging a pull request accepts every change in it
 
 ## Context
 
-A comment could accept an exemption, a decision or a declined finding, where an
-install asked for it. That needed a setting, its own rules and a check of who
-owns each file. `stream` also turned on auto-merge, so a PR could merge before
-anyone had seen it where the repository's rules required nothing.
+Accepting by comment needed a setting, and auto-merge could merge a PR that
+nobody had seen. STR031 settled both, and let a review pass an exemption that
+only the description records. A review can't tell whether the user really asked
+for one, so some repositories want each merged first.
 
 ## Decision
 
@@ -37,6 +37,9 @@ everything in it. That includes guardrails, specs, decisions and exemptions.
 - We don't check that whoever asks for an exemption or declines a finding owns
   the files. The user asks or declines, and an agent doesn't do either unasked.
 - A review may pass what the description records before anyone approves it.
+- A repository's guardrails may require an exemption from them to be on the
+  default branch before a change that needs it can pass. A review reads that
+  from the default branch. This repository's guardrails do.
 - The description lists each guardrail, spec and decision record that changes,
   and each exemption, so the approver can see them.
 - A declined breach of a guide is recorded as an exemption, for the same reason.
@@ -84,6 +87,8 @@ approval covers every file.
 
 ## Consequences
 
+- Where guardrails require that, an exemption for a single change takes a pull
+  request of its own, merged first.
 - Nothing merges until a person has acted on that PR. Each PR needs a click,
   even where the repository's rules would hold it back anyway.
 - Once the user turns auto-merge on, a PR may merge before its review, or a
@@ -104,6 +109,8 @@ approval covers every file.
 
 ## Rejected alternatives
 
+- Require every repository to merge exemptions first: a one-off would take two
+  pull requests where nobody asked for that.
 - Turn auto-merge on where the user asks: an open PR would still need a command
   for it, unless they asked before it was opened. Turning it on by hand is
   safer, and adds little friction.

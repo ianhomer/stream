@@ -1,5 +1,5 @@
 """Read CODEOWNERS, for /check stream to tell whether a code owner's approval
-covers every file. See STR031.
+covers every file. See STR032.
 """
 
 import re

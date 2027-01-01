@@ -19,14 +19,17 @@ one.
   user explicitly asks to change it.
 - If it's long standing or wide ranging, [record it for good](#for-good) too.
   Always do so for one that accepts a point from `check`.
-- One for this change alone goes only in the description. Don't draft a decision
-  record for it unless the user asks.
+- A repository's `GUARDRAILS.md` may require every exemption from it to be on
+  the default branch first. Read that there. Where it does, record each as it
+  says, in a PR that [merges first](#for-good).
+- Any other, for this change alone, goes only in the description. Don't draft a
+  decision record for it unless the user asks.
 - Where the PR makes one, the [description's](pr-description.md#writing-it)
   Handover MUST start with it, marked ⚠️ **EXEMPTIONS** so that the reviewer
   can't miss it:
 
   ```markdown
-  ⚠️ **EXEMPTIONS** The rule, where, who asked for it and why. It ends when what it covers is fixed, or the rule is changed, and how. It is for this change alone, or is recorded for good, linked here: for a guardrail, in a PR that merges first.
+  ⚠️ **EXEMPTIONS** The rule, where, who asked for it and why. It ends when what it covers is fixed, or the rule is changed, and how. It is for this change alone, or long standing. Where it is recorded outside this description, link it here: for a guardrail, in a PR that merges first.
   ```
 
 ## For good
@@ -70,10 +73,10 @@ guide takes an exemption as well. Where you're replying to the finding:
 - Record it in the PR description, as [Making one](#making-one) says.
 - If the user didn't say how it will end, ask, and don't post the
   `**Declined:**` reply or resolve the finding until they do.
-- A long standing or wide ranging one from a guardrail is recorded by a
-  guardrails PR that merges first, as [For good](#for-good) says. Until
-  `GUARDRAILS.md` on the default branch lists it, don't post that reply. The
-  finding is waiting on that PR, so say so and leave it open.
+- One from a guardrail that has to be on the default branch first, as
+  [Making one](#making-one) says, is recorded by a guardrails PR. Until it
+  merges, don't post that reply. The finding is waiting on that PR, so say so
+  and leave it open.
 - Where the description isn't
   [yours to change](pr-description.md#whose-you-may-change), give the user the
   entry to add. Don't post that reply until it's there, and leave the finding

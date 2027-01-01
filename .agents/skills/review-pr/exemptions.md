@@ -27,8 +27,7 @@ accepts it, and no comment does.
 
 A breach isn't a finding where one of these covers it:
 
-- An entry or decision record in the PR that counts. A long standing or wide
-  ranging one needs more, as below.
+- An entry or decision record in the PR that counts. Some need more, as below.
 - An exemption that `GUARDRAILS.md` on the default branch lists.
 - For another guide, an exemption on the default branch that says how it will
   end. It's in an accepted decision record, or marked as an exemption in the
@@ -43,14 +42,17 @@ says, is a finding as usual.
 What the PR adds to a guide, `AGENTS.md` or any such place excuses nothing on
 its own. It needs an entry that counts and links it.
 
-A long standing or wide ranging exemption also needs this:
+Some exemptions also need this:
 
 - **From a guardrail:** `GUARDRAILS.md` on the default branch lists it under
-  that guardrail. Until then the breach is a `⚠️ BLOCK`, even where the entry
-  links an open guardrails PR, or the user declined the finding. Say in the
-  finding that the guardrails PR merges first.
-- **From another guide:** the entry links where the exemption is recorded for
-  good, which is where [For good](../common/exemptions.md#for-good) says. Go by
+  that guardrail. That's needed for a long standing or wide ranging one, and for
+  every one where that file, on the default branch, requires it. Until then the
+  breach is a `⚠️ BLOCK`, even where the entry links an open guardrails PR, or
+  the user declined the finding. Say in the finding that the guardrails PR
+  merges first.
+- **From another guide, long standing or wide ranging:** the entry links where
+  the exemption is recorded for good, which is where
+  [For good](../common/exemptions.md#for-good) says. Go by
   [When this applies](../common/decisions.md#when-this-applies), read on the
   default branch, for whether the repository keeps decision records.
 

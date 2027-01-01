@@ -53,8 +53,8 @@ review needs to do this without running any of the code from the change.
   as saying how it will end.
 - The review lists each reversal and exemption at the top, so that whoever
   approves sees it.
-- A long standing or wide ranging exemption from a guardrail must be on the
-  default branch first, as [guidelines](guidelines.md#exemptions) says.
+- Some exemptions from a guardrail must be on the default branch first, as
+  [guidelines](guidelines.md#exemptions) says.
 - A review's worktree is temporary. One left behind is removed by a later review
   once it's more than a day old.
 
