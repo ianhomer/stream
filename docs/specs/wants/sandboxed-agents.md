@@ -35,6 +35,9 @@ lists its limits.
 - Where the isolate can't be made as asked, the agent doesn't start. It never
   runs with more access instead.
 - The agent can't widen its own access, in that session or a later one.
+- Outside the isolate, what we build to start and end a session runs nothing
+  that the agent can write, unless the user chooses to. Nor does it run what
+  such a file names, such as a hook or a command in Git config.
 
 ### Tooling
 
@@ -47,7 +50,8 @@ lists its limits.
 - The agent reads and writes only the files it needs.
 - It can't write to the user's checkout.
 - It can't read the user's keys, logins or other secrets, apart from what it
-  needs to work.
+  needs to work. What it needs never includes the GitHub App's private key or
+  the user's signing keys.
 - It gets only the environment variables it needs.
 
 ### Network
@@ -58,6 +62,8 @@ lists its limits.
 
 - The user can still have the agent do its work, such as taking a change to a
   pull request.
+- That work can go out as the user's GitHub App, with commits signed where the
+  repository requires it.
 - The user can find out what an agent is allowed, and why something is refused.
 - What the isolate doesn't stop is written down.
 
@@ -106,6 +112,10 @@ why.
   isolate and can reach any host.
 - What may sessions and repositories share? In `agent-claude`, the agent's
   settings, memory, temporary files, container VM and `stream` state are shared.
+- Does the isolate replace the harness's own permission prompts and sandbox?
+  `agent-claude` turns both off and runs in auto mode.
+  [G2](../../../GUARDRAILS.md#g2-a-person-or-the-owners-safeguards-decide-what-merges)
+  says an agent MUST NOT attempt to run fully autonomously.
 - Which of `agent-claude`'s limits are acceptable? The agent can read the
   clipboard and its model access token, and can decrypt with the user's
   `gpg-agent`.
@@ -115,6 +125,7 @@ why.
 
 - [ ] **W1 Filesystem isolate:** a script starts an agent with only the files
       and environment variables it needs, and doesn't start it otherwise.
+      Outside the isolate, it runs nothing that the agent can write.
 
 - [ ] **W2 Network:** the agent reaches only the hosts it needs.
 
