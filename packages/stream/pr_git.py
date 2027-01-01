@@ -37,6 +37,7 @@ FORBIDDEN = (
 # A format can check signatures in too many ways to refuse each, so there's no
 # program to check them with. log.diffMerges can ask for a merge driver
 CONFIG = {
+    **pr_setup.REVIEW_CONFIG,
     "gpg.program": os.devnull,
     "gpg.openpgp.program": os.devnull,
     "gpg.ssh.program": os.devnull,
