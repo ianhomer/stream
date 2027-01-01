@@ -117,6 +117,35 @@ that covers the change as binding, unless it says it isn't agreed. If
     else in the list. Remove the section where every other gap is ticked on the
     default branch, unless the guide says otherwise.
 
+## A spec first
+
+A spec comes before a change only where the repository's `AGENTS.md`, or a guide
+that it points to, asks for one. Saying where specs are doesn't ask for one.
+Elsewhere, don't suggest a spec or ask about one.
+
+Where it does, or you're not sure, read [A spec first](../common/spec-first.md)
+before you edit. This doesn't apply where:
+
+- the arguments already say whether to write a spec or make the change, such as
+  the user asking to go without
+- an agreed spec covers the request
+- the request is to write or change a spec
+- it follows up an open PR, which keeps what was decided for it
+
+A spec is agreed as the guide says, or else once it's merged with no
+prerequisites left.
+
+Where the request needs a spec first, the spec is your one change:
+
+- Build none of what was asked.
+- Follow the repository's guide to specs. Where a spec for it isn't agreed yet,
+  take that one further rather than write a second.
+- List what's still open as prerequisites, not guess the answers.
+- Say in the report that you made the spec instead, what's left before it's
+  agreed, and that asking to go without gets the change made.
+
+Where you're in doubt, ask in the report, and leave both unwritten.
+
 ## Decisions
 
 Read [Decision records](../common/decisions.md) before you edit. Where it has
@@ -162,9 +191,10 @@ you read the rest, follow
    [Code that someone else wrote](../common/others-code.md) says, then use
    `origin/<that-branch>` in place of `origin/<default>`.
 
-4. **Make the change.** First find the [specs](#specs) and
-   [decisions](#decisions) that it has to keep to. Keep it to what was asked.
-   Mention other problems you notice rather than fixing them.
+4. **Make the change.** First check whether [a spec comes first](#a-spec-first),
+   and find the [specs](#specs) and [decisions](#decisions) that it has to keep
+   to. Keep it to what was asked. Mention other problems you notice rather than
+   fixing them.
 5. **Verify** the change, as [Verify](../common/verify.md) says.
 6. **Commit** only the files for this change, as
    [Committing](../common/committing.md) says, with a conventional message such

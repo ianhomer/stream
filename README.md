@@ -72,8 +72,9 @@ you what no spec covers, and sets out a change for each spec that you choose.
 
 It's installed in manual mode too, where you ask for each change and its review.
 
-If your `AGENTS.md` says where your specs are, asking for something substantial
-and new gets you a pull request for its spec first. You can choose to go
+Specs are optional, and so is writing one before a change. If your `AGENTS.md`,
+or a guide it points to, asks for a spec first, asking for such a change gets
+you a pull request for the spec. On any request, you can ask for a spec or go
 without.
 
 "do 5", with no check named, gets you a pull request for each of the five

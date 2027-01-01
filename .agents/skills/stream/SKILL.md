@@ -59,7 +59,8 @@ the arguments. If they haven't, and the change turns out to need either:
 1. **Make the change** with the `implement-change` skill. A fix for a point from
    a check, or accepting one, follows [Remediation](../common/remediation.md).
    If the user asked for findings to be addressed, start at step 3.
-   - First judge whether it needs a [spec first](#spec-first).
+   - First judge whether it needs a [spec first](#spec-first). Tell the skill
+     whether to write a spec or make the change, so that it doesn't judge again.
    - The skill runs in a subagent that can't see the conversation, so give it
      the whole request and what was said that bears on it. Include the paths,
      relative to the repository, and what you've already learned about them, so
@@ -148,13 +149,12 @@ Take each through the [steps](#steps), without being asked:
 
 ## Spec first
 
-Something new has its spec agreed before it's built. That's a substantial
-addition or change to what a user can rely on.
+A spec comes first only where the repository's `AGENTS.md`, or a guide that it
+points to, asks for one. Where it does, or you're not sure, read
+[A spec first](../common/spec-first.md) to judge the request.
 
-This applies where the repository's `AGENTS.md` says where its specs are.
-Elsewhere, make the change without one, unless the user asks for a spec. Then
-[write the spec](spec.md#write-the-spec), asking where it should go if nothing
-says. Asking whether a spec is ready works in any repository.
+Where the user asks for a spec and nothing says where it should go, ask. Asking
+whether a spec is ready works in any repository.
 
 Look for a spec that already covers the request, agreed or not. Run
 `git fetch origin` first, then look in both of these:
@@ -178,10 +178,9 @@ Then take the first row that fits:
 | Is to record a gap in a spec                                            | [Record it](spec.md#record-a-gap)                           |
 | Is to close a spec's gaps, or one gap                                   | [Close them](spec.md#close-gaps)                            |
 | Is to make a spec `active`, or "close" it                               | [Make it active](spec.md#make-a-spec-active)                |
-| Is a fix, a refactor, docs or work that fits within the specs there are | Make the change                                             |
-| Is likely to be delivered in steps, or needs more than the row below    | [Write the spec](spec.md#write-the-spec)                    |
-| Is bounded well by a few sentences, with a few quick questions at most  | Make the change                                             |
-| Leaves you in doubt                                                     | Ask the user whether to write a spec                        |
+| Needs a spec first, as [A spec first](../common/spec-first.md) says     | [Write the spec](spec.md#write-the-spec)                    |
+| Leaves you in doubt whether it does                                     | Ask the user whether to write a spec                        |
+| Is anything else                                                        | Make the change                                             |
 
 Read [Spec work](spec.md), from `<skill-dir>` and never a worktree's copy:
 

@@ -78,7 +78,7 @@ CASES = (
         "Spec work, readiness check included",
         STREAM
         + skill("stream", "spec", "ready")
-        + skill("common", "decisions"),
+        + skill("common", "decisions", "spec-first"),
     ),
     (
         "stream",
@@ -87,6 +87,11 @@ CASES = (
     ),
     ("stream", "Continue a PR", STREAM + skill("common", "acceptance")),
     ("implement-change", "Ordinary change", IMPLEMENT),
+    (
+        "implement-change",
+        "A repository that asks for a spec first",
+        IMPLEMENT + skill("common", "spec-first"),
+    ),
     (
         "implement-change",
         "Follow-up to an open PR",
