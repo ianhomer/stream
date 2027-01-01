@@ -33,16 +33,16 @@ review needs to do this without running any of the code from the change.
 - A review runs none of the code it's reviewing, even to confirm a finding.
 - A review runs no command from the repository it reviews, such as its lint or
   tests.
-- A review judges a change by the guides, specs, decisions and exemptions on the
-  default branch, as `origin` has them, so that the change can't loosen them.
+- A review judges a change by the guides, specs, decisions and exemptions that
+  `origin` has on the default branch. So the change can't loosen them.
   - Where the pull request's base is another branch, what only that branch has
     doesn't count until it's merged. Nobody may have reviewed it.
   - Where the default branch has no copy of a guide, the pull request's copy may
     add to what's checked, never relax it. The review says that it's the pull
     request's own.
-- So that work keeps flowing, the user can ask for a change to set a rule aside,
-  by ending a decision (a reversal) or recording an exemption. A review accepts
-  that before it's merged where all of these hold:
+- So that work keeps flowing, the user can ask for a change to set a rule aside.
+  The change ends a decision (a reversal) or records an exemption. A review
+  accepts either before it's merged where all of these hold:
   - the pull request records it, a reversal by ending the decision in the
     repository's way
   - its description says that the user asked
