@@ -141,9 +141,9 @@ wanted, so a change can break or remove it.
   handful of requirements are missing, the change adds them to that spec.
   Otherwise the change writes a new spec.
 - Its changes add only to `wip` and `active` specs, never to `want` ones.
-- A new spec written for what's already built is `active`, and is agreed by
-  approving its pull request.
-- Each spec that's written or extended has its own pull request.
+- A new spec that the backfill writes for what's already built is `active`, and
+  is agreed by approving its pull request.
+- Each spec that the backfill writes or extends has its own pull request.
 
 ## Out of scope
 
