@@ -13,6 +13,8 @@ about one. Specs that bind are still kept to.
 The user's word wins on each request: they can ask for a spec, or go without
 one.
 
+Where a spec is due and nothing says where specs go, ask before you write one.
+
 ## Whether a request needs one
 
 Go by the guidance. Where it asks for a spec first but doesn't say whether this

@@ -27,18 +27,18 @@ wanted, so a change can break or remove it.
 
 ## Requirements
 
-- A repository chooses whether a spec is agreed before a change is built, and
-  for what: all that's new, some areas, some kinds of change or none, and how
-  strictly. Its `AGENTS.md`, or a guide that it points to, says so, and the
+- A repository chooses whether a spec is agreed before a change is built. It can
+  ask for one for all that's new, some areas, some kinds of change or none. Its
+  `AGENTS.md`, or a guide that it points to, says so and how strictly, and the
   skills keep to it.
 - Where that guidance doesn't ask for a spec first, the change is made without
   one, and nothing suggests a spec or asks about one. Saying where specs are
   doesn't ask for one.
 - Where it does, asking for a change that needs one gets a pull request for the
   spec first. That's so with the `stream` skill, and in manual mode without it.
-- Where it asks for a spec first but doesn't say which changes need one, these
-  need none: a fix, a refactor, docs, or work that fits within the specs there
-  are. The agent judges the rest from the request:
+- Where it asks for a spec first but doesn't say which changes need one, some
+  need none. Those are a fix, a refactor, docs, or work that fits within the
+  specs there are. The agent judges the rest from the request:
   - **Probably not:** a few sentences bound it well, with a few quick questions
     at most.
   - **Probably:** it's bigger than that, or is likely to be delivered in steps.

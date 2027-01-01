@@ -46,7 +46,9 @@ to keep the IDs. For each, give:
 - the change, in one line
 - why it's worth making now, with `file:line` or a link as evidence
 - its size: small, medium or large
-- what has to be agreed first, such as a spec or a decision
+- what has to be agreed first, such as a decision or a spec that isn't agreed
+  yet. Name a new spec only where the repository asks for one first, as
+  [A spec first](../common/spec-first.md) says
 
 For a ready spec, say that it's ready by its prerequisites and that you haven't
 reviewed it for gaps. Give the first item of its work as the change. For one
