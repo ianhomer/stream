@@ -93,6 +93,7 @@ can be the user's own login, or their
 - The user can choose either, in the isolate as out of it.
 - The agent gets the credential of the chosen identity, and of no other.
 - It never gets what can make more credentials, such as the app's private key.
+- What we build never saves a login in [shared state](#shared-state).
 - The chosen identity keeps working for as long as the session runs.
 
 ### Tooling
@@ -177,6 +178,9 @@ even where they go beyond the requirements above:
   open ports on the Mac that others on the network may reach.
 - [Shared state](#shared-state) can carry what steers one session in the isolate
   into another.
+- The agent can save a login in shared state itself, such as with
+  `gh auth login --with-token`. A later session could then use it, and act as
+  the user even where it chose the GitHub App.
 
 [Keep control](../active/keep-control.md) needs no change for a session signed
 in as the user. Its success covers a session set up so the agent can't merge,
@@ -250,7 +254,8 @@ doesn't opt in notices no change, and needs no `nono`.
 
 - [ ] **W6 GitHub identity:** the agent gets the credential of the identity the
       user chose, their own login or their app, and no other. It keeps working
-      for the whole session, without the app's private key.
+      for the whole session, without the app's private key. Nothing we build
+      saves a login in shared state.
 
 - [ ] **W7 Working inside:** the agent takes a change to a pull request, and
       signs through `gpg-agent`, which doesn't let it export a key. Its `stream`
