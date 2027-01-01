@@ -133,7 +133,8 @@ For either:
   deliberate. A check accepts it only if it says both.
 - It covers only what it names.
 - Calling a point deliberate can't excuse a breach of a guardrail or another
-  guide. That needs the rule changed.
+  guide, or a disagreement with a spec or decision. Change the rule, spec or
+  decision instead.
 - Later reviews and checks count it only from the default branch.
 - It's ended only where the user asks.
 - [Health checks](health-checks.md) says which failure nothing recorded excuses.

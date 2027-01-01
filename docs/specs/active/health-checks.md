@@ -77,7 +77,7 @@ tell by eye what's missing.
 - A point that's fixed isn't raised again. One exempted in a pull request is
   raised until it's fixed or the rule is changed.
 - A point that a [repository's own rule](guidelines.md#a-repositorys-own-rule)
-  covers isn't raised as a failure.
+  calls deliberate isn't raised again, as a failure or a recommendation.
 
 ## Out of scope
 
