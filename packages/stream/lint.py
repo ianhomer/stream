@@ -1,6 +1,6 @@
-"""The one way to lint this repository. It doesn't run the files it checks. But
-rumdl's config, read from the checkout, can name commands to run, so only lint a
-checkout that you trust."""
+"""The one way to lint this repository. It doesn't run the files it checks.
+rumdl's config, read from the checkout, can name commands, but rumdl needs
+--allow-code-block-tools to run them, which this doesn't pass."""
 
 import argparse
 import os
