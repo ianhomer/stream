@@ -28,18 +28,22 @@
     "name": "stream-agent",
     "description": "What an agent needs to take a change to a pull request"
   },
-  // Brings the system's own files and tools, and denies keys, logins,
-  // keychains, browser data and shell history
+  // Denies keys, logins, keychains, browser data and shell history. What may
+  // be read is listed below, not taken from its groups
   "extends": "default",
   "groups": {
     "include": [
       // Your Git name and settings
-      "git_config",
-      "node_runtime",
-      "python_runtime"
+      "git_config"
     ],
-    // It allows writing to /tmp and the other temporary directories
-    "exclude": ["system_write_macos"]
+    "exclude": [
+      // Reads all of /Library, /private, /opt and /Applications, among others
+      "system_read_macos",
+      // Allows writing to /tmp and the other temporary directories
+      "system_write_macos",
+      // Reads ~/.local/bin, and more of ~/.local/share
+      "user_tools"
+    ]
   },
   // The agent's clone, which is the folder it starts in
   "workdir": { "access": "readwrite" },
@@ -50,12 +54,57 @@
       "$HOME/.local/share/stream-sandbox/tmp",
       "$HOME/.local/share/stream-sandbox/installs",
       "$HOME/.local/share/stream-sandbox/gh",
-      "$HOME/.local/share/stream-sandbox/state"
+      "$HOME/.local/share/stream-sandbox/state",
+      // Devices, such as /dev/null
+      "/dev"
     ],
-    // Devices, such as /dev/null
-    "write": ["/dev"],
-    // Your Git settings, and your stream settings, the install mode among them
-    "read": ["$HOME/.config/git", "$HOME/.config/stream"],
+    // Homebrew's folders come from the default profile. Add any other place
+    // that your tools are installed
+    "read": [
+      // The system's tools, and the libraries they load
+      "/bin",
+      "/sbin",
+      "/usr/bin",
+      "/usr/sbin",
+      "/usr/lib",
+      "/usr/libexec",
+      "/usr/share",
+      "/usr/local/bin",
+      "/usr/local/lib",
+      "/System/Library",
+      "/System/Cryptexes",
+      "/System/Volumes/Preboot/Cryptexes",
+      "/Library/Apple",
+      "/Library/Frameworks",
+      // Apple's developer tools, and which of them are in use
+      "/Library/Developer",
+      "/Applications/Xcode.app/Contents/Developer",
+      "/var/db/xcode_select_link",
+      // System settings and certificates, the linker's cache, time zones and
+      // which shell sh is
+      "/etc",
+      "/var/db/dyld",
+      "/var/db/timezone",
+      "/var/select",
+      // Node.js from nvm or fnm, and global tools from pnpm
+      "$HOME/.nvm/versions",
+      "$HOME/.local/share/fnm/node-versions",
+      "$HOME/Library/pnpm",
+      // Python from pyenv or uv
+      "$HOME/.pyenv/shims",
+      "$HOME/.pyenv/versions",
+      "$HOME/.local/share/uv/python",
+      // Your Git settings, and your stream settings, the install mode among
+      // them
+      "$HOME/.config/git",
+      "$HOME/.config/stream"
+    ],
+    "read_file": [
+      // Whether Xcode's licence is accepted
+      "/Library/Preferences/com.apple.dt.Xcode.plist",
+      // Which Python pyenv uses
+      "$HOME/.pyenv/version"
+    ],
     // Never allowed, even as part of something wider
     "deny": [
       // Temporary directories that other processes share

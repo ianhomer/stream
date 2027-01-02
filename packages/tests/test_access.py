@@ -40,6 +40,23 @@ class AccessTest(unittest.TestCase):
                 with self.subTest(name=name, harness=harness):
                     self.assertNotIn(harness, text)
 
+    def test_what_may_be_read_is_listed_by_hand(self):
+        groups = load(COMMON)["groups"]
+        self.assertEqual(groups["include"], ["git_config"])
+        for group in ("system_read_macos", "system_write_macos", "user_tools"):
+            with self.subTest(group=group):
+                self.assertIn(group, groups["exclude"])
+
+    def test_no_folder_that_holds_others_data_is_granted_whole(self):
+        broad = {"/", "/Library", "/private", "/var", "/private/var"}
+        broad |= {"/System/Volumes", "/opt", "/Applications", "$HOME"}
+        broad |= {"$HOME/Library", "$HOME/.local", "$HOME/.local/share"}
+        for name in (COMMON, CLAUDE_CODE, *OPT_INS):
+            filesystem = load(name)["filesystem"]
+            for key in ("allow", "read", "write"):
+                with self.subTest(name=name, key=key):
+                    self.assertFalse(broad & set(filesystem.get(key, [])))
+
     def test_what_is_opted_in_to_isnt_granted_otherwise(self):
         for name in (COMMON, CLAUDE_CODE):
             profile = load(name)
