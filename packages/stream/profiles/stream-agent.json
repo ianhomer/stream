@@ -15,8 +15,8 @@
 // checkout. Keep that clone in ~/.local/share/stream-sandbox/clones/<name>, as
 // the rule below only stops a clone there from being replaced with a link. Its
 // worktrees go in worktrees/<name> beside it, which --allow grants for this
-// clone alone. <here> is this folder and <stream> is the clone of stream that the skills are
-// installed from, with whatever else their links lead to.
+// clone alone. <here> is this folder and <stream> is the clone of stream that
+// the skills are installed from, with whatever else their links lead to.
 //
 // nono passes over a folder that doesn't exist, so make the ones under
 // ~/.local/share/stream-sandbox first, worktrees/<name> included. All but the
