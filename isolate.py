@@ -7,6 +7,7 @@ sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO / "packages"))
 
+from stream import isolate_claude_code  # noqa: E402
 from stream.isolate import main  # noqa: E402
 
-sys.exit(main(sys.argv[1:], REPO))
+sys.exit(main(sys.argv[1:], REPO, isolate_claude_code))

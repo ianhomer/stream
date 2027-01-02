@@ -177,6 +177,8 @@ don't count as dependencies here:
 - only for a user who opts in to the isolate that
   [G1](#g1-stay-within-the-intent) lists:
   - `nono`. Installing and using the skills needs no `nono`.
+  - `security`, which comes with macOS, only to read the user's Claude access
+    token
   - `gpg`, only to sign commits from the isolate
   - `colima` and `docker`, only for containers in the isolate
 

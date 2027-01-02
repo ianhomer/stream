@@ -232,7 +232,7 @@ doesn't opt in notices no change, and needs no `nono`.
       outside that the agent can write. Installing and using the skills still
       needs no `nono`.
 
-- [ ] **W3 Claude Code inside:** the agent signs in with the user's Claude
+- [x] **W3 Claude Code inside:** the agent signs in with the user's Claude
       access token, and runs in auto mode in place of Claude Code's sandbox.
       What's particular to Claude Code is kept apart, so that another harness
       adds only its own.
