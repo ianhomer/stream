@@ -8,16 +8,19 @@
 //
 //   nono run --profile <here>/stream-agent-<harness>.json \
 //     --extends stream-agent-signing \
-//     --allow-cwd --read <stream> -- <agent>
+//     --allow-cwd --allow ~/.local/share/stream-sandbox/worktrees/<name> \
+//     --read <stream> -- <agent>
 //
 // Run it from the top of the agent's own clone of the repository, never your
 // checkout. Keep that clone in ~/.local/share/stream-sandbox/clones/<name>, as
-// the rule below only stops a clone there from being replaced with a link.
-// <here> is this folder and <stream> is the clone of stream that the skills are
+// the rule below only stops a clone there from being replaced with a link. Its
+// worktrees go in worktrees/<name> beside it, which --allow grants for this
+// clone alone. <here> is this folder and <stream> is the clone of stream that the skills are
 // installed from, with whatever else their links lead to.
 //
 // nono passes over a folder that doesn't exist, so make the ones under
-// ~/.local/share/stream-sandbox first. It's shared by every session.
+// ~/.local/share/stream-sandbox first, worktrees/<name> included. All but the
+// clones and their worktrees are shared by every session.
 //
 // This is least access: the system's own tools, and no others. To add a tool,
 // grant it in a profile of your own, which also needs bypass_protection where
@@ -61,14 +64,14 @@
   // The agent's clone, which is the folder it starts in
   "workdir": { "access": "readwrite" },
   "filesystem": {
-    // Temporary files, what it installs, gh's settings, the skills' step
-    // log and the clone's worktrees, none of which are your own
+    // Temporary files, what it installs, gh's settings and the skills' step
+    // log, none of which are your own. The clone's worktrees are granted with
+    // --allow, as above
     "allow": [
       "$HOME/.local/share/stream-sandbox/tmp",
       "$HOME/.local/share/stream-sandbox/installs",
       "$HOME/.local/share/stream-sandbox/gh",
       "$HOME/.local/share/stream-sandbox/state",
-      "$HOME/.local/share/stream-sandbox/worktrees",
       // Devices, such as /dev/null
       "/dev"
     ],
@@ -93,11 +96,12 @@
       "$HOME/.config/stream-agent/private-key.pem"
     ]
   },
-  // Keeps the writable folders, the clone included, from being removed,
-  // renamed or replaced, as a link in place of one would widen what the next session is granted. A grant
-  // can't say this, so it takes a rule of macOS's sandbox
+  // Keeps the writable folders, the clone and its worktrees folder included,
+  // from being removed, renamed or replaced, as a link in place of one would
+  // widen what the next session is granted. A grant can't say this, so it takes
+  // a rule of macOS's sandbox
   "unsafe_macos_seatbelt_rules": [
-    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state|worktrees|clones/[^/]+)$\"))"
+    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state|worktrees(/[^/]+)?|clones/[^/]+)$\"))"
   ],
   // All over HTTPS
   "network": {

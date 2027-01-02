@@ -118,8 +118,12 @@ class AccessTest(unittest.TestCase):
             patterns += denied_patterns(
                 profile, "file-write-unlink file-write-create"
             )
-        # The clone is granted by --allow-cwd, so no profile lists it
-        paths = ["$HOME/.local/share/stream-sandbox/clones/a"]
+        # The clone and its worktrees are granted at run time, by --allow-cwd
+        # and --allow, so no profile lists them
+        paths = [
+            "$HOME/.local/share/stream-sandbox/clones/a",
+            "$HOME/.local/share/stream-sandbox/worktrees/a",
+        ]
         for name in (COMMON, CLAUDE_CODE):
             paths += load(name)["filesystem"]["allow"]
         paths.remove("/dev")
@@ -127,13 +131,16 @@ class AccessTest(unittest.TestCase):
             folder = path.replace("$HOME", "/Users/someone")
             with self.subTest(path=path):
                 self.assertTrue(any(re.search(p, folder) for p in patterns))
-                inside = f"{folder}/a"
+                inside = f"{folder}/b/c"
                 self.assertFalse(any(re.search(p, inside) for p in patterns))
 
-    def test_the_worktrees_folder_is_one_that_is_granted(self):
+    def test_no_profile_grants_every_clones_worktrees(self):
         profile = load(COMMON)
         folder = profile["environment"]["set_vars"][worktrees.VARIABLE]
-        self.assertIn(folder, profile["filesystem"]["allow"])
+        for name in (COMMON, CLAUDE_CODE, *OPT_INS):
+            with self.subTest(name=name):
+                allowed = load(name)["filesystem"].get("allow", [])
+                self.assertNotIn(folder, allowed)
 
 
 if __name__ == "__main__":
