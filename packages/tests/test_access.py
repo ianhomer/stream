@@ -40,12 +40,27 @@ class AccessTest(unittest.TestCase):
                 with self.subTest(name=name, harness=harness):
                     self.assertNotIn(harness, text)
 
-    def test_what_may_be_read_is_listed_by_hand(self):
-        groups = load(COMMON)["groups"]
-        self.assertEqual(groups["include"], ["git_config"])
-        for group in ("system_read_macos", "system_write_macos", "user_tools"):
+    def test_no_tooling_is_granted(self):
+        profile = load(COMMON)
+        self.assertEqual(profile["groups"]["include"], ["git_config"])
+        excluded = profile["groups"]["exclude"]
+        for group in ("homebrew_macos", "homebrew_linux", "user_tools"):
             with self.subTest(group=group):
-                self.assertIn(group, groups["exclude"])
+                self.assertIn(group, excluded)
+        for key in ("read", "read_file", "bypass_protection"):
+            with self.subTest(key=key):
+                self.assertNotIn(key, profile["filesystem"])
+        for path in ("/Applications", "/opt", "/usr/local"):
+            with self.subTest(path=path):
+                self.assertIn(path, profile["filesystem"]["deny"])
+
+    def test_only_claude_code_is_let_into_a_denied_folder(self):
+        filesystem = load(CLAUDE_CODE)["filesystem"]
+        granted = {*filesystem["read"], *filesystem["read_file"]}
+        for path in filesystem["bypass_protection"]:
+            with self.subTest(path=path):
+                self.assertIn(path, granted)
+                self.assertIn("claude", path)
 
     def test_no_folder_that_holds_others_data_is_granted_whole(self):
         broad = {"/", "/Library", "/private", "/var", "/private/var"}
@@ -62,7 +77,6 @@ class AccessTest(unittest.TestCase):
             profile = load(name)
             with self.subTest(name=name):
                 self.assertNotIn("unix_socket", profile["filesystem"])
-                self.assertNotIn("bypass_protection", profile["filesystem"])
                 hosts = profile["network"]["allow_domain"]
                 self.assertNotIn("auth.docker.io", hosts)
 

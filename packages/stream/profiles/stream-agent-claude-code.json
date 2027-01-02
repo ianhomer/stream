@@ -13,9 +13,18 @@
   "filesystem": {
     // Its settings, history, memory and temporary files
     "allow": ["$HOME/.local/share/stream-sandbox/claude"],
-    // Claude Code, where its own installer puts it, and the link that runs it
-    "read": ["$HOME/.local/share/claude/versions"],
-    "read_file": ["$HOME/.local/bin/claude"],
+    // Claude Code, where its own installer or Homebrew puts it, and the link
+    // that runs it
+    "read": [
+      "$HOME/.local/share/claude/versions",
+      "/opt/homebrew/Caskroom/claude-code@latest"
+    ],
+    "read_file": ["$HOME/.local/bin/claude", "/opt/homebrew/bin/claude"],
+    // Lifts the denial of /opt for these alone
+    "bypass_protection": [
+      "/opt/homebrew/Caskroom/claude-code@latest",
+      "/opt/homebrew/bin/claude"
+    ],
     // Your Claude login's refresh token
     "deny": ["$HOME/.claude/.credentials.json"]
   },

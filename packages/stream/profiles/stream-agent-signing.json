@@ -1,6 +1,6 @@
-// Signing commits through your gpg-agent, which needs gpg. Add it with
-// --extends, as stream-agent.json says, only where the repository requires
-// signed commits. gpg-agent decrypts as well as signs.
+// Signing commits through your gpg-agent. Add it with --extends, as
+// stream-agent.json says, only where the repository requires signed commits.
+// It needs gpg, which isn't granted. gpg-agent decrypts as well as signs.
 {
   "meta": {
     "name": "stream-agent-signing",
@@ -11,7 +11,6 @@
     // which you trust
     "read_file": [
       "$HOME/.gnupg/common.conf",
-      "$HOME/.gnupg/gpg.conf",
       "$HOME/.gnupg/pubring.kbx",
       "$HOME/.gnupg/trustdb.gpg"
     ],
@@ -24,7 +23,6 @@
     // Lifts the default denial of ~/.gnupg for these alone
     "bypass_protection": [
       "$HOME/.gnupg/common.conf",
-      "$HOME/.gnupg/gpg.conf",
       "$HOME/.gnupg/pubring.kbx",
       "$HOME/.gnupg/trustdb.gpg",
       "$HOME/.gnupg/S.gpg-agent",

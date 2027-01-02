@@ -18,9 +18,12 @@
 // nono passes over a folder that doesn't exist, so make the ones under
 // ~/.local/share/stream-sandbox first. It's shared by every session.
 //
-// The tools it can't do without are sh, bash, the POSIX utilities, git, gh and
-// python3, at the version in .python-version-min or later. It may use any other
-// that it can read.
+// This is least access: the system's own tools, and no others. To add a tool,
+// grant it in a profile of your own, which also needs bypass_protection where
+// it's in a folder that's denied below.
+//
+// Taking a change to a pull request needs gh and python3, at the version in
+// .python-version-min or later. Neither is granted, so add them.
 //
 // Without nono, allow what's here and refuse the rest.
 {
@@ -28,8 +31,8 @@
     "name": "stream-agent",
     "description": "What an agent needs to take a change to a pull request"
   },
-  // Denies keys, logins, keychains, browser data and shell history. What may
-  // be read is listed below, not taken from its groups
+  // Denies keys, logins, keychains, browser data and shell history, and reads
+  // the system's files
   "extends": "default",
   "groups": {
     "include": [
@@ -37,18 +40,19 @@
       "git_config"
     ],
     "exclude": [
-      // Reads all of /Library, /private, /opt and /Applications, among others
-      "system_read_macos",
-      // Allows writing to /tmp and the other temporary directories
-      "system_write_macos",
+      // Tools from Homebrew
+      "homebrew_macos",
+      "homebrew_linux",
       // Reads ~/.local/bin, and more of ~/.local/share
-      "user_tools"
+      "user_tools",
+      // Allows writing to /tmp and the other temporary directories
+      "system_write_macos"
     ]
   },
   // The agent's clone, which is the folder it starts in
   "workdir": { "access": "readwrite" },
   "filesystem": {
-    // Temporary files, the tools it installs, gh's settings and the skills'
+    // Temporary files, what it installs, gh's settings and the skills'
     // step log, none of which are your own
     "allow": [
       "$HOME/.local/share/stream-sandbox/tmp",
@@ -58,55 +62,16 @@
       // Devices, such as /dev/null
       "/dev"
     ],
-    // Homebrew's folders come from the default profile. Add any other place
-    // that your tools are installed
-    "read": [
-      // The system's tools, and the libraries they load
-      "/bin",
-      "/sbin",
-      "/usr/bin",
-      "/usr/sbin",
-      "/usr/lib",
-      "/usr/libexec",
-      "/usr/share",
-      "/usr/local/bin",
-      "/usr/local/lib",
-      "/System/Library",
-      "/System/Cryptexes",
-      "/System/Volumes/Preboot/Cryptexes",
-      "/Library/Apple",
-      "/Library/Frameworks",
-      // Apple's developer tools, and which of them are in use
-      "/Library/Developer",
-      "/Applications/Xcode.app/Contents/Developer",
-      "/var/db/xcode_select_link",
-      // System settings and certificates, the linker's cache, time zones and
-      // which shell sh is
-      "/etc",
-      "/var/db/dyld",
-      "/var/db/timezone",
-      "/var/select",
-      // Node.js from nvm or fnm, and global tools from pnpm
-      "$HOME/.nvm/versions",
-      "$HOME/.local/share/fnm/node-versions",
-      "$HOME/Library/pnpm",
-      // Python from pyenv or uv
-      "$HOME/.pyenv/shims",
-      "$HOME/.pyenv/versions",
-      "$HOME/.local/share/uv/python",
-      // Your Git settings, and your stream settings, the install mode among
-      // them
-      "$HOME/.config/git",
-      "$HOME/.config/stream"
-    ],
-    "read_file": [
-      // Whether Xcode's licence is accepted
-      "/Library/Preferences/com.apple.dt.Xcode.plist",
-      // Which Python pyenv uses
-      "$HOME/.pyenv/version"
-    ],
     // Never allowed, even as part of something wider
     "deny": [
+      // Where tools are installed, and your data by its other path, all of
+      // which the system's files would otherwise take in
+      "/Applications",
+      "/Library/Frameworks",
+      "/nix",
+      "/opt",
+      "/usr/local",
+      "/System/Volumes/Data",
       // Temporary directories that other processes share
       "/private/tmp",
       "/private/var/folders",
@@ -124,15 +89,7 @@
       // git fetches and pushes
       "github.com",
       // gh and the skills' scripts
-      "api.github.com",
-      // GitHub's documentation
-      "docs.github.com",
-      // Installing Node.js packages
-      "registry.npmjs.org",
-      // Finding Python packages, and their hashes to pin to
-      "pypi.org",
-      // Installing Python packages
-      "files.pythonhosted.org"
+      "api.github.com"
     ]
   },
   "environment": {
@@ -162,7 +119,8 @@
       "TMPDIR": "$HOME/.local/share/stream-sandbox/tmp",
       "STREAM_LOG_DIR": "$HOME/.local/share/stream-sandbox/state",
       "GH_CONFIG_DIR": "$HOME/.local/share/stream-sandbox/gh",
-      "PNPM_HOME": "$HOME/.local/share/stream-sandbox/installs/pnpm",
+      // The system's git, even where Xcode is the one in use
+      "DEVELOPER_DIR": "/Library/Developer/CommandLineTools",
       // Git uses HTTPS and the token above, as ~/.ssh is never allowed. The
       // empty helper drops any other for GitHub
       "GIT_CONFIG_COUNT": "4",

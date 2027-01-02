@@ -99,8 +99,8 @@ can be the user's own login, or their
 
 ### Tooling
 
-- The agent can use any tool that it can read, such as those of the system,
-  Homebrew, Node.js and Python.
+- The agent can use the system's tools. Others, such as those of Homebrew,
+  Node.js and Python, are granted only where the user adds them.
 - It installs more only into a folder of its own.
 - It reaches a service on the user's machine, such as `gpg-agent` or Docker,
   only where the service is named in what it may access.

@@ -1,4 +1,4 @@
-// Running containers, which needs docker. Add it with --extends, as
+// Running containers, which needs docker, which isn't granted. Add it with --extends, as
 // stream-agent.json says, only if you choose to let the agent run them. It uses
 // a Colima VM for the agent alone, which must have none of your files mounted
 // in it. Nothing checks that yet.
