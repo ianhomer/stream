@@ -263,6 +263,9 @@ class IsolateTest(unittest.TestCase):
                 f'(deny network-outbound (path "{folder}/mDNSResponder"))',
                 rules,
             )
+        self.assertIn(
+            '(deny mach-lookup (global-name "com.apple.dnssd.service"))', rules
+        )
 
     def test_the_profile_denies_the_agent_the_keychain(self):
         profile = self.general_profile()
