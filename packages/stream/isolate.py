@@ -12,18 +12,15 @@ from pathlib import Path
 
 from stream import run
 
-DESCRIPTION = """Usage: isolate.py [claude arguments]
+DESCRIPTION = """Usage: isolate.py [agent arguments]
 
-Start Claude Code in a nono sandbox, with only what the profiles in
+Start an agent in a nono sandbox, with only what the profiles in
 packages/stream/profiles/ declare. Run it from your checkout of a GitHub
 repository. The agent works in its own clone, in
 ~/.local/share/stream-sandbox/clones/, and can't write to your checkout. Don't
 run git or scripts in that clone, or its worktrees, outside the sandbox.
 
-It signs in with your Claude access token, which expires within hours. Start it
-again when it does. It runs in auto mode, in place of Claude Code's sandbox.
-
-Needs macOS, nono and Claude Code, signed in."""
+Needs macOS and nono."""
 
 # The profiles name this folder
 SANDBOX = Path(".local/share/stream-sandbox")
@@ -164,7 +161,7 @@ def prepare(args, repo, harness):
 
 def main(argv, repo, harness):
     if argv[:1] in (["-h"], ["--help"]):
-        print(DESCRIPTION)
+        print(DESCRIPTION, harness.HELP, sep="\n\n")
         return 0
     # A relative entry would be looked for in the agent's clone
     entries = os.environ.get("PATH", "").split(os.pathsep)

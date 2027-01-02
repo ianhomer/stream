@@ -200,6 +200,21 @@ class IsolateTest(unittest.TestCase):
                 self.assert_refused("no current Claude login")
         self.assertFalse([c for c in self.commands if "clone" in c])
 
+    def test_says_why_the_keychain_could_not_be_read(self):
+        def output(args, **options):
+            if "find-generic-password" in args:
+                raise isolate.run.CommandError(args, 36, "not allowed")
+            return self.output(args, **options)
+
+        with mock.patch.object(isolate.run, "output", output):
+            self.assert_refused("no current Claude login.*\n.*not allowed")
+
+    def test_help_ends_with_that_of_the_harness(self):
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            isolate.main(["--help"], self.repo, isolate_claude_code)
+        self.assertIn(isolate_claude_code.HELP, printed.getvalue())
+
     def test_main_says_why_it_does_not_start(self):
         self.version = "nono 1.1.9"
         code, _, execv, error = self.main()

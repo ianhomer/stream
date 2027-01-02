@@ -13,6 +13,15 @@ from pathlib import Path
 from stream import isolate, run
 
 TOOL = "claude"
+# Added to isolate.py's help
+HELP = """The agent is Claude Code, which gets your arguments. It signs in with
+your Claude access token, which expires within hours. Start it again when it
+does. It runs in auto mode, in place of Claude Code's sandbox.
+
+The agent gets your Claude account's access, connectors included, so disconnect
+GitHub from that account first.
+
+Needs Claude Code, signed in."""
 PROFILE = Path("packages/stream/profiles/stream-agent-claude-code.json")
 # The folders it needs in the sandbox's folder
 FOLDERS = ("claude", "claude/skills", "claude/agents")
@@ -41,8 +50,11 @@ def config_folder():
     return Path(named or Path.home() / ".claude").absolute()
 
 
-def saved_logins():
-    """What Claude Code has saved of your login: in the keychain, or a file."""
+def saved_logins(failures):
+    """What Claude Code has saved of your login: in the keychain, or a file.
+
+    Why the keychain couldn't be read is added to failures.
+    """
     service = "Claude Code-credentials"
     # Claude Code has an item for each settings folder that's named
     if named := os.environ.get("CLAUDE_CONFIG_DIR"):
@@ -51,8 +63,10 @@ def saved_logins():
         yield run.output(
             [SECURITY, "find-generic-password", "-s", service, "-w"]
         )
-    except run.CommandError:
-        pass
+    except run.CommandError as error:
+        # 44 is that there's no item. A failed read prints no token
+        if error.code != 44:
+            failures.append(f"couldn't read the keychain: {error}")
     try:
         yield (config_folder() / ".credentials.json").read_text()
     except OSError:
@@ -79,12 +93,14 @@ def sign_in():
     """
     if token := os.environ.get(TOKEN):
         return {TOKEN: token}
-    for login in saved_logins():
+    failures = []
+    for login in saved_logins(failures):
         if token := access_token(login):
             return {TOKEN: token}
-    raise isolate.Refused(
+    refusal = (
         "no current Claude login: run claude (and /login if asked), then retry"
     )
+    raise isolate.Refused("\n".join([refusal, *failures]))
 
 
 def link_installed():
