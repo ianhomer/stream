@@ -30,7 +30,9 @@ class IsolateTest(unittest.TestCase):
         self.origin = "git@github.com:me/thing.git"
         self.commands = []
         for patch in (
-            mock.patch.dict(os.environ, {"HOME": str(self.home)}),
+            mock.patch.dict(
+                os.environ, {"HOME": str(self.home), "CLAUDE_CONFIG_DIR": ""}
+            ),
             mock.patch.object(isolate.sys, "platform", "darwin"),
             mock.patch.object(isolate, "GIT_FOLDER", git),
             mock.patch.object(isolate.shutil, "which", "/bin/{}".format),
@@ -84,6 +86,59 @@ class IsolateTest(unittest.TestCase):
         self.assertTrue((self.sandbox / "worktrees/me_thing").is_dir())
         self.assertTrue((self.sandbox / "tmp").is_dir())
 
+    def test_links_the_skills_in_claude_config_dir(self):
+        config = self.temp / "config"
+        (config / "skills").mkdir(parents=True)
+        (config / "skills/b").symlink_to(self.repo / "skill")
+        os.environ["CLAUDE_CONFIG_DIR"] = str(config)
+        self.prepare()
+        links = self.sandbox / "claude/skills"
+        self.assertEqual([link.name for link in links.iterdir()], ["b"])
+
+    def main(self):
+        error = io.StringIO()
+        with (
+            mock.patch.object(isolate.os, "chdir") as chdir,
+            mock.patch.object(isolate.os, "execv") as execv,
+            contextlib.redirect_stderr(error),
+        ):
+            code = isolate.main([], self.repo)
+        return code, chdir, execv, error.getvalue()
+
+    def test_main_runs_the_command_in_the_clone(self):
+        os.environ["PATH"] = os.pathsep.join(["bin", "/usr/bin", ""])
+        _, chdir, execv, _ = self.main()
+        chdir.assert_called_once_with(self.sandbox / "clones/me_thing")
+        self.assertEqual(execv.call_args.args[0], "/bin/nono")
+        self.assertEqual(
+            os.environ["PATH"].split(os.pathsep),
+            [str(isolate.GIT_FOLDER), "/usr/bin"],
+        )
+
+    def test_main_says_why_it_does_not_start(self):
+        self.version = "nono 1.1.9"
+        code, _, execv, error = self.main()
+        self.assertEqual(code, 1)
+        self.assertIn("isolate.py: needs nono", error)
+        execv.assert_not_called()
+
+    def test_says_how_to_sign_in_when_the_clone_fails(self):
+        def output(args, **options):
+            if "clone" in args:
+                raise isolate.run.CommandError(args, 128, "no Username")
+            return self.output(args, **options)
+
+        with mock.patch.object(isolate.run, "output", output):
+            self.assert_refused("no Username\n.*gh auth setup-git")
+
+    def test_refuses_to_run_from_where_the_agent_writes(self):
+        self.repo = self.sandbox / "clones/me_stream"
+        self.assert_refused("from your own checkouts")
+
+    def test_refuses_without_the_command_line_tools(self):
+        (isolate.GIT_FOLDER / "git").unlink()
+        self.assert_refused("Command Line Tools")
+
     def test_runs_no_git_in_a_clone_that_is_there(self):
         self.prepare()
         self.commands.clear()
@@ -115,8 +170,25 @@ class IsolateTest(unittest.TestCase):
             self.assert_refused("only runs on macOS")
 
     def test_refuses_an_origin_elsewhere(self):
-        self.origin = "https://example.com/github.com.evil/thing"
-        self.assert_refused("isn't a repository on GitHub")
+        for origin in (
+            "https://example.com/github.com.evil/thing",
+            "https://example.com/github.com/me/thing",
+            "git@example.com:x/github.com/me/thing",
+        ):
+            with self.subTest(origin=origin):
+                self.origin = origin
+                self.assert_refused("isn't a repository on GitHub")
+
+    def test_reads_each_form_of_a_github_origin(self):
+        for origin in (
+            "https://github.com/me/thing.git",
+            "https://token@github.com/me/thing",
+            "ssh://git@github.com/me/thing.git",
+            "git@github.com:me/thing.git",
+        ):
+            with self.subTest(origin=origin):
+                self.origin = origin
+                self.assertEqual(isolate.repository(), ("me", "thing"))
 
     def test_refuses_a_link_in_place_of_a_folder(self):
         for folder in ("tmp", "claude/skills", "clones/me_thing"):

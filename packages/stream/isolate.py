@@ -37,7 +37,12 @@ PROFILE = Path("packages/stream/profiles/stream-agent-claude-code.json")
 GIT_FOLDER = Path("/Library/Developer/CommandLineTools/usr/bin")
 
 NAME = r"([A-Za-z0-9_][A-Za-z0-9._-]*)"
-ORIGIN = re.compile(rf"(?:^|[/@])github\.com[:/]{NAME}/{NAME}/?$")
+# github.com as the host, of a URL or of git's user@host:path
+ORIGIN = re.compile(
+    r"^(?:(?:https?|ssh|git)://(?:[^/@]*@)?github\.com/"
+    r"|(?:[^/@:]+@)?github\.com:)"
+    rf"{NAME}/{NAME}/?$"
+)
 VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)")
 
 
@@ -105,12 +110,15 @@ def link_installed():
 
     Returns the grants to read what the links lead to.
     """
+    # Where install.py puts them
+    config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
+    config = Path(config).absolute()
     grants = []
     for kind in ("skills", "agents"):
         links = sandbox() / "claude" / kind
         shutil.rmtree(links)
         links.mkdir()
-        for entry in sorted((Path.home() / ".claude" / kind).glob("*")):
+        for entry in sorted((config / kind).glob("*")):
             if not entry.exists():
                 continue
             target = Path(os.path.realpath(entry))
@@ -154,7 +162,14 @@ def prepare(args, repo):
     if not (clone / ".git").exists():
         print(f"Cloning {owner}/{repo_name} into {clone}", file=sys.stderr)
         url = f"https://github.com/{owner}/{repo_name}.git"
-        run.output(["git", "clone", url, str(clone)], limit=run.TRANSFER_LIMIT)
+        try:
+            run.output(
+                ["git", "clone", url, str(clone)], limit=run.TRANSFER_LIMIT
+            )
+        except run.CommandError as error:
+            raise Refused(
+                f"{error}\nIf Git couldn't sign in, run: gh auth setup-git"
+            ) from error
 
     command = [nono, "run", "--profile", str(repo / PROFILE), "--allow-cwd"]
     command += ["--allow", str(worktrees), "--read", str(repo)]
