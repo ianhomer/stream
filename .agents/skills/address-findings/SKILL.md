@@ -153,6 +153,11 @@ has you read the rest, follow
    Before you commit, run the checks that cover those changes, as
    [Verify](../common/verify.md) says, and `git grep` for leftovers. Don't run
    anything that changes the machine unless the user asks.
+
+   A **user's check** is a check of a fix that only the user can run, such as
+   one that changes their machine. It doesn't stop you committing or pushing a
+   fix that passes every check you can run. A check that fails, or that you
+   could run and haven't, isn't one.
 7. **Commit and push** if anything changed. Make one commit, or one per finding
    if they're unrelated, with a conventional message that names the findings
    addressed. Then `git push`.
@@ -179,6 +184,9 @@ has you read the rest, follow
    fixes made out of date, and any hard breaks, with
    `pr.py edit <pr> --file <file>`.
 
+   Also add each user's check to the Handover as an unticked box (`- [ ]`),
+   saying what to run and what it should show.
+
    Keep to the [PR description](../common/pr-description.md) format, its list of
    guardrails, specs and decisions included. If the description isn't
    [yours to change](../common/pr-description.md#whose-you-may-change), leave
@@ -193,6 +201,8 @@ has you read the rest, follow
    - Fixed: say what changed and the commit, as in
      `Fixed in <short-sha>: <what changed>.` Where only the description changed,
      there's no commit, so just say what changed there.
+     - With a user's check, add what it is and that it's in the Handover. If you
+       couldn't add it there, say that instead.
    - No change needed: say why.
    - Declined: start the reply with `**Declined:**`, then the user's reason.
      Never use this marker otherwise.
@@ -213,8 +223,19 @@ has you read the rest, follow
    - the user explicitly declined it
 
    Leave it open when the fix is unpushed, partial, not verified, disputed or
-   waiting on an answer. Never resolve a finding that you decided not to fix and
-   the user didn't decline.
+   waiting on an answer.
+
+   A pushed fix with a user's check left is also left open, for a review of the
+   fix to settle. This overrides the list above until a later review, one that
+   step 4 lets you act on, says that it's fixed.
+
+   Where the check's box is in the Handover, the finding is fixed: don't count
+   it as not done or waiting. Where you couldn't add the box, leave the thread
+   open for the user, whatever a review says, and put the box's text in your
+   report.
+
+   Never resolve a finding that you decided not to fix and the user didn't
+   decline.
 
    ```bash
    pr.py resolve <thread-id> --pr <pr>
@@ -227,6 +248,7 @@ has you read the rest, follow
     - which files conflicted and how each was resolved
     - what was fixed, with the commit
     - what was replied to and what was resolved
+    - which threads are fixed with a user's check left, and the check
     - what the user declined
     - what's open and why, with the questions for the user
 

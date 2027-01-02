@@ -298,6 +298,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    - **Open findings:** the number
    - **Review file:** the path of `review.json`
    - **Thread replies:** any from a re-review
+   - **Threads to resolve:** any from a re-review
 
 ## Rules
 

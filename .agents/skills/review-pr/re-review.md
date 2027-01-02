@@ -80,6 +80,20 @@ open and the commits since the last review, not the whole PR again.
 
    Any other comment, or a resolved thread, leaves a finding open.
 
+   Where the PR description's Handover has an unticked or ticked box for a check
+   of a fix that only the user can run, such as one that changes their machine,
+   that check doesn't keep its finding open. A check that fails, or that the
+   agent could have run, still does.
+
+   List under **Threads to resolve** in your result each unresolved thread whose
+   finding you confirm is fixed, with its thread ID, `file:line` and what the
+   finding was. List it only where all of these hold:
+
+   - its first comment is a review's finding, with `viewerDidAuthor` `true`
+   - no reply there disputes the fix or asks something unanswered
+   - where a reply says that a check is left for the user, the PR description's
+     Handover has a box for it
+
 4. **New findings** each go in `findings`, as in `SKILL.md` step 7. If an
    earlier finding is still open, don't add a duplicate. Give a thread reply
    instead, under **Thread replies** in your result:
