@@ -179,6 +179,11 @@ don't count as dependencies here:
   - `nono`. Installing and using the skills needs no `nono`.
   - `gpg`, only to sign commits from the isolate
   - `colima` and `docker`, only for containers in the isolate
+  - macOS's `security`, only to read the user's Claude access token when
+    starting an agent. Only logic, as
+    [G2](#g2-a-person-or-the-owners-safeguards-decide-what-merges) defines it,
+    MAY use it, and only outside the isolate. An agent MUST NOT run it, and the
+    isolate MUST deny it to the agent.
 
 ## G5. Checking is read-only
 
