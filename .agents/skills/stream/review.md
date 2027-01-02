@@ -46,10 +46,18 @@ If it fails, carry on.
    pr.py reopen <thread-id> --pr <pr>
    ```
 
-   Don't resolve threads. If a reply fails, check with
-   `python3 <skill-dir>/../common/pr-data.py <pr>` that it isn't there before
-   you send it again.
-3. **Give the user the review URL** that step 1 printed.
+   If a reply fails, check with `python3 <skill-dir>/../common/pr-data.py <pr>`
+   that it isn't there before you send it again.
+3. **Resolve the fixed threads** that the result lists under
+   **Threads to resolve**:
+
+   ```bash
+   pr.py resolve <thread-id> --pr <pr>
+   ```
+
+   Only resolve a thread of a review that step 3 of `stream` covers, never one
+   that a person started. Resolve no other thread. If one fails, tell the user.
+4. **Give the user the review URL** that step 1 printed.
 
 Never set the status of a commit that wasn't reviewed. If the head has moved
 since the review started, post on the reviewed commit, and say that the new

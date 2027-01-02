@@ -125,11 +125,12 @@ the arguments. If they haven't, and the change turns out to need either:
 
 **Before you report a PR ready**, check with
 `python3 <skill-dir>/../common/pr-data.py <pr>` for unresolved threads from the
-reviews that step 3 covers. A follow-up can fix a finding, or remove what it's
-about, and `review-pr` then passes the PR but leaves the thread unresolved.
+reviews that step 3 covers. [Run a review](review.md) resolves those that a
+re-review confirms are fixed.
 
-Do step 3 for these, even if the last review found nothing. If a thread stays
-open, say why, and don't call the PR ready.
+Do step 3 for any left, even if the last review found nothing. If a thread still
+stays open, say why and that the user has to resolve it, and don't call the PR
+ready.
 
 If a PR merged without your last commits, the new PR for them gets its own
 review.
