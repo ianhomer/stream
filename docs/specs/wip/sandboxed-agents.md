@@ -237,7 +237,7 @@ doesn't opt in notices no change, and needs no `nono`.
       What's particular to Claude Code is kept apart, so that another harness
       adds only its own.
 
-- [ ] **W4 Network:** the agent reaches only the hosts declared.
+- [x] **W4 Network:** the agent reaches only the hosts declared.
 
 - [ ] **W5 Tooling:** the agent uses the tools it can read, installs only into
       its own folder and reaches only named services.

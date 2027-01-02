@@ -248,13 +248,27 @@ class IsolateTest(unittest.TestCase):
     def test_the_profile_it_names_exists(self):
         self.assertTrue((ROOT / isolate_claude_code.PROFILE).is_file())
 
-    def test_the_profile_denies_the_agent_the_keychain(self):
+    def general_profile(self):
         path = ROOT / isolate_claude_code.PROFILE.parent / "stream-agent.json"
         # Comments are on lines of their own
         lines = path.read_text().splitlines()
-        profile = json.loads(
+        return json.loads(
             "\n".join(x for x in lines if not x.lstrip().startswith("//"))
         )
+
+    def test_the_profile_denies_the_agent_dns(self):
+        rules = self.general_profile()["unsafe_macos_seatbelt_rules"]
+        for folder in ("/private/var/run", "/var/run"):
+            self.assertIn(
+                f'(deny network-outbound (path "{folder}/mDNSResponder"))',
+                rules,
+            )
+        self.assertIn(
+            '(deny mach-lookup (global-name "com.apple.dnssd.service"))', rules
+        )
+
+    def test_the_profile_denies_the_agent_the_keychain(self):
+        profile = self.general_profile()
         self.assertIn("/usr/bin/security", profile["filesystem"]["deny"])
         rules = profile["unsafe_macos_seatbelt_rules"]
         self.assertIn(
