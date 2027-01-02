@@ -260,7 +260,13 @@ class IsolateTest(unittest.TestCase):
         self.assertIn(
             '(deny process-exec* (literal "/usr/bin/security"))', rules
         )
-        for service in ("SecurityServer", "securityd"):
+        for service in (
+            "SecurityServer",
+            "securityd",
+            "secd",
+            "security.keychaind",
+            "security.agent",
+        ):
             self.assertIn(
                 f'(deny mach-lookup (global-name "com.apple.{service}"))', rules
             )
