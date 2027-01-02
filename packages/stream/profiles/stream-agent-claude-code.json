@@ -29,9 +29,12 @@
     "deny": ["$HOME/.claude/.credentials.json"]
   },
   // The installed skills and agents stay read-only. A read grant can't narrow
-  // the write grant above, so it takes a rule of macOS's sandbox
+  // the write grant above, so it takes a rule of macOS's sandbox. The second
+  // keeps the settings folder from being renamed, which would get round the
+  // first, or replaced with a link
   "unsafe_macos_seatbelt_rules": [
-    "(deny file-write* (regex #\"/\\.local/share/stream-sandbox/claude/(skills|agents)(/|$)\"))"
+    "(deny file-write* (regex #\"/\\.local/share/stream-sandbox/claude/(skills|agents)(/|$)\"))",
+    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/claude$\"))"
   ],
   "network": {
     "allow_domain": [

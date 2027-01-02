@@ -17,6 +17,13 @@ def load(name):
     return json.loads(re.sub(r"^\s*//.*$", "", text, flags=re.MULTILINE))
 
 
+def denied_patterns(profile, operations):
+    """The paths of the raw rules that deny the operations."""
+    rule = re.compile(rf'\(deny {re.escape(operations)} \(regex #"(.*)"\)\)')
+    found = map(rule.fullmatch, profile["unsafe_macos_seatbelt_rules"])
+    return [match[1] for match in found if match]
+
+
 def variables(profile):
     environment = profile["environment"]
     return {*environment.get("allow_vars", []), *environment["set_vars"]}
@@ -97,13 +104,31 @@ class AccessTest(unittest.TestCase):
     def test_the_installed_skills_and_agents_cant_be_written(self):
         profile = load(CLAUDE_CODE)
         config = profile["environment"]["set_vars"]["CLAUDE_CONFIG_DIR"]
-        (rule,) = profile["unsafe_macos_seatbelt_rules"]
-        pattern = re.search(r'\(deny file-write\* \(regex #"(.*)"\)\)', rule)[1]
         folder = config.replace("$HOME", "/Users/someone")
+        (pattern,) = denied_patterns(profile, "file-write*")
         for name in ("skills", "agents", "skills/a/SKILL.md"):
             with self.subTest(name=name):
                 self.assertRegex(f"{folder}/{name}", pattern)
         self.assertNotRegex(f"{folder}/projects", pattern)
+
+    def test_the_writable_folders_cant_be_replaced(self):
+        patterns = []
+        for name in (COMMON, CLAUDE_CODE):
+            profile = load(name)
+            patterns += denied_patterns(
+                profile, "file-write-unlink file-write-create"
+            )
+        for name in (COMMON, CLAUDE_CODE):
+            for path in load(name)["filesystem"]["allow"]:
+                if path == "/dev":
+                    continue
+                folder = path.replace("$HOME", "/Users/someone")
+                with self.subTest(path=path):
+                    self.assertTrue(any(re.search(p, folder) for p in patterns))
+                    inside = f"{folder}/a"
+                    self.assertFalse(
+                        any(re.search(p, inside) for p in patterns)
+                    )
 
 
 if __name__ == "__main__":

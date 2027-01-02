@@ -25,7 +25,15 @@
 // Taking a change to a pull request needs gh and python3, at the version in
 // .python-version-min or later. Neither is granted, so add them.
 //
-// Without nono, allow what's here and refuse the rest.
+// Where you have them, grant these too: ~/.config/stream, which the skills'
+// scripts read, and any files that your ~/.gitconfig includes.
+//
+// Without nono, allow what's here and refuse the rest. The system's files and
+// Git's config are granted by default and git_config, which are nono's. These
+// list what they cover:
+//
+//   nono profile groups system_read_macos
+//   nono profile groups git_config
 {
   "meta": {
     "name": "stream-agent",
@@ -83,6 +91,12 @@
       "$HOME/.config/stream-agent/private-key.pem"
     ]
   },
+  // Keeps the writable folders from being removed, renamed or replaced, as a
+  // link in place of one would widen what the next session is granted. A grant
+  // can't say this, so it takes a rule of macOS's sandbox
+  "unsafe_macos_seatbelt_rules": [
+    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state)$\"))"
+  ],
   // All over HTTPS
   "network": {
     "allow_domain": [
