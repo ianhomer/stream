@@ -80,7 +80,10 @@ open and the commits since the last review, not the whole PR again.
 
    Any other comment, or a resolved thread, leaves a finding open.
 
-   A check of a fix that only the user can run doesn't keep its finding open.
+   Where the PR description's Handover has an unticked or ticked box for a check
+   of a fix that only the user can run, such as one that changes their machine,
+   that check doesn't keep its finding open. A check that fails, or that the
+   agent could have run, still does.
 
    List under **Threads to resolve** in your result each unresolved thread whose
    finding you confirm is fixed, with its thread ID, `file:line` and what the

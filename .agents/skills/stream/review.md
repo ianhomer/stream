@@ -56,7 +56,10 @@ If it fails, carry on.
    ```
 
    Only resolve a thread of a review that step 3 of `stream` covers, never one
-   that a person started. Resolve no other thread. If one fails, tell the user.
+   that a person started. A listed thread doesn't say which review raised it.
+   Unless `pr-data.py` gives `sharedIdentity` as `false`, only resolve one whose
+   first comment matches a finding in the review file of a review that step 3
+   covers. Resolve no other thread. If one fails, tell the user.
 4. **Give the user the review URL** that step 1 printed.
 
 Never set the status of a commit that wasn't reviewed. If the head has moved
