@@ -257,7 +257,7 @@ python3 <skill-dir>/pr-git.py <worktree> <command> [arguments]
    Where the arguments say the user declined a finding, judge that as
    [re-review.md](re-review.md) step 3 says.
 7. **Give the review.** Write it to `review.json`, in a new folder that
-   `mktemp -d` makes:
+   `mktemp -d "${TMPDIR:-/tmp}/review.XXXXXX"` makes:
 
    ```json
    {

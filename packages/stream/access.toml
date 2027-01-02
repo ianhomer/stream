@@ -10,8 +10,8 @@
 #
 # An environment variable with no `value` keeps the one it has in your shell.
 #
-# In paths and values, ~ is your home folder, and these are folders that you
-# choose:
+# In paths and values, ~ is your home folder, as is $HOME where ~ won't expand,
+# and these are folders that you choose:
 #
 #   <clone>           the agent's own clone of the repository, not your checkout
 #   <worktrees-root>  where worktrees go
@@ -182,8 +182,9 @@ why = "a Colima VM for the agent alone, with none of your files mounted in it"
 
 [[credentials]]
 name = "GitHub token"
-why = """one identity that you choose, your own login or your GitHub App, for \
-as long as the session runs. See docs/github-app.md for the App in a sandbox"""
+why = """one identity that you choose, your own login or your GitHub App. The \
+App's token isn't covered yet: it expires after an hour, and renewing it needs \
+files that aren't declared here. See docs/github-app.md"""
 
 # Environment variables. Pass no others, as your shell may hold secrets.
 
@@ -261,16 +262,48 @@ why = "the token above, where gh gets it from the environment"
 
 [[environment]]
 name = "GIT_CONFIG_COUNT"
-why = """with the two below, have git sign in to https://github.com with the \
-token above, and use HTTPS for GitHub's SSH URLs"""
+value = "4"
+why = "how many Git settings follow"
 
 [[environment]]
-name = "GIT_CONFIG_KEY_<n>"
-why = "a Git setting's name"
+name = "GIT_CONFIG_KEY_0"
+value = "credential.https://github.com.helper"
+why = "drop any other credential helper for GitHub"
 
 [[environment]]
-name = "GIT_CONFIG_VALUE_<n>"
-why = "a Git setting's value"
+name = "GIT_CONFIG_VALUE_0"
+value = ""
+why = "drop any other credential helper for GitHub"
+
+[[environment]]
+name = "GIT_CONFIG_KEY_1"
+value = "credential.https://github.com.helper"
+why = "sign in with the token above"
+
+[[environment]]
+name = "GIT_CONFIG_VALUE_1"
+value = "!gh auth git-credential"
+why = "sign in with the token above"
+
+[[environment]]
+name = "GIT_CONFIG_KEY_2"
+value = "url.https://github.com/.insteadOf"
+why = "use HTTPS, as ~/.ssh is never allowed"
+
+[[environment]]
+name = "GIT_CONFIG_VALUE_2"
+value = "git@github.com:"
+why = "use HTTPS, as ~/.ssh is never allowed"
+
+[[environment]]
+name = "GIT_CONFIG_KEY_3"
+value = "url.https://github.com/.insteadOf"
+why = "the same, for the other SSH URL form"
+
+[[environment]]
+name = "GIT_CONFIG_VALUE_3"
+value = "ssh://git@github.com/"
+why = "the same, for the other SSH URL form"
 
 [[environment]]
 name = "PNPM_HOME"
