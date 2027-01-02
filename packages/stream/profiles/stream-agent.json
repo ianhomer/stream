@@ -113,9 +113,15 @@
     "(deny mach-lookup (global-name \"com.apple.securityd\"))",
     "(deny mach-lookup (global-name \"com.apple.secd\"))",
     "(deny mach-lookup (global-name \"com.apple.security.keychaind\"))",
-    "(deny mach-lookup (global-name \"com.apple.security.agent\"))"
+    "(deny mach-lookup (global-name \"com.apple.security.agent\"))",
+    // No DNS lookups, which could carry data to any domain's name server.
+    // nono allows them, and its proxy looks up the hosts allowed below
+    "(deny network-outbound (path \"/private/var/run/mDNSResponder\"))",
+    "(deny network-outbound (path \"/var/run/mDNSResponder\"))"
   ],
-  // All over HTTPS
+  // The only hosts reached, all over HTTPS, through nono's proxy, which
+  // refuses the rest. nono refuses any connection that goes round it,
+  // localhost included. It doesn't limit the port of a host allowed here
   "network": {
     "allow_domain": [
       // git fetches and pushes
