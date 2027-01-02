@@ -225,7 +225,7 @@ doesn't opt in notices no change, and needs no `nono`.
       what only Claude Code needs in one of its own. A user can read them to set
       up a sandbox of their own.
 
-- [ ] **W2 Launcher and files:** move the launcher here, for a user to opt in
+- [x] **W2 Launcher and files:** move the launcher here, for a user to opt in
       to. It starts the agent on macOS under `nono`, in its own clone, with only
       the files and environment variables declared, and a temporary folder of
       its own. It doesn't start the agent where it can't, and runs nothing

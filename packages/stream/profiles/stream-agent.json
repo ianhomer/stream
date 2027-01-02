@@ -1,5 +1,6 @@
 // What an agent needs to take a change to a pull request, whichever agent
-// harness runs it, as a nono profile. Use it with your harness's own profile,
+// harness runs it, as a nono profile. isolate.py, at the root of this
+// repository, does what's said below. Use it with your harness's own profile,
 // stream-agent-<harness>.json, which builds on this one, and add what you opt
 // in to:
 //

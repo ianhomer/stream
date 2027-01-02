@@ -27,6 +27,10 @@ EVERYTHING = (
 # those files are
 READS = {
     "tests.test_access": ("packages/stream/profiles/",),
+    "tests.test_isolate": (
+        ".nono-version-min",
+        "packages/stream/profiles/",
+    ),
     "tests.test_context_sizes": (
         ".agents/skills/",
         ".claude/agents/",

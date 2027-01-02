@@ -149,6 +149,7 @@ see them.
 | ------------------------------------------------ | --------------- |
 | [`.python-version`](.python-version)             | Python version  |
 | [`.python-version-min`](.python-version-min)     | Oldest Python   |
+| [`.nono-version-min`](.nono-version-min)         | Oldest `nono`   |
 | [`test/requirements.txt`](test/requirements.txt) | Python packages |
 
 CI actions are listed in the workflows that use them, in `.github/workflows/`.
