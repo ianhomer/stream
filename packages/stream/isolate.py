@@ -1,4 +1,8 @@
-"""Start Claude Code under nono, in a clone of its own."""
+"""Start an agent under nono, in a clone of its own.
+
+What's particular to its harness is in a module of the harness's own, such as
+isolate_claude_code.py.
+"""
 
 import os
 import re
@@ -8,15 +12,15 @@ from pathlib import Path
 
 from stream import run
 
-DESCRIPTION = """Usage: isolate.py [claude arguments]
+DESCRIPTION = """Usage: isolate.py [agent arguments]
 
-Start Claude Code in a nono sandbox, with only what the profiles in
+Start an agent in a nono sandbox, with only what the profiles in
 packages/stream/profiles/ declare. Run it from your checkout of a GitHub
 repository. The agent works in its own clone, in
 ~/.local/share/stream-sandbox/clones/, and can't write to your checkout. Don't
 run git or scripts in that clone, or its worktrees, outside the sandbox.
 
-Needs macOS, nono and Claude Code."""
+Needs macOS and nono."""
 
 # The profiles name this folder
 SANDBOX = Path(".local/share/stream-sandbox")
@@ -26,13 +30,9 @@ FOLDERS = (
     "installs",
     "gh",
     "state",
-    "claude",
-    "claude/skills",
-    "claude/agents",
     "clones",
     "worktrees",
 )
-PROFILE = Path("packages/stream/profiles/stream-agent-claude-code.json")
 # Apple's git. The profiles deny where Homebrew's is
 GIT_FOLDER = Path("/Library/Developer/CommandLineTools/usr/bin")
 
@@ -89,51 +89,29 @@ def repository():
     return found[1], found[2].removesuffix(".git")
 
 
-def make_folders(name):
+def make_folders(name, harness_folders):
     """Make the agent's folders, none of which may be, or be under, a link.
 
     A link would widen what's granted, and get round the profiles' rules.
     """
     own = [f"clones/{name}", f"worktrees/{name}"]
     home = os.path.realpath(Path.home())
-    for folder in (*FOLDERS, *own):
+    shared = (*FOLDERS, *harness_folders)
+    for folder in (*shared, *own):
         path = SANDBOX / folder
         if os.path.realpath(Path.home() / path) != os.path.join(home, path):
             raise Refused(f"~/{path} is a link, or is under one. Remove it")
     # git makes the clone
-    for folder in (*FOLDERS, own[1]):
+    for folder in (*shared, own[1]):
         (sandbox() / folder).mkdir(parents=True, exist_ok=True)
 
 
-def link_installed():
-    """Link the user's skills and agents into the agent's settings folder.
+def prepare(args, repo, harness):
+    """Get ready to start the agent.
 
-    Returns the grants to read what the links lead to.
+    Returns its clone, the command to run in it and the variables that sign it
+    in.
     """
-    # Where install.py puts them
-    config = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
-    config = Path(config).absolute()
-    grants = []
-    for kind in ("skills", "agents"):
-        links = sandbox() / "claude" / kind
-        shutil.rmtree(links)
-        links.mkdir()
-        for entry in sorted((config / kind).glob("*")):
-            if not entry.exists():
-                continue
-            target = Path(os.path.realpath(entry))
-            if agent_can_write(target):
-                raise Refused(f"{entry} leads to where the agent can write")
-            (links / entry.name).symlink_to(target)
-            grants += [
-                "--read" if target.is_dir() else "--read-file",
-                str(target),
-            ]
-    return grants
-
-
-def prepare(args, repo):
-    """Get ready, and return the agent's clone and the command to run in it."""
     if sys.platform != "darwin":
         raise Refused(
             "the sandbox only runs on macOS. The skills work here without it"
@@ -144,17 +122,19 @@ def prepare(args, repo):
         )
     find("git")
     nono = find("nono")
-    claude = find("claude")
+    tool = find(harness.TOOL)
     check_version(nono, repo)
     if not (GIT_FOLDER / "git").exists():
         raise Refused(
             "needs Apple's Command Line Tools: run xcode-select --install"
         )
 
+    # Before the clone, so that it stops early where you're not signed in
+    variables = harness.sign_in()
     owner, repo_name = repository()
     # Owner names can't contain _, so no two repositories share a folder
     name = f"{owner}_{repo_name}"
-    make_folders(name)
+    make_folders(name, harness.FOLDERS)
     clone = sandbox() / "clones" / name
     worktrees = sandbox() / "worktrees" / name
     # Only ever run git here to make it. Its config, which the agent can write,
@@ -171,24 +151,28 @@ def prepare(args, repo):
                 f"{error}\nIf Git couldn't sign in, run: gh auth setup-git"
             ) from error
 
-    command = [nono, "run", "--profile", str(repo / PROFILE), "--allow-cwd"]
+    command = [nono, "run", "--profile", str(repo / harness.PROFILE)]
+    command += ["--allow-cwd"]
     command += ["--allow", str(worktrees), "--read", str(repo)]
-    command += link_installed()
-    return clone, [*command, "--", claude, *args]
+    command += harness.link_installed()
+    command += ["--", tool, *harness.ARGS, *args]
+    return clone, command, variables
 
 
-def main(argv, repo):
+def main(argv, repo, harness):
     if argv[:1] in (["-h"], ["--help"]):
-        print(DESCRIPTION)
+        print(DESCRIPTION, harness.HELP, sep="\n\n")
         return 0
     # A relative entry would be looked for in the agent's clone
     entries = os.environ.get("PATH", "").split(os.pathsep)
     path = [entry for entry in entries if os.path.isabs(entry)]
     os.environ["PATH"] = os.pathsep.join(path)
     try:
-        clone, command = prepare(argv, repo)
+        clone, command, variables = prepare(argv, repo, harness)
         os.chdir(clone)
         os.environ["PATH"] = os.pathsep.join([str(GIT_FOLDER), *path])
+        # In the environment alone, never in the command or a file
+        os.environ.update(variables)
         # nono passes on only the variables that the profiles declare
         os.execv(command[0], command)
     except (Refused, run.CommandError, OSError) as error:

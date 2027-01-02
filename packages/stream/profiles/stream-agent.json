@@ -94,7 +94,9 @@
       "/private/tmp/com.apple.launchd.*/Listeners",
       // Your signing keys, and your GitHub App's private key
       "$HOME/.gnupg/private-keys-v1.d",
-      "$HOME/.config/stream-agent/private-key.pem"
+      "$HOME/.config/stream-agent/private-key.pem",
+      // macOS's keychain tool
+      "/usr/bin/security"
     ]
   },
   // Keeps the writable folders, the clone and its worktrees folder included,
@@ -102,7 +104,16 @@
   // widen what the next session is granted. A grant can't say this, so it takes
   // a rule of macOS's sandbox
   "unsafe_macos_seatbelt_rules": [
-    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state|worktrees(/[^/]+)?|clones/[^/]+)$\"))"
+    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state|worktrees(/[^/]+)?|clones/[^/]+)$\"))",
+    // No agent runs the keychain tool, or reaches the keychain's services from
+    // another program. nono denies the services by default, which this keeps
+    // to even if that changes
+    "(deny process-exec* (literal \"/usr/bin/security\"))",
+    "(deny mach-lookup (global-name \"com.apple.SecurityServer\"))",
+    "(deny mach-lookup (global-name \"com.apple.securityd\"))",
+    "(deny mach-lookup (global-name \"com.apple.secd\"))",
+    "(deny mach-lookup (global-name \"com.apple.security.keychaind\"))",
+    "(deny mach-lookup (global-name \"com.apple.security.agent\"))"
   ],
   // All over HTTPS
   "network": {

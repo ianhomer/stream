@@ -4,6 +4,9 @@
 //
 // The installed skills and agents, and what their links lead to, have to be
 // readable, so pass --read for the latter.
+//
+// nono takes the place of Claude Code's sandbox, so isolate.py turns that off
+// and starts it in auto mode. It signs in with the access token alone.
 {
   "meta": {
     "name": "stream-agent-claude-code",

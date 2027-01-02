@@ -1,14 +1,29 @@
 import contextlib
+import hashlib
 import io
+import json
 import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from stream import isolate
+from stream import isolate, isolate_claude_code
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def login(token, left=3600):
+    """A saved login, as Claude Code keeps it."""
+    return json.dumps(
+        {
+            "claudeAiOauth": {
+                "accessToken": token,
+                "expiresAt": (time.time() + left) * 1000,
+            }
+        }
+    )
 
 
 class IsolateTest(unittest.TestCase):
@@ -29,6 +44,7 @@ class IsolateTest(unittest.TestCase):
         self.version = "nono 1.2.0"
         self.origin = "git@github.com:me/thing.git"
         self.commands = []
+        self.keychain = login("stand-in-token")
         for patch in (
             mock.patch.dict(
                 os.environ, {"HOME": str(self.home), "CLAUDE_CONFIG_DIR": ""}
@@ -40,9 +56,14 @@ class IsolateTest(unittest.TestCase):
         ):
             patch.start()
             self.addCleanup(patch.stop)
+        os.environ.pop(isolate_claude_code.TOKEN, None)
 
     def output(self, args, **options):
         self.commands.append(args)
+        if "find-generic-password" in args:
+            if self.keychain is None:
+                raise isolate.run.CommandError(args, 44, "not found")
+            return self.keychain
         if "--version" in args:
             return self.version
         if "get-url" in args:
@@ -53,14 +74,14 @@ class IsolateTest(unittest.TestCase):
 
     def prepare(self, *args):
         with contextlib.redirect_stderr(io.StringIO()):
-            return isolate.prepare(list(args), self.repo)
+            return isolate.prepare(list(args), self.repo, isolate_claude_code)
 
     def assert_refused(self, reason):
         with self.assertRaisesRegex(isolate.Refused, reason):
             self.prepare()
 
     def test_runs_claude_under_nono_in_a_clone_of_its_own(self):
-        clone, command = self.prepare("--resume")
+        clone, command, variables = self.prepare("--resume")
         self.assertEqual(clone, self.sandbox / "clones/me_thing")
         self.assertEqual(
             command,
@@ -68,7 +89,7 @@ class IsolateTest(unittest.TestCase):
                 "/bin/nono",
                 "run",
                 "--profile",
-                str(self.repo / isolate.PROFILE),
+                str(self.repo / isolate_claude_code.PROFILE),
                 "--allow-cwd",
                 "--allow",
                 str(self.sandbox / "worktrees/me_thing"),
@@ -78,8 +99,12 @@ class IsolateTest(unittest.TestCase):
                 str(self.repo / "skill"),
                 "--",
                 "/bin/claude",
+                *isolate_claude_code.ARGS,
                 "--resume",
             ],
+        )
+        self.assertEqual(
+            variables, {"CLAUDE_CODE_OAUTH_TOKEN": "stand-in-token"}
         )
         link = self.sandbox / "claude/skills/a"
         self.assertEqual(link.readlink(), self.repo / "skill")
@@ -102,7 +127,7 @@ class IsolateTest(unittest.TestCase):
             mock.patch.object(isolate.os, "execv") as execv,
             contextlib.redirect_stderr(error),
         ):
-            code = isolate.main([], self.repo)
+            code = isolate.main([], self.repo, isolate_claude_code)
         return code, chdir, execv, error.getvalue()
 
     def test_main_runs_the_command_in_the_clone(self):
@@ -114,6 +139,81 @@ class IsolateTest(unittest.TestCase):
             os.environ["PATH"].split(os.pathsep),
             [str(isolate.GIT_FOLDER), "/usr/bin"],
         )
+
+    def test_main_passes_the_token_in_the_environment_alone(self):
+        _, _, execv, error = self.main()
+        self.assertEqual(
+            os.environ["CLAUDE_CODE_OAUTH_TOKEN"], "stand-in-token"
+        )
+        self.assertNotIn("stand-in-token", str(execv.call_args))
+        self.assertNotIn("stand-in-token", error)
+        for path in self.sandbox.rglob("*"):
+            if path.is_file() and not path.is_symlink():
+                self.assertNotIn("stand-in-token", path.read_text())
+
+    def test_starts_claude_in_auto_mode_without_its_sandbox(self):
+        option, settings = isolate_claude_code.ARGS
+        self.assertEqual(option, "--settings")
+        self.assertEqual(
+            json.loads(settings),
+            {
+                "sandbox": {"enabled": False},
+                "permissions": {"defaultMode": "auto"},
+            },
+        )
+
+    def test_keeps_a_token_that_your_shell_has_set(self):
+        os.environ["CLAUDE_CODE_OAUTH_TOKEN"] = "set-token"
+        _, _, variables = self.prepare()
+        self.assertEqual(variables, {"CLAUDE_CODE_OAUTH_TOKEN": "set-token"})
+        self.assertFalse(
+            [c for c in self.commands if "find-generic-password" in c]
+        )
+
+    def test_reads_the_credentials_file_without_a_keychain_item(self):
+        self.keychain = None
+        saved = self.home / ".claude/.credentials.json"
+        saved.write_text(login("file-token"))
+        _, _, variables = self.prepare()
+        self.assertEqual(variables, {"CLAUDE_CODE_OAUTH_TOKEN": "file-token"})
+
+    def test_reads_the_keychain_item_of_claude_config_dir(self):
+        config = str(self.temp / "config")
+        os.environ["CLAUDE_CONFIG_DIR"] = config
+        self.prepare()
+        suffix = hashlib.sha256(config.encode()).hexdigest()[:8]
+        self.assertIn(
+            f"Claude Code-credentials-{suffix}",
+            next(c for c in self.commands if "find-generic-password" in c),
+        )
+
+    def test_refuses_without_a_current_login(self):
+        for saved in (
+            None,
+            "not JSON",
+            "[]",
+            "{}",
+            login("old-token", left=60),
+        ):
+            with self.subTest(saved=saved):
+                self.keychain = saved
+                self.assert_refused("no current Claude login")
+        self.assertFalse([c for c in self.commands if "clone" in c])
+
+    def test_says_why_the_keychain_could_not_be_read(self):
+        def output(args, **options):
+            if "find-generic-password" in args:
+                raise isolate.run.CommandError(args, 36, "not allowed")
+            return self.output(args, **options)
+
+        with mock.patch.object(isolate.run, "output", output):
+            self.assert_refused("no current Claude login.*\n.*not allowed")
+
+    def test_help_ends_with_that_of_the_harness(self):
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            isolate.main(["--help"], self.repo, isolate_claude_code)
+        self.assertIn(isolate_claude_code.HELP, printed.getvalue())
 
     def test_main_says_why_it_does_not_start(self):
         self.version = "nono 1.1.9"
@@ -146,7 +246,30 @@ class IsolateTest(unittest.TestCase):
         self.assertFalse([c for c in self.commands if "clone" in c])
 
     def test_the_profile_it_names_exists(self):
-        self.assertTrue((ROOT / isolate.PROFILE).is_file())
+        self.assertTrue((ROOT / isolate_claude_code.PROFILE).is_file())
+
+    def test_the_profile_denies_the_agent_the_keychain(self):
+        path = ROOT / isolate_claude_code.PROFILE.parent / "stream-agent.json"
+        # Comments are on lines of their own
+        lines = path.read_text().splitlines()
+        profile = json.loads(
+            "\n".join(x for x in lines if not x.lstrip().startswith("//"))
+        )
+        self.assertIn("/usr/bin/security", profile["filesystem"]["deny"])
+        rules = profile["unsafe_macos_seatbelt_rules"]
+        self.assertIn(
+            '(deny process-exec* (literal "/usr/bin/security"))', rules
+        )
+        for service in (
+            "SecurityServer",
+            "securityd",
+            "secd",
+            "security.keychaind",
+            "security.agent",
+        ):
+            self.assertIn(
+                f'(deny mach-lookup (global-name "com.apple.{service}"))', rules
+            )
 
     def test_the_oldest_nono_is_listed(self):
         oldest = (ROOT / ".nono-version-min").read_text().strip()
