@@ -8,18 +8,13 @@
 //
 //   nono run --profile <here>/stream-agent-<harness>.json \
 //     --extends stream-agent-signing \
-//     --allow-cwd --allow <worktrees> --read <stream> -- <agent>
+//     --allow-cwd --read <stream> -- <agent>
 //
-// Run it from the agent's own clone of the repository, never your checkout.
-// <here> is this folder, <worktrees> is where that clone's worktrees go and
-// <stream> is the clone of stream that the skills are installed from, with
-// whatever else their links lead to. Neither is known here.
-//
-// Neither the clone nor <worktrees> may be a link. The agent can write both,
-// so a session can move one away and leave a link in its place. nono follows
-// the link, so the next session is granted what it leads to. No rule here can
-// name these folders. Before each run, check each with test ! -L, with no slash
-// at the end of the path. Don't start the agent where either one is a link.
+// Run it from the top of the agent's own clone of the repository, never your
+// checkout. Keep that clone in ~/.local/share/stream-sandbox/clones/<name>, as
+// the rule below only stops a clone there from being replaced with a link.
+// <here> is this folder and <stream> is the clone of stream that the skills are
+// installed from, with whatever else their links lead to.
 //
 // nono passes over a folder that doesn't exist, so make the ones under
 // ~/.local/share/stream-sandbox first. It's shared by every session.
@@ -66,13 +61,14 @@
   // The agent's clone, which is the folder it starts in
   "workdir": { "access": "readwrite" },
   "filesystem": {
-    // Temporary files, what it installs, gh's settings and the skills'
-    // step log, none of which are your own
+    // Temporary files, what it installs, gh's settings, the skills' step
+    // log and the clone's worktrees, none of which are your own
     "allow": [
       "$HOME/.local/share/stream-sandbox/tmp",
       "$HOME/.local/share/stream-sandbox/installs",
       "$HOME/.local/share/stream-sandbox/gh",
       "$HOME/.local/share/stream-sandbox/state",
+      "$HOME/.local/share/stream-sandbox/worktrees",
       // Devices, such as /dev/null
       "/dev"
     ],
@@ -97,11 +93,11 @@
       "$HOME/.config/stream-agent/private-key.pem"
     ]
   },
-  // Keeps the writable folders from being removed, renamed or replaced, as a
-  // link in place of one would widen what the next session is granted. A grant
+  // Keeps the writable folders, the clone included, from being removed,
+  // renamed or replaced, as a link in place of one would widen what the next session is granted. A grant
   // can't say this, so it takes a rule of macOS's sandbox
   "unsafe_macos_seatbelt_rules": [
-    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state)$\"))"
+    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state|worktrees|clones/[^/]+)$\"))"
   ],
   // All over HTTPS
   "network": {
@@ -126,8 +122,6 @@
       "LANG",
       "LC_ALL",
       "LC_CTYPE",
-      // Where the skills make worktrees, if not ~/.worktrees
-      "STREAM_WORKTREES_DIR",
       // Which steps the skills log
       "STREAM_LOG_LEVEL",
       // The token of one identity that you choose, your own login or your
@@ -139,6 +133,8 @@
       "TMPDIR": "$HOME/.local/share/stream-sandbox/tmp",
       "STREAM_LOG_DIR": "$HOME/.local/share/stream-sandbox/state",
       "GH_CONFIG_DIR": "$HOME/.local/share/stream-sandbox/gh",
+      // Where the skills make worktrees
+      "STREAM_WORKTREES_DIR": "$HOME/.local/share/stream-sandbox/worktrees",
       // The system's git, even where Xcode is the one in use
       "DEVELOPER_DIR": "/Library/Developer/CommandLineTools",
       // Git uses HTTPS and the token above, as ~/.ssh is never allowed. The
