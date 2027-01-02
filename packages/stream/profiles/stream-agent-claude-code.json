@@ -1,0 +1,63 @@
+// What only Claude Code needs, as well as what's in stream-agent.json, which
+// says how to use this. It gets a settings folder for the agent alone, not your
+// ~/.claude, so that it can't change your own settings.
+//
+// The installed skills and agents, and what their links lead to, have to be
+// readable, so pass --read for the latter.
+{
+  "meta": {
+    "name": "stream-agent-claude-code",
+    "description": "What only Claude Code needs"
+  },
+  "extends": "stream-agent",
+  "filesystem": {
+    // Its settings, history, memory and temporary files
+    "allow": ["$HOME/.local/share/stream-sandbox/claude"],
+    // Claude Code, where its own installer or Homebrew puts it, and the link
+    // that runs it
+    "read": [
+      "$HOME/.local/share/claude/versions",
+      "/opt/homebrew/Caskroom/claude-code@latest"
+    ],
+    "read_file": ["$HOME/.local/bin/claude", "/opt/homebrew/bin/claude"],
+    // Lifts the denial of /opt for these alone
+    "bypass_protection": [
+      "/opt/homebrew/Caskroom/claude-code@latest",
+      "/opt/homebrew/bin/claude"
+    ],
+    // Your Claude login's refresh token
+    "deny": ["$HOME/.claude/.credentials.json"]
+  },
+  // The installed skills and agents stay read-only. A read grant can't narrow
+  // the write grant above, so it takes a rule of macOS's sandbox. The second
+  // keeps the settings folder from being renamed, which would get round the
+  // first, or replaced with a link
+  "unsafe_macos_seatbelt_rules": [
+    "(deny file-write* (regex #\"/\\.local/share/stream-sandbox/claude/(skills|agents)(/|$)\"))",
+    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/claude$\"))"
+  ],
+  "network": {
+    "allow_domain": [
+      // The model
+      "api.anthropic.com",
+      // Signing in
+      "platform.claude.com",
+      // Claude Code's downloads
+      "downloads.claude.ai"
+    ]
+  },
+  "environment": {
+    "allow_vars": [
+      // An access token to use the model. It has your account's permissions,
+      // so disconnect GitHub from that account
+      "CLAUDE_CODE_OAUTH_TOKEN"
+    ],
+    "set_vars": {
+      "CLAUDE_CONFIG_DIR": "$HOME/.local/share/stream-sandbox/claude",
+      // Its temporary files go to /tmp otherwise
+      "CLAUDE_CODE_TMPDIR": "$HOME/.local/share/stream-sandbox/tmp",
+      // Its telemetry host isn't allowed
+      "DISABLE_TELEMETRY": "1"
+    }
+  }
+}

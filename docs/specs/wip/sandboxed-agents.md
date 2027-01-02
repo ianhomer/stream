@@ -1,6 +1,6 @@
 ---
 id: sandboxed-agents
-status: want
+status: wip
 date: 2027-01-01
 scope:
   - agent.py
@@ -69,16 +69,17 @@ These apply once the user has opted in:
 
 - What an agent needs is declared: files, hosts, tools, services, credentials
   and environment variables.
-- The declaration doesn't depend on any harness or on `nono`.
-- What's particular to Claude Code, and what's particular to `nono`, are each
-  kept apart from the rest.
+- The declaration is `nono` profiles, with no format of our own that turns into
+  them.
+- What's particular to Claude Code is kept apart from the rest, in a profile
+  that builds on the general one.
 - Another harness can use the isolate by adding only what's particular to it.
 - A user can use the skills in a sandbox of their own, without our isolate or
-  `nono`. The declaration tells them what it has to allow.
+  `nono`. They can read the profiles to tell what it has to allow.
 
 ### Declaring access
 
-- We ship one declaration of what an agent needs, and the isolate grants no more
+- We ship the declaration of what an agent needs, and the isolate grants no more
   than that.
 - The user can add to it. Their additions are kept outside the repository, and
   the agent can only read them.
@@ -98,8 +99,8 @@ can be the user's own login, or their
 
 ### Tooling
 
-- The agent can use any tool that it can read, such as those of the system,
-  Homebrew, Node.js and Python.
+- The agent can use the system's tools. Others, such as those of Homebrew,
+  Node.js and Python, are granted only where the user adds them.
 - It installs more only into a folder of its own.
 - It reaches a service on the user's machine, such as `gpg-agent` or Docker,
   only where the service is named in what it may access.
@@ -194,8 +195,8 @@ and that one isn't.
 - Stopping the agent from sending what it can read to a host that it's allowed.
 - Saying what a user's own sandbox stops.
 - Changing how a GitHub identity works, beyond what the isolate needs of it.
-- Isolating an [eval run](eval-stream.md), which that spec leaves for a later
-  version.
+- Isolating an [eval run](../wants/eval-stream.md), which that spec leaves for a
+  later version.
 - Changing the user's dotfiles, where `agent-claude` is then retired or made a
   thin wrapper.
 
@@ -203,7 +204,8 @@ These are wanted later, not in the first version:
 
 - Another way to sign commits, of the user's choosing.
 - Building and supporting the isolate for
-  [other harnesses](harness-and-model-independence.md) than Claude Code.
+  [other harnesses](../wants/harness-and-model-independence.md) than Claude
+  Code.
 - An isolate on Linux.
 - Narrower access for a subagent, such as the PR reviewer, than its session has.
 
@@ -217,22 +219,18 @@ given is refused, and the user can find out why.
 A user with a sandbox of their own can tell what to allow in it. A user who
 doesn't opt in notices no change, and needs no `nono`.
 
-## Prerequisites
-
-None.
-
 ## Work
 
-- [ ] **W1 Declaration:** declare what an agent needs, naming no harness or
-      isolation tool, with what only Claude Code needs kept apart. A user can
-      read it to set up a sandbox of their own.
+- [x] **W1 Declaration:** declare what an agent needs in `nono` profiles, with
+      what only Claude Code needs in one of its own. A user can read them to set
+      up a sandbox of their own.
 
 - [ ] **W2 Launcher and files:** move the launcher here, for a user to opt in
       to. It starts the agent on macOS under `nono`, in its own clone, with only
       the files and environment variables declared, and a temporary folder of
       its own. It doesn't start the agent where it can't, and runs nothing
-      outside that the agent can write. What's particular to `nono` is kept
-      apart. Installing and using the skills still needs no `nono`.
+      outside that the agent can write. Installing and using the skills still
+      needs no `nono`.
 
 - [ ] **W3 Claude Code inside:** the agent signs in with the user's Claude
       access token, and runs in auto mode in place of Claude Code's sandbox.

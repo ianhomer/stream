@@ -26,6 +26,7 @@ EVERYTHING = (
 # Tests that read files of the repository, which no import shows, by where
 # those files are
 READS = {
+    "tests.test_access": ("packages/stream/profiles/",),
     "tests.test_context_sizes": (
         ".agents/skills/",
         ".claude/agents/",

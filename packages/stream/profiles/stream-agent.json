@@ -1,0 +1,157 @@
+// What an agent needs to take a change to a pull request, whichever agent
+// harness runs it, as a nono profile. Use it with your harness's own profile,
+// stream-agent-<harness>.json, which builds on this one, and add what you opt
+// in to:
+//
+//   stream-agent-signing     where the repository requires signed commits
+//   stream-agent-containers  to let the agent run containers
+//
+//   nono run --profile <here>/stream-agent-<harness>.json \
+//     --extends stream-agent-signing \
+//     --allow-cwd --allow ~/.local/share/stream-sandbox/worktrees/<name> \
+//     --read <stream> -- <agent>
+//
+// Run it from the top of the agent's own clone of the repository, never your
+// checkout. Keep that clone in ~/.local/share/stream-sandbox/clones/<name>, as
+// the rule below only stops a clone there from being replaced with a link. Its
+// worktrees go in worktrees/<name> beside it, which --allow grants for this
+// clone alone. <here> is this folder and <stream> is the clone of stream that
+// the skills are installed from, with whatever else their links lead to.
+//
+// nono passes over a folder that doesn't exist, so make the ones under
+// ~/.local/share/stream-sandbox first, worktrees/<name> included. All but the
+// clones and their worktrees are shared by every session.
+//
+// This is least access: the system's own tools, and no others. To add a tool,
+// grant it in a profile of your own, which also needs bypass_protection where
+// it's in a folder that's denied below.
+//
+// Taking a change to a pull request needs gh and python3, at the version in
+// .python-version-min or later. Neither is granted, so add them.
+//
+// Where you have them, grant these too: ~/.config/stream, which the skills'
+// scripts read, and any files that your ~/.gitconfig includes.
+//
+// Without nono, allow what's here and refuse the rest. The system's files and
+// Git's config are granted by default and git_config, which are nono's. These
+// list what they cover:
+//
+//   nono profile groups system_read_macos
+//   nono profile groups git_config
+{
+  "meta": {
+    "name": "stream-agent",
+    "description": "What an agent needs to take a change to a pull request"
+  },
+  // Denies keys, logins, keychains, browser data and shell history, and reads
+  // the system's files
+  "extends": "default",
+  "groups": {
+    "include": [
+      // Your Git name and settings
+      "git_config"
+    ],
+    "exclude": [
+      // Tools from Homebrew
+      "homebrew_macos",
+      "homebrew_linux",
+      // Reads ~/.local/bin, and more of ~/.local/share
+      "user_tools",
+      // Allows writing to /tmp and the other temporary directories
+      "system_write_macos"
+    ]
+  },
+  // The agent's clone, which is the folder it starts in
+  "workdir": { "access": "readwrite" },
+  "filesystem": {
+    // Temporary files, what it installs, gh's settings and the skills' step
+    // log, none of which are your own. The clone's worktrees are granted with
+    // --allow, as above
+    "allow": [
+      "$HOME/.local/share/stream-sandbox/tmp",
+      "$HOME/.local/share/stream-sandbox/installs",
+      "$HOME/.local/share/stream-sandbox/gh",
+      "$HOME/.local/share/stream-sandbox/state",
+      // Devices, such as /dev/null
+      "/dev"
+    ],
+    // Never allowed, even as part of something wider
+    "deny": [
+      // Where tools are installed, and your data by its other path, all of
+      // which the system's files would otherwise take in
+      "/Applications",
+      "/Library/Frameworks",
+      "/nix",
+      "/opt",
+      "/usr/local",
+      "/System/Volumes/Data",
+      // Temporary directories that other processes share
+      "/private/tmp",
+      "/private/var/folders",
+      // The ssh-agent socket
+      "/private/var/run/com.apple.launchd.*/Listeners",
+      "/private/tmp/com.apple.launchd.*/Listeners",
+      // Your signing keys, and your GitHub App's private key
+      "$HOME/.gnupg/private-keys-v1.d",
+      "$HOME/.config/stream-agent/private-key.pem"
+    ]
+  },
+  // Keeps the writable folders, the clone and its worktrees folder included,
+  // from being removed, renamed or replaced, as a link in place of one would
+  // widen what the next session is granted. A grant can't say this, so it takes
+  // a rule of macOS's sandbox
+  "unsafe_macos_seatbelt_rules": [
+    "(deny file-write-unlink file-write-create (regex #\"/\\.local/share/stream-sandbox/(tmp|installs|gh|state|worktrees(/[^/]+)?|clones/[^/]+)$\"))"
+  ],
+  // All over HTTPS
+  "network": {
+    "allow_domain": [
+      // git fetches and pushes
+      "github.com",
+      // gh and the skills' scripts
+      "api.github.com"
+    ]
+  },
+  "environment": {
+    // Pass no others, as your shell may hold secrets
+    "allow_vars": [
+      "HOME",
+      "USER",
+      "LOGNAME",
+      "SHELL",
+      "PATH",
+      "TERM",
+      "TERM_PROGRAM",
+      "COLORTERM",
+      "LANG",
+      "LC_ALL",
+      "LC_CTYPE",
+      // Which steps the skills log
+      "STREAM_LOG_LEVEL",
+      // The token of one identity that you choose, your own login or your
+      // GitHub App. The App's expires after an hour, and renewing it isn't
+      // covered yet. See docs/github-app.md
+      "GH_TOKEN"
+    ],
+    "set_vars": {
+      "TMPDIR": "$HOME/.local/share/stream-sandbox/tmp",
+      "STREAM_LOG_DIR": "$HOME/.local/share/stream-sandbox/state",
+      "GH_CONFIG_DIR": "$HOME/.local/share/stream-sandbox/gh",
+      // Where the skills make worktrees
+      "STREAM_WORKTREES_DIR": "$HOME/.local/share/stream-sandbox/worktrees",
+      // The system's git, even where Xcode is the one in use
+      "DEVELOPER_DIR": "/Library/Developer/CommandLineTools",
+      // Git uses HTTPS and the token above, as ~/.ssh is never allowed. The
+      // empty helper drops any other for GitHub
+      "GIT_CONFIG_COUNT": "4",
+      "GIT_CONFIG_KEY_0": "credential.https://github.com.helper",
+      "GIT_CONFIG_VALUE_0": "",
+      "GIT_CONFIG_KEY_1": "credential.https://github.com.helper",
+      "GIT_CONFIG_VALUE_1": "!gh auth git-credential",
+      "GIT_CONFIG_KEY_2": "url.https://github.com/.insteadOf",
+      "GIT_CONFIG_VALUE_2": "git@github.com:",
+      "GIT_CONFIG_KEY_3": "url.https://github.com/.insteadOf",
+      "GIT_CONFIG_VALUE_3": "ssh://git@github.com/"
+    }
+  }
+}
