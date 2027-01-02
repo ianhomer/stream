@@ -1,0 +1,62 @@
+# What only Claude Code needs, as well as what's in access.toml, which says how
+# to read this. In paths and values, <claude-config> is a settings folder for the
+# agent alone, not your ~/.claude, so that it can't change your own settings.
+
+[[files]]
+path = "<claude-config>"
+access = "write"
+why = "its settings, history and memory"
+
+# Narrower than the entry above, so these stay read-only
+[[files]]
+path = "<claude-config>/skills"
+access = "read"
+why = "the installed skills, and what their links lead to"
+
+[[files]]
+path = "<claude-config>/agents"
+access = "read"
+why = "the installed agents, and what their links lead to"
+
+[[hosts]]
+host = "api.anthropic.com"
+why = "the model"
+
+[[hosts]]
+host = "platform.claude.com"
+why = "signing in"
+
+[[hosts]]
+host = "downloads.claude.ai"
+why = "Claude Code's downloads"
+
+[[tools]]
+name = "claude"
+why = "the agent"
+
+[[credentials]]
+name = "Claude access token"
+why = "to use the model. It has your account's permissions, so disconnect GitHub"
+
+[[environment]]
+name = "CLAUDE_CODE_OAUTH_TOKEN"
+why = "the access token above"
+
+[[environment]]
+name = "CLAUDE_CONFIG_DIR"
+value = "<claude-config>"
+why = "where its settings are"
+
+[[environment]]
+name = "CLAUDE_CODE_TMPDIR"
+value = "<tmp>"
+why = "its temporary files, which go to /tmp otherwise"
+
+[[environment]]
+name = "DISABLE_TELEMETRY"
+value = "1"
+why = "its telemetry host isn't allowed"
+
+[[never]]
+what = "the refresh token of your Claude login, and ~/.claude/.credentials.json"
+access = "none"
