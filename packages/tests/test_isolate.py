@@ -248,6 +248,23 @@ class IsolateTest(unittest.TestCase):
     def test_the_profile_it_names_exists(self):
         self.assertTrue((ROOT / isolate_claude_code.PROFILE).is_file())
 
+    def test_the_profile_denies_the_agent_the_keychain(self):
+        path = ROOT / isolate_claude_code.PROFILE.parent / "stream-agent.json"
+        # Comments are on lines of their own
+        lines = path.read_text().splitlines()
+        profile = json.loads(
+            "\n".join(x for x in lines if not x.lstrip().startswith("//"))
+        )
+        self.assertIn("/usr/bin/security", profile["filesystem"]["deny"])
+        rules = profile["unsafe_macos_seatbelt_rules"]
+        self.assertIn(
+            '(deny process-exec* (literal "/usr/bin/security"))', rules
+        )
+        for service in ("SecurityServer", "securityd"):
+            self.assertIn(
+                f'(deny mach-lookup (global-name "com.apple.{service}"))', rules
+            )
+
     def test_the_oldest_nono_is_listed(self):
         oldest = (ROOT / ".nono-version-min").read_text().strip()
         self.assertRegex(oldest, f"^{isolate.VERSION.pattern}$")
