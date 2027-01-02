@@ -1,8 +1,10 @@
 import contextlib
+import hashlib
 import io
 import json
 import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -10,6 +12,18 @@ from unittest import mock
 from stream import isolate, isolate_claude_code
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def login(token, left=3600):
+    """A saved login, as Claude Code keeps it."""
+    return json.dumps(
+        {
+            "claudeAiOauth": {
+                "accessToken": token,
+                "expiresAt": (time.time() + left) * 1000,
+            }
+        }
+    )
 
 
 class IsolateTest(unittest.TestCase):
@@ -30,6 +44,7 @@ class IsolateTest(unittest.TestCase):
         self.version = "nono 1.2.0"
         self.origin = "git@github.com:me/thing.git"
         self.commands = []
+        self.keychain = login("stand-in-token")
         for patch in (
             mock.patch.dict(
                 os.environ, {"HOME": str(self.home), "CLAUDE_CONFIG_DIR": ""}
@@ -41,10 +56,14 @@ class IsolateTest(unittest.TestCase):
         ):
             patch.start()
             self.addCleanup(patch.stop)
-        os.environ[isolate_claude_code.TOKEN] = "stand-in-token"
+        os.environ.pop(isolate_claude_code.TOKEN, None)
 
     def output(self, args, **options):
         self.commands.append(args)
+        if "find-generic-password" in args:
+            if self.keychain is None:
+                raise isolate.run.CommandError(args, 44, "not found")
+            return self.keychain
         if "--version" in args:
             return self.version
         if "get-url" in args:
@@ -143,16 +162,52 @@ class IsolateTest(unittest.TestCase):
             },
         )
 
-    def test_refuses_without_a_token(self):
-        for token in (None, ""):
-            with self.subTest(token=token):
-                os.environ.pop(isolate_claude_code.TOKEN, None)
-                if token is not None:
-                    os.environ[isolate_claude_code.TOKEN] = token
-                self.assert_refused(
-                    "set CLAUDE_CODE_OAUTH_TOKEN.*\n.*claude setup-token"
-                )
+    def test_keeps_a_token_that_your_shell_has_set(self):
+        os.environ["CLAUDE_CODE_OAUTH_TOKEN"] = "set-token"
+        _, _, variables = self.prepare()
+        self.assertEqual(variables, {"CLAUDE_CODE_OAUTH_TOKEN": "set-token"})
+        self.assertFalse(
+            [c for c in self.commands if "find-generic-password" in c]
+        )
+
+    def test_reads_the_credentials_file_without_a_keychain_item(self):
+        self.keychain = None
+        saved = self.home / ".claude/.credentials.json"
+        saved.write_text(login("file-token"))
+        _, _, variables = self.prepare()
+        self.assertEqual(variables, {"CLAUDE_CODE_OAUTH_TOKEN": "file-token"})
+
+    def test_reads_the_keychain_item_of_claude_config_dir(self):
+        config = str(self.temp / "config")
+        os.environ["CLAUDE_CONFIG_DIR"] = config
+        self.prepare()
+        suffix = hashlib.sha256(config.encode()).hexdigest()[:8]
+        self.assertIn(
+            f"Claude Code-credentials-{suffix}",
+            next(c for c in self.commands if "find-generic-password" in c),
+        )
+
+    def test_refuses_without_a_current_login(self):
+        for saved in (
+            None,
+            "not JSON",
+            "[]",
+            "{}",
+            login("old-token", left=60),
+        ):
+            with self.subTest(saved=saved):
+                self.keychain = saved
+                self.assert_refused("no current Claude login")
         self.assertFalse([c for c in self.commands if "clone" in c])
+
+    def test_says_why_the_keychain_could_not_be_read(self):
+        def output(args, **options):
+            if "find-generic-password" in args:
+                raise isolate.run.CommandError(args, 36, "not allowed")
+            return self.output(args, **options)
+
+        with mock.patch.object(isolate.run, "output", output):
+            self.assert_refused("no current Claude login.*\n.*not allowed")
 
     def test_help_ends_with_that_of_the_harness(self):
         printed = io.StringIO()

@@ -6,8 +6,7 @@
 // readable, so pass --read for the latter.
 //
 // nono takes the place of Claude Code's sandbox, so isolate.py turns that off
-// and starts it in auto mode. It signs in with the access token in your
-// environment alone.
+// and starts it in auto mode. It signs in with the access token alone.
 {
   "meta": {
     "name": "stream-agent-claude-code",
@@ -52,8 +51,8 @@
   },
   "environment": {
     "allow_vars": [
-      // An access token to use the model, which the agent can read. Disconnect
-      // GitHub from that Claude account
+      // An access token to use the model. It has your account's permissions,
+      // so disconnect GitHub from that account
       "CLAUDE_CODE_OAUTH_TOKEN"
     ],
     "set_vars": {
