@@ -1,0 +1,24 @@
+// Running containers, which needs docker. Add it with --extends, as
+// stream-agent.json says, only if you choose to let the agent run them. It uses
+// a Colima VM for the agent alone, which must have none of your files mounted
+// in it. Nothing checks that yet.
+{
+  "meta": {
+    "name": "stream-agent-containers",
+    "description": "Running containers in a VM for the agent alone"
+  },
+  "filesystem": {
+    "unix_socket": ["$HOME/.colima/agent/docker.sock"]
+  },
+  "network": {
+    // A token to pull images from Docker Hub
+    "allow_domain": ["auth.docker.io"]
+  },
+  "environment": {
+    "set_vars": {
+      "DOCKER_HOST": "unix://$HOME/.colima/agent/docker.sock",
+      // Docker's settings, and not your own
+      "DOCKER_CONFIG": "$HOME/.local/share/stream-sandbox/installs/docker"
+    }
+  }
+}

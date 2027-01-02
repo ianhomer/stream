@@ -69,16 +69,17 @@ These apply once the user has opted in:
 
 - What an agent needs is declared: files, hosts, tools, services, credentials
   and environment variables.
-- The declaration doesn't depend on any harness or on `nono`.
-- What's particular to Claude Code, and what's particular to `nono`, are each
-  kept apart from the rest.
+- The declaration is `nono` profiles, with no format of our own that turns into
+  them.
+- What's particular to Claude Code is kept apart from the rest, in a profile
+  that builds on the general one.
 - Another harness can use the isolate by adding only what's particular to it.
 - A user can use the skills in a sandbox of their own, without our isolate or
-  `nono`. The declaration tells them what it has to allow.
+  `nono`. They can read the profiles to tell what it has to allow.
 
 ### Declaring access
 
-- We ship one declaration of what an agent needs, and the isolate grants no more
+- We ship the declaration of what an agent needs, and the isolate grants no more
   than that.
 - The user can add to it. Their additions are kept outside the repository, and
   the agent can only read them.
@@ -220,16 +221,16 @@ doesn't opt in notices no change, and needs no `nono`.
 
 ## Work
 
-- [x] **W1 Declaration:** declare what an agent needs, naming no harness or
-      isolation tool, with what only Claude Code needs kept apart. A user can
-      read it to set up a sandbox of their own.
+- [x] **W1 Declaration:** declare what an agent needs in `nono` profiles, with
+      what only Claude Code needs in one of its own. A user can read them to set
+      up a sandbox of their own.
 
 - [ ] **W2 Launcher and files:** move the launcher here, for a user to opt in
       to. It starts the agent on macOS under `nono`, in its own clone, with only
       the files and environment variables declared, and a temporary folder of
       its own. It doesn't start the agent where it can't, and runs nothing
-      outside that the agent can write. What's particular to `nono` is kept
-      apart. Installing and using the skills still needs no `nono`.
+      outside that the agent can write. Installing and using the skills still
+      needs no `nono`.
 
 - [ ] **W3 Claude Code inside:** the agent signs in with the user's Claude
       access token, and runs in auto mode in place of Claude Code's sandbox.

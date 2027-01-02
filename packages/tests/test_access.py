@@ -1,94 +1,78 @@
+import json
 import re
-import tomllib
 import unittest
 from pathlib import Path
 
 from stream import agent, step_log, worktrees
 
-PACKAGE = Path(__file__).resolve().parents[1] / "stream"
-COMMON = "access.toml"
-CLAUDE_CODE = "access-claude-code.toml"
-
-# The keys that each entry of a section has, besides why and when
-SECTIONS = {
-    "files": {"path", "access"},
-    "hosts": {"host"},
-    "tools": {"name"},
-    "services": {"name", "socket"},
-    "credentials": {"name"},
-    "environment": {"name"},
-}
-OPTIONAL = {"environment": {"value"}}
-WHEN = {"signed-commits", "containers"}
+PROFILES = Path(__file__).resolve().parents[1] / "stream" / "profiles"
+COMMON = "stream-agent"
+CLAUDE_CODE = "stream-agent-claude-code"
+OPT_INS = ("stream-agent-signing", "stream-agent-containers")
 
 
 def load(name):
-    return tomllib.loads((PACKAGE / name).read_text())
+    text = (PROFILES / f"{name}.json").read_text()
+    # nono allows comments. Ours are each on their own line
+    return json.loads(re.sub(r"^\s*//.*$", "", text, flags=re.MULTILINE))
 
 
-def comments(name):
-    text = (PACKAGE / name).read_text()
-    return "".join(re.findall(r"^#.*", text, re.MULTILINE))
-
-
-def names(declared):
-    return {entry["name"] for entry in declared["environment"]}
+def variables(profile):
+    environment = profile["environment"]
+    return {*environment.get("allow_vars", []), *environment["set_vars"]}
 
 
 class AccessTest(unittest.TestCase):
-    def test_every_entry_has_its_keys(self):
-        for file in (COMMON, CLAUDE_CODE):
-            for section, entries in load(file).items():
-                for entry in entries:
-                    with self.subTest(file=file, entry=entry):
-                        if section == "never":
-                            self.assertEqual(set(entry), {"what", "access"})
-                            self.assertIn(entry["access"], ("none", "read"))
-                            continue
-                        needed = SECTIONS[section] | {"why"}
-                        allowed = {"when"} | OPTIONAL.get(section, set())
-                        self.assertLessEqual(needed, set(entry))
-                        self.assertLessEqual(set(entry), needed | allowed)
-                        if "when" in entry:
-                            self.assertIn(entry["when"], WHEN)
-                        if section == "files":
-                            self.assertIn(entry["access"], ("read", "write"))
-
-    def test_everything_needed_is_declared(self):
-        self.assertEqual(set(load(COMMON)), {*SECTIONS, "never"})
-
-    def test_placeholders_are_explained(self):
-        for file in (COMMON, CLAUDE_CODE):
-            explained = comments(COMMON) + comments(file)
-            for entries in load(file).values():
-                for entry in entries:
-                    for key in ("path", "value"):
-                        for used in re.findall(
-                            r"<[a-z-]+>", entry.get(key, "")
-                        ):
-                            with self.subTest(file=file, used=used):
-                                self.assertIn(used, explained)
-
-    def test_the_common_file_names_no_harness_or_isolation_tool(self):
-        # .claude is Claude Code's, so that's covered too
-        text = (PACKAGE / COMMON).read_text().lower()
-        for name in ("claude", "anthropic", "codex", "nono"):
+    def test_each_profile_has_the_name_of_its_file(self):
+        found = {path.stem for path in PROFILES.glob("*.json")}
+        self.assertEqual(found, {COMMON, CLAUDE_CODE, *OPT_INS})
+        for name in found:
             with self.subTest(name=name):
-                self.assertNotIn(name, text)
+                self.assertEqual(load(name)["meta"]["name"], name)
+
+    def test_claude_code_builds_on_the_common_profile(self):
+        self.assertEqual(load(CLAUDE_CODE)["extends"], COMMON)
+
+    def test_the_other_profiles_name_no_harness(self):
+        for name in (COMMON, *OPT_INS):
+            text = (PROFILES / f"{name}.json").read_text().lower()
+            for harness in ("claude", "anthropic", "codex"):
+                with self.subTest(name=name, harness=harness):
+                    self.assertNotIn(harness, text)
+
+    def test_what_is_opted_in_to_isnt_granted_otherwise(self):
+        for name in (COMMON, CLAUDE_CODE):
+            profile = load(name)
+            with self.subTest(name=name):
+                self.assertNotIn("unix_socket", profile["filesystem"])
+                self.assertNotIn("bypass_protection", profile["filesystem"])
+                hosts = profile["network"]["allow_domain"]
+                self.assertNotIn("auth.docker.io", hosts)
 
     def test_the_variables_that_the_scripts_read_are_declared(self):
-        declared = names(load(COMMON))
+        declared = variables(load(COMMON))
         for variable in (worktrees.VARIABLE, step_log.VARIABLE, step_log.LEVEL):
             with self.subTest(variable=variable):
                 self.assertIn(variable, declared)
-        self.assertIn("CLAUDE_CONFIG_DIR", names(load(CLAUDE_CODE)))
+        self.assertIn("CLAUDE_CONFIG_DIR", variables(load(CLAUDE_CODE)))
 
-    def test_the_apps_private_key_is_never_allowed(self):
-        key = f"~/{agent.config_dir().relative_to(Path.home())}/private-key.pem"
-        never = [entry["what"] for entry in load(COMMON)["never"]]
-        self.assertTrue(any(key in what for what in never))
-        for entry in load(COMMON)["files"]:
-            self.assertNotIn("stream-agent", entry["path"])
+    def test_keys_and_shared_temporary_folders_are_denied(self):
+        key = agent.config_dir().relative_to(Path.home()) / "private-key.pem"
+        denied = load(COMMON)["filesystem"]["deny"]
+        for path in (f"$HOME/{key}", "/private/tmp", "/private/var/folders"):
+            with self.subTest(path=path):
+                self.assertIn(path, denied)
+
+    def test_the_installed_skills_and_agents_cant_be_written(self):
+        profile = load(CLAUDE_CODE)
+        config = profile["environment"]["set_vars"]["CLAUDE_CONFIG_DIR"]
+        (rule,) = profile["unsafe_macos_seatbelt_rules"]
+        pattern = re.search(r'\(deny file-write\* \(regex #"(.*)"\)\)', rule)[1]
+        folder = config.replace("$HOME", "/Users/someone")
+        for name in ("skills", "agents", "skills/a/SKILL.md"):
+            with self.subTest(name=name):
+                self.assertRegex(f"{folder}/{name}", pattern)
+        self.assertNotRegex(f"{folder}/projects", pattern)
 
 
 if __name__ == "__main__":
